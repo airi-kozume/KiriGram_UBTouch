@@ -341,220 +341,220 @@ void QTdMessageListModel::handleUpdateDeleteMessages(const QJsonObject &json)
         }
         m_model->remove(message);
     }
+}
+
+void QTdMessageListModel::handleUpdateMessageContent(const QJsonObject &json)
+{
+    if (json.isEmpty()) {
+        return;
     }
 
-    void QTdMessageListModel::handleUpdateMessageContent(const QJsonObject &json)
-    {
-        if (json.isEmpty()) {
-            return;
-        }
-
-        const qint64 messageId = qint64(json["message_id"].toDouble());
-        const QJsonObject newContent = json["new_content"].toObject();
-        QTdMessage *message = m_model->getByUid(QString::number(messageId));
-        if (message == nullptr) {
-            return;
-        }
-        message->unmarshalUpdateContent(newContent);
+    const qint64 messageId = qint64(json["message_id"].toDouble());
+    const QJsonObject newContent = json["new_content"].toObject();
+    QTdMessage *message = m_model->getByUid(QString::number(messageId));
+    if (message == nullptr) {
+        return;
     }
+    message->unmarshalUpdateContent(newContent);
+}
 
-    void QTdMessageListModel::sendMessage(const QString &fullmessage, const qint64 &replyToMessageId)
-    {
-        if (!m_chat) {
-            return;
-        }
-        QString plainText;
-        QJsonArray formatEntities = QTdHelpers::formatPlainTextMessage(fullmessage, plainText);
-        bool isFirstMessage = true;
-        qint32 currentMessagePos = 0;
-        qint32 currentMessageLength = 0;
-        qint32 maxMessageLength = QTdClient::instance()->getOption("message_text_length_max").toInt();
-        do {
-            QString message = plainText.mid(currentMessagePos, maxMessageLength);
-            QScopedPointer<QTdSendMessageRequest> request(new QTdSendMessageRequest);
-            request->setChatId(m_chat->id());
-            QTdInputMessageText *messageText = new QTdInputMessageText();
-            messageText->setText(message);
-            messageText->setEntities(formatEntities);
-            request->setContent(messageText);
-            if (isFirstMessage) {
-                request->setReplyToMessageId(replyToMessageId);
-                isFirstMessage = false;
-            }
-            currentMessageLength = message.length();
-            QTdClient::instance()->send(request.data());
-            currentMessagePos += maxMessageLength;
-        } while (currentMessagePos < plainText.length());
+void QTdMessageListModel::sendMessage(const QString &fullmessage, const qint64 &replyToMessageId)
+{
+    if (!m_chat) {
+        return;
     }
-
-    void QTdMessageListModel::sendPhoto(const QString &url, const QString &caption, const qint64 &replyToMessageId)
-    {
-        qDebug() << "send Photo";
-        if (!m_chat) {
-            return;
-        }
-
-        QString plainText;
-        QJsonArray formatEntities = QTdHelpers::formatPlainTextMessage(caption, plainText);
-
+    QString plainText;
+    QJsonArray formatEntities = QTdHelpers::formatPlainTextMessage(fullmessage, plainText);
+    bool isFirstMessage = true;
+    qint32 currentMessagePos = 0;
+    qint32 currentMessageLength = 0;
+    qint32 maxMessageLength = QTdClient::instance()->getOption("message_text_length_max").toInt();
+    do {
+        QString message = plainText.mid(currentMessagePos, maxMessageLength);
         QScopedPointer<QTdSendMessageRequest> request(new QTdSendMessageRequest);
         request->setChatId(m_chat->id());
-        QTdInputMessagePhoto *messageContent = new QTdInputMessagePhoto();
-        messageContent->setPhoto(url);
-        messageContent->setCaption(caption);
-        messageContent->setCaptionEntities(formatEntities);
-        request->setContent(messageContent);
-        request->setReplyToMessageId(replyToMessageId);
+        QTdInputMessageText *messageText = new QTdInputMessageText();
+        messageText->setText(message);
+        messageText->setEntities(formatEntities);
+        request->setContent(messageText);
+        if (isFirstMessage) {
+            request->setReplyToMessageId(replyToMessageId);
+            isFirstMessage = false;
+        }
+        currentMessageLength = message.length();
         QTdClient::instance()->send(request.data());
+        currentMessagePos += maxMessageLength;
+    } while (currentMessagePos < plainText.length());
+}
+
+void QTdMessageListModel::sendPhoto(const QString &url, const QString &caption, const qint64 &replyToMessageId)
+{
+    qDebug() << "send Photo";
+    if (!m_chat) {
+        return;
     }
 
-    void QTdMessageListModel::sendDocument(const QString &url, const QString &caption, const qint64 &replyToMessageId)
-    {
-        qDebug() << "send Document";
-        if (!m_chat) {
-            return;
-        }
+    QString plainText;
+    QJsonArray formatEntities = QTdHelpers::formatPlainTextMessage(caption, plainText);
 
-        QString plainText;
-        QJsonArray formatEntities = QTdHelpers::formatPlainTextMessage(caption, plainText);
+    QScopedPointer<QTdSendMessageRequest> request(new QTdSendMessageRequest);
+    request->setChatId(m_chat->id());
+    QTdInputMessagePhoto *messageContent = new QTdInputMessagePhoto();
+    messageContent->setPhoto(url);
+    messageContent->setCaption(caption);
+    messageContent->setCaptionEntities(formatEntities);
+    request->setContent(messageContent);
+    request->setReplyToMessageId(replyToMessageId);
+    QTdClient::instance()->send(request.data());
+}
 
-        QScopedPointer<QTdSendMessageRequest> request(new QTdSendMessageRequest);
-        request->setChatId(m_chat->id());
-        QTdInputMessageDocument *messageContent = new QTdInputMessageDocument();
-        messageContent->setDocument(url);
-        messageContent->setCaption(caption);
-        messageContent->setCaptionEntities(formatEntities);
-        request->setContent(messageContent);
-        request->setReplyToMessageId(replyToMessageId);
-        QTdClient::instance()->send(request.data());
+void QTdMessageListModel::sendDocument(const QString &url, const QString &caption, const qint64 &replyToMessageId)
+{
+    qDebug() << "send Document";
+    if (!m_chat) {
+        return;
     }
 
-    void QTdMessageListModel::requestLocation()
-    {
-        if (!m_chat) {
-            return;
-        }
+    QString plainText;
+    QJsonArray formatEntities = QTdHelpers::formatPlainTextMessage(caption, plainText);
+
+    QScopedPointer<QTdSendMessageRequest> request(new QTdSendMessageRequest);
+    request->setChatId(m_chat->id());
+    QTdInputMessageDocument *messageContent = new QTdInputMessageDocument();
+    messageContent->setDocument(url);
+    messageContent->setCaption(caption);
+    messageContent->setCaptionEntities(formatEntities);
+    request->setContent(messageContent);
+    request->setReplyToMessageId(replyToMessageId);
+    QTdClient::instance()->send(request.data());
+}
+
+void QTdMessageListModel::requestLocation()
+{
+    if (!m_chat) {
+        return;
+    }
+    if (!positionInfoSource) {
+        positionInfoSource = QGeoPositionInfoSource::createDefaultSource(this);
         if (!positionInfoSource) {
-            positionInfoSource = QGeoPositionInfoSource::createDefaultSource(this);
-            if (!positionInfoSource) {
-                qWarning() << "Could not initialize position info source!";
-                return;
-            }
-        }
-        connect(positionInfoSource, SIGNAL(positionUpdated(QGeoPositionInfo)),
-                this, SLOT(positionUpdated(QGeoPositionInfo)));
-        positionInfoSource->requestUpdate();
-    }
-
-    void QTdMessageListModel::sendLocation()
-    {
-        QScopedPointer<QTdSendMessageRequest> request(new QTdSendMessageRequest);
-        request->setChatId(m_chat->id());
-        QTdInputMessageLocation *messageContent = new QTdInputMessageLocation();
-        messageContent->setLocation(m_positionInfo.coordinate().latitude(), m_positionInfo.coordinate().longitude());
-        messageContent->setLivePeriod(0);
-        request->setContent(messageContent);
-        QTdClient::instance()->send(request.data());
-    }
-
-    void QTdMessageListModel::cancelLocation()
-    {
-        disconnect(positionInfoSource, SIGNAL(positionUpdated(QGeoPositionInfo)),
-                   this, SLOT(positionUpdated(QGeoPositionInfo)));
-        m_positionInfo = QGeoPositionInfo();
-    }
-    void QTdMessageListModel::positionUpdated(const QGeoPositionInfo &positionInfo)
-    {
-        disconnect(positionInfoSource, SIGNAL(positionUpdated(QGeoPositionInfo)),
-                   this, SLOT(positionUpdated(QGeoPositionInfo)));
-        m_positionInfo = positionInfo;
-        emit positionInfoReceived();
-    }
-
-    void QTdMessageListModel::editMessageText(qint64 messageId, const QString &message)
-    {
-        if (!m_chat) {
+            qWarning() << "Could not initialize position info source!";
             return;
         }
+    }
+    connect(positionInfoSource, SIGNAL(positionUpdated(QGeoPositionInfo)),
+            this, SLOT(positionUpdated(QGeoPositionInfo)));
+    positionInfoSource->requestUpdate();
+}
 
-        QString plainText;
-        QJsonArray formatEntities = QTdHelpers::formatPlainTextMessage(message, plainText);
+void QTdMessageListModel::sendLocation()
+{
+    QScopedPointer<QTdSendMessageRequest> request(new QTdSendMessageRequest);
+    request->setChatId(m_chat->id());
+    QTdInputMessageLocation *messageContent = new QTdInputMessageLocation();
+    messageContent->setLocation(m_positionInfo.coordinate().latitude(), m_positionInfo.coordinate().longitude());
+    messageContent->setLivePeriod(0);
+    request->setContent(messageContent);
+    QTdClient::instance()->send(request.data());
+}
 
-        QScopedPointer<QTdEditMessageTextRequest> request(new QTdEditMessageTextRequest);
-        request->setChatId(m_chat->id());
-        request->setMessageId(messageId);
-        request->setText(plainText);
-        request->setEntities(formatEntities);
+void QTdMessageListModel::cancelLocation()
+{
+    disconnect(positionInfoSource, SIGNAL(positionUpdated(QGeoPositionInfo)),
+               this, SLOT(positionUpdated(QGeoPositionInfo)));
+    m_positionInfo = QGeoPositionInfo();
+}
+void QTdMessageListModel::positionUpdated(const QGeoPositionInfo &positionInfo)
+{
+    disconnect(positionInfoSource, SIGNAL(positionUpdated(QGeoPositionInfo)),
+               this, SLOT(positionUpdated(QGeoPositionInfo)));
+    m_positionInfo = positionInfo;
+    emit positionInfoReceived();
+}
 
-        QFuture<QTdResponse> response = request->sendAsync();
-        await(response);
-        if (response.result().isError()) {
-            emit error(response.result().errorString());
-        }
+void QTdMessageListModel::editMessageText(qint64 messageId, const QString &message)
+{
+    if (!m_chat) {
+        return;
     }
 
-    void QTdMessageListModel::editMessageText(const QString &messageId, const QString &message)
-    {
-        editMessageText(messageId.toLongLong(), message);
+    QString plainText;
+    QJsonArray formatEntities = QTdHelpers::formatPlainTextMessage(message, plainText);
+
+    QScopedPointer<QTdEditMessageTextRequest> request(new QTdEditMessageTextRequest);
+    request->setChatId(m_chat->id());
+    request->setMessageId(messageId);
+    request->setText(plainText);
+    request->setEntities(formatEntities);
+
+    QFuture<QTdResponse> response = request->sendAsync();
+    await(response);
+    if (response.result().isError()) {
+        emit error(response.result().errorString());
+    }
+}
+
+void QTdMessageListModel::editMessageText(const QString &messageId, const QString &message)
+{
+    editMessageText(messageId.toLongLong(), message);
+}
+
+void QTdMessageListModel::editMessageCaption(qint64 messageId, const QString &message)
+{
+    if (!m_chat) {
+        return;
     }
 
-    void QTdMessageListModel::editMessageCaption(qint64 messageId, const QString &message)
-    {
-        if (!m_chat) {
-            return;
-        }
+    QString plainText;
+    QJsonArray formatEntities = QTdHelpers::formatPlainTextMessage(message, plainText);
 
-        QString plainText;
-        QJsonArray formatEntities = QTdHelpers::formatPlainTextMessage(message, plainText);
+    QScopedPointer<QTdEditMessageCaptionRequest> request(new QTdEditMessageCaptionRequest);
+    request->setChatId(m_chat->id());
+    request->setMessageId(messageId);
+    request->setText(plainText);
+    request->setEntities(formatEntities);
 
-        QScopedPointer<QTdEditMessageCaptionRequest> request(new QTdEditMessageCaptionRequest);
-        request->setChatId(m_chat->id());
-        request->setMessageId(messageId);
-        request->setText(plainText);
-        request->setEntities(formatEntities);
-
-        QFuture<QTdResponse> response = request->sendAsync();
-        await(response);
-        if (response.result().isError()) {
-            emit error(response.result().errorString());
-        }
+    QFuture<QTdResponse> response = request->sendAsync();
+    await(response);
+    if (response.result().isError()) {
+        emit error(response.result().errorString());
     }
+}
 
-    void QTdMessageListModel::editMessageCaption(const QString &messageId, const QString &message)
-    {
-        editMessageCaption(messageId.toLongLong(), message);
-    }
+void QTdMessageListModel::editMessageCaption(const QString &messageId, const QString &message)
+{
+    editMessageCaption(messageId.toLongLong(), message);
+}
 
-    void QTdMessageListModel::sendReplyToMessage(const qint64 &replyToMessageId, const QString &message)
-    {
-        sendMessage(message, replyToMessageId);
-    }
+void QTdMessageListModel::sendReplyToMessage(const qint64 &replyToMessageId, const QString &message)
+{
+    sendMessage(message, replyToMessageId);
+}
 
-    void QTdMessageListModel::sendReplyToMessage(const QString &replyToMessageId, const QString &message)
-    {
-        sendMessage(message, replyToMessageId.toLongLong());
-    }
+void QTdMessageListModel::sendReplyToMessage(const QString &replyToMessageId, const QString &message)
+{
+    sendMessage(message, replyToMessageId.toLongLong());
+}
 
-    void QTdMessageListModel::deleteMessage(const qint64 messageId)
-    {
-        QList<qint64> messages;
-        messages << messageId;
-        deleteMessages(messages);
-    }
+void QTdMessageListModel::deleteMessage(const qint64 messageId)
+{
+    QList<qint64> messages;
+    messages << messageId;
+    deleteMessages(messages);
+}
 
-    void QTdMessageListModel::deleteMessages(const QList<qint64> &messageIds)
-    {
-        QScopedPointer<QTdDeleteMessagesRequest> req(new QTdDeleteMessagesRequest);
-        req->setChatId(m_chat->id());
-        req->setMessageIds(messageIds);
-        QTdClient::instance()->send(req.data());
-    }
+void QTdMessageListModel::deleteMessages(const QList<qint64> &messageIds)
+{
+    QScopedPointer<QTdDeleteMessagesRequest> req(new QTdDeleteMessagesRequest);
+    req->setChatId(m_chat->id());
+    req->setMessageIds(messageIds);
+    QTdClient::instance()->send(req.data());
+}
 
-    void QTdMessageListModel::setMessagesRead(QList<qint64> & messages)
-    {
-        //TODO: Determine how to detect which messages are in the visible part of the window
-        QScopedPointer<QTdViewMessagesRequest> req(new QTdViewMessagesRequest);
-        req->setChatId(m_chat->id());
-        req->setMessageIds(messages);
-        QTdClient::instance()->send(req.data());
-    }
+void QTdMessageListModel::setMessagesRead(QList<qint64> &messages)
+{
+    //TODO: Determine how to detect which messages are in the visible part of the window
+    QScopedPointer<QTdViewMessagesRequest> req(new QTdViewMessagesRequest);
+    req->setChatId(m_chat->id());
+    req->setMessageIds(messages);
+    QTdClient::instance()->send(req.data());
+}

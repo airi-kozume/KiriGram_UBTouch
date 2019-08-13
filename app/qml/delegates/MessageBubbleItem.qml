@@ -231,14 +231,7 @@ UITK.ListItem {
 
                             Label {
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: {
-                                    if (message.views > 9999 && message.views <= 999999)
-                                        return ~~(message.views / 100) / 10 + "K";
-                                    else if (message.views > 999999)
-                                        return ~~(message.views / 100000) / 10 + "M";
-                                    else
-                                        return message.views;
-                                }
+                                text: message.views
                                 Suru.textLevel: Suru.Small
                                 Suru.textStyle: Suru.TertiaryText
                             }
