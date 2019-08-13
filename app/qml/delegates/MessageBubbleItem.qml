@@ -170,7 +170,7 @@ UITK.ListItem {
                 width: Math.min(Suru.units.gu(45) - mc.horizontalMargins,
                                 Math.max(mainContent.width,
                                          senderLabel.contentWidth,
-                                         dateLabel.implicitWidth))
+                                         message_status_row.implicitWidth))
                 height: childrenRect.height
 
                 Item {
