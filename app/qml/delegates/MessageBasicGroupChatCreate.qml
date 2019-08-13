@@ -13,6 +13,8 @@ MessageActionItem {
         if (message.isCollapsed) {
             return ""
         }
+        if(!message.sender)
+            return "";
         if (message.sender.firstName !== "") {
             var fullName = message.sender.firstName
             if (message.sender.lastName !== "")
