@@ -47,18 +47,13 @@ MessageContentBase {
                 topMargin: message.isOutgoing ? Suru.units.dp(10) : Suru.units.dp(5)
             }
             Text {
-
                 text: "<b>%1 %2</b>".arg(contact.first_name).arg(contact.last_name)
             }
             Text {
-
-                text: contact.phone_number ? contact.phone_number
-                                        : ""
+                text: contact.phone_number ? contact.phone_number : ""
             }
             Text {
-
-                text: user? "@" + user.username
-                                          : ""
+                text: user? "@" + user.username : ""
             }
         }
     }
