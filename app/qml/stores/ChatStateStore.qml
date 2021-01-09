@@ -825,7 +825,7 @@ Store {
                     break;
                 case "post":
                     //jump to corresponding message
-                    AppActions.chat.jumpToMessage(value)
+                    AppActions.chat.jumpToMessage(value) //TODO: replace the value with Teleports internal message number.
                     break;
                 default:
                     console.log("Unhandled argument: " + args[i])
