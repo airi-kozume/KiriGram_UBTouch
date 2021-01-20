@@ -771,7 +771,7 @@ Store {
             if (postNo) {
                 // only process if it is an integer number, then this is likely a message id
                 if (typeof(Number(postNo)) == 'number') {
-                    tgUri = tgUri + "&post=" + postNo
+                    tgUri = tgUri + "&post=" + postNo * 1048576
                 }
             }
             break
