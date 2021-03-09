@@ -14,6 +14,7 @@
 #include "chat/requests/qtdsearchpublicchatrequest.h"
 #include "chat/requests/qtdjoinchatrequest.h"
 #include "chat/requests/qtdcheckchatinvitelinkrequest.h"
+#include "chat/requests/qtdgetmessagelinkinforequest.h"
 #include "chat/requests/qtdjoinchatbyinvitelinkrequest.h"
 #include "chat/requests/qtdsetchatmessagettlrequest.h"
 #include "messages/requests/qtdsendmessagerequest.h"
@@ -572,6 +573,12 @@ void QTdChatListModel::checkChatInviteLink(const QString &inviteLink)
         emit showChatInviteLinkInfo(info, inviteLink);
     }
 }
+
+void QTdChatListModel::getMessageLinkInfoRequest(const QString &linkInfo)
+{
+    //TODO: add whatever needs to be placed here
+}
+
 
 void QTdChatListModel::joinChatByInviteLink(const QString &inviteLink)
 {
