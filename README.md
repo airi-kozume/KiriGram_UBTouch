@@ -7,20 +7,19 @@
 ## Building
 
 Teleports and its libraries are built using
-[clickable](https://clickable.bhdouglass.com/en/latest/).
+[clickable](https://clickable-ut.dev/en/latest/).
 
 ### Dependencies
 
 Build tdlib (approx. 45 min per architecture):
 
     git submodule update --init
-    clickable build-libs tdlib-prepare --arch amd64 # your host architecture (probably amd64)
-    clickable build-libs tdlib --arch armhf # or arm64 or amd64
-    clickable build-libs quickflux --arch armhf # or arm64 or amd64
-    clickable build-libs rlottie --arch armhf # or arm64 or amd64
-    clickable build-libs rlottie-qml --arch armhf # or arm64 or amd64
-    clickable build-libs tdlib --arch amd64 #if you want to build teleports on desktop, too
-    clickable build-libs quickflux --arch amd64 #if you want to build teleports on desktop, too
+    clickable build --libs tdlib-prepare --arch amd64 # your host architecture (probably amd64)
+    clickable build --libs tdlib --arch armhf # or arm64 or amd64
+    clickable build --libs quickflux --arch armhf # or arm64 or amd64
+    clickable build --libs rlottie --arch armhf # or arm64 or amd64
+    clickable build --libs rlottie-qml --arch armhf # or arm64 or amd64
+    clickable build --libs --arch amd64 #if you want to build teleports on desktop, too
 
 Alternatively one can download the tdlib build from our CI. Open the
 [latest master pipeline](https://gitlab.com/ubports/apps/teleports/-/pipelines?page=1&scope=all&ref=master),
@@ -59,13 +58,13 @@ Run debug build in Desktop Mode:
 Make sure to build teleports clean and with `--debug`. In a first terminal run
 the following commands:
 
-    clickable --arch armhf --debug clean-build
-    clickable --arch armhf install
-    clickable --arch armhf gdbserver
+    clickable build --clean --debug --arch armhf
+    clickable install --arch armhf
+    clickable gdbserver --arch armhf
 
 After gdbserver has started, open a second terminal and start a gdb session with:
 
-    clickable --arch armhf gdb
+    clickable gdb --arch armhf
 
 Replace `armhf` by `arm64` as needed. See clickable
 [Debugging Documentation](https://clickable-ut.dev/en/latest/debugging.html) for
