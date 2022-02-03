@@ -8,7 +8,7 @@ stages:
 variables:
     GIT_SUBMODULE_STRATEGY: 'recursive'
     DOCKER_DRIVER: overlay2
-    CLICKABLE_VERSION: "6.21.0"
+    CLICKABLE_VERSION: "7.0.1"
 
 cache: &tdlib_cache
     key: '$CI_JOB_NAME-$CI_COMMIT_REF_SLUG-1.7.9'
@@ -42,7 +42,7 @@ cache: &tdlib_cache
     stage: deps
     dependencies:
         - tdlib-prepare
-    script: 'clickable build-libs tdlib --arch $ARCH'
+    script: 'clickable build --libs tdlib --arch $ARCH'
     cache:
         <<: *tdlib_cache
         paths:
@@ -55,7 +55,7 @@ cache: &tdlib_cache
 .rlottie:
     image: "clickable/ci-16.04-$ARCH:$CLICKABLE_VERSION"
     stage: deps-prepare
-    script: 'clickable build-libs rlottie --arch $ARCH'
+    script: 'clickable build --libs rlottie --arch $ARCH'
     artifacts:
         paths:
             - "build/$ARCH_TRIPLET/rlottie/install"
@@ -64,7 +64,7 @@ cache: &tdlib_cache
 .rlottie-qml:
     image: "clickable/ci-16.04-$ARCH:$CLICKABLE_VERSION"
     stage: deps
-    script: 'clickable build-libs rlottie-qml --arch $ARCH'
+    script: 'clickable build --libs rlottie-qml --arch $ARCH'
     artifacts:
         paths:
             - "build/$ARCH_TRIPLET/rlottie-qml/install"
@@ -73,7 +73,7 @@ cache: &tdlib_cache
 .quickflux:
     image: "clickable/ci-16.04-$ARCH:$CLICKABLE_VERSION"
     stage: deps
-    script: 'clickable build-libs quickflux --arch $ARCH'
+    script: 'clickable build --libs quickflux --arch $ARCH'
     artifacts:
         paths:
             - "build/$ARCH_TRIPLET/quickflux/install"
@@ -82,7 +82,7 @@ cache: &tdlib_cache
 .teleports:
     image: "clickable/ci-16.04-$ARCH:$CLICKABLE_VERSION"
     stage: build
-    script: 'clickable clean-build --arch $ARCH'
+    script: 'clickable build --clean --arch $ARCH'
     artifacts:
         paths:
             - "build/$ARCH_TRIPLET/app"
@@ -92,7 +92,7 @@ cache: &tdlib_cache
 tdlib-prepare:
     stage: deps-prepare
     image: "clickable/ci-16.04-amd64:$CLICKABLE_VERSION"
-    script: 'clickable build-libs tdlib-prepare --arch amd64'
+    script: 'clickable build --libs tdlib-prepare --arch amd64'
     cache:
         <<: *tdlib_cache
         paths:
