@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-01-01 00:06+0000\n"
-"PO-Revision-Date: 2022-01-04 21:54+0000\n"
+"PO-Revision-Date: 2022-02-01 10:59+0000\n"
 "Last-Translator: Carlod <carlod@disroot.org>\n"
 "Language-Team: Polish <https://translate.ubports.com/projects/ubports/"
 "teleports/pl/>\n"
@@ -847,7 +847,7 @@ msgstr "przesyłają wideo..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:111
 msgid "is uploading a video note..."
-msgstr "wysyła notatkę wideo"
+msgstr "wysyła notatkę wideo..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:112
 msgid "are uploading a video note..."
