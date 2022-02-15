@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-01-01 00:06+0000\n"
-"PO-Revision-Date: 2022-02-03 21:37+0000\n"
+"PO-Revision-Date: 2022-02-14 23:28+0000\n"
 "Last-Translator: Daniel Frost <one@frostinfo.de>\n"
 "Language-Team: German <https://translate.ubports.com/projects/ubports/"
 "teleports/de/>\n"
@@ -272,7 +272,7 @@ msgstr "Sind Sie sicher das sie den Verlauf löschen wollen?"
 #: ../app/qml/middleware/ChatMiddleware.qml:33
 #: ../app/qml/pages/ChatListPage.qml:210
 msgid "Clear history"
-msgstr "Verlauf löschen"
+msgstr "Anrufliste löschen"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:42
 msgid "Are you sure you want to leave this chat?"

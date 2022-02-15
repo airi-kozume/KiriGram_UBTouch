@@ -8,16 +8,17 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-01-01 00:06+0000\n"
-"PO-Revision-Date: 2021-07-12 14:21+0000\n"
-"Last-Translator: German Semenov <GermanAizek@yandex.ru>\n"
+"PO-Revision-Date: 2022-02-12 06:45+0000\n"
+"Last-Translator: Герман Семенов (Разработчик) "
+"<wipetmp+german_semenov@gmail.com>\n"
 "Language-Team: Russian <https://translate.ubports.com/projects/ubports/"
 "teleports/ru/>\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
-"%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<="
+"4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Weblate 3.11.3\n"
 
 #: ../app/qml/actions/BackAction.qml:10
@@ -86,41 +87,39 @@ msgstr "Отменить"
 
 #: ../app/qml/components/SetTTLDialog.qml:17
 msgid "Self-destruct timer for messages in this chat:"
-msgstr ""
+msgstr "Таймер самоуничтожения для сообщений в этом чате:"
 
 #: ../app/qml/components/SetTTLDialog.qml:67
 #: ../app/qml/components/SetTTLDialog.qml:71
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:24
 msgid "%1 second"
 msgid_plural "%1 seconds"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%1 секунда"
+msgstr[1] "%1 секунды"
+msgstr[2] "%1 секунд"
 
 #: ../app/qml/components/SetTTLDialog.qml:75
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:16
 msgid "1 minute"
-msgstr ""
+msgstr "1 минута"
 
 #: ../app/qml/components/SetTTLDialog.qml:79
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:18
 msgid "1 hour"
-msgstr ""
+msgstr "1 час"
 
 #: ../app/qml/components/SetTTLDialog.qml:83
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:20
 msgid "1 day"
-msgstr ""
+msgstr "1 день"
 
 #: ../app/qml/components/SetTTLDialog.qml:87
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:22
 msgid "1 week"
-msgstr ""
+msgstr "1 неделя"
 
 #: ../app/qml/components/SetTTLDialog.qml:91
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:14
-#, fuzzy
-#| msgid "Offline"
 msgid "Off"
 msgstr "Не в сети"
 
@@ -213,7 +212,7 @@ msgstr "%1 удалил(а) фотографию беседы"
 
 #: ../app/qml/delegates/MessageChatSetTTL.qml:4
 msgid "Self-destruct timer was set to <b>%1</b>"
-msgstr ""
+msgstr "Самоуничтожающийся таймер установлен на <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatUpgradeFrom.qml:4
 #: ../app/qml/delegates/MessageChatUpgradeTo.qml:4
@@ -376,7 +375,7 @@ msgstr "Ключ шифрования"
 
 #: ../app/qml/pages/ChatInfoPage.qml:202
 msgid "Set self-destruct timer"
-msgstr ""
+msgstr "Установить самоуничтожающийся таймер"
 
 #: ../app/qml/pages/ChatListPage.qml:21
 msgid "Select destination or cancel..."
@@ -771,76 +770,52 @@ msgid "are doing something..."
 msgstr "что-то делают..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:31
-#, fuzzy
-#| msgid "is choosing contact..."
 msgid "is choosing a contact..."
-msgstr "выбирает контакт..."
+msgstr "выбирается контакт..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:32
-#, fuzzy
-#| msgid "are choosing contact..."
 msgid "are choosing a contact..."
-msgstr "выбирают контакт..."
+msgstr "выбираем контакт..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:39
-#, fuzzy
-#| msgid "is recording..."
 msgid "is recording a video..."
-msgstr "записывает сообщение..."
+msgstr "записывает видео..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:40
-#, fuzzy
-#| msgid "are recording..."
 msgid "are recording a video..."
-msgstr "записывают сообщения..."
+msgstr "записывают видео..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
-#, fuzzy
-#| msgid "is choosing location..."
 msgid "is choosing a location..."
 msgstr "выбирает местоположение..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:48
-#, fuzzy
-#| msgid "are choosing location..."
 msgid "are choosing a location..."
 msgstr "выбирают местоположение..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:55
-#, fuzzy
-#| msgid "sent a video note"
 msgid "is recording a video note..."
-msgstr "отправил(а) видео-послание"
+msgstr "записывает видео заметку..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:56
-#, fuzzy
-#| msgid "are recording..."
 msgid "are recording a video note..."
-msgstr "записывают сообщения..."
+msgstr "записывают видео записку..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:63
-#, fuzzy
-#| msgid "sent a voice note"
 msgid "is recording a voice note..."
-msgstr "отправил(а) голосовое послание"
+msgstr "записывает голосовую заметку..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:64
-#, fuzzy
-#| msgid "are recording..."
 msgid "are recording a voice note..."
-msgstr "записывают сообщения..."
+msgstr "записывают голосовую заметку..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:71
-#, fuzzy
-#| msgid "Missing label..."
 msgid "is starting a game..."
-msgstr "Название отсутствует..."
+msgstr "начинает игру..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:72
-#, fuzzy
-#| msgid "are typing..."
 msgid "are starting a game..."
-msgstr "пишут сообщения..."
+msgstr "начинают игру..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:79
 msgid "is typing..."
@@ -851,40 +826,28 @@ msgid "are typing..."
 msgstr "пишут сообщения..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:87
-#, fuzzy
-#| msgid "is doing something..."
 msgid "is uploading a document..."
-msgstr "что-то делает..."
+msgstr "загружает документ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:88
-#, fuzzy
-#| msgid "are doing something..."
 msgid "are uploading a document..."
-msgstr "что-то делают..."
+msgstr "загружают документ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:95
-#, fuzzy
-#| msgid "is choosing location..."
 msgid "is uploading a photo..."
-msgstr "выбирает местоположение..."
+msgstr "загружает фотографию..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:96
-#, fuzzy
-#| msgid "are choosing location..."
 msgid "are uploading a photo..."
-msgstr "выбирают местоположение..."
+msgstr "загружают фото..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:103
-#, fuzzy
-#| msgid "is choosing location..."
 msgid "is uploading a video..."
-msgstr "выбирает местоположение..."
+msgstr "загружает видео..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:104
-#, fuzzy
-#| msgid "are choosing location..."
 msgid "are uploading a video..."
-msgstr "выбирают местоположение..."
+msgstr "загружают видео..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:111
 #, fuzzy

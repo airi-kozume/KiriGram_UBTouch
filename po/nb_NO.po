@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-01-01 00:06+0000\n"
-"PO-Revision-Date: 2021-03-11 21:27+0000\n"
-"Last-Translator: Jan Christian Sherdahl <jan@sherdahl.no>\n"
+"PO-Revision-Date: 2022-02-15 15:24+0000\n"
+"Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Norwegian Bokmål <https://translate.ubports.com/projects/"
 "ubports/teleports/nb_NO/>\n"
 "Language: nb_NO\n"
@@ -82,43 +82,42 @@ msgid "Cancel"
 msgstr "Avbryt"
 
 #: ../app/qml/components/SetTTLDialog.qml:17
+#, fuzzy
 msgid "Self-destruct timer for messages in this chat:"
-msgstr ""
+msgstr "Slett meldinger i sludringer etter:"
 
 #: ../app/qml/components/SetTTLDialog.qml:67
 #: ../app/qml/components/SetTTLDialog.qml:71
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:24
 msgid "%1 second"
 msgid_plural "%1 seconds"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 sekund"
+msgstr[1] "%1 sekunder"
 
 #: ../app/qml/components/SetTTLDialog.qml:75
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:16
 msgid "1 minute"
-msgstr ""
+msgstr "1 minutt"
 
 #: ../app/qml/components/SetTTLDialog.qml:79
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:18
 msgid "1 hour"
-msgstr ""
+msgstr "1 time"
 
 #: ../app/qml/components/SetTTLDialog.qml:83
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:20
 msgid "1 day"
-msgstr ""
+msgstr "1 dag"
 
 #: ../app/qml/components/SetTTLDialog.qml:87
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:22
 msgid "1 week"
-msgstr ""
+msgstr "1 uke"
 
 #: ../app/qml/components/SetTTLDialog.qml:91
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:14
-#, fuzzy
-#| msgid "Offline"
 msgid "Off"
-msgstr "Ikke på nett"
+msgstr "Av"
 
 #: ../app/qml/components/UserProfile.qml:74
 msgid "Members: %1"
@@ -208,7 +207,7 @@ msgstr "%1 slettet sludringsbildet"
 
 #: ../app/qml/delegates/MessageChatSetTTL.qml:4
 msgid "Self-destruct timer was set to <b>%1</b>"
-msgstr ""
+msgstr "Automatisk sletting satt til <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatUpgradeFrom.qml:4
 #: ../app/qml/delegates/MessageChatUpgradeTo.qml:4
@@ -370,7 +369,7 @@ msgstr "Krypteringsnøkkel"
 
 #: ../app/qml/pages/ChatInfoPage.qml:202
 msgid "Set self-destruct timer"
-msgstr ""
+msgstr "Still inn automatisk sletting"
 
 #: ../app/qml/pages/ChatListPage.qml:21
 msgid "Select destination or cancel..."
@@ -616,10 +615,8 @@ msgid "Add Contact"
 msgstr "Legg til kontakt"
 
 #: ../app/qml/pages/UserListPage.qml:43
-#, fuzzy
-#| msgid "Contact"
 msgid "Import Contact"
-msgstr "Kontakt"
+msgstr "Importer kontakt"
 
 #: ../app/qml/pages/UserListPage.qml:55
 msgid "The contact will be added. First and last name are optional"
@@ -759,76 +756,52 @@ msgid "are doing something..."
 msgstr "gjør noe..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:31
-#, fuzzy
-#| msgid "is choosing contact..."
 msgid "is choosing a contact..."
-msgstr "velger kontakt..."
+msgstr "velger en kontakt …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:32
-#, fuzzy
-#| msgid "are choosing contact..."
 msgid "are choosing a contact..."
-msgstr "velger kontakt..."
+msgstr "velger en kontakt …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:39
-#, fuzzy
-#| msgid "is recording..."
 msgid "is recording a video..."
-msgstr "tar opp..."
+msgstr "tar opp video …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:40
-#, fuzzy
-#| msgid "are recording..."
 msgid "are recording a video..."
-msgstr "tar opp..."
+msgstr "tar opp video …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
-#, fuzzy
-#| msgid "is choosing location..."
 msgid "is choosing a location..."
-msgstr "velger posisjon..."
+msgstr "velger posisjon …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:48
-#, fuzzy
-#| msgid "are choosing location..."
 msgid "are choosing a location..."
-msgstr "velger posisjon..."
+msgstr "velger posisjon …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:55
-#, fuzzy
-#| msgid "is recording..."
 msgid "is recording a video note..."
-msgstr "tar opp..."
+msgstr "tar opp et videonotat …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:56
-#, fuzzy
-#| msgid "are recording..."
 msgid "are recording a video note..."
-msgstr "tar opp..."
+msgstr "tar opp et videonotat …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:63
-#, fuzzy
-#| msgid "is recording..."
 msgid "is recording a voice note..."
-msgstr "tar opp..."
+msgstr "tar opp et stemmenotat …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:64
-#, fuzzy
-#| msgid "are recording..."
 msgid "are recording a voice note..."
-msgstr "tar opp..."
+msgstr "tar opp et stemmenotat …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:71
-#, fuzzy
-#| msgid "Missing label..."
 msgid "is starting a game..."
-msgstr "Mangler merkelapp..."
+msgstr "starter et spill …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:72
-#, fuzzy
-#| msgid "are typing..."
 msgid "are starting a game..."
-msgstr "skriver..."
+msgstr "starter et spill …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:79
 msgid "is typing..."
@@ -839,94 +812,68 @@ msgid "are typing..."
 msgstr "skriver..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:87
-#, fuzzy
-#| msgid "is doing something..."
 msgid "is uploading a document..."
-msgstr "gjør noe..."
+msgstr "laster opp et dokument …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:88
-#, fuzzy
-#| msgid "are doing something..."
 msgid "are uploading a document..."
-msgstr "gjør noe..."
+msgstr "laster opp et dokument …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:95
-#, fuzzy
-#| msgid "is choosing location..."
 msgid "is uploading a photo..."
-msgstr "velger posisjon..."
+msgstr "laster opp et bilde …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:96
-#, fuzzy
-#| msgid "are choosing location..."
 msgid "are uploading a photo..."
-msgstr "velger posisjon..."
+msgstr "laster opp et bilde …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:103
-#, fuzzy
-#| msgid "is choosing location..."
 msgid "is uploading a video..."
-msgstr "velger posisjon..."
+msgstr "laster opp en video …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:104
-#, fuzzy
-#| msgid "are choosing location..."
 msgid "are uploading a video..."
-msgstr "velger posisjon..."
+msgstr "laster opp en video …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:111
 msgid "is uploading a video note..."
-msgstr ""
+msgstr "laster opp et videonotat …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:112
-#, fuzzy
-#| msgid "are choosing location..."
 msgid "are uploading a video note..."
-msgstr "velger posisjon..."
+msgstr "laster opp et videonotat …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:119
 msgid "is uploading a voice note..."
-msgstr ""
+msgstr "laster opp et stemmenotat …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:120
 msgid "are uploading a voice note..."
-msgstr ""
+msgstr "laster opp et stemmenotat …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:127
-#, fuzzy
-#| msgid "is choosing location..."
 msgid "is choosing a sticker..."
-msgstr "velger posisjon..."
+msgstr "velger et klistremerke …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:128
-#, fuzzy
-#| msgid "are choosing location..."
 msgid "are choosing a sticker..."
-msgstr "velger posisjon..."
+msgstr "velger et klistremerke …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:135
-#, fuzzy
-#| msgid "is recording..."
 msgid "is recording audio..."
-msgstr "tar opp..."
+msgstr "tar opp lyd …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:136
-#, fuzzy
-#| msgid "are recording..."
 msgid "are recording audio..."
-msgstr "tar opp..."
+msgstr "tar opp lyd …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:143
-#, fuzzy
-#| msgid "is choosing location..."
 msgid "is uploading audio..."
-msgstr "velger posisjon..."
+msgstr "tar opp lyd …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:144
-#, fuzzy
-#| msgid "are choosing location..."
 msgid "are uploading audio..."
-msgstr "velger posisjon..."
+msgstr "tar opp lyd …"
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:26
 msgid "GIF"
@@ -1012,7 +959,7 @@ msgstr "ble med i gruppa via åpen lenke"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:32
 msgid "Self-destruct timer was set"
-msgstr ""
+msgstr "Automatisk sletting satt"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatupgradefrom.cpp:29
 #: ../libs/qtdlib/messages/content/qtdmessagechatupgradeto.cpp:29
@@ -1091,10 +1038,8 @@ msgid "Voice message,"
 msgstr "Stemmeopptak,"
 
 #: ../libs/qtdlib/messages/forwardinfo/qtdmessageforwardinfo.cpp:61
-#, fuzzy
-#| msgid "Unknown joined group"
 msgid "Unknown origin"
-msgstr "Ukjent tok del i gruppen"
+msgstr "Ukjent opphav"
 
 #: ../libs/qtdlib/messages/qtdmessagecontentfactory.cpp:133
 msgid "Unimplemented:"
