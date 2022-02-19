@@ -10,9 +10,9 @@ QString QTdHelpers::formatDate(const QDateTime &dt)
     if (daysDiff == 0) {
         return localdt.toString("hh:mm");
     } else if (daysDiff > -7) {
-        return localdt.toString("ddd");
+        return localdt.toString("ddd hh:mm");
     } else
-        return localdt.toString("dd.MM.yy");
+        return localdt.toString("dd.MM.yy hh:mm");
 }
 
 QStringList QTdHelpers::colorPallete = {
