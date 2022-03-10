@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-01-01 00:06+0000\n"
-"PO-Revision-Date: 2021-08-29 10:49+0000\n"
-"Last-Translator: Josué <j2g2rp@gmail.com>\n"
+"PO-Revision-Date: 2022-03-09 20:47+0000\n"
+"Last-Translator: Marcos Sánchez Provencio <raptopassion@gmail.com>\n"
 "Language-Team: Spanish <https://translate.ubports.com/projects/ubports/"
 "teleports/es/>\n"
 "Language: es\n"
@@ -275,7 +275,7 @@ msgstr "¿Confirma que quiere borrar el historial?"
 #: ../app/qml/middleware/ChatMiddleware.qml:33
 #: ../app/qml/pages/ChatListPage.qml:210
 msgid "Clear history"
-msgstr "Borrar historial"
+msgstr "Limpiar historial"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:42
 msgid "Are you sure you want to leave this chat?"
@@ -381,7 +381,7 @@ msgstr "Seleccionar destino o cancelar..."
 #: ../app/qml/pages/ChatListPage.qml:40 ../app/qml/pages/ChatListPage.qml:137
 #: ../app/qml/pages/SettingsPage.qml:22
 msgid "Settings"
-msgstr "Configuración"
+msgstr "Ajustes"
 
 #: ../app/qml/pages/ChatListPage.qml:63
 msgid "Search"
