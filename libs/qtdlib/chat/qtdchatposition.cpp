@@ -35,5 +35,5 @@ void QTdChatPosition::unmarshalJson(const QJsonObject &json)
         delete m_list;
     }
     m_list = QTdChatFactory::createList(json["list"].toObject(), this);
-    m_list->unmarshalJson(json);
+    m_list->unmarshalJson(json["list"].toObject());
 }
