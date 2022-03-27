@@ -453,10 +453,10 @@ void QTdChat::updateChatReadOutbox(const QJsonObject &json)
     emit lastReadOutboxMessageIdChanged();
 }
 
-void QTdChat::updateMainChatListPosition(const QJsonObject &new_position)
+void QTdChat::updateNonFilterChatListPosition(const QJsonObject &new_position)
 {
     auto chatList = new_position["list"].toObject();
-    if (!chatList.isEmpty() && chatList["@type"].toString() == "chatListMain") {
+    if (!chatList.isEmpty() && chatList["@type"].toString() != "chatListFilter") {
         m_position->unmarshalJson(new_position);
         emit positionChanged();
     }
@@ -466,7 +466,7 @@ void QTdChat::updateChatPosition(const QJsonObject &json)
 {
     auto new_position = json["position"].toObject();
     if (!new_position.isEmpty()) {
-        updateMainChatListPosition(new_position);
+        updateNonFilterChatListPosition(new_position);
     }
 }
 
@@ -475,7 +475,7 @@ void QTdChat::updateChatPositions(const QJsonObject &json)
     auto positions = json["positions"].toArray();
     for (auto position : positions) {
         // TODO: re: #258.2 - handle multiple chat lists
-        updateMainChatListPosition(position.toObject());
+        updateNonFilterChatListPosition(position.toObject());
     }
 }
 
