@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.0.0)
 
 #set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
-find_package(Td 1.7.9 REQUIRED)
+find_package(Td 1.8.0 REQUIRED)
 find_package(Qt5Core REQUIRED)
 find_package(Qt5Qml REQUIRED)
 find_package(Qt5Quick REQUIRED)
@@ -87,6 +87,7 @@ set(
     chat/requests/qtdgetsupergroupfullinforequest.cpp
     chat/requests/qtdgetsupergrouprequest.cpp
     chat/requests/qtdleavechatrequest.cpp
+    chat/requests/qtdloadchatsrequest.cpp
     chat/requests/qtdopenchatrequest.cpp
     chat/requests/qtdreportchatrequest.cpp
     chat/requests/qtdsendchatactionrequest.cpp

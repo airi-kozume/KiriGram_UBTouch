@@ -20,10 +20,6 @@ public:
 
     void setChatList(const QString chatList);
 
-    void setOffsetOrder(const qint64 value);
-
-    void setOffsetChatId(const qint64 value);
-
     void setLimit(const qint64 value);
 
     QJsonObject marshalJson() Q_DECL_FINAL;
@@ -32,8 +28,6 @@ public:
 
 private:
     QString m_chatList;
-    qint64 m_offset_order;
-    qint64 m_offset_chat_id;
     qint64 m_limit;
 };
 
