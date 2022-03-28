@@ -15,7 +15,7 @@ QString QTdHelpers::formatDate(const QDateTime &dt)
         return localdt.toString("dd.MM.yy hh:mm");
 }
 
-QStringList QTdHelpers::colorPallete = {
+QStringList QTdHelpers::colorPalette = {
     "#a93226",
     "#cb4335",
     "#884ea0",
@@ -30,17 +30,13 @@ QStringList QTdHelpers::colorPallete = {
     "#d68910",
     "#ca6f1e",
     "#ba4a00",
-    "#d0d3d4",
-    "#a6acaf",
     "#839192",
-    "#707b7c",
-    "#2e4053",
-    "#273746"
+    "#707b7c"
 };
 
 QString QTdHelpers::avatarColor(qint64 userId)
 {
-    return colorPallete.at(abs((int)(userId % colorPallete.size())));
+    return colorPalette.at(abs((int)(userId % colorPalette.size())));
 }
 
 QString QTdHelpers::selfColor()

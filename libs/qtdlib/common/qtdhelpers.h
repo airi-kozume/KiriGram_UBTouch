@@ -20,5 +20,5 @@ public:
     static QString initials(const QString &title);
 
     private:
-        static QStringList colorPallete;
+        static QStringList colorPalette;
 };
