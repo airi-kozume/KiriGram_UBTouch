@@ -49,6 +49,7 @@ libraries:
 
   tdlib-prepare:
     src_dir: libs/vendor/tdlib
+    restrict_arch: host
 
     builder: cmake
     make_args: prepare_cross_compiling
@@ -71,3 +72,43 @@ libraries:
     - zlib1g-dev
     - libssl-dev
     - gperf
+
+  libtgowt:
+    src_dir: libs/vendor/libtgowt
+    builder: cmake
+
+    dependencies_target:
+    - libjpeg-dev
+    - libssl-dev
+    - libpipewire-0.2-dev
+    - libglib2.0-dev
+    - libgbm-dev
+    - libdrm-dev
+    - libepoxy-dev
+    - libavcodec-dev
+    - libavformat-dev
+    - libswscale-dev
+    - libopus-dev
+    - libusrsctp-dev
+    - libvpx-dev
+    - libxcomposite-dev
+    - libxdamage-dev
+    - libxext-dev
+    - libxfixes-dev
+    - libxrender-dev
+    - libxrandr-dev
+    - libxtst-dev
+
+  libtgvoip:
+    src_dir: libs/vendor/libtgvoip
+    builder: cmake
+    build_args: # TODO revisit build args
+    - -DTG_OWT_USE_PIPEWIRE=OFF
+    - -DTG_OWT_DLOPEN_PIPEWIRE=OFF
+
+  tgcalls:
+    src_dir: libs/vendor/tgcalls
+    prebuild:
+    - cp ${ROOT}/libs/vendor/tgcalls-CMakeLists.txt ${SRC_DIR}/CMakeLists.txt
+    - cp ${ROOT}/libs/vendor/tgcalls-src-CMakeLists.txt ${SRC_DIR}/tgcalls/CMakeLists.txt
+    builder: cmake
