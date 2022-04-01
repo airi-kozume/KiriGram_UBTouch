@@ -584,6 +584,13 @@ Page {
                 Keys.onEnterPressed: sendIfEnter(event)
                 Keys.onReturnPressed: sendIfEnter(event)
 
+		// Keep the keyboard open while typing
+		onFocusChanged: {
+		    if (entry.text != "") {
+			entry.focus = true
+		    }
+		}
+
                 onLengthChanged: {
                     if (!typing_timer.running) {
                         typing_timer.start()
