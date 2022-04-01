@@ -86,7 +86,7 @@ Item {
 
             source: Image {
                 asynchronous: true
-                source: preview.photo.sizes.count > 0 ? Qt.resolvedUrl("file://" + preview.photo.sizes.get(imageOnly ? 2 : 1).photo.local.path) : ""
+                source: preview.photo.sizes.count > 0 ? Qt.resolvedUrl("image://photo/" + preview.photo.sizes.get(imageOnly ? 2 : 1).photo.local.path) : ""
             }
 
 
@@ -100,7 +100,7 @@ Item {
                             largePhoto.downloadFile();
                         }
                         AppActions.view.pushToStack("qrc:///pages/PreviewPage.qml", {
-                                            "photoPreviewSource": Qt.resolvedUrl("file://" + largePhoto.local.path)
+                                            "photoPreviewSource": Qt.resolvedUrl("image://photo/" + largePhoto.local.path)
                                         })
                     } else {
                         Qt.openUrlExternally(preview.url)

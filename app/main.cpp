@@ -11,6 +11,7 @@
 #include <libintl.h>
 #include <locale.h>
 #include <utils/i18n.h>
+#include <ui-tools/offloadingimageprovider.h>
 #include <QQuickView>
 
 #define QUICK_FLUX_DISABLE_AUTO_QML_REGISTER
@@ -46,7 +47,8 @@ int main(int argc, char *argv[])
     //Inject versioning strings from CI
     QCoreApplication::setApplicationVersion(QStringLiteral(BUILD_VERSION));
     view->rootContext()->setContextProperty(QStringLiteral("devBuildHash"), QStringLiteral(GIT_HASH));
-
+    QQmlEngine *engine = view->engine();
+    engine->addImageProvider(QLatin1String("photo"), new OffloadingImageProvider());
     view->setSource(QUrl(QStringLiteral("qrc:/Main.qml")));
     view->setResizeMode(QQuickView::SizeRootObjectToView);
     view->show();

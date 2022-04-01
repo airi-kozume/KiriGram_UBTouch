@@ -31,7 +31,7 @@ void QTdMessageText::unmarshalJson(const QJsonObject &json)
         m_webPage->unmarshalJson(json["web_page"].toObject());
         m_hasWebPage = true;
         if (m_webPage->containsPhoto()) {
-            m_infoImageUrl = QUrl("file://" + webPage()->photo()->sizes()->at(0)->photo()->local()->path());
+            m_infoImageUrl = QUrl("image://photo/" + webPage()->photo()->sizes()->at(0)->photo()->local()->path());
         }
     }
     emit dataChanged();

@@ -36,7 +36,7 @@ Item {
         anchors.centerIn: parent
         width: parent.width
         height: parent.height
-        source: photoExists ? Qt.resolvedUrl("file://" + photo.small.local.path) : ""
+        source: photoExists ? Qt.resolvedUrl("image://photo/" + photo.small.local.path) : ""
         sourceSize: Qt.size(width, height)
         antialiasing: true
         asynchronous: true

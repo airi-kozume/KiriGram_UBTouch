@@ -49,7 +49,7 @@ MessageContentBase {
             id: media_img
             anchors.fill: parent
             fillMode: message.isCollapsed ? Image.PreserveAspectCrop : Image.PreserveAspectFit
-            property string localFileSource: photo && photoLocal.path ? "file:///" + photoLocal.path : ""
+            property string localFileSource: photo && photoLocal.path ? "image://photo/" + photoLocal.path : ""
             function reload() {
                 media_img.source = "";
                 media_img.source = localFileSource;
@@ -158,7 +158,7 @@ MessageContentBase {
                 }
                 messageContentOpening()
                 AppActions.view.pushToStack("qrc:///pages/PreviewPage.qml", {
-                                                "photoPreviewSource": Qt.resolvedUrl("file://" + largePhoto.local.path)
+                                                "photoPreviewSource": Qt.resolvedUrl("image://photo/" + largePhoto.local.path)
                                             });
 
             }

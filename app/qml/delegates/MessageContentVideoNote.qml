@@ -25,7 +25,7 @@ MessageContentBase
             id: thumbnailImg
             // visible:!media_video.isPlaying
             anchors.fill: parent
-            source:videoNote && thumbnailLocal.path? Qt.resolvedUrl("file://" + thumbnailLocal.path) : ""
+            source:videoNote && thumbnailLocal.path? Qt.resolvedUrl("image://photo/" + thumbnailLocal.path) : ""
         }
         Item {
             id: fileIcon
