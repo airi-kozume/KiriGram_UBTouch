@@ -18,7 +18,8 @@ MessageContentBase {
     property QTdThumbnail thumbnail: documentContent.document.thumbnail
     property QTdLocalFile thumbnailLocal: thumbnail.file.local ? thumbnail.file.local : null
     property url localFileSource: tdFile && localFile.path ? Qt.resolvedUrl("file://" + localFile.path) : ""
-    property url thumbnailLocalSource: thumbnail && thumbnailLocal.path ? Qt.resolvedUrl("file://" + thumbnailLocal.path) : ""
+    property url photoFileSource: tdFile && localFile.path ? Qt.resolvedUrl("image://photo/" + localFile.path) : ""
+    property url thumbnailLocalSource: thumbnail && thumbnailLocal.path ? Qt.resolvedUrl("image://photo/" + thumbnailLocal.path) : ""
 
     Item {
         id: documentContainer
@@ -123,7 +124,7 @@ MessageContentBase {
                 messageContentOpening();
                 if (documentContent.document.mimeType.includes("image")) {
                     AppActions.view.pushToStack("qrc:///pages/PreviewPage.qml", {
-                                                    "photoPreviewSource": localFileSource
+                                                    "photoPreviewSource": photoFileSource
                                                 });
                 } else {
                     AppActions.view.pushToStack("qrc:///pages/PickerPage.qml", {

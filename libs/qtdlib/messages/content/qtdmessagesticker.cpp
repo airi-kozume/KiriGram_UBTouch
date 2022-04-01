@@ -24,6 +24,6 @@ void QTdMessageSticker::unmarshalJson(const QJsonObject &json)
     } else {
         m_sticker->unmarshalJson(json["sticker"].toObject());
     }
-    m_infoImageUrl = QUrl("file://" + m_sticker->thumbnail()->file()->local()->path());
+    m_infoImageUrl = QUrl("image://photo/" + m_sticker->thumbnail()->file()->local()->path());
     m_typeText = m_sticker->emoji() + " " + gettext("Sticker");
 }

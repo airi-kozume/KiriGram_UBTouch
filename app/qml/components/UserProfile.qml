@@ -49,7 +49,7 @@ Column {
                     if (bigPhoto.local.isDownloadingCompleted || smallPhoto.local.isDownloadingCompleted) {
                         // wait for the photo be downloaded? or pass to the PreviewPage the photo object s.t. it can show the photo as soon as the download finished?
                         AppActions.view.pushToStack("qrc:///pages/PreviewPage.qml", {
-                            "photoPreviewSource": Qt.resolvedUrl("file://" + (bigPhoto.local.isDownloadingCompleted ? bigPhoto.local.path : smallPhoto.local.path))
+                            "photoPreviewSource": Qt.resolvedUrl("image://photo/" + (bigPhoto.local.isDownloadingCompleted ? bigPhoto.local.path : smallPhoto.local.path))
                         });
                     }
                 }

@@ -13,7 +13,7 @@ MessageContentBase {
     // TODO: Consider thumbnail
     // property QTdFile thumbnail: stickerContent.sticker.thumbnail
     property QTdLocalFile localFile: file.local
-    property url localFileSource: localFile.path !== "" ? Qt.resolvedUrl("file://" + localFile.path)
+    property url localFileSource: localFile.path !== "" ? Qt.resolvedUrl("image://photo/" + localFile.path)
                                                         : Qt.resolvedUrl("")
 
     Loader {

@@ -39,7 +39,7 @@ MessageContentBase {
             source: animation
                 && thumbnail.format
                 && thumbnail.format.type !== QTdObject.THUMBNAIL_FORMAT_MPEG4
-                    ? thumbnailLocal.path ? Qt.resolvedUrl("file://" + thumbnailLocal.path) : ""
+                    ? thumbnailLocal.path ? Qt.resolvedUrl("image://photo/" + thumbnailLocal.path) : ""
                     : miniThumbnail.dataURL
         }
 

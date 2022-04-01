@@ -38,8 +38,10 @@ Item {
                 property bool isThumbnailAnimated: stickerSet.thumbnail.format.type === QTdObject.THUMBNAIL_FORMAT_TGS
 
                 property string localFileSource: localFile && localFile.path !== ""
-                                                                ? "file:///" + localFile.path
-                                                                : ""
+                    ? isThumbnailAnimated 
+                        ? "file://" + localFile.path
+                        : "image://photo/" + localFile.path
+                    : ""
 
                 width: units.gu(6)
                 height: units.gu(5)
@@ -187,8 +189,8 @@ Item {
                         property QTdLocalFile localFile: file.local
 
                         property string localFileSource: localFile && localFile.path !== ""
-                                                      ? "file:///" + localFile.path
-                                                      : ""
+                            ? "image://photo/" + localFile.path
+                            : ""
 
                         function reload() {
                             image.source = "";

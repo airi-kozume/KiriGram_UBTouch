@@ -63,218 +63,223 @@ Item {
         }
     }
 
-    UITK.ActivityIndicator {
-        id: activity
-        anchors.centerIn: parent
-        visible: running 
-        running: !viewer.isVideo && !viewer.isAudio && image.status != Image.Ready
-    }
-
-    PinchArea {
-        id: zoomPinchArea
+    Rectangle{
+        border.width: 0
+        color: "black"
         anchors.fill: parent
 
-        property real initialZoom
-        property real maximumScale: 3.0
-        property real minimumZoom: 1.0
-        property real maximumZoom: 3.0
-        property bool active: false
-        property var center
-
-        onPinchStarted: {
-            if (viewer.isVideo || viewer.isAudio) return;
-            active = true;
-            initialZoom = flickable.sizeScale;
-            center = zoomPinchArea.mapToItem(media, pinch.startCenter.x, pinch.startCenter.y);
-            zoomIn(center.x, center.y, initialZoom);
-        }
-        function clamp(x, min, max){
-          if (x < min)x = min;
-          else if (x > max)x = max;
-          return x;
+        UITK.ActivityIndicator {
+            id: activity
+            anchors.centerIn: parent
+            visible: running 
+            running: !viewer.isVideo && !viewer.isAudio && image.status != Image.Ready
         }
 
-        onPinchUpdated: {
-            if (viewer.isVideo || viewer.isAudio) return;
-            var zoomFactor = clamp(initialZoom * pinch.scale, minimumZoom, maximumZoom);
-            if(zoomFactor>flickable.sizeScale+0.2 ||zoomFactor<flickable.sizeScale-0.2){
-              flickable.sizeScale = zoomFactor;
-            }
-        }
-        onPinchFinished: {
-            active = false;
-        }
-
-        Flickable {
-            id: flickable
+        PinchArea {
+            id: zoomPinchArea
             anchors.fill: parent
-            contentWidth: media.width
-            contentHeight: media.height
-            contentX: (sizeScale - 1) * scaleCenterX * width
-            contentY: (sizeScale - 1) * scaleCenterY * height
-            interactive: !viewer.pinchInProgress
 
-            property real sizeScale: 1.0
-            property real scaleCenterX: 0.0
-            property real scaleCenterY: 0.0
-            Behavior on sizeScale {
-                enabled: !viewer.pinchInProgress
-                UITK.UbuntuNumberAnimation {duration: UITK.UbuntuAnimation.FastDuration}
+            property real initialZoom
+            property real maximumScale: 3.0
+            property real minimumZoom: 1.0
+            property real maximumZoom: 3.0
+            property bool active: false
+            property var center
+
+            onPinchStarted: {
+                if (viewer.isVideo || viewer.isAudio) return;
+                active = true;
+                initialZoom = flickable.sizeScale;
+                center = zoomPinchArea.mapToItem(media, pinch.startCenter.x, pinch.startCenter.y);
+                zoomIn(center.x, center.y, initialZoom);
             }
-            Behavior on scaleCenterX {
-                UITK.UbuntuNumberAnimation {duration: UITK.UbuntuAnimation.FastDuration}
+            function clamp(x, min, max){
+            if (x < min)x = min;
+            else if (x > max)x = max;
+            return x;
             }
-            Behavior on scaleCenterY {
-                UITK.UbuntuNumberAnimation {duration: UITK.UbuntuAnimation.FastDuration}
+
+            onPinchUpdated: {
+                if (viewer.isVideo || viewer.isAudio) return;
+                var zoomFactor = clamp(initialZoom * pinch.scale, minimumZoom, maximumZoom);
+                if(zoomFactor>flickable.sizeScale+0.2 ||zoomFactor<flickable.sizeScale-0.2){
+                flickable.sizeScale = zoomFactor;
+                }
+            }
+            onPinchFinished: {
+                active = false;
             }
 
-            Item {
-                id: media
+            Flickable {
+                id: flickable
+                anchors.fill: parent
+                contentWidth: media.width
+                contentHeight: media.height
+                contentX: (sizeScale - 1) * scaleCenterX * width
+                contentY: (sizeScale - 1) * scaleCenterY * height
+                interactive: !viewer.pinchInProgress
 
-                width: flickable.width * flickable.sizeScale
-                height: flickable.height * flickable.sizeScale
+                property real sizeScale: 1.0
+                property real scaleCenterX: 0.0
+                property real scaleCenterY: 0.0
+                Behavior on sizeScale {
+                    enabled: !viewer.pinchInProgress
+                    UITK.UbuntuNumberAnimation {duration: UITK.UbuntuAnimation.FastDuration}
+                }
+                Behavior on scaleCenterX {
+                    UITK.UbuntuNumberAnimation {duration: UITK.UbuntuAnimation.FastDuration}
+                }
+                Behavior on scaleCenterY {
+                    UITK.UbuntuNumberAnimation {duration: UITK.UbuntuAnimation.FastDuration}
+                }
 
-                Image {
-                    id: image
-                    anchors.fill: parent
-                    asynchronous: true
-                    cache: false
-                    source: photoPreviewSource
-                    sourceSize {
-                        width: viewer.maxDimension
-                        height: viewer.maxDimension
+                Item {
+                    id: media
+
+                    width: flickable.width * flickable.sizeScale
+                    height: flickable.height * flickable.sizeScale
+
+                    Image {
+                        id: image
+                        anchors.fill: parent
+                        asynchronous: true
+                        cache: false
+                        source: photoPreviewSource
+                        sourceSize {
+                            width: viewer.maxDimension
+                            height: viewer.maxDimension
+                        }
+                        fillMode: Image.PreserveAspectFit
+                        visible: viewer.showThumbnail
+                        opacity: status == Image.Ready ? 1.0 : 0.0
+                        Behavior on opacity { UITK.UbuntuNumberAnimation {duration: UITK.UbuntuAnimation.FastDuration} }
+
                     }
-                    fillMode: Image.PreserveAspectFit
-                    visible: viewer.showThumbnail
-                    opacity: status == Image.Ready ? 1.0 : 0.0
-                    Behavior on opacity { UITK.UbuntuNumberAnimation {duration: UITK.UbuntuAnimation.FastDuration} }
 
-                }
-
-                Image {
-                    id: highResolutionImage
-                    anchors.fill: parent
-                    asynchronous: true
-                    cache: false
-                    // Load image using the GalleryStandardImageProvider to ensure EXIF orientation
-                    source: flickable.sizeScale > 1.0 ? photoPreviewSource : ""
-                    sourceSize {
-                        width: width
-                        height: height
+                    Image {
+                        id: highResolutionImage
+                        anchors.fill: parent
+                        asynchronous: true
+                        cache: false
+                        source: flickable.sizeScale > 1.0 ? photoPreviewSource : ""
+                        sourceSize {
+                            width: width
+                            height: height
+                        }
+                        fillMode: Image.PreserveAspectFit
                     }
-                    fillMode: Image.PreserveAspectFit
-                }
 
-                MediaPlayer {
-                    id: videoPreview
+                    MediaPlayer {
+                        id: videoPreview
 
-                    property bool isPlaying: playbackState === MediaPlayer.PlayingState
+                        property bool isPlaying: playbackState === MediaPlayer.PlayingState
 
-                    autoLoad: false
-                    autoPlay: false
-                    source: videoPreviewSource
-                    onStopped: playIcon.name = "media-playback-start"
-                }
+                        autoLoad: false
+                        autoPlay: false
+                        source: videoPreviewSource
+                        onStopped: playIcon.name = "media-playback-start"
+                    }
 
-                VideoOutput {
-                    id: videoOutput
-                    anchors.fill: parent
-                    visible: videoPreviewSource !== ""
-                    source: videoPreview
+                    VideoOutput {
+                        id: videoOutput
+                        anchors.fill: parent
+                        visible: videoPreviewSource !== ""
+                        source: videoPreview
+                    }
+
+                    UITK.Icon {
+                        id: background
+                        visible: isAudio
+                        width: parent.width
+                        height: width
+                        anchors.centerIn: parent
+                        name: "audio-speakers-symbolic"
+                    }
+                    ProgressBar {
+                        id: progressBar
+                        anchors.bottom: background.bottom
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        value: audioOutput.position/audioOutput.duration
+                        visible: audioOutput.isPlaying
+                    }
+
+                    Audio {
+                        id: audioOutput
+                        property bool isPlaying: playbackState === MediaPlayer.PlayingState
+                        source: audioPreviewSource
+                        onStopped: playIcon.name = "media-playback-start"
+                    }
                 }
 
                 UITK.Icon {
-                    id: background
-                    visible: isAudio
-                    width: parent.width
-                    height: width
+                    id: playIcon
+                    width: units.gu(5)
+                    height: units.gu(5)
                     anchors.centerIn: parent
-                    name: "audio-speakers-symbolic"
-                }
-                ProgressBar {
-                    id: progressBar
-                    anchors.bottom: background.bottom
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    value: audioOutput.position/audioOutput.duration
-                    visible: audioOutput.isPlaying
+                    name: "media-playback-start"
+                    color: Suru.foregroundColor
+                    opacity: 0.8
+                    visible: (viewer.isAudio || viewer.isVideo) && !activity.visible
                 }
 
-                Audio {
-                    id: audioOutput
-                    property bool isPlaying: playbackState === MediaPlayer.PlayingState
-                    source: audioPreviewSource
-                    onStopped: playIcon.name = "media-playback-start"
-                }
-            }
+                MouseArea {
+                    anchors.fill: parent
+                    onDoubleClicked: {
+                        clickTimer.stop();
 
-            UITK.Icon {
-                id: playIcon
-                width: units.gu(5)
-                height: units.gu(5)
-                anchors.centerIn: parent
-                name: "media-playback-start"
-                color: Suru.foregroundColor
-                opacity: 0.8
-                visible: (viewer.isAudio || viewer.isVideo) && !activity.visible
-            }
-
-            MouseArea {
-                anchors.fill: parent
-                onDoubleClicked: {
-                    clickTimer.stop();
-
-                    if (viewer.isAudio) {
-                        // Rewind.
-                        audioOutput.stop();
-                        audioOutput.play();
-                        return;
-                    }
-                    if (viewer.isVideo) {
-                        // Rewind.
-                        videoPreview.stop();
-                        videoPreview.play();
-                        return;
-                    }
-                    if (flickable.sizeScale < zoomPinchArea.maximumZoom) {
-                        zoomIn(mouse.x, mouse.y, zoomPinchArea.maximumZoom);
-                    } else {
-                        zoomOut();
-                    }
-                }
-                onClicked: {
-                    clickTimer.start();
-                }
-                Timer {
-                    id: videoSinkTimer
-                    interval: 1000
-                    onTriggered: {
-                      console.log("mediaviewer timer")
-                      videoPreview.stop();
-                      videoPreview.play();
-                      playIcon.name = "media-playback-pause"
-                      // videoSinkTimer.stop();
-                    }
-                  }
-                Timer {
-                    id: clickTimer
-                    interval: 150
-                    onTriggered: {
                         if (viewer.isAudio) {
-                            audioOutput.isPlaying ? audioOutput.pause() : audioOutput.play();
+                            // Rewind.
+                            audioOutput.stop();
+                            audioOutput.play();
+                            return;
                         }
                         if (viewer.isVideo) {
-                            if(videoPreview.isPlaying)videoPreview.pause()
-                            else {
-                              videoPreview.play();
-                              videoSinkTimer.start();
-                            }
+                            // Rewind.
+                            videoPreview.stop();
+                            videoPreview.play();
+                            return;
                         }
-                        if (videoPreview.isPlaying || audioOutput.isPlaying) {
-                                playIcon.name = "media-playback-pause"
+                        if (flickable.sizeScale < zoomPinchArea.maximumZoom) {
+                            zoomIn(mouse.x, mouse.y, zoomPinchArea.maximumZoom);
                         } else {
-                                playIcon.name = "media-playback-start"
+                            zoomOut();
                         }
-                        viewer.clicked();
+                    }
+                    onClicked: {
+                        clickTimer.start();
+                    }
+                    Timer {
+                        id: videoSinkTimer
+                        interval: 1000
+                        onTriggered: {
+                        console.log("mediaviewer timer")
+                        videoPreview.stop();
+                        videoPreview.play();
+                        playIcon.name = "media-playback-pause"
+                        // videoSinkTimer.stop();
+                        }
+                    }
+                    Timer {
+                        id: clickTimer
+                        interval: 150
+                        onTriggered: {
+                            if (viewer.isAudio) {
+                                audioOutput.isPlaying ? audioOutput.pause() : audioOutput.play();
+                            }
+                            if (viewer.isVideo) {
+                                if(videoPreview.isPlaying)videoPreview.pause()
+                                else {
+                                videoPreview.play();
+                                videoSinkTimer.start();
+                                }
+                            }
+                            if (videoPreview.isPlaying || audioOutput.isPlaying) {
+                                    playIcon.name = "media-playback-pause"
+                            } else {
+                                    playIcon.name = "media-playback-start"
+                            }
+                            viewer.clicked();
+                        }
                     }
                 }
             }

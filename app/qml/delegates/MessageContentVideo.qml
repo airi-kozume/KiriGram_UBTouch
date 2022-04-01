@@ -50,7 +50,7 @@ MessageContentBase
         Image {
             id: thumbnailImg
             anchors.fill: parent
-            source:videoContent && thumbnailLocal.path? Qt.resolvedUrl("file://" + thumbnailLocal.path) : ""
+            source:videoContent && thumbnailLocal.path? Qt.resolvedUrl("image://photo/" + thumbnailLocal.path) : ""
         }
         Item {
             id: fileIcon

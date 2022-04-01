@@ -35,7 +35,7 @@ Item {
             anchors.centerIn: parent
             width: parent.width
             height: parent.height
-            source: myself ? "qrc:/qml/icons/bookmark.svg" : (photoExists ? Qt.resolvedUrl("file://" + photoPath) : "")
+            source: myself ? "qrc:/qml/icons/bookmark.svg" : (photoExists ? Qt.resolvedUrl("image://photo/" + photoPath) : "")
             sourceSize: Qt.size(width, height)
             antialiasing: true
             asynchronous: true
