@@ -621,6 +621,9 @@ Store {
             // https://t.me/joinchat/XXXXXXXXXX
             tgUri = "tg://join?invite=" + command[1]
             break
+        case "s":
+            tgUri = `tg://resolve?domain=${command[1]}`
+            break;
         case "addstickers":
         case "addtheme":
         case "setlanguage":
