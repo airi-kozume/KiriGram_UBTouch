@@ -25,7 +25,8 @@ Column {
         selectedTextColor: Suru.highlightColor
         wrapMode: TextEdit.WrapAtWordBoundaryOrAnywhere
         onLinkActivated: {
-            Qt.openUrlExternally(link)
+            const url = link.match(/^([a-zA-Z]*?):\/\//g) ? link : `https://${link}`;
+            Qt.openUrlExternally(url);
         }
     }
 
