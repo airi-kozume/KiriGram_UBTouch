@@ -123,5 +123,6 @@
         <file>actions/StickerKey.qml</file>
         <file>components/MessageStatusIndicator.qml</file>
         <file>actions/BackAction.qml</file>
+        <file>components/StickerPreview.qml</file>
     </qresource>
 </RCC>
