@@ -112,7 +112,9 @@ MessageContentBase
                 messageContentOpening()
                 AppActions.view.pushToStack("qrc:///pages/PreviewPage.qml", {
                                                 "fileName": videoContent.video.fileName,
-                                                "videoPreviewSource": localFileSource
+                                                "videoPreviewSource": localFileSource,
+                                                "title": message.sender.displayName,
+                                                "subtitle": message.formatDate(message.date)
                                             });
             }
         }

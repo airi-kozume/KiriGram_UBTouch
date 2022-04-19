@@ -27,8 +27,8 @@ Item {
     property real maxDimension
     property bool showThumbnail: true
 
-    property bool isVideo: videoPreviewSource !== ""
-    property bool isAudio: audioPreviewSource !== ""
+    property bool isVideo: videoPreviewSource.toString() !== ""
+    property bool isAudio: audioPreviewSource.toString() !== ""
     property bool userInteracting: pinchInProgress || flickable.sizeScale != 1.0
     property bool fullyZoomed: flickable.sizeScale == zoomPinchArea.maximumZoom
     property bool fullyUnzoomed: flickable.sizeScale == zoomPinchArea.minimumZoom

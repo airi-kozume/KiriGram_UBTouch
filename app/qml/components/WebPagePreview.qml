@@ -100,7 +100,9 @@ Item {
                             largePhoto.downloadFile();
                         }
                         AppActions.view.pushToStack("qrc:///pages/PreviewPage.qml", {
-                                            "photoPreviewSource": Qt.resolvedUrl("image://photo/" + largePhoto.local.path)
+                                            "photoPreviewSource": Qt.resolvedUrl("image://photo/" + largePhoto.local.path),
+                                                "title": message.sender.displayName,
+                                                "subtitle": message.formatDate(message.date)
                                         })
                     } else {
                         Qt.openUrlExternally(preview.url)

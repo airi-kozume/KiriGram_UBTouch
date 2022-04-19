@@ -112,7 +112,9 @@ MessageContentBase {
                 messageContentOpening()
                 AppActions.view.pushToStack("qrc:///pages/PreviewPage.qml", {
                                                 "fileName": audioContent.audio.fileName,
-                                                "audioPreviewSource": localFileSource
+                                                "audioPreviewSource": localFileSource,
+                                                "title": message.sender.displayName,
+                                                "subtitle": message.formatDate(message.date)
                                             })
             }
         }

@@ -124,7 +124,9 @@ MessageContentBase {
                 messageContentOpening();
                 if (documentContent.document.mimeType.includes("image")) {
                     AppActions.view.pushToStack("qrc:///pages/PreviewPage.qml", {
-                                                    "photoPreviewSource": photoFileSource
+                                                    "photoPreviewSource": photoFileSource,
+                                                "title": message.sender.displayName,
+                                                "subtitle": message.formatDate(message.date)
                                                 });
                 } else {
                     AppActions.view.pushToStack("qrc:///pages/PickerPage.qml", {
