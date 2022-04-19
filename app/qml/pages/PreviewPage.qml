@@ -26,13 +26,19 @@ import "../components"
 
 Page {
     property string fileName: ""
-    property string photoPreviewSource: ""
-    property string audioPreviewSource: ""
-    property string videoPreviewSource: ""
+    property string subtitle: ""
+    property url photoPreviewSource
+    property url audioPreviewSource
+    property url videoPreviewSource
+
+    property bool isPhoto: photoPreviewSource.toString() !== ""
+    property bool isAudio: audioPreviewSource.toString() !== ""
+    property bool isVideo: videoPreviewSource.toString() !== ""
 
     id: previewPage
     header:UITK.PageHeader{
-        title: i18n.tr("File: ") + fileName
+        title: previewPage.title
+        subtitle: previewPage.subtitle
         leadingActionBar.actions:[
             BackAction {
                 id: backAction
@@ -45,8 +51,8 @@ Page {
         trailingActionBar.actions: [
 
             UITK.Action {
-                iconName: "save"
-                text: i18n.tr("Save")
+                iconName: "share"
+                text: i18n.tr("Share")
                 onTriggered: save()
                 visible: saveAndShareVisible()
             }
@@ -54,27 +60,25 @@ Page {
     }
 
     function saveAndShareVisible() {
-        return (photoPreviewSource !== "" ||
-                videoPreviewSource !== "" || 
-                audioPreviewSource !== "");
+        return isPhoto || isVideo || isAudio;
     }
 
     function save() {
         mediaViewer.reset();
 
-        if (photoPreviewSource !== "") {
+        if (isPhoto) {
             AppActions.view.pushToStack("qrc:///pages/PickerPage.qml", {
                                             "url": photoPreviewSource,
                                             "handler": ContentHandler.Destination,
                                             "contentType": ContentType.Pictures
                                         });
-        } else if (videoPreviewSource !== "") {
+        } else if (isVideo) {
             AppActions.view.pushToStack("qrc:///pages/PickerPage.qml", {
                                             "url": videoPreviewSource,
                                             "handler": ContentHandler.Destination,
                                             "contentType": ContentType.Videos
                                         });
-        }  else if (audioPreviewSource !== "") {
+        }  else if (isAudio) {
             AppActions.view.pushToStack("qrc:///pages/PickerPage.qml", {
                                             "url": audioPreviewSource,
                                             "handler": ContentHandler.Destination,
@@ -100,5 +104,16 @@ Page {
             anchors.fill: parent
             maxDimension: 2*Math.max(previewPage.width, previewPage.height)
         }
+    }
+
+    Component.onCompleted: {
+        if (isPhoto) {
+            fileName = photoPreviewSource.toString();
+        } else if (isVideo) {
+            fileName = videoPreviewSource.toString();
+        }  else if (isAudio) {
+            fileName = audioPreviewSource.toString();
+        }
+        fileName = fileName.replace("image:\/\/photo\/", "file://");        
     }
 }
