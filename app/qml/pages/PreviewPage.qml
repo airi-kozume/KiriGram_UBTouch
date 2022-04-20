@@ -68,19 +68,19 @@ Page {
 
         if (isPhoto) {
             AppActions.view.pushToStack("qrc:///pages/PickerPage.qml", {
-                                            "url": photoPreviewSource,
+                                            "contentUrl": fileName,
                                             "handler": ContentHandler.Destination,
                                             "contentType": ContentType.Pictures
                                         });
         } else if (isVideo) {
             AppActions.view.pushToStack("qrc:///pages/PickerPage.qml", {
-                                            "url": videoPreviewSource,
+                                            "contentUrl": fileName,
                                             "handler": ContentHandler.Destination,
                                             "contentType": ContentType.Videos
                                         });
         }  else if (isAudio) {
             AppActions.view.pushToStack("qrc:///pages/PickerPage.qml", {
-                                            "url": audioPreviewSource,
+                                            "contentUrl": fileName,
                                             "handler": ContentHandler.Destination,
                                             "contentType": ContentType.Music
                                         });

@@ -1,7 +1,7 @@
 import QtQuick 2.9
 import QtQuick.Controls 2.2
 import Ubuntu.Components 1.3 as UITK
-import Ubuntu.Content 1.1
+import Ubuntu.Content 1.3
 import "../actions"
 
 Page {
@@ -26,7 +26,7 @@ Page {
     }
 
     visible: false
-    property var url
+    property var contentUrl
     property var handler
     property var contentType
     property var curTransfer
@@ -47,7 +47,7 @@ Page {
         onPeerSelected: {
             picker.curTransfer = peer.request();
             if (picker.curTransfer.state === ContentTransfer.InProgress)
-                picker.__exportItems(picker.url);
+                picker.__exportItems(picker.contentUrl);
             AppActions.view.popFromStack()
         }
         onCancelPressed: {
@@ -58,9 +58,8 @@ Page {
     Connections {
         target: picker.curTransfer
         onStateChanged: {
-            console.log("curTransfer StateChanged: " + picker.curTransfer.state);
             if (picker.curTransfer.state === ContentTransfer.InProgress) {
-                picker.__exportItems(picker.url);
+                picker.__exportItems(picker.contentUrl);
             }
         }
     }
