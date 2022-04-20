@@ -130,7 +130,7 @@ MessageContentBase {
                                                 });
                 } else {
                     AppActions.view.pushToStack("qrc:///pages/PickerPage.qml", {
-                                                    "url": localFileSource,
+                                                    "contentUrl": localFileSource,
                                                     "handler": ContentHandler.Destination,
                                                     "contentType": ContentType.Documents
                                                 });
