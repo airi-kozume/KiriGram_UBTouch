@@ -231,7 +231,7 @@ Store {
     Filter {
         type: ChatKey.sendMessage
         onDispatched: {
-            messageList.sendMessage(message.text, false);
+            messageList.sendMessage(message.text, true);
         }
     }
 
