@@ -1,6 +1,20 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 0.14
+
+### Changed
+- Upgrade to tdlib 1.8
+- Asynchronous image loading improves performance significantly
+- Drafts are being saved more often and also during typing
+- Scrolling through the message list wont close the keyboard
+- Timestamp of messages is now shown always regardless of message age
+
+### Bugfix
+- Some Telegram URLs were not working anymore
+- Archived chats show up again
+- Message view counters in channels work again
+
 ## 0.13
 
 ### Added
