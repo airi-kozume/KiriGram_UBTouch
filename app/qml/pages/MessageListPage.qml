@@ -596,7 +596,6 @@ Page {
                         typing_timer.start()
                         AppActions.chat.sendChatAction();
                     }
-                    draft_timer.restart()
                 }
 
                 Timer {
@@ -605,7 +604,7 @@ Page {
                 }
                 Timer {
                     id: draft_timer
-                    interval: 15000
+                    interval: 10000
                     onTriggered: entry.saveDraft()
                 }
 
