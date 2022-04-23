@@ -90,6 +90,11 @@ bool QTdUser::isMyself()
     return id() == m_my_id;
 }
 
+bool QTdUser::isOnline() const
+{
+    return m_status->typeString() == "userStatusOnline";
+}
+
 QTdProfilePhoto *QTdUser::profilePhoto() const
 {
     return m_profilePhoto.data();

@@ -221,7 +221,7 @@ void QTdClient::init()
         emit updateUserFullInfo(userId, data["user_full_info"].toObject());
     });
     m_events.insert(QStringLiteral("updateUserStatus"), [=](const QJsonObject &data) {
-        const QString userId = data["user_id"].toString();
+        const QString userId = data["user_id"].toVariant().toString();
         emit updateUserStatus(userId, data["status"].toObject());
     });
 

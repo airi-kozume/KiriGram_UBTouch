@@ -228,6 +228,8 @@ Page {
                     id: layout
 
                     GenericPhoto {
+                        isUser: chat.isSecret || chat.isPrivate
+                        isOnline: isUser ? chat.chatType.user.isOnline : false 
                         id: avatar
                         height: units.gu(6)
                         width: height

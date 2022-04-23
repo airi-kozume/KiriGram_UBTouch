@@ -40,7 +40,6 @@
         <file>delegates/MessageBubbleItem.qml</file>
         <file>components/GenericPhoto.qml</file>
         <file>components/MenuPanelItem.qml</file>
-        <file>components/ChatPhoto.qml</file>
         <file>components/CountryCodes.js</file>
         <file>components/CountryPicker.qml</file>
         <file>components/FastScroll.js</file>
