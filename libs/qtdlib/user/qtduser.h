@@ -30,6 +30,7 @@ class QTdUser : public QAbstractInt64Id
     Q_PROPERTY(QTdProfilePhoto *profilePhoto READ profilePhoto NOTIFY profilePhotoChanged)
     Q_PROPERTY(bool isVerified READ isVerified NOTIFY isVerifiedChanged)
     Q_PROPERTY(bool isMyself READ isMyself NOTIFY isMyselfChanged)
+    Q_PROPERTY(bool isOnline READ isOnline NOTIFY statusChanged)    
     Q_PROPERTY(QString restrictionReason READ restrictionReason NOTIFY restrictionReasonChanged)
     Q_PROPERTY(QTdUserType *userType READ userType NOTIFY userTypeChanged)
     Q_PROPERTY(QString languageCode READ languageCode NOTIFY languageCodeChanged)
@@ -48,6 +49,7 @@ public:
     QTdProfilePhoto *profilePhoto() const;
     bool isVerified() const;
     bool isMyself();
+    bool isOnline() const;
     QString restrictionReason() const;
     QString languageCode() const;
     QTdUserType *userType() const;

@@ -9,6 +9,8 @@ Item {
     property string initials: ""
     property string avatarColor: "#000"
     property bool myself: false
+    property bool isUser: false
+    property bool isOnline: false
     property bool photoExists: photoPath != "" ? true : false
 
     ShaderEffectSource {
@@ -39,6 +41,21 @@ Item {
             sourceSize: Qt.size(width, height)
             antialiasing: true
             asynchronous: true
+        }
+
+        Rectangle {
+            id: onlineMarker
+            anchors {
+                right: parent.right
+                bottom: parent.bottom
+            }
+            width: Suru.units.gu(1.25)
+            height: width
+            color: isOnline ? "green" : "grey"
+            border.color: isOnline ? "grey" : "green"
+            border.width: 1
+            radius: width*0.5
+            visible: isUser
         }
     }
 
