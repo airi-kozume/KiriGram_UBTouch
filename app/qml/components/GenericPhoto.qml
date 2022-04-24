@@ -48,14 +48,16 @@ Item {
             anchors {
                 right: parent.right
                 bottom: parent.bottom
+                rightMargin: Suru.units.gu(0.4)
+                bottomMargin: Suru.units.gu(0.4)
             }
             width: Suru.units.gu(1.25)
             height: width
-            color: isOnline ? "green" : "grey"
-            border.color: isOnline ? "grey" : "green"
+            color: "springgreen"
+            border.color: "white"
             border.width: 1
             radius: width*0.5
-            visible: isUser
+            visible: isUser && isOnline
         }
     }
 
