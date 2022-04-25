@@ -137,6 +137,9 @@ Item {
                     StickerPreview {
                         thumbnailFile: sticker.thumbnail.file
                         stickerFile: sticker.sticker
+                        outlinePath: sticker.outlineSvg
+                        originalWidth: sticker.width
+                        originalHeight: sticker.height
                         width: gridView.cellWidth - d.stickerSpacing
                         height: gridView.cellHeight - d.stickerSpacing
 

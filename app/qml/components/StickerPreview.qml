@@ -1,12 +1,20 @@
 import QtQuick 2.0
+import QtQuick.Shapes 1.12
 import QTelegram 1.0
 import QLottieFrameProvider 1.0
+import QtQuick.Controls.Suru 2.2
 
 Item {
     id: stickerPreview
 
+    layer.enabled: true
+    layer.samples: 4
+
     property QTdFile thumbnailFile
     property QTdFile stickerFile
+    property string outlinePath
+    property double originalWidth
+    property double originalHeight
     property bool isAnimated: false
     property double topMargin
     property double bottomMargin
@@ -34,14 +42,16 @@ Item {
     Connections {
         target: thumbnailFile
         onFileChanged: {
-            thumbnailLoader.item.reload();
+            thumbnailLoader.item && thumbnailLoader.item.reload();
+            outline.opacity = 0;
         }
     }
 
     Connections {
         target: stickerFile
         onFileChanged: {
-            thumbnailLoader.item.reload();
+            thumbnailLoader.item && thumbnailLoader.item.reload();
+            outline.opacity = 0;
         }
     }
 
@@ -52,14 +62,6 @@ Item {
         if (localStickerFile && localStickerFile.canBeDownloaded && !localStickerFile.isDownloadingCompleted) {
             stickerFile.downloadFile();
         }
-    }
-
-    Image {
-        source: hasLocalFile && isAnimated ? localFileSource : ""
-        sourceSize.width: stickerPreview.width
-        sourceSize.height: stickerPreview.height
-        asynchronous: true
-        anchors.fill: parent
     }
 
     Loader {
@@ -94,14 +96,44 @@ Item {
 
         Image {
             source: !isThumbnailAnimated ? localFileSource : ""
-            sourceSize.width: stickerPreview.width
-            sourceSize.height: stickerPreview.height
+            sourceSize.width: originalWidth
+            sourceSize.height: originalHeight
             asynchronous: true
-            anchors.fill: parent
+            anchors.centerIn: parent
 
             function reload() {
                 source = "";
                 source = localFileSource;
+            }
+        }
+    }
+
+    Shape {
+        id: outline
+        opacity: outlinePath !== "" && (!hasLocalFile || !hasLocalStickerFile) ? 1 : 0
+        Behavior on opacity {
+            NumberAnimation  { duration: 300; easing.type: Easing.InOutBounce }
+        }
+        anchors {
+            centerIn: parent
+            topMargin: stickerPreview.topMargin
+            bottomMargin: stickerPreview.bottomMargin
+            leftMargin: stickerPreview.leftMargin
+            rightMargin: stickerPreview.rightMargin
+        }
+
+        width: originalWidth || 1
+        height: originalHeight || 1
+        scale: (parent.width - stickerPreview.leftMargin - stickerPreview.rightMargin) / (originalWidth || 1)
+
+        ShapePath {
+            strokeColor: "#3B3B3B"
+            strokeWidth: 1 / parent.scale * 20
+            fillColor: "#888888"
+            capStyle: ShapePath.RoundCap
+
+            PathSvg {
+                path: outlinePath
             }
         }
     }

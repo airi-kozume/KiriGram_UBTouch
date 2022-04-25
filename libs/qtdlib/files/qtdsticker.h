@@ -2,9 +2,12 @@
 #define QTDSTICKER_H
 
 #include <QObject>
+#include <QList>
+#include <QVariant>
 #include <QScopedPointer>
 #include "common/qabstracttdobject.h"
 #include "common/qtdint.h"
+#include "stickers/qtdclosedvectorpath.h"
 #include "qtdthumbnail.h"
 
 class QTdSticker : public QTdObject
@@ -19,6 +22,8 @@ class QTdSticker : public QTdObject
     // TODO: Q_PROPERTY(QTdMaskPosition maskPosition READ maskPosition NOTIFY stickerChanged)
     Q_PROPERTY(QTdThumbnail *thumbnail READ thumbnail NOTIFY stickerChanged)
     Q_PROPERTY(QTdFile *sticker READ sticker NOTIFY stickerChanged)
+    Q_PROPERTY(QVariantList outline READ outline NOTIFY stickerChanged)
+    Q_PROPERTY(QString outlineSvg READ outlineSvg NOTIFY stickerChanged)
 public:
     explicit QTdSticker(QObject *parent = nullptr);
 
@@ -37,6 +42,9 @@ public:
 
     QTdFile *sticker() const;
 
+    QVariantList outline() const;
+    QString outlineSvg() const;
+
     void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
 
     QTdThumbnail *thumbnail() const;
@@ -53,6 +61,7 @@ private:
     bool m_isMask;
     QScopedPointer<QTdThumbnail> m_thumbnail;
     QScopedPointer<QTdFile> m_sticker;
+    QList<QTdClosedVectorPath *> m_outline;
 };
 
 #endif // QTDSTICKER_H
