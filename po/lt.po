@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-01-01 00:06+0000\n"
+"POT-Creation-Date: 2022-04-19 20:46+0000\n"
 "PO-Revision-Date: 2019-09-25 20:51+0000\n"
 "Last-Translator: Moo <moose@mail.ru>\n"
 "Language-Team: Lithuanian <https://translate.ubports.com/projects/ubports/"
@@ -351,7 +351,7 @@ msgstr "Įrašytos žinutės"
 msgid "Edit user data and press Save"
 msgstr ""
 
-#: ../app/qml/pages/ChatInfoPage.qml:62 ../app/qml/pages/PreviewPage.qml:49
+#: ../app/qml/pages/ChatInfoPage.qml:62
 msgid "Save"
 msgstr "Įrašyti"
 
@@ -589,9 +589,9 @@ msgstr "Užklausiama buvimo vieta iš OS..."
 msgid "Content Picker"
 msgstr ""
 
-#: ../app/qml/pages/PreviewPage.qml:35
-msgid "File: "
-msgstr "Failas: "
+#: ../app/qml/pages/PreviewPage.qml:51
+msgid "Share"
+msgstr ""
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -1264,6 +1264,9 @@ msgstr "atnaujino profilio nuotrauką"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "Gavote naują žinutę"
+
+#~ msgid "File: "
+#~ msgstr "Failas: "
 
 #~ msgid "File"
 #~ msgstr "Failas"

@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-01-01 00:06+0000\n"
-"PO-Revision-Date: 2021-12-11 18:14+0000\n"
+"POT-Creation-Date: 2022-04-19 20:46+0000\n"
+"PO-Revision-Date: 2022-04-20 10:50+0000\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: Dutch <https://translate.ubports.com/projects/ubports/"
 "teleports/nl/>\n"
@@ -337,7 +337,7 @@ msgstr "Bericht versturen"
 msgid "Edit user data and press Save"
 msgstr "Wijzig de gebruikersgegevens en druk op ‘Opslaan’"
 
-#: ../app/qml/pages/ChatInfoPage.qml:62 ../app/qml/pages/PreviewPage.qml:49
+#: ../app/qml/pages/ChatInfoPage.qml:62
 msgid "Save"
 msgstr "Opslaan"
 
@@ -564,9 +564,9 @@ msgstr "Bezig met opvragen van locatie…"
 msgid "Content Picker"
 msgstr "Bestandskiezer"
 
-#: ../app/qml/pages/PreviewPage.qml:35
-msgid "File: "
-msgstr "Bestand: "
+#: ../app/qml/pages/PreviewPage.qml:51
+msgid "Share"
+msgstr "Delen"
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -1210,6 +1210,9 @@ msgstr "bijgewerkte profielfoto"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "Je hebt een nieuw bericht"
+
+#~ msgid "File: "
+#~ msgstr "Bestand: "
 
 #~ msgid "Message time-to-live has been set to <b>%1</b> seconds"
 #~ msgstr "De berichtzichtbaarheid is ingesteld op <b>%1</b> seconden"

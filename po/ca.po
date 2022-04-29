@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-01-01 00:06+0000\n"
+"POT-Creation-Date: 2022-04-19 20:46+0000\n"
 "PO-Revision-Date: 2022-03-07 17:25+0000\n"
 "Last-Translator: Jaume Angrill <txaume@protonmail.com>\n"
 "Language-Team: Catalan <https://translate.ubports.com/projects/ubports/"
@@ -336,7 +336,7 @@ msgstr "Envia el missatge"
 msgid "Edit user data and press Save"
 msgstr "Editeu les dades d'usuari i premeu «desa»"
 
-#: ../app/qml/pages/ChatInfoPage.qml:62 ../app/qml/pages/PreviewPage.qml:49
+#: ../app/qml/pages/ChatInfoPage.qml:62
 msgid "Save"
 msgstr "Desa"
 
@@ -563,9 +563,9 @@ msgstr "S'està demanant la vostra posició al SO..."
 msgid "Content Picker"
 msgstr "Selector de contingut"
 
-#: ../app/qml/pages/PreviewPage.qml:35
-msgid "File: "
-msgstr "Fitxer: "
+#: ../app/qml/pages/PreviewPage.qml:51
+msgid "Share"
+msgstr ""
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -1209,6 +1209,9 @@ msgstr "ha actualitzat la seva imatge de perfil"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "Teniu un missatge nou"
+
+#~ msgid "File: "
+#~ msgstr "Fitxer: "
 
 #~ msgid "Message time-to-live has been set to <b>%1</b> seconds"
 #~ msgstr "S'ha definit la vida del missatge com <b>%1</b> segons"

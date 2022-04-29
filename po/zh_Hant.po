@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-01-01 00:06+0000\n"
+"POT-Creation-Date: 2022-04-19 20:46+0000\n"
 "PO-Revision-Date: 2022-04-15 10:53+0000\n"
 "Last-Translator: P.-H. Lin <cypressyew@gmail.com>\n"
 "Language-Team: Chinese (Traditional) <https://translate.ubports.com/projects/"
@@ -330,7 +330,7 @@ msgstr "傳送訊息"
 msgid "Edit user data and press Save"
 msgstr "編輯使用者資料，然後按下保存"
 
-#: ../app/qml/pages/ChatInfoPage.qml:62 ../app/qml/pages/PreviewPage.qml:49
+#: ../app/qml/pages/ChatInfoPage.qml:62
 msgid "Save"
 msgstr "儲存"
 
@@ -555,9 +555,9 @@ msgstr "從作業系統要求位置資訊中..."
 msgid "Content Picker"
 msgstr "內容選擇"
 
-#: ../app/qml/pages/PreviewPage.qml:35
-msgid "File: "
-msgstr "檔案： "
+#: ../app/qml/pages/PreviewPage.qml:51
+msgid "Share"
+msgstr ""
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -1233,6 +1233,9 @@ msgstr "更新了個人資料圖片"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "您有新的訊息"
+
+#~ msgid "File: "
+#~ msgstr "檔案： "
 
 #~ msgid "Message time-to-live has been set to <b>%1</b> seconds"
 #~ msgstr "訊息保留時間已經設置為 <b>%1</b> 秒"

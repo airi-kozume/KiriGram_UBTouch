@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-01-01 00:06+0000\n"
+"POT-Creation-Date: 2022-04-19 20:46+0000\n"
 "PO-Revision-Date: 2021-12-17 00:36+0000\n"
 "Last-Translator: Ivo Xavier <ivofernandes12@gmail.com>\n"
 "Language-Team: Portuguese <https://translate.ubports.com/projects/ubports/"
@@ -336,7 +336,7 @@ msgstr "Enviar mensagem"
 msgid "Edit user data and press Save"
 msgstr "Editar dados e selecionar Guardar"
 
-#: ../app/qml/pages/ChatInfoPage.qml:62 ../app/qml/pages/PreviewPage.qml:49
+#: ../app/qml/pages/ChatInfoPage.qml:62
 msgid "Save"
 msgstr "Guardar"
 
@@ -564,9 +564,9 @@ msgstr "A pedir localização ao SO..."
 msgid "Content Picker"
 msgstr "Seletor de conteúdo"
 
-#: ../app/qml/pages/PreviewPage.qml:35
-msgid "File: "
-msgstr "Ficheiro: "
+#: ../app/qml/pages/PreviewPage.qml:51
+msgid "Share"
+msgstr ""
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -1212,6 +1212,9 @@ msgstr "atualizou a foto de perfil"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "Você tem uma mensagem nova"
+
+#~ msgid "File: "
+#~ msgstr "Ficheiro: "
 
 #~ msgid "Message time-to-live has been set to <b>%1</b> seconds"
 #~ msgstr "Tempo-para-viver da mensagem definido para<b>%1</b> segundos"

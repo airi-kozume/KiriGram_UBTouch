@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-01-01 00:06+0000\n"
+"POT-Creation-Date: 2022-04-19 20:46+0000\n"
 "PO-Revision-Date: 2021-10-24 12:10+0000\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <https://translate.ubports.com/projects/ubports/"
@@ -342,7 +342,7 @@ msgstr "שלח הודעה"
 msgid "Edit user data and press Save"
 msgstr "ערוך פרטי המשתמש ולחץ על שמור"
 
-#: ../app/qml/pages/ChatInfoPage.qml:62 ../app/qml/pages/PreviewPage.qml:49
+#: ../app/qml/pages/ChatInfoPage.qml:62
 msgid "Save"
 msgstr "שמירה"
 
@@ -573,9 +573,9 @@ msgstr "מתבקש מיקום ממערכת ההפעלה…"
 msgid "Content Picker"
 msgstr "בוחר תוכן"
 
-#: ../app/qml/pages/PreviewPage.qml:35
-msgid "File: "
-msgstr "קובץ: "
+#: ../app/qml/pages/PreviewPage.qml:51
+msgid "Share"
+msgstr ""
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -1265,6 +1265,9 @@ msgstr "תמונת פרופיל מעודכנת"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "יש לך הודעה חדשה"
+
+#~ msgid "File: "
+#~ msgstr "קובץ: "
 
 #~ msgid "Message time-to-live has been set to <b>%1</b> seconds"
 #~ msgstr "זמן חיי ההודעה הוגדר לכדי <b>%1</b> שניות"

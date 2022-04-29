@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-01-01 00:06+0000\n"
-"PO-Revision-Date: 2022-02-15 15:24+0000\n"
+"POT-Creation-Date: 2022-04-19 20:46+0000\n"
+"PO-Revision-Date: 2022-04-20 00:36+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Norwegian Bokmål <https://translate.ubports.com/projects/"
 "ubports/teleports/nb_NO/>\n"
@@ -336,7 +336,7 @@ msgstr "Send melding"
 msgid "Edit user data and press Save"
 msgstr "Redigér brukerinfo og trykk Lagre"
 
-#: ../app/qml/pages/ChatInfoPage.qml:62 ../app/qml/pages/PreviewPage.qml:49
+#: ../app/qml/pages/ChatInfoPage.qml:62
 msgid "Save"
 msgstr "Lagre"
 
@@ -563,9 +563,9 @@ msgstr "Forespør posisjon fra operativsystemet..."
 msgid "Content Picker"
 msgstr "Innholdsvelger"
 
-#: ../app/qml/pages/PreviewPage.qml:35
-msgid "File: "
-msgstr "Fil: "
+#: ../app/qml/pages/PreviewPage.qml:51
+msgid "Share"
+msgstr "Del"
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -1206,6 +1206,9 @@ msgstr "oppdatert profilbilde"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "Du har en ny melding"
+
+#~ msgid "File: "
+#~ msgstr "Fil: "
 
 #~ msgid "Message time-to-live has been set to <b>%1</b> seconds"
 #~ msgstr "Meldings-levetid har blitt satt til <b>%1</b> sekunder"

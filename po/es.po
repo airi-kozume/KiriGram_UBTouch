@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-01-01 00:06+0000\n"
+"POT-Creation-Date: 2022-04-19 20:46+0000\n"
 "PO-Revision-Date: 2022-03-13 10:21+0000\n"
 "Last-Translator: David Martínez <damarte86@gmail.com>\n"
 "Language-Team: Spanish <https://translate.ubports.com/projects/ubports/"
@@ -339,7 +339,7 @@ msgstr "Enviar mensaje"
 msgid "Edit user data and press Save"
 msgstr "Editar datos de usuario y pulsar guardar"
 
-#: ../app/qml/pages/ChatInfoPage.qml:62 ../app/qml/pages/PreviewPage.qml:49
+#: ../app/qml/pages/ChatInfoPage.qml:62
 msgid "Save"
 msgstr "Guardar"
 
@@ -567,9 +567,9 @@ msgstr "Solicitud de ubicación del SO..."
 msgid "Content Picker"
 msgstr "Selector de contenido"
 
-#: ../app/qml/pages/PreviewPage.qml:35
-msgid "File: "
-msgstr "Archivo: "
+#: ../app/qml/pages/PreviewPage.qml:51
+msgid "Share"
+msgstr ""
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -1269,6 +1269,9 @@ msgstr "Foto de perfil actualizada"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "Tiene un nuevo mensaje"
+
+#~ msgid "File: "
+#~ msgstr "Archivo: "
 
 #~ msgid "Message time-to-live has been set to <b>%1</b> seconds"
 #~ msgstr "Tiempo de vida del mensaje definido en <b>%1</b> segundos"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-01-01 00:06+0000\n"
+"POT-Creation-Date: 2022-04-19 20:46+0000\n"
 "PO-Revision-Date: 2022-03-10 18:30+0000\n"
 "Last-Translator: Carlod <carlod@disroot.org>\n"
 "Language-Team: Polish <https://translate.ubports.com/projects/ubports/"
@@ -341,7 +341,7 @@ msgstr "Wyślij wiadomość"
 msgid "Edit user data and press Save"
 msgstr "Edytuj dane użytkownika i naciśnij Zapisz"
 
-#: ../app/qml/pages/ChatInfoPage.qml:62 ../app/qml/pages/PreviewPage.qml:49
+#: ../app/qml/pages/ChatInfoPage.qml:62
 msgid "Save"
 msgstr "Zapisz"
 
@@ -570,9 +570,9 @@ msgstr "Żądanie lokalizacji z systemu operacyjnego..."
 msgid "Content Picker"
 msgstr "Selektor zawartości"
 
-#: ../app/qml/pages/PreviewPage.qml:35
-msgid "File: "
-msgstr "Plik: "
+#: ../app/qml/pages/PreviewPage.qml:51
+msgid "Share"
+msgstr ""
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -1216,6 +1216,9 @@ msgstr "zaktualizowane zdjęcie profilowe"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "Masz nową wiadomość"
+
+#~ msgid "File: "
+#~ msgstr "Plik: "
 
 #~ msgid "Message time-to-live has been set to <b>%1</b> seconds"
 #~ msgstr "Czas wygaśnięcia wiadomości został ustawiony na <b>%1</b> sekund"

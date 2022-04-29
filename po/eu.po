@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-01-01 00:06+0000\n"
+"POT-Creation-Date: 2022-04-19 20:46+0000\n"
 "PO-Revision-Date: 2019-07-07 22:07+0000\n"
 "Last-Translator: Aitzol Berasategi <aitzol@disroot.org>\n"
 "Language-Team: Basque <https://translate.ubports.com/projects/ubports/"
@@ -363,7 +363,7 @@ msgstr "Gordetako mezuak"
 msgid "Edit user data and press Save"
 msgstr ""
 
-#: ../app/qml/pages/ChatInfoPage.qml:62 ../app/qml/pages/PreviewPage.qml:49
+#: ../app/qml/pages/ChatInfoPage.qml:62
 msgid "Save"
 msgstr "Gorde"
 
@@ -603,9 +603,9 @@ msgstr ""
 msgid "Content Picker"
 msgstr "Eduki hautatzailea"
 
-#: ../app/qml/pages/PreviewPage.qml:35
-msgid "File: "
-msgstr "Fitxategia: "
+#: ../app/qml/pages/PreviewPage.qml:51
+msgid "Share"
+msgstr ""
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -1302,6 +1302,9 @@ msgstr "profileko argazkia eguneratua"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "Mezu berri bat daukazu"
+
+#~ msgid "File: "
+#~ msgstr "Fitxategia: "
 
 #~ msgid "message TTL has been changed"
 #~ msgstr "TTL mezua aldatua izan da"

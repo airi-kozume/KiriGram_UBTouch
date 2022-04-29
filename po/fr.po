@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-01-01 00:06+0000\n"
-"PO-Revision-Date: 2022-02-08 14:42+0000\n"
-"Last-Translator: RedXXIII <redxxiii@zaclys.net>\n"
+"POT-Creation-Date: 2022-04-19 20:46+0000\n"
+"PO-Revision-Date: 2022-04-20 10:50+0000\n"
+"Last-Translator: Anne Onyme <anneonyme017@netcourrier.com>\n"
 "Language-Team: French <https://translate.ubports.com/projects/ubports/"
 "teleports/fr/>\n"
 "Language: fr\n"
@@ -338,7 +338,7 @@ msgstr "Envoyer le message"
 msgid "Edit user data and press Save"
 msgstr "Modifiez les données de l'utilisateur et appuyez sur Enregistrer"
 
-#: ../app/qml/pages/ChatInfoPage.qml:62 ../app/qml/pages/PreviewPage.qml:49
+#: ../app/qml/pages/ChatInfoPage.qml:62
 msgid "Save"
 msgstr "Enregistrer"
 
@@ -567,9 +567,9 @@ msgstr "Demande de la position au système d'exploitation..."
 msgid "Content Picker"
 msgstr "Sélecteur de contenu"
 
-#: ../app/qml/pages/PreviewPage.qml:35
-msgid "File: "
-msgstr "Fichier : "
+#: ../app/qml/pages/PreviewPage.qml:51
+msgid "Share"
+msgstr "Partager"
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -1216,6 +1216,9 @@ msgstr "photo de profil mise à jour"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "Vous avez un nouveau message"
+
+#~ msgid "File: "
+#~ msgstr "Fichier : "
 
 #~ msgid "Message time-to-live has been set to <b>%1</b> seconds"
 #~ msgstr "La durée de vie du message a été fixée à <b>%1</b> secondes"

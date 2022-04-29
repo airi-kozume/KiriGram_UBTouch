@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-01-01 00:06+0000\n"
-"PO-Revision-Date: 2022-02-14 23:28+0000\n"
+"POT-Creation-Date: 2022-04-19 20:46+0000\n"
+"PO-Revision-Date: 2022-04-28 21:23+0000\n"
 "Last-Translator: Daniel Frost <one@frostinfo.de>\n"
 "Language-Team: German <https://translate.ubports.com/projects/ubports/"
 "teleports/de/>\n"
@@ -336,7 +336,7 @@ msgstr "Nachricht senden"
 msgid "Edit user data and press Save"
 msgstr "Ändere Benutzerdaten und klicke Speichern"
 
-#: ../app/qml/pages/ChatInfoPage.qml:62 ../app/qml/pages/PreviewPage.qml:49
+#: ../app/qml/pages/ChatInfoPage.qml:62
 msgid "Save"
 msgstr "Speichern"
 
@@ -563,9 +563,9 @@ msgstr "Fordere Standort vom OS an..."
 msgid "Content Picker"
 msgstr "Anwendung auswählen"
 
-#: ../app/qml/pages/PreviewPage.qml:35
-msgid "File: "
-msgstr "Datei: "
+#: ../app/qml/pages/PreviewPage.qml:51
+msgid "Share"
+msgstr "Teilen"
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -1210,6 +1210,9 @@ msgstr "Profilfoto aktualisiert"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "Du hast eine neue Nachricht"
+
+#~ msgid "File: "
+#~ msgstr "Datei: "
 
 #~ msgid "Message time-to-live has been set to <b>%1</b> seconds"
 #~ msgstr "Die Nachrichtenlebenszeit wurde auf <b>%1</b> Sekunden gesetzt"

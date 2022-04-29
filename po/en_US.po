@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-01-01 00:06+0000\n"
+"POT-Creation-Date: 2022-04-19 20:46+0000\n"
 "PO-Revision-Date: 2019-06-22 15:04+0000\n"
 "Last-Translator: lxdb <dinia200719@gmail.com>\n"
 "Language-Team: English (United States) <https://translate.ubports.com/"
@@ -335,7 +335,7 @@ msgstr ""
 msgid "Edit user data and press Save"
 msgstr ""
 
-#: ../app/qml/pages/ChatInfoPage.qml:62 ../app/qml/pages/PreviewPage.qml:49
+#: ../app/qml/pages/ChatInfoPage.qml:62
 msgid "Save"
 msgstr ""
 
@@ -566,8 +566,8 @@ msgstr ""
 msgid "Content Picker"
 msgstr ""
 
-#: ../app/qml/pages/PreviewPage.qml:35
-msgid "File: "
+#: ../app/qml/pages/PreviewPage.qml:51
+msgid "Share"
 msgstr ""
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66

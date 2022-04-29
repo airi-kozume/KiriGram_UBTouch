@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-01-01 00:06+0000\n"
-"PO-Revision-Date: 2022-02-14 15:10+0000\n"
+"POT-Creation-Date: 2022-04-19 20:46+0000\n"
+"PO-Revision-Date: 2022-04-20 10:50+0000\n"
 "Last-Translator: Milan Korecký <milan.korecky@gmail.com>\n"
 "Language-Team: Czech <https://translate.ubports.com/projects/ubports/"
 "teleports/cs/>\n"
@@ -334,7 +334,7 @@ msgstr "Poslat zprávu"
 msgid "Edit user data and press Save"
 msgstr "Upravit údaje o uživateli a kliknout na uložit"
 
-#: ../app/qml/pages/ChatInfoPage.qml:62 ../app/qml/pages/PreviewPage.qml:49
+#: ../app/qml/pages/ChatInfoPage.qml:62
 msgid "Save"
 msgstr "Uložit"
 
@@ -561,9 +561,9 @@ msgstr "Vyžadována poloha od operačního systému…"
 msgid "Content Picker"
 msgstr "Výběr obsahu"
 
-#: ../app/qml/pages/PreviewPage.qml:35
-msgid "File: "
-msgstr "Soubor: "
+#: ../app/qml/pages/PreviewPage.qml:51
+msgid "Share"
+msgstr "Sdílet"
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -1204,6 +1204,9 @@ msgstr "profilová fotka aktualizována"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "Máte novou zprávu"
+
+#~ msgid "File: "
+#~ msgstr "Soubor: "
 
 #~ msgid "Message time-to-live has been set to <b>%1</b> seconds"
 #~ msgstr "Doba zveřejnění zprávy byla nastavena na <b>%1</b> sekund"

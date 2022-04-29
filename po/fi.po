@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-01-01 00:06+0000\n"
+"POT-Creation-Date: 2022-04-19 20:46+0000\n"
 "PO-Revision-Date: 2020-11-23 18:30+0000\n"
 "Last-Translator: Jiri Grönroos <jiri.gronroos@iki.fi>\n"
 "Language-Team: Finnish <https://translate.ubports.com/projects/ubports/"
@@ -353,7 +353,7 @@ msgstr "Lähetä viesti"
 msgid "Edit user data and press Save"
 msgstr "Muokkaa käyttäjän tietoja ja paina Tallenna"
 
-#: ../app/qml/pages/ChatInfoPage.qml:62 ../app/qml/pages/PreviewPage.qml:49
+#: ../app/qml/pages/ChatInfoPage.qml:62
 msgid "Save"
 msgstr "Tallenna"
 
@@ -590,9 +590,9 @@ msgstr "Pyydetään sijaintia käyttöjärjestelmältä..."
 msgid "Content Picker"
 msgstr "Sisällönvalitsin"
 
-#: ../app/qml/pages/PreviewPage.qml:35
-msgid "File: "
-msgstr "Tiedosto: "
+#: ../app/qml/pages/PreviewPage.qml:51
+msgid "Share"
+msgstr ""
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -1313,6 +1313,9 @@ msgstr "päivitti profiilikuvan"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "Sinulle on uusi viesti"
+
+#~ msgid "File: "
+#~ msgstr "Tiedosto: "
 
 #~ msgid "message TTL has been changed"
 #~ msgstr "viestin TTL on muutettu"

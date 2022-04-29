@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-01-01 00:06+0000\n"
+"POT-Creation-Date: 2022-04-19 20:46+0000\n"
 "PO-Revision-Date: 2022-02-06 00:18+0000\n"
 "Last-Translator: Lundrin <berenyi.vilmos@tutanota.com>\n"
 "Language-Team: Hungarian <https://translate.ubports.com/projects/ubports/"
@@ -36,7 +36,8 @@ msgstr "Ország keresése..."
 msgid ""
 "The message will be deleted for all users in the chat. Do you really want to "
 "delete it?"
-msgstr "Az üzenet a chat összes tagja számára törölve lesz. Biztos eltávolítja?"
+msgstr ""
+"Az üzenet a chat összes tagja számára törölve lesz. Biztos eltávolítja?"
 
 #: ../app/qml/components/DeleteDialog.qml:10
 msgid ""
@@ -333,7 +334,7 @@ msgstr "Üzenet küldése"
 msgid "Edit user data and press Save"
 msgstr "Módosítsa a felhasználói adatokat, és nyomja meg a Mentés gombot"
 
-#: ../app/qml/pages/ChatInfoPage.qml:62 ../app/qml/pages/PreviewPage.qml:49
+#: ../app/qml/pages/ChatInfoPage.qml:62
 msgid "Save"
 msgstr "Mentés"
 
@@ -560,9 +561,9 @@ msgstr "Tartózkodási hely lekérése op. rendszertől..."
 msgid "Content Picker"
 msgstr "Tartalom választó"
 
-#: ../app/qml/pages/PreviewPage.qml:35
-msgid "File: "
-msgstr "Fájl: "
+#: ../app/qml/pages/PreviewPage.qml:51
+msgid "Share"
+msgstr ""
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -1205,3 +1206,6 @@ msgstr "Profilkép frissítve"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "Van egy új üzenete"
+
+#~ msgid "File: "
+#~ msgstr "Fájl: "

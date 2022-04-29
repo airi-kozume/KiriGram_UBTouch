@@ -7,10 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-01-01 00:06+0000\n"
-"PO-Revision-Date: 2022-02-12 06:45+0000\n"
-"Last-Translator: Герман Семенов (Разработчик) "
-"<wipetmp+german_semenov@gmail.com>\n"
+"POT-Creation-Date: 2022-04-19 20:46+0000\n"
+"PO-Revision-Date: 2022-04-29 14:21+0000\n"
+"Last-Translator: creepen123 <eg.ermakov2016@gmail.com>\n"
 "Language-Team: Russian <https://translate.ubports.com/projects/ubports/"
 "teleports/ru/>\n"
 "Language: ru\n"
@@ -32,7 +31,7 @@ msgstr "Выберите страну"
 
 #: ../app/qml/components/CountryPicker.qml:38
 msgid "Search country name..."
-msgstr "Поиск по названию страны..."
+msgstr "Поиск страны..."
 
 #: ../app/qml/components/DeleteDialog.qml:9
 msgid ""
@@ -69,21 +68,21 @@ msgstr "%1 участников, среди них:"
 
 #: ../app/qml/components/InputInfoBox.qml:91
 msgid "Edit message"
-msgstr "Отредактировать сообщение"
+msgstr "Редактировать сообщение"
 
 #: ../app/qml/components/MessageStatusRow.qml:36
 msgid "Edited"
-msgstr "Отредактировано"
+msgstr "Изменено"
 
 #: ../app/qml/components/PopupDialog.qml:14
 msgid "Okay"
-msgstr "Принять"
+msgstr "Ок"
 
 #: ../app/qml/components/PopupDialog.qml:15
 #: ../app/qml/components/PopupWaitCancel.qml:13
 #: ../app/qml/pages/ChatListPage.qml:32
 msgid "Cancel"
-msgstr "Отменить"
+msgstr "Отмена"
 
 #: ../app/qml/components/SetTTLDialog.qml:17
 msgid "Self-destruct timer for messages in this chat:"
@@ -190,7 +189,7 @@ msgstr "Название канала изменено на <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatChangeTitle.qml:7
 msgid "%1 changed the chat title to <b>%2</b>"
-msgstr "%1 изменил заголовок чата на <b>%2</b>"
+msgstr "%1 изменил название чата на <b>%2</b>"
 
 #: ../app/qml/delegates/MessageChatDeleteMember.qml:6
 msgid "%1 left the group"
@@ -212,7 +211,7 @@ msgstr "%1 удалил(а) фотографию беседы"
 
 #: ../app/qml/delegates/MessageChatSetTTL.qml:4
 msgid "Self-destruct timer was set to <b>%1</b>"
-msgstr "Самоуничтожающийся таймер установлен на <b>%1</b>"
+msgstr "Таймер самоуничтожения установлен на <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatUpgradeFrom.qml:4
 #: ../app/qml/delegates/MessageChatUpgradeTo.qml:4
@@ -234,7 +233,7 @@ msgstr "Продолжительность разговора: %1:%2:%3"
 
 #: ../app/qml/delegates/MessageContentVoiceNote.qml:56
 msgid "Voice note"
-msgstr "Голосовое послание"
+msgstr "Голосовое сообщение"
 
 #: ../app/qml/delegates/MessageDateItem.qml:4
 msgid "Some date missing"
@@ -297,13 +296,13 @@ msgstr "Закрыть"
 
 #: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:156
 msgid "About"
-msgstr "О системе"
+msgstr "О программе"
 
 #. TRANSLATORS: Application name.
 #: ../app/qml/pages/AboutPage.qml:65 ../push/pushhelper.cpp:114
 #: teleports.desktop.in.h:1
 msgid "TELEports"
-msgstr "Телеграм"
+msgstr "TELEports"
 
 #: ../app/qml/pages/AboutPage.qml:71
 msgid "Version %1"
@@ -341,7 +340,7 @@ msgstr "Отправить сообщение"
 msgid "Edit user data and press Save"
 msgstr "Отредактируйте данные пользователя и нажмите \"Сохранить\""
 
-#: ../app/qml/pages/ChatInfoPage.qml:62 ../app/qml/pages/PreviewPage.qml:49
+#: ../app/qml/pages/ChatInfoPage.qml:62
 msgid "Save"
 msgstr "Сохранить"
 
@@ -365,8 +364,8 @@ msgstr "Уведомления"
 msgid "%1 group in common"
 msgid_plural "%1 groups in common"
 msgstr[0] "%1 общая группа"
-msgstr[1] "%1 общих групп"
-msgstr[2] "%1 общии группы"
+msgstr[1] "%1 общих группы"
+msgstr[2] "%1 общих групп"
 
 #: ../app/qml/pages/ChatInfoPage.qml:184
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:15
@@ -375,7 +374,7 @@ msgstr "Ключ шифрования"
 
 #: ../app/qml/pages/ChatInfoPage.qml:202
 msgid "Set self-destruct timer"
-msgstr "Установить самоуничтожающийся таймер"
+msgstr "Установить таймер самоуничтожения"
 
 #: ../app/qml/pages/ChatListPage.qml:21
 msgid "Select destination or cancel..."
@@ -408,7 +407,7 @@ msgstr "Не прочитано"
 
 #: ../app/qml/pages/ChatListPage.qml:127 ../libs/qtdlib/chat/qtdchat.cpp:83
 msgid "Saved Messages"
-msgstr "Сохраненные сообщения"
+msgstr "Избранное"
 
 #: ../app/qml/pages/ChatListPage.qml:132 ../app/qml/pages/UserListPage.qml:19
 msgid "Contacts"
@@ -544,7 +543,7 @@ msgstr "Вам запрещено публиковать сообщения в �
 
 #: ../app/qml/pages/MessageListPage.qml:361
 msgid "You can't write here. Reason unkown"
-msgstr "Вы не можете писать здесь. По неизвестной причине"
+msgstr "Вы не можете писать здесь. Причина неизвестна"
 
 #: ../app/qml/pages/MessageListPage.qml:384
 msgid "Join"
@@ -568,11 +567,11 @@ msgstr "Запрос местоположения у ОС..."
 
 #: ../app/qml/pages/PickerPage.qml:16
 msgid "Content Picker"
-msgstr "Сборщик контента"
+msgstr "Выбор содержимого"
 
-#: ../app/qml/pages/PreviewPage.qml:35
-msgid "File: "
-msgstr "Файл: "
+#: ../app/qml/pages/PreviewPage.qml:51
+msgid "Share"
+msgstr "Поделиться"
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -668,13 +667,13 @@ msgstr "Пароль"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:57
 msgid "Password hint: %1"
-msgstr "Подсказка пароля: %1"
+msgstr "Подсказка: %1"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:62
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:92
 #: ../app/qml/pages/WaitRegistrationPage.qml:57
 msgid "Next..."
-msgstr "Продолжить..."
+msgstr "Далее..."
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:17
 msgid "Enter Phone Number"
@@ -737,11 +736,11 @@ msgstr "Не удалось получить корректное местопо
 
 #: ../app/qml/stores/ChatStateStore.qml:48
 msgid "Username <b>@%1</b> not found"
-msgstr "Имя пользователя <b>@%1</b> не найдено"
+msgstr "Пользователь <b>@%1</b> не найден"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:12
 msgid "Push Registration Failed"
-msgstr "Ошибка регистрации"
+msgstr "Ошибка регистрации уведомлений"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:23
 msgid "No Ubuntu One"
@@ -771,11 +770,11 @@ msgstr "что-то делают..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:31
 msgid "is choosing a contact..."
-msgstr "выбирается контакт..."
+msgstr "выбирает контакт..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:32
 msgid "are choosing a contact..."
-msgstr "выбираем контакт..."
+msgstr "выбирают контакт..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:39
 msgid "is recording a video..."
@@ -795,19 +794,19 @@ msgstr "выбирают местоположение..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:55
 msgid "is recording a video note..."
-msgstr "записывает видео заметку..."
+msgstr "записывает видеосообщение..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:56
 msgid "are recording a video note..."
-msgstr "записывают видео записку..."
+msgstr "записывают видеосообщение..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:63
 msgid "is recording a voice note..."
-msgstr "записывает голосовую заметку..."
+msgstr "записывает голосовое сообщение..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:64
 msgid "are recording a voice note..."
-msgstr "записывают голосовую заметку..."
+msgstr "записывают голосовое сообщение..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:71
 msgid "is starting a game..."
@@ -819,11 +818,11 @@ msgstr "начинают игру..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:79
 msgid "is typing..."
-msgstr "пишет сообщение..."
+msgstr "пишет..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:80
 msgid "are typing..."
-msgstr "пишут сообщения..."
+msgstr "пишут..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:87
 msgid "is uploading a document..."
@@ -835,7 +834,7 @@ msgstr "загружают документ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:95
 msgid "is uploading a photo..."
-msgstr "загружает фотографию..."
+msgstr "загружает фото..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:96
 msgid "are uploading a photo..."
@@ -850,72 +849,52 @@ msgid "are uploading a video..."
 msgstr "загружают видео..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:111
-#, fuzzy
-#| msgid "sent a video note"
 msgid "is uploading a video note..."
-msgstr "отправил(а) видео-послание"
+msgstr "отправляет видеосообщение..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:112
-#, fuzzy
-#| msgid "sent a video note"
 msgid "are uploading a video note..."
-msgstr "отправил(а) видео-послание"
+msgstr "отправляют видеосообщение..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:119
-#, fuzzy
-#| msgid "sent a voice note"
 msgid "is uploading a voice note..."
-msgstr "отправил(а) голосовое послание"
+msgstr "отправляет голосовое сообщение..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:120
-#, fuzzy
-#| msgid "sent a voice note"
 msgid "are uploading a voice note..."
-msgstr "отправил(а) голосовое послание"
+msgstr "отправляют голосовое сообщение..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:127
-#, fuzzy
-#| msgid "is choosing location..."
 msgid "is choosing a sticker..."
-msgstr "выбирает местоположение..."
+msgstr "выбирает стикер..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:128
-#, fuzzy
-#| msgid "are choosing location..."
 msgid "are choosing a sticker..."
-msgstr "выбирают местоположение..."
+msgstr "выбирают стикер..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:135
-#, fuzzy
-#| msgid "is recording..."
 msgid "is recording audio..."
-msgstr "записывает сообщение..."
+msgstr "записывает аудио..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:136
-#, fuzzy
-#| msgid "are recording..."
 msgid "are recording audio..."
-msgstr "записывают сообщения..."
+msgstr "записывают аудио..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:143
-#, fuzzy
-#| msgid "is choosing location..."
 msgid "is uploading audio..."
-msgstr "выбирает местоположение..."
+msgstr "загружает аудио..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:144
-#, fuzzy
-#| msgid "are choosing location..."
 msgid "are uploading audio..."
-msgstr "выбирают местоположение..."
+msgstr "загружают аудио..."
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:26
 msgid "GIF"
-msgstr "Анимированное изображение"
+msgstr "GIF"
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:26
 msgid "GIF,"
-msgstr "Анимированное изображение (GIF),"
+msgstr "GIF,"
 
 #: ../libs/qtdlib/messages/content/qtdmessagebasicgroupchatcreate.cpp:25
 #: ../libs/qtdlib/messages/content/qtdmessagesupergroupchatcreate.cpp:23
@@ -928,7 +907,7 @@ msgstr "Вызов отклонён"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:71
 msgid "Call Disconnected"
-msgstr "Разговор прерван"
+msgstr "Вызов прерван"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:74
 msgid "Call Ended"
@@ -957,7 +936,7 @@ msgstr "Пропущенный вызов"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:86
 msgid "Call"
-msgstr "Набрать номер"
+msgstr "Вызов"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
 msgid "added one or more members"
@@ -993,7 +972,7 @@ msgstr "присоединился(лась) к группе по публичн
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:32
 msgid "Self-destruct timer was set"
-msgstr ""
+msgstr "Таймер самоуничтожения поставлен"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatupgradefrom.cpp:29
 #: ../libs/qtdlib/messages/content/qtdmessagechatupgradeto.cpp:29
@@ -1061,7 +1040,7 @@ msgstr "Видео,"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevideonote.cpp:26
 msgid "Video message"
-msgstr "отправил(а) Вам видео"
+msgstr "Видеосообщение"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:31
 msgid "Voice message"
@@ -1109,7 +1088,7 @@ msgstr "отправил(а) Вам сообщение"
 
 #: ../push/pushhelper.cpp:128
 msgid "sent you a photo"
-msgstr "отправил(а) Вам изображение"
+msgstr "отправил(а) Вам фото"
 
 #: ../push/pushhelper.cpp:132
 msgid "sent you a sticker"
@@ -1149,7 +1128,7 @@ msgstr "%1 отправил(а) сообщение в группу"
 
 #: ../push/pushhelper.cpp:171
 msgid "%1 sent a photo to the group"
-msgstr "%1 отправил(а) изображение в группу"
+msgstr "%1 отправил(а) фото в группу"
 
 #: ../push/pushhelper.cpp:176
 msgid "%1 sent a sticker to the group"
@@ -1169,7 +1148,7 @@ msgstr "%1 отправил(а) голосовое сообщение в гру�
 
 #: ../push/pushhelper.cpp:196
 msgid "%1 sent a GIF to the group"
-msgstr "%1 отправил(а) анимированное изображение в группу"
+msgstr "%1 отправил(а) GIF в группу"
 
 #: ../push/pushhelper.cpp:201
 msgid "%1 sent a contact to the group"
@@ -1234,12 +1213,15 @@ msgstr "%1 @ %2"
 
 #: ../push/pushhelper.cpp:281
 msgid "updated profile photo"
-msgstr "обновил(а) изображение профиля"
+msgstr "обновил(а) фото профиля"
 
 #: ../push/pushhelper.cpp:286 ../push/pushhelper.cpp:291
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "У Вас новое сообщение"
+
+#~ msgid "File: "
+#~ msgstr "Файл: "
 
 #~ msgid "Message time-to-live has been set to <b>%1</b> seconds"
 #~ msgstr "Время жизни сообщения установлено на <b>%1</b> секунд"

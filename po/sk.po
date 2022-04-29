@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-01-01 00:06+0000\n"
+"POT-Creation-Date: 2022-04-19 20:46+0000\n"
 "PO-Revision-Date: 2021-03-04 18:27+0000\n"
 "Last-Translator: dano6 <dano.kutka@gmail.com>\n"
 "Language-Team: Slovak <https://translate.ubports.com/projects/ubports/"
@@ -339,7 +339,7 @@ msgstr "Poslať správu"
 msgid "Edit user data and press Save"
 msgstr "Upraviť údaje o používateľovi a kliknúť na uložiť"
 
-#: ../app/qml/pages/ChatInfoPage.qml:62 ../app/qml/pages/PreviewPage.qml:49
+#: ../app/qml/pages/ChatInfoPage.qml:62
 msgid "Save"
 msgstr "Uložiť"
 
@@ -568,9 +568,9 @@ msgstr "Vyžadovaná poloha od operačného systému..."
 msgid "Content Picker"
 msgstr "Výber obsahu"
 
-#: ../app/qml/pages/PreviewPage.qml:35
-msgid "File: "
-msgstr "Súbor: "
+#: ../app/qml/pages/PreviewPage.qml:51
+msgid "Share"
+msgstr ""
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -1272,6 +1272,9 @@ msgstr "profilová fotografia aktualizovaná"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "Máte novú správu"
+
+#~ msgid "File: "
+#~ msgstr "Súbor: "
 
 #~ msgid "Message time-to-live has been set to <b>%1</b> seconds"
 #~ msgstr "Doba zverejnenia správy bola nastavená na <b>%1</b> sekúnd"
