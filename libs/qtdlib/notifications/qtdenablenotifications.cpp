@@ -2,8 +2,11 @@
 #include <QDebug>
 #include <QJsonArray>
 #include <QJsonObject>
+#include <QThread>
 #include "client/qtdclient.h"
 #include "qtdregisterdevicerequest.h"
+
+#define PUSHTOKEN_REREGISTER_TIME 14400
 
 QTdEnableNotifications::QTdEnableNotifications(QObject *parent)
     : QObject(parent)
@@ -46,10 +49,16 @@ void QTdEnableNotifications::registerDevice()
         qWarning() << "Cannot register device. No push token set";
         return;
     }
-    qDebug() << "Registering device for push notifications";
-    QScopedPointer<QTdRegisterDeviceRequest> req(new QTdRegisterDeviceRequest);
-    req->setToken(m_token);
-    m_watcher.setFuture(req->sendAsync());
+    QThread *thread = QThread::create([this]{
+        while(true) {
+            qDebug() << "Registering device for push notifications";
+            QScopedPointer<QTdRegisterDeviceRequest> req(new QTdRegisterDeviceRequest);
+            req->setToken(m_token);
+            m_watcher.setFuture(req->sendAsync());
+            QThread::sleep(PUSHTOKEN_REREGISTER_TIME);
+        }
+    });
+    thread->start();
 }
 
 void QTdEnableNotifications::handleResponse()
