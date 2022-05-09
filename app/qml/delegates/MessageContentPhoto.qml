@@ -11,7 +11,7 @@ import QtGraphicalEffects 1.0
 
 MessageContentBase {
     property QTdMessagePhoto photoContent: message.content
-    property QTdPhotoSize size: photoContent.photo.sizes.size() > 1 ? photoContent.photo.sizes.get(1) : photoContent.photo.sizes.get(0)
+    property QTdPhotoSize size: photoContent.photo.sizes.get(photoContent.photo.sizes.size() - 1)
     property QTdFile photo: size.photo
     property QTdLocalFile photoLocal: photo.local
     property bool contentBeforeImage

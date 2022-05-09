@@ -5,10 +5,13 @@
 #include <QJsonArray>
 #include <QString>
 #include <QDebug>
+#include <QPointer>
 
 #include "imessageattachmentcontent.h"
 #include "imessagecaptioncontent.h"
 #include "../qtdinputmessagecontent.h"
+#include "qtdinputthumbnail.h"
+#include "../../../utils/qtdmediatools.h"
 
 class QTdInputMessagePhoto : public QTdInputMessageContent, public IMessageCaptionContent, public IMessageAttachmentContent
 {
@@ -25,9 +28,11 @@ public:
 private:
     Q_DISABLE_COPY(QTdInputMessagePhoto)
     QString m_photo;
-    // QScopedPointer<QTdFormattedText> m_caption;
+    qint32 m_width, m_height;
     QString m_caption;
     QJsonArray m_captionEntities;
+    QPointer<QTdMediaSizeExtractor> m_mediaSizeExtractor;
+    QPointer<QTdInputThumbnail> m_inputThumbnail;
 };
 
 #endif // QTDINPUTMESSAGEPHOTO_H

@@ -120,12 +120,6 @@ Store {
                 console.log("registerUser: Registration not expected right now")
                 return
             }
-            // var info = authState.type.info;
-            // if (!info) {
-            //     AppActions.auth.authCodeError(i18n.tr('Oops! Internal error.'), false)
-            //     console.log("setCode: Oops! Internal error.")
-            //     return
-            // }
             authState.registerUser(message.firstname, message.lastname)
             AppActions.auth.authRegistrationAccepted()
         }

@@ -10,6 +10,7 @@ dependencies_target:
 - libquazip5-dev
 - gperf
 - libssl-dev
+- libthumbnailer-qt-dev
 
 install_lib:
 - /usr/lib/${ARCH_TRIPLET}/libquazip5.so.*
