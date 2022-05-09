@@ -1,5 +1,6 @@
 project(teleports C CXX)
 cmake_minimum_required(VERSION 3.0.0)
+include(FindPkgConfig)
 
 # Use CCache speed up build process
 find_program(CCACHE_FOUND ccache)

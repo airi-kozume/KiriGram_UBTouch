@@ -12,6 +12,8 @@ find_package(Qt5Positioning REQUIRED)
 find_package(Qt5Widgets REQUIRED)
 find_package(Qt5Multimedia REQUIRED)
 
+pkg_search_module(THUMBNAILER REQUIRED libthumbnailer-qt)
+
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
@@ -183,6 +185,7 @@ set(
     messages/forwardinfo/qtdmessageforwardinfo.cpp
     messages/forwardinfo/qtdmessageforwardorigin.cpp
     messages/forwardinfo/qtdmessageforwardoriginfactory.cpp
+    messages/requests/content/qtdinputthumbnail.cpp
     messages/requests/content/qtdinputmessagedocument.cpp
     messages/requests/content/qtdinputmessagephoto.cpp
     messages/requests/content/qtdinputmessagevideo.cpp
@@ -230,6 +233,7 @@ set(
     user/requests/qtdgetcontactsrequest.cpp
     user/requests/qtdgetuserfullinforequest.cpp
     utils/qtdtextformatter.cpp
+    utils/qtdmediatools.cpp
 )
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
@@ -238,6 +242,8 @@ set(CMAKE_AUTOMOC ON)
 add_library(${QTDLIB} SHARED ${SRC})
 target_link_libraries(${QTDLIB} Qt5::Core Qt5::Quick Qt5::Widgets Qt5::Qml Qt5::Concurrent Qt5::Positioning Qt5::Multimedia Td::tdjson Td::tdapi auxdb)
 target_include_directories(${QTDLIB} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+include_directories(${THUMBNAILER_INCLUDE_DIRS})
+target_link_libraries(${QTDLIB} ${THUMBNAILER_LIBRARIES})
 get_filename_component(QTDLIB_DIR ${CMAKE_CURRENT_SOURCE_DIR} DIRECTORY)
 
 if(DEFINED ENV{TDLIB_DEBUG})

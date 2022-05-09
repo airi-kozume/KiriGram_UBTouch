@@ -17,32 +17,29 @@ MessageContentBase
     property QTdRemoteFile remoteFile: tdFile.remote
     property QTdThumbnail thumbnail: videoContent.video.thumbnail
     property QTdLocalFile thumbnailLocal: thumbnail.file.local ? thumbnail.file.local : null
-    property real uniqeId: Math.floor(Math.random() * Math.floor(10000));
 
     property real maximumMediaHeight: message.isCollapsed ? Suru.units.gu(24/5) : Suru.units.gu(24)
     property real minimumMediaHeight: message.isCollapsed ? Suru.units.gu(16/5) : Suru.units.gu(16)
-    property real maximumMediaWidth: message.isCollapsed ? Suru.units.gu(30/5) : Suru.units.gu(30)
-    property real maximumMediaRatio: maximumMediaWidth / maximumMediaHeight
+    property real maximumMediaWidth: message.isCollapsed ? Suru.units.gu(maximumAvailableContentWidth/5) : maximumAvailableContentWidth
     property real mediaWidth:videoContent.video.width
     property real mediaHeight:videoContent.video.height
+    property real mediaPreviewScale: {
+        var widthFactor = maximumMediaWidth / mediaWidth;
+        var heightFactor = maximumMediaHeight / mediaHeight;
+        return Math.min(widthFactor, heightFactor);
+    }
     property url localFileSource: videoContent && localFile.path ? Qt.resolvedUrl("file://" + localFile.path) : ""
     Item {
         id: videoContainer
         width: {
             if(videoContent.video) {
-                var photoWidth = mediaWidth > mediaHeight?
-                    Math.min(mediaWidth, maximumMediaWidth):
-                    mediaWidth * Math.min(1, maximumMediaHeight / mediaHeight);
-                return Math.max(photoWidth, units.gu(7));
+                return mediaWidth * mediaPreviewScale;
             }
             return units.gu(7);
         }
         height: {
             if(videoContent.video) {
-                var photoHeight = mediaHeight >= mediaWidth?
-                    Math.min(mediaHeight, maximumMediaHeight):
-                    Math.max(mediaHeight * Math.min(1, maximumMediaWidth / mediaWidth), minimumMediaHeight);
-                return Math.max(photoHeight, units.gu(7)); 
+                return mediaHeight * mediaPreviewScale;
             }
             return units.gu(7);
         }
@@ -50,6 +47,7 @@ MessageContentBase
         Image {
             id: thumbnailImg
             anchors.fill: parent
+            fillMode: message.isCollapsed ? Image.PreserveAspectCrop : Image.PreserveAspectFit
             source:videoContent && thumbnailLocal.path? Qt.resolvedUrl("image://photo/" + thumbnailLocal.path) : ""
         }
         Item {

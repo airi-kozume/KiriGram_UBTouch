@@ -252,7 +252,6 @@ Item {
                         id: videoSinkTimer
                         interval: 1000
                         onTriggered: {
-                        console.log("mediaviewer timer")
                         videoPreview.stop();
                         videoPreview.play();
                         playIcon.name = "media-playback-pause"
