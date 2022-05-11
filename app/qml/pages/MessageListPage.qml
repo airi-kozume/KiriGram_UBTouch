@@ -233,7 +233,7 @@ Page {
     FlyingButton {
         id: scrollDownButton
         onClicked: {
-            AppActions.chat.jumpToMessage(Telegram.chats.currentChat.lastMessage.id)
+            AppActions.chat.jumpToMessage(Telegram.chats.currentChat.lastReadInboxMessageId)
         }
         iconName: "toolkit_chevron-down_3gu"
         anchors.bottom: infoBox.enabled ? infoBox.top : msgListScrollView.bottom
@@ -251,6 +251,7 @@ Page {
 
         ListView {
             id: msgList
+            property real span: contentY + height
             clip: true
             anchors {
                 fill: parent
@@ -275,8 +276,15 @@ Page {
                         chat: Telegram.chats.chat,
                         indicatorsEnabled: Telegram.settings.indicators
                     })
-                    asynchronous: false
+                    asynchronous: true
+                    property bool inView: y > msgList.contentY && y < msgList.span
+                    onInViewChanged: {
+                        if (inView) {
+                            AppActions.chat.markMessageRead(Telegram.chats.chat, modelData)
+                        }
+                    }
                 }
+
             }
 
             visibleArea.onYPositionChanged: {

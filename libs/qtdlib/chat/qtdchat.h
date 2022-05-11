@@ -4,6 +4,9 @@
 #include <QObject>
 #include <QPointer>
 #include <QScopedPointer>
+#include <QMutex>
+#include <QTimer>
+
 #include "common/qabstractint64id.h"
 #include "qtdchattype.h"
 #include "messages/qtdmessage.h"
@@ -48,8 +51,8 @@ class QTdChat : public QAbstractInt64Id
     Q_PROPERTY(bool canBeReported READ canBeReported NOTIFY canBeReportedChanged)
     Q_PROPERTY(bool hasUnreadMessages READ hasUnreadMessages NOTIFY unreadCountChanged)
     Q_PROPERTY(QString unreadCount READ qmlUnreadCount NOTIFY unreadCountChanged)
-    Q_PROPERTY(QString lastReadInboxMessageId READ qmlLastReadInboxMessageId NOTIFY lastReadInboxMessageIdChanged)
-    Q_PROPERTY(QString lastReadOutboxMessageId READ qmlLastReadOutboxMessageId NOTIFY lastReadOutboxMessageIdChanged)
+    Q_PROPERTY(qint64 lastReadInboxMessageId READ lastReadInboxMessageId NOTIFY lastReadInboxMessageIdChanged)
+    Q_PROPERTY(qint64 lastReadOutboxMessageId READ lastReadOutboxMessageId NOTIFY lastReadOutboxMessageIdChanged)
     Q_PROPERTY(bool hasUnreadMentions READ hasUnreadMentions NOTIFY unreadMentionCountChanged)
     Q_PROPERTY(QString unreadMentionCount READ qmlUnreadMentionCount NOTIFY unreadMentionCountChanged)
     Q_PROPERTY(QString onlineMemberCount READ qmlOnlineMemberCount NOTIFY onlineMemberCountChanged)
@@ -150,18 +153,9 @@ public:
      */
     qint32 unreadCount() const;
     /**
-     * @brief Identifier of last read incoming message for qml
-     */
-    QString qmlLastReadInboxMessageId() const;
-    /**
      * @brief Identifier of last read incoming message
      */
     qint64 lastReadInboxMessageId() const;
-
-    /**
-     * @brief Identifier of last read outgoing message for qml
-     */
-    QString qmlLastReadOutboxMessageId() const;
     /**
      * @brief Identifier of last read outgoing message
      */
@@ -292,6 +286,8 @@ public:
      */
     Q_INVOKABLE void mute(const qint32 &duration);
 
+    Q_INVOKABLE void markMessageRead(const qint64 messageId);
+
     QJsonObject lastMessageJson() const
     {
         return m_lastMsgJson;
@@ -357,6 +353,9 @@ protected:
 
     QPointer<QQmlObjectListModel<QTdMessage>> m_messages;
 
+private slots:
+    void onReadMessageLatched();
+
 private:
     Q_DISABLE_COPY(QTdChat)
     QPointer<QTdChatType> m_chatType;
@@ -394,6 +393,10 @@ private:
     QJsonObject m_lastMsgJson;
     int m_currentMessageIndex = -1;
     QScopedPointer<QTdDraftMessage> m_draftMessage;
+    QTimer m_readMessageLatch;
+    QList<qint64> m_readMessageQueue;
+    QMutex m_readMessageQueueLock;
+
 };
 
 #endif // QTDCHAT_H
