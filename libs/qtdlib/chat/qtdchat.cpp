@@ -601,10 +601,11 @@ void QTdChat::mute(const qint32 &duration) {
 
 void QTdChat::markMessageRead(const QString messageId)
 {
-    if (messageId.toLong() > m_lastReadInboxMsg.value())
+    auto msgId = messageId.toLong();
+    if (msgId > m_lastReadInboxMsg.value())
     {
         QMutexLocker readMessageQueueLocker(&m_readMessageQueueLock);
-        m_readMessageQueue.append(messageId);
+        m_readMessageQueue.append(msgId);
         m_readMessageLatch.start();
     }
 }
