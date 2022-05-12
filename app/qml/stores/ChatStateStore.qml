@@ -455,7 +455,7 @@ Store {
     Filter {
         type: ChatKey.markMessageRead
         onDispatched: {
-            message.chat.markMessageRead(message.message.id);
+            message.chat.markMessageRead(message.messageId);
         }
     }
 

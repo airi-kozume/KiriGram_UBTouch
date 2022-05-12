@@ -454,6 +454,7 @@ void QTdChat::onReadMessageLatched()
 {
     QMutexLocker readMessageQueueLocker(&m_readMessageQueueLock);
 
+    qWarning() << "Marking messages as read:" << m_readMessageQueue;
     QScopedPointer<QTdViewMessagesRequest> req(new QTdViewMessagesRequest);
     req->setChatId(id());
     req->setMessageIds(m_readMessageQueue);
@@ -598,9 +599,9 @@ void QTdChat::mute(const qint32 &duration) {
     QTdClient::instance()->send(req.data());
 }
 
-void QTdChat::markMessageRead(const qint64 messageId)
+void QTdChat::markMessageRead(const QString messageId)
 {
-    if (messageId > m_lastReadInboxMsg.value())
+    if (messageId.toLong() > m_lastReadInboxMsg.value())
     {
         QMutexLocker readMessageQueueLocker(&m_readMessageQueueLock);
         m_readMessageQueue.append(messageId);

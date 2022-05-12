@@ -280,7 +280,7 @@ Page {
                     property bool inView: y > msgList.contentY && y < msgList.span
                     onInViewChanged: {
                         if (inView) {
-                            AppActions.chat.markMessageRead(Telegram.chats.chat, modelData)
+                            AppActions.chat.markMessageRead(Telegram.chats.chat.id, modelData.id)
                         }
                     }
                 }

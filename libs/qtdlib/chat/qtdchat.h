@@ -286,7 +286,7 @@ public:
      */
     Q_INVOKABLE void mute(const qint32 &duration);
 
-    Q_INVOKABLE void markMessageRead(const qint64 messageId);
+    Q_INVOKABLE void markMessageRead(const QString messageId);
 
     QJsonObject lastMessageJson() const
     {
