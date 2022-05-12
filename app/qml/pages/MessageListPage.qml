@@ -276,7 +276,7 @@ Page {
                         chat: Telegram.chats.chat,
                         indicatorsEnabled: Telegram.settings.indicators
                     })
-                    asynchronous: true
+                    asynchronous: false
                     property bool inView: y > msgList.contentY && y < msgList.span
                     onInViewChanged: {
                         if (inView) {
