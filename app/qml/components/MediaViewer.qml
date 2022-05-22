@@ -16,7 +16,7 @@
 
 import QtQuick 2.4
 import QtMultimedia 5.0
-import Ubuntu.Components 1.3 as UITK
+import Lomiri.Components 1.3 as UITK
 import QtQuick.Controls 2.2
 import QtQuick.Controls.Suru 2.2
 
@@ -124,13 +124,13 @@ Item {
                 property real scaleCenterY: 0.0
                 Behavior on sizeScale {
                     enabled: !viewer.pinchInProgress
-                    UITK.UbuntuNumberAnimation {duration: UITK.UbuntuAnimation.FastDuration}
+                    UITK.LomiriNumberAnimation {duration: UITK.LomiriAnimation.FastDuration}
                 }
                 Behavior on scaleCenterX {
-                    UITK.UbuntuNumberAnimation {duration: UITK.UbuntuAnimation.FastDuration}
+                    UITK.LomiriNumberAnimation {duration: UITK.LomiriAnimation.FastDuration}
                 }
                 Behavior on scaleCenterY {
-                    UITK.UbuntuNumberAnimation {duration: UITK.UbuntuAnimation.FastDuration}
+                    UITK.LomiriNumberAnimation {duration: UITK.LomiriAnimation.FastDuration}
                 }
 
                 Item {
@@ -152,7 +152,7 @@ Item {
                         fillMode: Image.PreserveAspectFit
                         visible: viewer.showThumbnail
                         opacity: status == Image.Ready ? 1.0 : 0.0
-                        Behavior on opacity { UITK.UbuntuNumberAnimation {duration: UITK.UbuntuAnimation.FastDuration} }
+                        Behavior on opacity { UITK.LomiriNumberAnimation {duration: UITK.LomiriAnimation.FastDuration} }
 
                     }
 

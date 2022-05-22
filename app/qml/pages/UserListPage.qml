@@ -2,9 +2,9 @@ import QtQuick 2.9
 import QtQuick.Controls 2.2
 import QtQuick.Layouts 1.3
 import QtQuick.Controls.Suru 2.2
-import Ubuntu.Components 1.3 as UITK
-import Ubuntu.Components.Popups 1.3 as UITK_Popups
-import Ubuntu.Content 1.3 as ContentHub
+import Lomiri.Components 1.3 as UITK
+import Lomiri.Components.Popups 1.3 as UITK_Popups
+import Lomiri.Content 1.3 as ContentHub
 import QTelegram 1.0
 import "../components"
 import "../actions"
@@ -211,7 +211,7 @@ Page {
                     id: deleteConfirmationDialog
                     PopupDialog {
                         text: i18n.tr("The contact will be deleted. Are you sure?")
-                        confirmButtonColor: UITK.UbuntuColors.red
+                        confirmButtonColor: UITK.LomiriColors.red
                         confirmButtonText: i18n.tr("Delete")
                         onConfirmed: AppActions.user.deleteUser(user.id)
                     }

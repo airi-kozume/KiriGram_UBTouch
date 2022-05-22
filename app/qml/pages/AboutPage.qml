@@ -1,6 +1,6 @@
 import QtQuick 2.4
 import QtQuick.Controls 2.2
-import Ubuntu.Components 1.3 as UITK
+import Lomiri.Components 1.3 as UITK
 import QtQuick.Controls.Suru 2.2
 import "../actions"
 
@@ -39,7 +39,7 @@ Page {
             spacing: units.gu(2)
             width: parent.width
 
-            UITK.UbuntuShape {
+            UITK.LomiriShape {
                 width: Suru.units.gu(15)
                 height: Suru.units.gu(15)
                 radius: "large"

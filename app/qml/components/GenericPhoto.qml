@@ -1,7 +1,7 @@
 import QtQuick 2.9
 import QtQuick.Controls 2.2
 import QtQuick.Controls.Suru 2.2
-import Ubuntu.Components 1.3 as UITK
+import Lomiri.Components 1.3 as UITK
 import QTelegram 1.0
 
 Item {
@@ -65,7 +65,7 @@ Item {
         id: imgShape
         image: effectSource
         anchors.fill: parent
-        aspect: UITK.UbuntuShape.DropShadow
+        aspect: UITK.LomiriShape.DropShadow
         radius: width > Suru.units.gu(7) ? "medium" : "small"
     }
 

@@ -2,8 +2,8 @@ import QtQuick 2.4
 import QtQuick.Layouts 1.1
 import QtQuick.Controls 2.2
 import QtQuick.Controls.Suru 2.2
-import Ubuntu.Components 1.3 as UITK
-import Ubuntu.Components.Popups 1.3 as UITK_Popups
+import Lomiri.Components 1.3 as UITK
+import Lomiri.Components.Popups 1.3 as UITK_Popups
 
 UITK_Popups.Dialog {
     id: dialogue
@@ -16,7 +16,7 @@ UITK_Popups.Dialog {
     //confirmButtonColor should be green for positive/go actions, blue for neutral actios and red for destructive actions
     property var confirmButtonColor: theme.palette.normal.positive
     //Only main action should be colored. Cancel should be no color or ash (SuruDark) or graphite (Ambiance)
-    property var cancelButtonColor: Suru.theme == Suru.Dark ? UITK.UbuntuColors.ash : UITK.UbuntuColors.graphite
+    property var cancelButtonColor: Suru.theme == Suru.Dark ? UITK.LomiriColors.ash : UITK.LomiriColors.graphite
     //place new Items before the Buttons
     default property alias content: top_col.data
 

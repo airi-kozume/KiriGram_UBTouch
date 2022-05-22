@@ -4,8 +4,8 @@
 // license that can be found in the LICENSE file or at
 // https://opensource.org/licenses/MIT.
 
-import Ubuntu.Components 1.3 as UITK
-import Ubuntu.Components.Pickers 1.3
+import Lomiri.Components 1.3 as UITK
+import Lomiri.Components.Pickers 1.3
 import QtQuick 2.9
 import QtQuick.Controls 2.2
 import QtQuick.Controls.Suru 2.2

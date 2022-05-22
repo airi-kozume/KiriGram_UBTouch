@@ -2,8 +2,8 @@ import QtQuick 2.9
 import QuickFlux 1.1
 import QtQuick.Controls 2.2
 import QtQuick.Controls.Suru 2.2
-import Ubuntu.Components 1.3 as UITK
-import Ubuntu.Components.Popups 1.3
+import Lomiri.Components 1.3 as UITK
+import Lomiri.Components.Popups 1.3
 import QTelegram 1.0
 import "../actions"
 import "../components"

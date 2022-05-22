@@ -12,7 +12,7 @@ find_package(Qt5Positioning REQUIRED)
 find_package(Qt5Widgets REQUIRED)
 find_package(Qt5Multimedia REQUIRED)
 
-pkg_search_module(THUMBNAILER REQUIRED libthumbnailer-qt)
+pkg_search_module(THUMBNAILER REQUIRED liblomiri-thumbnailer-qt)
 
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)

@@ -2,9 +2,9 @@ import QtQuick 2.9
 import QtQuick.Layouts 1.3
 import QtQuick.Controls 2.2
 import QtQuick.Controls.Suru 2.2
-import Ubuntu.Components 1.3 as UITK
-import Ubuntu.Components.Popups 1.3 as UITK_Popups
-import Ubuntu.Content 1.1 as ContentHub
+import Lomiri.Components 1.3 as UITK
+import Lomiri.Components.Popups 1.3 as UITK_Popups
+import Lomiri.Content 1.1 as ContentHub
 import QuickFlux 1.1
 import QTelegram 1.0
 import QtFeedback 5.0
@@ -157,7 +157,7 @@ Page {
                 transitions: [
                     Transition {
                         AnchorAnimation {
-                            duration: UITK.UbuntuAnimation.FastDuration
+                            duration: UITK.LomiriAnimation.FastDuration
                         }
                     }
                 ]
@@ -192,7 +192,7 @@ Page {
 
                 Timer {
                     id: subtitleTextTimer
-                    interval: UITK.UbuntuAnimation.FastDuration
+                    interval: UITK.LomiriAnimation.FastDuration
                     onTriggered: {
                         subtitleText.text = header.subtitle;
                         subtitleText.opacity = 1;
@@ -201,7 +201,7 @@ Page {
 
                 Behavior on opacity {
                     NumberAnimation {
-                        duration: UITK.UbuntuAnimation.FastDuration
+                        duration: UITK.LomiriAnimation.FastDuration
                     }
                 }
             }
@@ -658,8 +658,8 @@ Page {
                         cursorShape: Qt.PointingHandCursor
                         hoverEnabled: false
                         onClicked: {
-                            if (UbuntuApplication.inputMethod.visible) {
-                                UbuntuApplication.inputMethod.hide()
+                            if (LomiriApplication.inputMethod.visible) {
+                                LomiriApplication.inputMethod.hide()
                                 showKeyboardLoader.item.hidden = false
                             } else {
                                 showKeyboardLoader.item.hidden = !showKeyboardLoader.item.hidden
@@ -750,14 +750,14 @@ Page {
             property var offset: width/4
             visible: opacity > 0.0
             opacity: 0.0
-            Behavior on opacity { NumberAnimation {duration: UITK.UbuntuAnimation.FastDuration} }
+            Behavior on opacity { NumberAnimation {duration: UITK.LomiriAnimation.FastDuration} }
             Label {
                 id: voiceNoteLabel
                 anchors.verticalCenter: parent.verticalCenter
                 horizontalAlignment: Text.AlignHCenter
                 text: i18n.tr("<<< Swipe to cancel")
                 x: (parent.width - width) / 2 + parent.offset
-                Behavior on x { NumberAnimation {duration: UITK.UbuntuAnimation.FastDuration} }
+                Behavior on x { NumberAnimation {duration: UITK.LomiriAnimation.FastDuration} }
             }
             Rectangle {
                 id: blueCircle
@@ -767,7 +767,7 @@ Page {
                 height: width
                 color: Suru.highlightColor
                 visible: voiceNoteItem.recording
-                Behavior on width { NumberAnimation {duration: UITK.UbuntuAnimation.FastDuration} }
+                Behavior on width { NumberAnimation {duration: UITK.LomiriAnimation.FastDuration} }
             }
             UITK.Icon {
                 id: voiceNoteWhite

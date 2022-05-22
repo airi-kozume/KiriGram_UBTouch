@@ -3,7 +3,7 @@ import QtQuick.Layouts 1.3
 import QtQuick.Controls 2.2
 import QtQuick.Controls.Suru 2.2
 import QTelegram 1.0
-import Ubuntu.Components 1.3 as UITK
+import Lomiri.Components 1.3 as UITK
 
 Item {
     id: editBox
@@ -70,12 +70,12 @@ Item {
                 }
             }
 
-            UITK.UbuntuShape {
+            UITK.LomiriShape {
                 Layout.maximumWidth: units.gu(5)
                 Layout.maximumHeight: units.gu(5)
                 visible: imgUrl != ""
-                aspect: UITK.UbuntuShape.Flat
-                sourceFillMode: UITK.UbuntuShape.PreserveAspectCrop
+                aspect: UITK.LomiriShape.Flat
+                sourceFillMode: UITK.LomiriShape.PreserveAspectCrop
                 source: Image {
                     asynchronous: true
                     source: imgUrl != "" ? imgUrl: ""

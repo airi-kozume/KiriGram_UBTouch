@@ -12,7 +12,7 @@ Store {
     Settings {
         id: s
         property int theme: 0 // 0 = Suru.Light, 1 = Suru.Dark, 2 = Suru.System
-        property var uitkTheme: "Ubuntu.Components.Themes.Ambiance"
+        property var uitkTheme: "Lomiri.Components.Themes.Ambiance"
         // Dialog shown for U1 account needed for push notifications
         property bool onceDialog: false
         property bool indicators: false
@@ -23,8 +23,8 @@ Store {
         onDispatched: {
             s.theme = message.theme != s.theme ? message.theme : s.theme
             switch(theme) {
-                case 0: s.uitkTheme = "Ubuntu.Components.Themes.Ambiance"; break;
-                case 1: s.uitkTheme = "Ubuntu.Components.Themes.SuruDark"; break;
+                case 0: s.uitkTheme = "Lomiri.Components.Themes.Ambiance"; break;
+                case 1: s.uitkTheme = "Lomiri.Components.Themes.SuruDark"; break;
             }
         }
     }
