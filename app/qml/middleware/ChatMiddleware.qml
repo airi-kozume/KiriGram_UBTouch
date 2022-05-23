@@ -27,6 +27,11 @@ Middleware {
         SetTTLDialog {}
     }
 
+    Component {
+        id: messageOptionsDlg
+        SendMessageOptionsDialog {}
+    }
+
     function deleteChatHistory(message) {
         var dlg = PopupUtils.open(confirmationDlg, root, {
                         title: i18n.tr("Are you sure you want to clear the history?"),
@@ -45,6 +50,13 @@ Middleware {
         dlg.confirmed.connect(function(){
             next(ChatKey.leaveChat, message)
         })
+    }
+
+    function showSendMessageWithOptions(message) {
+        var dlg = PopupUtils.open(messageOptionsDlg, root, {
+                        message: message.text,
+                        replyId: message.replyId
+                        })
     }
 
     function showChatInviteLinkInfo(message) {

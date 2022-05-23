@@ -12,6 +12,8 @@ KeyTable {
     property string loadOlderMessages
     property string loadNewerMessages
     property string sendMessage
+    property string showSendMessageWithOptions
+    property string sendMessageWithOptions
     property string sendPhoto
     property string sendVideo
     property string sendAudio

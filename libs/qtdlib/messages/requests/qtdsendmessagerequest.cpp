@@ -6,6 +6,8 @@ QTdSendMessageRequest::QTdSendMessageRequest(QObject *parent)
     : QTdRequest(parent)
     , m_chatId(0)
     , m_replyMessageId(0)
+    , m_content(Q_NULLPTR)
+    , m_messageSendOptions(new QTdMessageSendOptions)
 {
 }
 
@@ -24,6 +26,16 @@ void QTdSendMessageRequest::setReplyToMessageId(const qint64 &id)
     m_replyMessageId = id;
 }
 
+void QTdSendMessageRequest::setDisableNotification(const bool value)
+{
+    m_messageSendOptions->setDisableNotifications(value);
+}
+
+void QTdSendMessageRequest::setSendDate(const qint32 value)
+{
+    m_messageSendOptions->setSendDate(value);
+}
+
 QJsonObject QTdSendMessageRequest::marshalJson()
 {
 
@@ -31,7 +43,8 @@ QJsonObject QTdSendMessageRequest::marshalJson()
         { "@type", "sendMessage" },
         { "chat_id", m_chatId },
         { "reply_to_message_id", m_replyMessageId },
-        { "input_message_content", m_content->marshalJson() }
+        { "input_message_content", m_content->marshalJson() },
+        { "options", m_messageSendOptions->marshalJson() }
     };
 }
 

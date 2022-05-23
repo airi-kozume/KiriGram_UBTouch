@@ -206,6 +206,7 @@ set(
     messages/requests/qtdsendmessagerequest.cpp
     messages/requests/qtdviewmessagesrequest.cpp
     messages/requests/qtdopenmessagecontentrequest.cpp
+    messages/requests/qtdmessagesendoptions.cpp
     models/QmlObjectListModel.cpp
     models/QmlVariantListModel.cpp
     network/qtdnetworktype.cpp

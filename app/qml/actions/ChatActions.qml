@@ -16,6 +16,8 @@ ActionCreator {
     signal loadOlderMessages();
 
     signal sendMessage(string text);
+    signal showSendMessageWithOptions(string text, string replyId);
+    signal sendMessageWithOptions(string text, bool disableNotification, int sendDate, string replyId);
     signal sendPhoto(string photoUrl, string text);
     signal sendVideo(string videoUrl, string text);
     signal sendAudio(string audioUrl, string text);

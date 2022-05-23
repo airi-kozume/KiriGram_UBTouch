@@ -236,6 +236,13 @@ Store {
     }
 
     Filter {
+        type: ChatKey.sendMessageWithOptions
+        onDispatched: {
+            messageList.sendMessage(message.text, true, message.disableNotification, message.sendDate, message.replyId)
+        }
+    }
+
+    Filter {
         type: ChatKey.sendSticker
         onDispatched: {
             messageList.sendSticker(message.sticker, message.replyId);
@@ -397,7 +404,7 @@ Store {
     Filter {
         type: ChatKey.sendReplyToMessage
         onDispatched: {
-            messageList.sendReplyToMessage(message.id, message.text);
+            messageList.sendReplyToMessage(message.id, message.text, message.withOptions);
         }
     }
 

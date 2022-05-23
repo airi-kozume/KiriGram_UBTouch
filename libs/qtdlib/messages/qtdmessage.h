@@ -1,6 +1,10 @@
 #ifndef QTDMESSAGE_H
 #define QTDMESSAGE_H
 
+#include <QDateTime>
+#include <QObject>
+#include <QPointer>
+
 #include "common/qabstractint64id.h"
 #include "qtdmessagecontent.h"
 #include "qtdmessageinteractioninfo.h"
@@ -9,9 +13,6 @@
 #include "replymarkup/qtdreplymarkup.h"
 #include "forwardinfo/qtdmessageforwardinfo.h"
 #include "user/qtduser.h"
-#include <QDateTime>
-#include <QObject>
-#include <QPointer>
 
 class QTdMessage : public QAbstractInt64Id
 {

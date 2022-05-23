@@ -38,6 +38,7 @@
         <file>components/AttachPanelItem.qml</file>
         <file>components/StickerPanel.qml</file>
         <file>delegates/MessageBubbleItem.qml</file>
+        <file>components/AdvancedDateTimePicker.qml</file>
         <file>components/GenericPhoto.qml</file>
         <file>components/MenuPanelItem.qml</file>
         <file>components/CountryCodes.js</file>
@@ -52,6 +53,7 @@
         <file>components/VCardParser.qml</file>
         <file>components/GroupPreviewDialog.qml</file>
         <file>components/SetTTLDialog.qml</file>
+        <file>components/SendMessageOptionsDialog.qml</file>
         <file>delegates/MessageTextItem.qml</file>
         <file>delegates/MessageActionItem.qml</file>
         <file>delegates/MessageAnimationItem.qml</file>

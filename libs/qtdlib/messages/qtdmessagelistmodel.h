@@ -68,7 +68,7 @@ public slots:
     void setCaptionProperties(IMessageCaptionContent *contentObj, const QString &caption);
     void setAttachmentProperties(IMessageAttachmentContent *contentObj, const QString &attachmentUrl);
     void prepareAndSendAttachmentMessage(QTdInputMessageContent *contentObj, const qint64 &replyToMessageId);
-    void sendMessage(const QString &message, const bool clearDraft = false, const qint64 &replyToMessageId = 0);
+    void sendMessage(const QString &message, const bool clearDraft = false, const bool disableNotification = false, const qint32 sendDate = 0, const qint64 &replyToMessageId = 0);
 
     void sendPhoto(const QString &url, const QString &message, const qint64 &replyToMessageId);
     void sendDocument(const QString &url, const QString &message, const qint64 &replyToMessageId);
@@ -82,8 +82,8 @@ public slots:
     void editMessageText(const QString &messageId, const QString &message);
     void editMessageCaption(qint64 messageId, const QString &message);
     void editMessageCaption(const QString &messageId, const QString &message);
-    void sendReplyToMessage(const qint64 &replyToMessageId, const QString &message);
-    void sendReplyToMessage(const QString &replyToMessageId, const QString &message);
+    void sendReplyToMessage(const qint64 &replyToMessageId, const QString &message, const bool disableNotification = false, const qint32 sendDate = 0);
+    void sendReplyToMessage(const QString &replyToMessageId, const QString &message, const bool disableNotification = false, const qint32 sendDate = 0);
     void deleteMessage(const qint64 messageId);
     void deleteMessages(const QList<qint64> &messageIds);
     void jumpToMessage(const qint64 messageId);

@@ -3,9 +3,11 @@
 
 #include <QObject>
 #include <QJsonArray>
+#include <QPointer>
 
 #include "common/qtdrequest.h"
 #include "qtdinputmessagecontent.h"
+#include "qtdmessagesendoptions.h"
 
 /**
  * @brief The QTdSendMessageRequest class
@@ -15,18 +17,24 @@
 class QTdSendMessageRequest : public QTdRequest
 {
     Q_OBJECT
-    Q_DISABLE_COPY(QTdSendMessageRequest)
-    qint64 m_chatId;
-    qint64 m_replyMessageId;
-    QTdInputMessageContent *m_content;
 
 public:
     explicit QTdSendMessageRequest(QObject *parent = nullptr);
     void setContent(QTdInputMessageContent *content);
     void setChatId(const qint64 &id);
     void setReplyToMessageId(const qint64 &id);
+    void setDisableNotification(const bool value);
+    void setSendDate(const qint32 value);
     QJsonObject marshalJson() Q_DECL_FINAL;
     QFuture<QTdResponse> sendAsync();
+
+private:
+    Q_DISABLE_COPY(QTdSendMessageRequest)
+    qint64 m_chatId;
+    qint64 m_replyMessageId;
+    QTdInputMessageContent *m_content;
+    QPointer<QTdMessageSendOptions> m_messageSendOptions;
+
 };
 
 #endif // QTDSENDMESSAGEREQUEST_H
