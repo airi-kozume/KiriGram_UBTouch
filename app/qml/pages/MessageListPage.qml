@@ -526,7 +526,7 @@ Page {
                 Layout.fillHeight: true
                 Layout.fillWidth: true
 
-                function send() {
+                function send(withOptions = false) {
                     Qt.inputMethod.commit();
 
                     if (d.chatState === ChatState.EditingMessage) {
@@ -549,9 +549,17 @@ Page {
                                 console.warn("Unsupported edit message type");
                         }
                     } else if (d.chatState === ChatState.ReplyingToMessage) {
-                        AppActions.chat.sendReplyToMessage(d.messageOfInterest.id, text.trim());
+                        if (withOptions === true) {
+                            AppActions.chat.showSendMessageWithOptions(text.trim(), d.messageOfInterest.id)
+                        } else {
+                            AppActions.chat.sendReplyToMessage(d.messageOfInterest.id, text.trim());
+                        }
                     } else {
-                        AppActions.chat.sendMessage(text.trim(), true);
+                        if (withOptions === true) {
+                            AppActions.chat.showSendMessageWithOptions(text.trim(), "")
+                        } else {
+                            AppActions.chat.sendMessage(text.trim());
+                        }
                     }
 
                     text = "";
@@ -729,6 +737,8 @@ Page {
                     onClicked: {
                         entry.send();
                     }
+                    onPressAndHold: entry.send(true)
+
                 }
             }
         }

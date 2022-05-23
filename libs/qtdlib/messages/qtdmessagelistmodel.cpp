@@ -420,7 +420,7 @@ void QTdMessageListModel::handleUpdateMessageContent(const QJsonObject &json)
     message->unmarshalUpdateContent(newContent);
 }
 
-void QTdMessageListModel::sendMessage(const QString &fullmessage, const bool clearDraft, const qint64 &replyToMessageId)
+void QTdMessageListModel::sendMessage(const QString &fullmessage, const bool clearDraft, const bool disableNotification, const qint32 sendDate, const qint64 &replyToMessageId)
 {
     if (!m_chat) {
         return;
@@ -435,11 +435,13 @@ void QTdMessageListModel::sendMessage(const QString &fullmessage, const bool cle
         QString message = plainText.mid(currentMessagePos, maxMessageLength);
         QScopedPointer<QTdSendMessageRequest> request(new QTdSendMessageRequest);
         request->setChatId(m_chat->id());
-        QTdInputMessageText *messageText = new QTdInputMessageText();
+        request->setDisableNotification(disableNotification);
+        request->setSendDate(sendDate);
+        QScopedPointer<QTdInputMessageText> messageText(new QTdInputMessageText);
         messageText->setText(message);
         messageText->setEntities(formatEntities);
         messageText->setClearDraft(clearDraft);
-        request->setContent(messageText);
+        request->setContent(messageText.data());
         if (isFirstMessage) {
             request->setReplyToMessageId(replyToMessageId);
             isFirstMessage = false;
@@ -587,14 +589,14 @@ void QTdMessageListModel::editMessageCaption(const QString &messageId, const QSt
     editMessageCaption(messageId.toLongLong(), message);
 }
 
-void QTdMessageListModel::sendReplyToMessage(const qint64 &replyToMessageId, const QString &message)
+void QTdMessageListModel::sendReplyToMessage(const qint64 &replyToMessageId, const QString &message, const bool disableNotification, const qint32 sendDate)
 {
-    sendMessage(message, true, replyToMessageId);
+    sendMessage(message, true, replyToMessageId, disableNotification, sendDate);
 }
 
-void QTdMessageListModel::sendReplyToMessage(const QString &replyToMessageId, const QString &message)
+void QTdMessageListModel::sendReplyToMessage(const QString &replyToMessageId, const QString &message, const bool disableNotification, const qint32 sendDate)
 {
-    sendMessage(message, true, replyToMessageId.toLongLong());
+    sendMessage(message, true, replyToMessageId.toLongLong()), disableNotification, sendDate;
 }
 
 void QTdMessageListModel::deleteMessage(const qint64 messageId)
