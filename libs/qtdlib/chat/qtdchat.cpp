@@ -6,6 +6,7 @@
 #include "qtdchatactionfactory.h"
 #include "client/qtdclient.h"
 #include "qtdsecretchat.h"
+#include "qtdchatlistmodel.h"
 #include "chat/requests/qtdopenchatrequest.h"
 #include "chat/requests/qtdclosechatrequest.h"
 #include "chat/requests/qtdclosesecretchatrequest.h"
@@ -436,6 +437,7 @@ void QTdChat::leaveChat()
         break;
     }
     QTdClient::instance()->send(req.data());
+    QTdChatListModel::instance()->model()->remove(this);
 }
 
 void QTdChat::updateChatReadInbox(const QJsonObject &json)

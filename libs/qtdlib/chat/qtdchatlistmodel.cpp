@@ -66,7 +66,7 @@ QTdChatListModel *QTdChatListModel::instance()
     return s_chatlistmodel;
 }
 
-QObject *QTdChatListModel::model() const
+QQmlObjectListModel<QTdChat> *QTdChatListModel::model() const
 {
     return m_model;
 }
