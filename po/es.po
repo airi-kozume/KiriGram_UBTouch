@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-19 20:46+0000\n"
+"POT-Creation-Date: 2022-05-19 19:35+0000\n"
 "PO-Revision-Date: 2022-03-13 10:21+0000\n"
 "Last-Translator: David Martínez <damarte86@gmail.com>\n"
 "Language-Team: Spanish <https://translate.ubports.com/projects/ubports/"
@@ -82,6 +82,44 @@ msgstr "Aceptar"
 msgid "Cancel"
 msgstr "Cancelar"
 
+#: ../app/qml/components/SendMessageOptionsDialog.qml:18
+#, fuzzy
+#| msgid "Saved Messages"
+msgid "Send Message options"
+msgstr "Mensajes guardados"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:19
+#: ../app/qml/pages/ChatListPage.qml:466
+#: ../app/qml/pages/MessageListPage.qml:868
+msgid "Send"
+msgstr "Enviar"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:24
+#, fuzzy
+#| msgid "Notifications"
+msgid "Send push notification"
+msgstr "Notificaciones"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:28
+#, fuzzy
+#| msgid "Send message"
+msgid "Schedule message:"
+msgstr "Enviar mensaje"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:40
+#, fuzzy
+#| msgid "Send message"
+msgid "Send immediately"
+msgstr "Enviar mensaje"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:45
+msgid "Wait until specified date and time"
+msgstr ""
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:49
+msgid "Wait until the receiver goes online"
+msgstr ""
+
 #: ../app/qml/components/SetTTLDialog.qml:17
 msgid "Self-destruct timer for messages in this chat:"
 msgstr "Temporizador de autodestrucción para mensajes en este chat:"
@@ -151,7 +189,7 @@ msgid "Sticker Pack info"
 msgstr "Información del paquete de pegatinas"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:79
-#: ../app/qml/pages/ChatListPage.qml:440
+#: ../app/qml/pages/ChatListPage.qml:442
 msgid "Forward"
 msgstr "Reenviar"
 
@@ -268,24 +306,24 @@ msgid "Unknown message type, see logfile for details..."
 msgstr ""
 "Tipo de mensaje desconocido, vea el archivo de registro para más detalles..."
 
-#: ../app/qml/middleware/ChatMiddleware.qml:32
+#: ../app/qml/middleware/ChatMiddleware.qml:37
 msgid "Are you sure you want to clear the history?"
 msgstr "¿Confirma que quiere borrar el historial?"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:33
+#: ../app/qml/middleware/ChatMiddleware.qml:38
 #: ../app/qml/pages/ChatListPage.qml:210
 msgid "Clear history"
 msgstr "Limpiar historial"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:42
+#: ../app/qml/middleware/ChatMiddleware.qml:47
 msgid "Are you sure you want to leave this chat?"
 msgstr "¿Confirma que quiere abandonar este chat?"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:43
+#: ../app/qml/middleware/ChatMiddleware.qml:48
 msgid "Leave"
 msgstr "Abandonar"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:52
+#: ../app/qml/middleware/ChatMiddleware.qml:63
 msgid "Join group"
 msgstr "Unirse al grupo"
 
@@ -423,26 +461,21 @@ msgstr "Abandonar chat"
 msgid "Info"
 msgstr "Información"
 
-#: ../app/qml/pages/ChatListPage.qml:438
+#: ../app/qml/pages/ChatListPage.qml:440
 msgid "Do you want to forward the selected messages to %1?"
 msgstr "¿Desea reenviar los mensajes seleccionados a %1?"
 
-#: ../app/qml/pages/ChatListPage.qml:453 ../app/qml/pages/ChatListPage.qml:478
+#: ../app/qml/pages/ChatListPage.qml:455 ../app/qml/pages/ChatListPage.qml:480
 msgid "Enter optional message..."
 msgstr "Introducir mensaje opcional..."
 
-#: ../app/qml/pages/ChatListPage.qml:461
+#: ../app/qml/pages/ChatListPage.qml:463
 msgid "Do you want to send the imported files to %1?"
 msgstr "¿Desea enviar los mensajes importados a %1?"
 
-#: ../app/qml/pages/ChatListPage.qml:462
+#: ../app/qml/pages/ChatListPage.qml:464
 msgid "Do you want to send the imported text to %1?"
 msgstr "¿Desea enviar los textos importados a %1?"
-
-#: ../app/qml/pages/ChatListPage.qml:464
-#: ../app/qml/pages/MessageListPage.qml:854
-msgid "Send"
-msgstr "Enviar"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:28
@@ -551,15 +584,15 @@ msgstr "Unirse"
 msgid "Type a message..."
 msgstr "Escriba un mensaje..."
 
-#: ../app/qml/pages/MessageListPage.qml:742
+#: ../app/qml/pages/MessageListPage.qml:756
 msgid "<<< Swipe to cancel"
 msgstr "<<< Deslice para cancelar"
 
-#: ../app/qml/pages/MessageListPage.qml:852
+#: ../app/qml/pages/MessageListPage.qml:866
 msgid "Do you want to share your location with %1?"
 msgstr "¿Quiere compartir su ubicación con %1?"
 
-#: ../app/qml/pages/MessageListPage.qml:865
+#: ../app/qml/pages/MessageListPage.qml:879
 msgid "Requesting location from OS..."
 msgstr "Solicitud de ubicación del SO..."
 
@@ -567,7 +600,7 @@ msgstr "Solicitud de ubicación del SO..."
 msgid "Content Picker"
 msgstr "Selector de contenido"
 
-#: ../app/qml/pages/PreviewPage.qml:51
+#: ../app/qml/pages/PreviewPage.qml:55
 msgid "Share"
 msgstr ""
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-19 20:46+0000\n"
+"POT-Creation-Date: 2022-05-19 19:35+0000\n"
 "PO-Revision-Date: 2022-02-06 00:18+0000\n"
 "Last-Translator: Lundrin <berenyi.vilmos@tutanota.com>\n"
 "Language-Team: Hungarian <https://translate.ubports.com/projects/ubports/"
@@ -80,6 +80,44 @@ msgstr "Ok"
 msgid "Cancel"
 msgstr "Mégse"
 
+#: ../app/qml/components/SendMessageOptionsDialog.qml:18
+#, fuzzy
+#| msgid "Saved Messages"
+msgid "Send Message options"
+msgstr "Mentett üzenetek"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:19
+#: ../app/qml/pages/ChatListPage.qml:466
+#: ../app/qml/pages/MessageListPage.qml:868
+msgid "Send"
+msgstr "Küldés"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:24
+#, fuzzy
+#| msgid "Notifications"
+msgid "Send push notification"
+msgstr "Értesítések"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:28
+#, fuzzy
+#| msgid "Send message"
+msgid "Schedule message:"
+msgstr "Üzenet küldése"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:40
+#, fuzzy
+#| msgid "Send message"
+msgid "Send immediately"
+msgstr "Üzenet küldése"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:45
+msgid "Wait until specified date and time"
+msgstr ""
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:49
+msgid "Wait until the receiver goes online"
+msgstr ""
+
 #: ../app/qml/components/SetTTLDialog.qml:17
 msgid "Self-destruct timer for messages in this chat:"
 msgstr "Önmegsemmisítő időzítés a chat üzeneteire:"
@@ -147,7 +185,7 @@ msgid "Sticker Pack info"
 msgstr "Matricacsomag infó"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:79
-#: ../app/qml/pages/ChatListPage.qml:440
+#: ../app/qml/pages/ChatListPage.qml:442
 msgid "Forward"
 msgstr "Továbbítás"
 
@@ -263,24 +301,24 @@ msgstr "Nem támogatott üzenet"
 msgid "Unknown message type, see logfile for details..."
 msgstr "Ismeretlen üzenet típus, nézze meg a log fájlt részletekért..."
 
-#: ../app/qml/middleware/ChatMiddleware.qml:32
+#: ../app/qml/middleware/ChatMiddleware.qml:37
 msgid "Are you sure you want to clear the history?"
 msgstr "Biztos törölni akarja az előzményeket?"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:33
+#: ../app/qml/middleware/ChatMiddleware.qml:38
 #: ../app/qml/pages/ChatListPage.qml:210
 msgid "Clear history"
 msgstr "Előzmények törlése"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:42
+#: ../app/qml/middleware/ChatMiddleware.qml:47
 msgid "Are you sure you want to leave this chat?"
 msgstr "Biztos el akarja hagyni a chatet?"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:43
+#: ../app/qml/middleware/ChatMiddleware.qml:48
 msgid "Leave"
 msgstr "Távozás"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:52
+#: ../app/qml/middleware/ChatMiddleware.qml:63
 msgid "Join group"
 msgstr "Csatlakozás a csoporthoz"
 
@@ -418,26 +456,21 @@ msgstr "Chat elhagyása"
 msgid "Info"
 msgstr "Információ"
 
-#: ../app/qml/pages/ChatListPage.qml:438
+#: ../app/qml/pages/ChatListPage.qml:440
 msgid "Do you want to forward the selected messages to %1?"
 msgstr "Szeretné továbbítani a kijelölt üzeneteket %1 -nek?"
 
-#: ../app/qml/pages/ChatListPage.qml:453 ../app/qml/pages/ChatListPage.qml:478
+#: ../app/qml/pages/ChatListPage.qml:455 ../app/qml/pages/ChatListPage.qml:480
 msgid "Enter optional message..."
 msgstr "Írjon üzenetet (nem kötelező)..."
 
-#: ../app/qml/pages/ChatListPage.qml:461
+#: ../app/qml/pages/ChatListPage.qml:463
 msgid "Do you want to send the imported files to %1?"
 msgstr "Szeretné elküldeni az importált fájlokat %1 -nek?"
 
-#: ../app/qml/pages/ChatListPage.qml:462
+#: ../app/qml/pages/ChatListPage.qml:464
 msgid "Do you want to send the imported text to %1?"
 msgstr "Szeretné elküldeni az importált szöveget %1 -nek?"
-
-#: ../app/qml/pages/ChatListPage.qml:464
-#: ../app/qml/pages/MessageListPage.qml:854
-msgid "Send"
-msgstr "Küldés"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:28
@@ -545,15 +578,15 @@ msgstr "Csatlakozás"
 msgid "Type a message..."
 msgstr "Üzenet írása..."
 
-#: ../app/qml/pages/MessageListPage.qml:742
+#: ../app/qml/pages/MessageListPage.qml:756
 msgid "<<< Swipe to cancel"
 msgstr "<<< Csúsztasson a megszakításhoz"
 
-#: ../app/qml/pages/MessageListPage.qml:852
+#: ../app/qml/pages/MessageListPage.qml:866
 msgid "Do you want to share your location with %1?"
 msgstr "Meg akarja osztani a tartózkodási helyét %1 -vel?"
 
-#: ../app/qml/pages/MessageListPage.qml:865
+#: ../app/qml/pages/MessageListPage.qml:879
 msgid "Requesting location from OS..."
 msgstr "Tartózkodási hely lekérése op. rendszertől..."
 
@@ -561,7 +594,7 @@ msgstr "Tartózkodási hely lekérése op. rendszertől..."
 msgid "Content Picker"
 msgstr "Tartalom választó"
 
-#: ../app/qml/pages/PreviewPage.qml:51
+#: ../app/qml/pages/PreviewPage.qml:55
 msgid "Share"
 msgstr ""
 

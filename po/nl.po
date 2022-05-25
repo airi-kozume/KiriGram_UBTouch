@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-19 20:46+0000\n"
-"PO-Revision-Date: 2022-04-20 10:50+0000\n"
+"POT-Creation-Date: 2022-05-19 19:35+0000\n"
+"PO-Revision-Date: 2022-05-24 11:08+0000\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: Dutch <https://translate.ubports.com/projects/ubports/"
 "teleports/nl/>\n"
@@ -83,6 +83,36 @@ msgstr "Oké"
 msgid "Cancel"
 msgstr "Annuleren"
 
+#: ../app/qml/components/SendMessageOptionsDialog.qml:18
+msgid "Send Message options"
+msgstr "Berichten versturen"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:19
+#: ../app/qml/pages/ChatListPage.qml:466
+#: ../app/qml/pages/MessageListPage.qml:868
+msgid "Send"
+msgstr "Versturen"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:24
+msgid "Send push notification"
+msgstr "Meldingen tonen"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:28
+msgid "Schedule message:"
+msgstr "Bericht inplannen:"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:40
+msgid "Send immediately"
+msgstr "Direct versturen"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:45
+msgid "Wait until specified date and time"
+msgstr "Versturen op een bepaalde datum en tijd"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:49
+msgid "Wait until the receiver goes online"
+msgstr "Versturen zodra ontvanger online is"
+
 #: ../app/qml/components/SetTTLDialog.qml:17
 msgid "Self-destruct timer for messages in this chat:"
 msgstr "Zelfvernietingsklok bij berichten in dit gesprek:"
@@ -150,7 +180,7 @@ msgid "Sticker Pack info"
 msgstr "Stickerpakketinformatie"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:79
-#: ../app/qml/pages/ChatListPage.qml:440
+#: ../app/qml/pages/ChatListPage.qml:442
 msgid "Forward"
 msgstr "Doorsturen"
 
@@ -266,24 +296,24 @@ msgstr "Niet-ondersteund bericht"
 msgid "Unknown message type, see logfile for details..."
 msgstr "Onbekend soort berichttype - bekijk het logbestand…"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:32
+#: ../app/qml/middleware/ChatMiddleware.qml:37
 msgid "Are you sure you want to clear the history?"
 msgstr "Weet je zeker dat je de geschiedenis wilt wissen?"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:33
+#: ../app/qml/middleware/ChatMiddleware.qml:38
 #: ../app/qml/pages/ChatListPage.qml:210
 msgid "Clear history"
 msgstr "Geschiedenis wissen"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:42
+#: ../app/qml/middleware/ChatMiddleware.qml:47
 msgid "Are you sure you want to leave this chat?"
 msgstr "Weet je zeker dat je deze chat wilt verlaten?"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:43
+#: ../app/qml/middleware/ChatMiddleware.qml:48
 msgid "Leave"
 msgstr "Verlaten"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:52
+#: ../app/qml/middleware/ChatMiddleware.qml:63
 msgid "Join group"
 msgstr "Lid worden"
 
@@ -421,26 +451,21 @@ msgstr "Chat verlaten"
 msgid "Info"
 msgstr "Informatie"
 
-#: ../app/qml/pages/ChatListPage.qml:438
+#: ../app/qml/pages/ChatListPage.qml:440
 msgid "Do you want to forward the selected messages to %1?"
 msgstr "Wil je de geselecteerde berichten doorsturen naar %1?"
 
-#: ../app/qml/pages/ChatListPage.qml:453 ../app/qml/pages/ChatListPage.qml:478
+#: ../app/qml/pages/ChatListPage.qml:455 ../app/qml/pages/ChatListPage.qml:480
 msgid "Enter optional message..."
 msgstr "Voer een bericht in (optioneel)…"
 
-#: ../app/qml/pages/ChatListPage.qml:461
+#: ../app/qml/pages/ChatListPage.qml:463
 msgid "Do you want to send the imported files to %1?"
 msgstr "Wil je de geïmporteerde berichten versturen naar %1?"
 
-#: ../app/qml/pages/ChatListPage.qml:462
+#: ../app/qml/pages/ChatListPage.qml:464
 msgid "Do you want to send the imported text to %1?"
 msgstr "Wil je de geïmporteerde tekst versturen naar %1?"
-
-#: ../app/qml/pages/ChatListPage.qml:464
-#: ../app/qml/pages/MessageListPage.qml:854
-msgid "Send"
-msgstr "Versturen"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:28
@@ -548,15 +573,15 @@ msgstr "Lid worden"
 msgid "Type a message..."
 msgstr "Typ een bericht…"
 
-#: ../app/qml/pages/MessageListPage.qml:742
+#: ../app/qml/pages/MessageListPage.qml:756
 msgid "<<< Swipe to cancel"
 msgstr "<<< Veeg om af te breken"
 
-#: ../app/qml/pages/MessageListPage.qml:852
+#: ../app/qml/pages/MessageListPage.qml:866
 msgid "Do you want to share your location with %1?"
 msgstr "Wil je je locatie delen met %1?"
 
-#: ../app/qml/pages/MessageListPage.qml:865
+#: ../app/qml/pages/MessageListPage.qml:879
 msgid "Requesting location from OS..."
 msgstr "Bezig met opvragen van locatie…"
 
@@ -564,7 +589,7 @@ msgstr "Bezig met opvragen van locatie…"
 msgid "Content Picker"
 msgstr "Bestandskiezer"
 
-#: ../app/qml/pages/PreviewPage.qml:51
+#: ../app/qml/pages/PreviewPage.qml:55
 msgid "Share"
 msgstr "Delen"
 

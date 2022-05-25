@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-19 20:46+0000\n"
+"POT-Creation-Date: 2022-05-19 19:35+0000\n"
 "PO-Revision-Date: 2022-04-15 10:53+0000\n"
 "Last-Translator: P.-H. Lin <cypressyew@gmail.com>\n"
 "Language-Team: Chinese (Traditional) <https://translate.ubports.com/projects/"
@@ -78,6 +78,44 @@ msgstr "好的"
 msgid "Cancel"
 msgstr "取消"
 
+#: ../app/qml/components/SendMessageOptionsDialog.qml:18
+#, fuzzy
+#| msgid "Saved Messages"
+msgid "Send Message options"
+msgstr "已儲存的訊息"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:19
+#: ../app/qml/pages/ChatListPage.qml:466
+#: ../app/qml/pages/MessageListPage.qml:868
+msgid "Send"
+msgstr "傳送"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:24
+#, fuzzy
+#| msgid "Notifications"
+msgid "Send push notification"
+msgstr "通知"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:28
+#, fuzzy
+#| msgid "Send message"
+msgid "Schedule message:"
+msgstr "傳送訊息"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:40
+#, fuzzy
+#| msgid "Send message"
+msgid "Send immediately"
+msgstr "傳送訊息"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:45
+msgid "Wait until specified date and time"
+msgstr ""
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:49
+msgid "Wait until the receiver goes online"
+msgstr ""
+
 #: ../app/qml/components/SetTTLDialog.qml:17
 msgid "Self-destruct timer for messages in this chat:"
 msgstr "此對話中的訊息閱後即焚定時設定："
@@ -144,7 +182,7 @@ msgid "Sticker Pack info"
 msgstr "貼圖資訊"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:79
-#: ../app/qml/pages/ChatListPage.qml:440
+#: ../app/qml/pages/ChatListPage.qml:442
 msgid "Forward"
 msgstr "轉寄"
 
@@ -259,24 +297,24 @@ msgstr "不支援的訊息"
 msgid "Unknown message type, see logfile for details..."
 msgstr "未知訊息類型，請參考日誌文件來了解詳細內容..."
 
-#: ../app/qml/middleware/ChatMiddleware.qml:32
+#: ../app/qml/middleware/ChatMiddleware.qml:37
 msgid "Are you sure you want to clear the history?"
 msgstr "您確定要清除歷史記錄嗎？"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:33
+#: ../app/qml/middleware/ChatMiddleware.qml:38
 #: ../app/qml/pages/ChatListPage.qml:210
 msgid "Clear history"
 msgstr "清除歷史記錄"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:42
+#: ../app/qml/middleware/ChatMiddleware.qml:47
 msgid "Are you sure you want to leave this chat?"
 msgstr "您確定要離開此聊天嗎？"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:43
+#: ../app/qml/middleware/ChatMiddleware.qml:48
 msgid "Leave"
 msgstr "離開"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:52
+#: ../app/qml/middleware/ChatMiddleware.qml:63
 msgid "Join group"
 msgstr "加入群組"
 
@@ -413,26 +451,21 @@ msgstr "離開聊天"
 msgid "Info"
 msgstr "資訊"
 
-#: ../app/qml/pages/ChatListPage.qml:438
+#: ../app/qml/pages/ChatListPage.qml:440
 msgid "Do you want to forward the selected messages to %1?"
 msgstr "是否要將所選的訊息轉寄到 %1？"
 
-#: ../app/qml/pages/ChatListPage.qml:453 ../app/qml/pages/ChatListPage.qml:478
+#: ../app/qml/pages/ChatListPage.qml:455 ../app/qml/pages/ChatListPage.qml:480
 msgid "Enter optional message..."
 msgstr "輸入可選擇的訊息…"
 
-#: ../app/qml/pages/ChatListPage.qml:461
+#: ../app/qml/pages/ChatListPage.qml:463
 msgid "Do you want to send the imported files to %1?"
 msgstr "您是否要將匯入的檔案傳給 %1？"
 
-#: ../app/qml/pages/ChatListPage.qml:462
+#: ../app/qml/pages/ChatListPage.qml:464
 msgid "Do you want to send the imported text to %1?"
 msgstr "您是否要將匯入的文字傳給 %1？"
-
-#: ../app/qml/pages/ChatListPage.qml:464
-#: ../app/qml/pages/MessageListPage.qml:854
-msgid "Send"
-msgstr "傳送"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:28
@@ -539,15 +572,15 @@ msgstr "加入"
 msgid "Type a message..."
 msgstr "輸入訊息…"
 
-#: ../app/qml/pages/MessageListPage.qml:742
+#: ../app/qml/pages/MessageListPage.qml:756
 msgid "<<< Swipe to cancel"
 msgstr "<<< 滑動以取消"
 
-#: ../app/qml/pages/MessageListPage.qml:852
+#: ../app/qml/pages/MessageListPage.qml:866
 msgid "Do you want to share your location with %1?"
 msgstr "您想要與 %1 分享您的位置資訊嗎？"
 
-#: ../app/qml/pages/MessageListPage.qml:865
+#: ../app/qml/pages/MessageListPage.qml:879
 msgid "Requesting location from OS..."
 msgstr "從作業系統要求位置資訊中..."
 
@@ -555,7 +588,7 @@ msgstr "從作業系統要求位置資訊中..."
 msgid "Content Picker"
 msgstr "內容選擇"
 
-#: ../app/qml/pages/PreviewPage.qml:51
+#: ../app/qml/pages/PreviewPage.qml:55
 msgid "Share"
 msgstr ""
 

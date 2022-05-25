@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-19 20:46+0000\n"
+"POT-Creation-Date: 2022-05-19 19:35+0000\n"
 "PO-Revision-Date: 2021-10-24 12:10+0000\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <https://translate.ubports.com/projects/ubports/"
@@ -82,6 +82,44 @@ msgstr "בסדר"
 msgid "Cancel"
 msgstr "ביטול"
 
+#: ../app/qml/components/SendMessageOptionsDialog.qml:18
+#, fuzzy
+#| msgid "Saved Messages"
+msgid "Send Message options"
+msgstr "הודעות שמורות"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:19
+#: ../app/qml/pages/ChatListPage.qml:466
+#: ../app/qml/pages/MessageListPage.qml:868
+msgid "Send"
+msgstr "שלח"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:24
+#, fuzzy
+#| msgid "Notifications"
+msgid "Send push notification"
+msgstr "התראות"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:28
+#, fuzzy
+#| msgid "Send message"
+msgid "Schedule message:"
+msgstr "שלח הודעה"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:40
+#, fuzzy
+#| msgid "Send message"
+msgid "Send immediately"
+msgstr "שלח הודעה"
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:45
+msgid "Wait until specified date and time"
+msgstr ""
+
+#: ../app/qml/components/SendMessageOptionsDialog.qml:49
+msgid "Wait until the receiver goes online"
+msgstr ""
+
 #: ../app/qml/components/SetTTLDialog.qml:17
 msgid "Self-destruct timer for messages in this chat:"
 msgstr ""
@@ -153,7 +191,7 @@ msgid "Sticker Pack info"
 msgstr "מידע על חבילת סטיקר"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:79
-#: ../app/qml/pages/ChatListPage.qml:440
+#: ../app/qml/pages/ChatListPage.qml:442
 msgid "Forward"
 msgstr "העבר"
 
@@ -271,24 +309,24 @@ msgstr "הודעה לא נתמכת"
 msgid "Unknown message type, see logfile for details..."
 msgstr "סוג הודעה לא ידוע, ראה קובץ לוג לפרטים ..."
 
-#: ../app/qml/middleware/ChatMiddleware.qml:32
+#: ../app/qml/middleware/ChatMiddleware.qml:37
 msgid "Are you sure you want to clear the history?"
 msgstr "האם אתה בטוח שברצונך לנקות את ההיסטוריה?"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:33
+#: ../app/qml/middleware/ChatMiddleware.qml:38
 #: ../app/qml/pages/ChatListPage.qml:210
 msgid "Clear history"
 msgstr "נקה היסטוריה"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:42
+#: ../app/qml/middleware/ChatMiddleware.qml:47
 msgid "Are you sure you want to leave this chat?"
 msgstr "האם אתה בטוח שברצונך לעזוב את הצ'אט הזה?"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:43
+#: ../app/qml/middleware/ChatMiddleware.qml:48
 msgid "Leave"
 msgstr "לצאת"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:52
+#: ../app/qml/middleware/ChatMiddleware.qml:63
 msgid "Join group"
 msgstr "הצטרפות לקבוצה"
 
@@ -428,26 +466,21 @@ msgstr "צא מהצ'אט"
 msgid "Info"
 msgstr "מידע"
 
-#: ../app/qml/pages/ChatListPage.qml:438
+#: ../app/qml/pages/ChatListPage.qml:440
 msgid "Do you want to forward the selected messages to %1?"
 msgstr "האם ברצונך להעביר את ההודעות שנבחרו אל %1?"
 
-#: ../app/qml/pages/ChatListPage.qml:453 ../app/qml/pages/ChatListPage.qml:478
+#: ../app/qml/pages/ChatListPage.qml:455 ../app/qml/pages/ChatListPage.qml:480
 msgid "Enter optional message..."
 msgstr "הזן הודעה אופציונלית ..."
 
-#: ../app/qml/pages/ChatListPage.qml:461
+#: ../app/qml/pages/ChatListPage.qml:463
 msgid "Do you want to send the imported files to %1?"
 msgstr "האם ברצונך לשלוח את הקבצים המיובאים ל %1?"
 
-#: ../app/qml/pages/ChatListPage.qml:462
+#: ../app/qml/pages/ChatListPage.qml:464
 msgid "Do you want to send the imported text to %1?"
 msgstr "לשלוח את ההודעות המיובאות אל %1?"
-
-#: ../app/qml/pages/ChatListPage.qml:464
-#: ../app/qml/pages/MessageListPage.qml:854
-msgid "Send"
-msgstr "שלח"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:28
@@ -557,15 +590,15 @@ msgstr "הצטרפות"
 msgid "Type a message..."
 msgstr "הקלד הודעה..."
 
-#: ../app/qml/pages/MessageListPage.qml:742
+#: ../app/qml/pages/MessageListPage.qml:756
 msgid "<<< Swipe to cancel"
 msgstr "החלקה מבטלת >>>"
 
-#: ../app/qml/pages/MessageListPage.qml:852
+#: ../app/qml/pages/MessageListPage.qml:866
 msgid "Do you want to share your location with %1?"
 msgstr "לשתף את המיקום שלך עם %1?"
 
-#: ../app/qml/pages/MessageListPage.qml:865
+#: ../app/qml/pages/MessageListPage.qml:879
 msgid "Requesting location from OS..."
 msgstr "מתבקש מיקום ממערכת ההפעלה…"
 
@@ -573,7 +606,7 @@ msgstr "מתבקש מיקום ממערכת ההפעלה…"
 msgid "Content Picker"
 msgstr "בוחר תוכן"
 
-#: ../app/qml/pages/PreviewPage.qml:51
+#: ../app/qml/pages/PreviewPage.qml:55
 msgid "Share"
 msgstr ""
 
