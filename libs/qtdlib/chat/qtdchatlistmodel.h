@@ -33,7 +33,7 @@ public:
 
     static QTdChatListModel *instance();
 
-    QObject *model() const;
+    QQmlObjectListModel<QTdChat> *model() const;
     QTdChat *currentChat() const;
     QTdChat *chatById(const qint64 &chatId) const;
     QTdChat *forwardedFromChat() const;
