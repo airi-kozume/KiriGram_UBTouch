@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-05-19 19:35+0000\n"
-"PO-Revision-Date: 2022-03-13 10:21+0000\n"
-"Last-Translator: David Martínez <damarte86@gmail.com>\n"
+"PO-Revision-Date: 2022-06-01 16:59+0000\n"
+"Last-Translator: Adolfo Jayme Barrientos <fitojb@ubuntu.com>\n"
 "Language-Team: Spanish <https://translate.ubports.com/projects/ubports/"
 "teleports/es/>\n"
 "Language: es\n"
@@ -83,10 +83,8 @@ msgid "Cancel"
 msgstr "Cancelar"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:18
-#, fuzzy
-#| msgid "Saved Messages"
 msgid "Send Message options"
-msgstr "Mensajes guardados"
+msgstr "Opciones de envío de mensajes"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:19
 #: ../app/qml/pages/ChatListPage.qml:466
@@ -95,30 +93,24 @@ msgid "Send"
 msgstr "Enviar"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:24
-#, fuzzy
-#| msgid "Notifications"
 msgid "Send push notification"
-msgstr "Notificaciones"
+msgstr "Enviar notificación de inserción"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:28
-#, fuzzy
-#| msgid "Send message"
 msgid "Schedule message:"
-msgstr "Enviar mensaje"
+msgstr "Programar mensaje:"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:40
-#, fuzzy
-#| msgid "Send message"
 msgid "Send immediately"
-msgstr "Enviar mensaje"
+msgstr "Enviar inmediatamente"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:45
 msgid "Wait until specified date and time"
-msgstr ""
+msgstr "Esperar hasta una cierta fecha y hora"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:49
 msgid "Wait until the receiver goes online"
-msgstr ""
+msgstr "Esperar hasta que se conecte el receptor"
 
 #: ../app/qml/components/SetTTLDialog.qml:17
 msgid "Self-destruct timer for messages in this chat:"
@@ -154,10 +146,8 @@ msgstr "1 semana"
 
 #: ../app/qml/components/SetTTLDialog.qml:91
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:14
-#, fuzzy
-#| msgid "Offline"
 msgid "Off"
-msgstr "Sin conexión"
+msgstr "Desactivado"
 
 #: ../app/qml/components/UserProfile.qml:74
 msgid "Members: %1"
@@ -239,7 +229,7 @@ msgstr "%1 eliminó a %2"
 
 #: ../app/qml/delegates/MessageChatDeletePhoto.qml:6
 msgid "Channel photo has been removed"
-msgstr "La foto del canal ha sido eliminada"
+msgstr "Se eliminó la foto del canal"
 
 #: ../app/qml/delegates/MessageChatDeletePhoto.qml:7
 msgid "%1 deleted the chat photo"
@@ -247,7 +237,7 @@ msgstr "%1 eliminó la foto del chat"
 
 #: ../app/qml/delegates/MessageChatSetTTL.qml:4
 msgid "Self-destruct timer was set to <b>%1</b>"
-msgstr ""
+msgstr "El temporizador de autodestrucción se definió a <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatUpgradeFrom.qml:4
 #: ../app/qml/delegates/MessageChatUpgradeTo.qml:4
@@ -410,7 +400,7 @@ msgstr "Clave de cifrado"
 
 #: ../app/qml/pages/ChatInfoPage.qml:202
 msgid "Set self-destruct timer"
-msgstr ""
+msgstr "Definir temporizador de autodestrucción"
 
 #: ../app/qml/pages/ChatListPage.qml:21
 msgid "Select destination or cancel..."
@@ -419,7 +409,7 @@ msgstr "Seleccionar destino o cancelar..."
 #: ../app/qml/pages/ChatListPage.qml:40 ../app/qml/pages/ChatListPage.qml:137
 #: ../app/qml/pages/SettingsPage.qml:22
 msgid "Settings"
-msgstr "Ajustes"
+msgstr "Configuración"
 
 #: ../app/qml/pages/ChatListPage.qml:63
 msgid "Search"
@@ -602,7 +592,7 @@ msgstr "Selector de contenido"
 
 #: ../app/qml/pages/PreviewPage.qml:55
 msgid "Share"
-msgstr ""
+msgstr "Compartir"
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -684,8 +674,7 @@ msgstr "Código"
 msgid ""
 "A code was sent via Telegram to your other devices. Please enter it here."
 msgstr ""
-"Se ha enviado un código vía telegram a sus otros dispositivos.Por favor, "
-"introdúzcalo aquí."
+"Se envió un código por Telegram a sus otros dispositivos. Introdúzcalo aquí."
 
 #: ../app/qml/pages/WaitPasswordPage.qml:18
 msgid "Enter Password"
@@ -796,76 +785,52 @@ msgid "are doing something..."
 msgstr "están haciendo algo..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:31
-#, fuzzy
-#| msgid "is choosing contact..."
 msgid "is choosing a contact..."
-msgstr "está seleccionando un contacto..."
+msgstr "está seleccionando un contacto…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:32
-#, fuzzy
-#| msgid "are choosing contact..."
 msgid "are choosing a contact..."
-msgstr "están seleccionando un contacto..."
+msgstr "están seleccionando un contacto…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:39
-#, fuzzy
-#| msgid "is recording..."
 msgid "is recording a video..."
-msgstr "está grabando..."
+msgstr "está grabando un vídeo…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:40
-#, fuzzy
-#| msgid "are recording..."
 msgid "are recording a video..."
-msgstr "están grabando..."
+msgstr "están grabando un vídeo…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
-#, fuzzy
-#| msgid "is choosing location..."
 msgid "is choosing a location..."
-msgstr "está eligiendo una localización..."
+msgstr "está eligiendo una ubicación…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:48
-#, fuzzy
-#| msgid "are choosing location..."
 msgid "are choosing a location..."
-msgstr "están seleccionando una localización..."
+msgstr "están seleccionando una ubicación…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:55
-#, fuzzy
-#| msgid "sent a video note"
 msgid "is recording a video note..."
-msgstr "enviada nota de vídeo"
+msgstr "está grabando una nota de vídeo…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:56
-#, fuzzy
-#| msgid "are recording..."
 msgid "are recording a video note..."
-msgstr "están grabando..."
+msgstr "están grabando una nota de vídeo…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:63
-#, fuzzy
-#| msgid "sent a voice note"
 msgid "is recording a voice note..."
-msgstr "enviado mensaje de voz"
+msgstr "está grabando una nota de voz…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:64
-#, fuzzy
-#| msgid "are recording..."
 msgid "are recording a voice note..."
-msgstr "están grabando..."
+msgstr "están grabando una nota de voz…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:71
-#, fuzzy
-#| msgid "Missing label..."
 msgid "is starting a game..."
-msgstr "Falta la etiqueta..."
+msgstr "está iniciando un juego…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:72
-#, fuzzy
-#| msgid "are typing..."
 msgid "are starting a game..."
-msgstr "están escribiendo..."
+msgstr "están iniciando un juego…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:79
 msgid "is typing..."
@@ -876,100 +841,68 @@ msgid "are typing..."
 msgstr "están escribiendo..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:87
-#, fuzzy
-#| msgid "is doing something..."
 msgid "is uploading a document..."
-msgstr "está haciendo algo..."
+msgstr "está cargando un documento…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:88
-#, fuzzy
-#| msgid "are doing something..."
 msgid "are uploading a document..."
-msgstr "están haciendo algo..."
+msgstr "están cargando un documento…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:95
-#, fuzzy
-#| msgid "is choosing location..."
 msgid "is uploading a photo..."
-msgstr "está eligiendo una localización..."
+msgstr "está cargando una fotografía…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:96
-#, fuzzy
-#| msgid "are choosing location..."
 msgid "are uploading a photo..."
-msgstr "están seleccionando una localización..."
+msgstr "están cargando una fotografía…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:103
-#, fuzzy
-#| msgid "is choosing location..."
 msgid "is uploading a video..."
-msgstr "está eligiendo una localización..."
+msgstr "está cargando un vídeo…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:104
-#, fuzzy
-#| msgid "are choosing location..."
 msgid "are uploading a video..."
-msgstr "están seleccionando una localización..."
+msgstr "están cargando un vídeo…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:111
-#, fuzzy
-#| msgid "sent a video note"
 msgid "is uploading a video note..."
-msgstr "enviada nota de vídeo"
+msgstr "está cargando una nota de vídeo…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:112
-#, fuzzy
-#| msgid "sent a video note"
 msgid "are uploading a video note..."
-msgstr "enviada nota de vídeo"
+msgstr "están cargando una nota de vídeo…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:119
-#, fuzzy
-#| msgid "sent a voice note"
 msgid "is uploading a voice note..."
-msgstr "enviado mensaje de voz"
+msgstr "está cargando una nota de voz…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:120
-#, fuzzy
-#| msgid "sent a voice note"
 msgid "are uploading a voice note..."
-msgstr "enviado mensaje de voz"
+msgstr "están cargando una nota de voz…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:127
-#, fuzzy
-#| msgid "is choosing location..."
 msgid "is choosing a sticker..."
-msgstr "está eligiendo una localización..."
+msgstr "está eligiendo una pegatina…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:128
-#, fuzzy
-#| msgid "are choosing location..."
 msgid "are choosing a sticker..."
-msgstr "están seleccionando una localización..."
+msgstr "están eligiendo una pegatina…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:135
-#, fuzzy
-#| msgid "is recording..."
 msgid "is recording audio..."
-msgstr "está grabando..."
+msgstr "está grabando audio…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:136
-#, fuzzy
-#| msgid "are recording..."
 msgid "are recording audio..."
-msgstr "están grabando..."
+msgstr "están grabando audio…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:143
-#, fuzzy
-#| msgid "is choosing location..."
 msgid "is uploading audio..."
-msgstr "está eligiendo una localización..."
+msgstr "está cargando audio…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:144
-#, fuzzy
-#| msgid "are choosing location..."
 msgid "are uploading audio..."
-msgstr "están seleccionando una localización..."
+msgstr "están cargando audio…"
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:26
 msgid "GIF"
@@ -1301,7 +1234,7 @@ msgstr "Foto de perfil actualizada"
 #: ../push/pushhelper.cpp:286 ../push/pushhelper.cpp:291
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
-msgstr "Tiene un nuevo mensaje"
+msgstr "Tiene un mensaje nuevo"
 
 #~ msgid "File: "
 #~ msgstr "Archivo: "
