@@ -1,6 +1,17 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 0.15
+### Added
+- Online indicator included in the user´s avatar (p2p chats only)
+- Message options: Long-press the send button! (scheduled and silent msgs)
+
+### Bugfix
+- Last seen status of users waas never updated after start
+- Push token is now re-registered every 4hrs to help keeping pushes coming
+- Thumbnails are being created correctly for pictures and videos
+- Chat is removed from chatlist correctly after leaving a chat
+
 ## 0.14
 
 ### Changed
