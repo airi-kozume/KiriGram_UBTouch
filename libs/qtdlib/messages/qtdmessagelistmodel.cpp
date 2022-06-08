@@ -420,7 +420,7 @@ void QTdMessageListModel::handleUpdateMessageContent(const QJsonObject &json)
     message->unmarshalUpdateContent(newContent);
 }
 
-void QTdMessageListModel::sendMessage(const QString &fullmessage, const bool clearDraft, const bool disableNotification, const qint32 sendDate, const qint64 &replyToMessageId)
+void QTdMessageListModel::sendMessage(const QString &fullmessage, const bool clearDraft, const bool disableNotification, const qint32 sendDate, const QString &replyToMessageId)
 {
     if (!m_chat) {
         return;
@@ -443,7 +443,7 @@ void QTdMessageListModel::sendMessage(const QString &fullmessage, const bool cle
         messageText->setClearDraft(clearDraft);
         request->setContent(messageText.data());
         if (isFirstMessage) {
-            request->setReplyToMessageId(replyToMessageId);
+            request->setReplyToMessageId(replyToMessageId.toLongLong());
             isFirstMessage = false;
         }
         currentMessageLength = message.length();
@@ -587,16 +587,6 @@ void QTdMessageListModel::editMessageCaption(qint64 messageId, const QString &me
 void QTdMessageListModel::editMessageCaption(const QString &messageId, const QString &message)
 {
     editMessageCaption(messageId.toLongLong(), message);
-}
-
-void QTdMessageListModel::sendReplyToMessage(const qint64 &replyToMessageId, const QString &message, const bool disableNotification, const qint32 sendDate)
-{
-    sendMessage(message, true, replyToMessageId, disableNotification, sendDate);
-}
-
-void QTdMessageListModel::sendReplyToMessage(const QString &replyToMessageId, const QString &message, const bool disableNotification, const qint32 sendDate)
-{
-    sendMessage(message, true, replyToMessageId.toLongLong()), disableNotification, sendDate;
 }
 
 void QTdMessageListModel::deleteMessage(const qint64 messageId)

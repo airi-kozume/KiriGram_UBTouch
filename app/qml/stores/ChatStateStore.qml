@@ -404,7 +404,7 @@ Store {
     Filter {
         type: ChatKey.sendReplyToMessage
         onDispatched: {
-            messageList.sendReplyToMessage(message.id, message.text, message.withOptions);
+            messageList.sendMessage(message.text, true, false, 0, message.id);
         }
     }
 
