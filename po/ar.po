@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-05-19 19:35+0000\n"
-"PO-Revision-Date: 2022-03-24 05:37+0000\n"
+"PO-Revision-Date: 2022-06-12 18:35+0000\n"
 "Last-Translator: HEROBRINE7GAMER <tapermeerkat77@gmail.com>\n"
 "Language-Team: Arabic <https://translate.ubports.com/projects/ubports/"
 "teleports/ar/>\n"
@@ -344,7 +344,7 @@ msgstr ""
 
 #: ../app/qml/pages/AboutPage.qml:71
 msgid "Version %1"
-msgstr ""
+msgstr "النسخة %1"
 
 #: ../app/qml/pages/AboutPage.qml:73
 msgid " (git# %1)"
@@ -352,15 +352,15 @@ msgstr ""
 
 #: ../app/qml/pages/AboutPage.qml:92
 msgid "Get the source"
-msgstr ""
+msgstr "احصل على المصدر"
 
 #: ../app/qml/pages/AboutPage.qml:93
 msgid "Report issues"
-msgstr ""
+msgstr "أبلغ عن مشاكل"
 
 #: ../app/qml/pages/AboutPage.qml:94
 msgid "Help translate"
-msgstr ""
+msgstr "ساعد في الترجمة"
 
 #: ../app/qml/pages/ChatInfoPage.qml:21
 msgid "Group Details"
@@ -424,7 +424,7 @@ msgstr ""
 #: ../app/qml/pages/ChatListPage.qml:40 ../app/qml/pages/ChatListPage.qml:137
 #: ../app/qml/pages/SettingsPage.qml:22
 msgid "Settings"
-msgstr ""
+msgstr "الإعدادات"
 
 #: ../app/qml/pages/ChatListPage.qml:63
 msgid "Search"
@@ -660,7 +660,7 @@ msgstr ""
 
 #: ../app/qml/pages/UserListPage.qml:57
 msgid "Add"
-msgstr ""
+msgstr "أضف"
 
 #: ../app/qml/pages/UserListPage.qml:136
 msgid "Secret Chat"
