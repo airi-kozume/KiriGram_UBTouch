@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-05-19 19:35+0000\n"
-"PO-Revision-Date: 2020-11-23 18:30+0000\n"
+"PO-Revision-Date: 2022-09-24 13:09+0000\n"
 "Last-Translator: Jiri Grönroos <jiri.gronroos@iki.fi>\n"
 "Language-Team: Finnish <https://translate.ubports.com/projects/ubports/"
 "teleports/fi/>\n"
@@ -100,24 +100,20 @@ msgid "Send push notification"
 msgstr "Ilmoitukset"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:28
-#, fuzzy
-#| msgid "Send message"
 msgid "Schedule message:"
-msgstr "Lähetä viesti"
+msgstr "Aikatauluta viesti:"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:40
-#, fuzzy
-#| msgid "Send message"
 msgid "Send immediately"
-msgstr "Lähetä viesti"
+msgstr "Lähetä välittömästi"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:45
 msgid "Wait until specified date and time"
-msgstr ""
+msgstr "Odota tiettyä ajankohtaa"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:49
 msgid "Wait until the receiver goes online"
-msgstr ""
+msgstr "Odota kunnes vastaanottaja on verkossa"
 
 #: ../app/qml/components/SetTTLDialog.qml:17
 msgid "Self-destruct timer for messages in this chat:"
@@ -128,28 +124,28 @@ msgstr ""
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:24
 msgid "%1 second"
 msgid_plural "%1 seconds"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 sekunti"
+msgstr[1] "%1 sekuntia"
 
 #: ../app/qml/components/SetTTLDialog.qml:75
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:16
 msgid "1 minute"
-msgstr ""
+msgstr "1 minuutti"
 
 #: ../app/qml/components/SetTTLDialog.qml:79
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:18
 msgid "1 hour"
-msgstr ""
+msgstr "1 tunti"
 
 #: ../app/qml/components/SetTTLDialog.qml:83
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:20
 msgid "1 day"
-msgstr ""
+msgstr "1 päivä"
 
 #: ../app/qml/components/SetTTLDialog.qml:87
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:22
 msgid "1 week"
-msgstr ""
+msgstr "1 viikko"
 
 #: ../app/qml/components/SetTTLDialog.qml:91
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:14
@@ -163,16 +159,12 @@ msgid "Members: %1"
 msgstr "Jäseniä: %1"
 
 #: ../app/qml/delegates/MessageBasicGroupChatCreate.qml:6
-#, fuzzy
-#| msgid "Channel called << %1 >> created"
 msgid "Channel called <b>%1</b> created"
-msgstr "Kanava nimeltä << %1 >> luotu"
+msgstr "Kanava nimeltä <b>%1</b> luotu"
 
 #: ../app/qml/delegates/MessageBasicGroupChatCreate.qml:7
-#, fuzzy
-#| msgid "%1 created a group called << %2 >>"
 msgid "%1 created a group called <b>%2</b>"
-msgstr "%1 loi ryhmän nimeltä << %2 >>"
+msgstr "%1 loi ryhmän nimeltä <b>%2</b>"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:49
 msgid "Copy"
@@ -205,10 +197,8 @@ msgid "%1 added %2"
 msgstr "%1 lisäsi henkilön %2"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:10
-#, fuzzy
-#| msgid "%1 joined the group"
 msgid "Unknown joined group"
-msgstr "%1 liittyi ryhmään"
+msgstr "Tuntematon liittyi ryhmään"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:32
 msgid "%1 user(s)"
@@ -217,26 +207,20 @@ msgstr[0] "%1 käyttäjä"
 msgstr[1] "%1 käyttäjää"
 
 #: ../app/qml/delegates/MessageChatChangePhoto.qml:32
-#, fuzzy
-#| msgid "message TTL has been changed"
 msgid "Channel photo has been changed:"
-msgstr "viestin TTL on muutettu"
+msgstr "Kanavan kuva on vaihdettu:"
 
 #: ../app/qml/delegates/MessageChatChangePhoto.qml:33
-#, fuzzy
-#| msgid "changed the chat photo"
 msgid "%1 changed the chat photo:"
-msgstr "muutti keskustelun kuvaa"
+msgstr "%1 vaihtoi keskustelun kuvan:"
 
 #: ../app/qml/delegates/MessageChatChangeTitle.qml:6
 msgid "Channel title has been changed to <b>%1</b>"
-msgstr ""
+msgstr "Kanavan otsikoksi on muutettu <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatChangeTitle.qml:7
-#, fuzzy
-#| msgid "changed the chat title"
 msgid "%1 changed the chat title to <b>%2</b>"
-msgstr "muutti keskustelun otsikkoa"
+msgstr "%1 vaihtoi keskustelun otsikoksi <b>%2</b>"
 
 #: ../app/qml/delegates/MessageChatDeleteMember.qml:6
 msgid "%1 left the group"
@@ -250,13 +234,11 @@ msgstr "%1 poisti henkilön %2"
 
 #: ../app/qml/delegates/MessageChatDeletePhoto.qml:6
 msgid "Channel photo has been removed"
-msgstr ""
+msgstr "Kanavan kuva on poistettu"
 
 #: ../app/qml/delegates/MessageChatDeletePhoto.qml:7
-#, fuzzy
-#| msgid "deleted the chat photo"
 msgid "%1 deleted the chat photo"
-msgstr "poisti keskustelun kuvan"
+msgstr "%1 poisti keskustelun kuvan"
 
 #: ../app/qml/delegates/MessageChatSetTTL.qml:4
 msgid "Self-destruct timer was set to <b>%1</b>"
@@ -336,10 +318,8 @@ msgid "Leave"
 msgstr "Poistu"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:63
-#, fuzzy
-#| msgid "joined the group"
 msgid "Join group"
-msgstr "liittyi ryhmään"
+msgstr "Liity ryhmään"
 
 #: ../app/qml/middleware/ErrorsMiddleware.qml:19
 msgid "Close"
@@ -437,25 +417,23 @@ msgstr "Asetukset"
 
 #: ../app/qml/pages/ChatListPage.qml:63
 msgid "Search"
-msgstr ""
+msgstr "Etsi"
 
 #: ../app/qml/pages/ChatListPage.qml:113
 msgid "All"
-msgstr ""
+msgstr "Kaikki"
 
 #: ../app/qml/pages/ChatListPage.qml:113
-#, fuzzy
-#| msgid "Archived chats"
 msgid "Archived"
-msgstr "Tallennetut keskustelut"
+msgstr "Arkistoitu"
 
 #: ../app/qml/pages/ChatListPage.qml:113
 msgid "Personal"
-msgstr ""
+msgstr "Henkilökohtainen"
 
 #: ../app/qml/pages/ChatListPage.qml:113
 msgid "Unread"
-msgstr ""
+msgstr "Lukematon"
 
 #: ../app/qml/pages/ChatListPage.qml:127 ../libs/qtdlib/chat/qtdchat.cpp:83
 msgid "Saved Messages"
@@ -541,13 +519,11 @@ msgstr "Ubuntu Touchin kaistanleveyttä ei ole rajoitettu"
 
 #: ../app/qml/pages/LogoutPage.qml:14
 msgid "Good bye!"
-msgstr ""
+msgstr "Näkemiin!"
 
 #: ../app/qml/pages/LogoutPage.qml:27
-#, fuzzy
-#| msgid "Connecting"
 msgid "Disconnecting..."
-msgstr "Yhdistetään"
+msgstr "Katkaistaan yhteys..."
 
 #: ../app/qml/pages/LogoutPage.qml:37
 msgid ""
@@ -578,30 +554,24 @@ msgid "Secret chat has been closed"
 msgstr "Salainen keskustelu on suljettu"
 
 #: ../app/qml/pages/MessageListPage.qml:351
-#, fuzzy
-#| msgid "left the group"
 msgid "You left this group"
-msgstr "poistui ryhmästä"
+msgstr "Poistuit tästä ryhmästä"
 
 #: ../app/qml/pages/MessageListPage.qml:354
-#, fuzzy
-#| msgid "You have a new message"
 msgid "You have been banned"
-msgstr "Sinulle on uusi viesti"
+msgstr "Sinulle on asetettu porttikielto"
 
 #: ../app/qml/pages/MessageListPage.qml:357
-#, fuzzy
-#| msgid "You are not allowed to post in this channel"
 msgid "You are not allowed to post in this group"
-msgstr "Sinulla ei ole lupaa lähettää viestejä tälle kanavalle"
+msgstr "Sinulla ei ole lupaa lähettää viestejä tässä ryhmässä"
 
 #: ../app/qml/pages/MessageListPage.qml:361
 msgid "You can't write here. Reason unkown"
-msgstr ""
+msgstr "Et voi kirjoittaa tähän. Ei tietoa syystä"
 
 #: ../app/qml/pages/MessageListPage.qml:384
 msgid "Join"
-msgstr ""
+msgstr "Liity"
 
 #: ../app/qml/pages/MessageListPage.qml:524
 msgid "Type a message..."
@@ -625,7 +595,7 @@ msgstr "Sisällönvalitsin"
 
 #: ../app/qml/pages/PreviewPage.qml:55
 msgid "Share"
-msgstr ""
+msgstr "Jaa"
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -683,10 +653,8 @@ msgid "Add Contact"
 msgstr "Lisää yhteystieto"
 
 #: ../app/qml/pages/UserListPage.qml:43
-#, fuzzy
-#| msgid "Contacts"
 msgid "Import Contact"
-msgstr "Yhteystiedot"
+msgstr "Tuo yhteystieto"
 
 #: ../app/qml/pages/UserListPage.qml:55
 msgid "The contact will be added. First and last name are optional"
@@ -729,10 +697,8 @@ msgid "Password"
 msgstr "Salasana"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:57
-#, fuzzy
-#| msgid "Password"
 msgid "Password hint: %1"
-msgstr "Salasana"
+msgstr "Salasanavihje: %1"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:62
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:92
@@ -802,7 +768,7 @@ msgstr "Validia sijaintia ei vastaanotettu 180 sekunnissa!"
 
 #: ../app/qml/stores/ChatStateStore.qml:48
 msgid "Username <b>@%1</b> not found"
-msgstr ""
+msgstr "Käyttäjänimeä <b>@%1</b> ei löydy"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:12
 msgid "Push Registration Failed"
@@ -926,10 +892,8 @@ msgid "are uploading a document..."
 msgstr "tekevät jotakin..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:95
-#, fuzzy
-#| msgid "is choosing location..."
 msgid "is uploading a photo..."
-msgstr "valitsee sijaintia..."
+msgstr "lähettää kuvaa..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:96
 #, fuzzy
@@ -938,10 +902,8 @@ msgid "are uploading a photo..."
 msgstr "ovat valitsemassa sijaintia..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:103
-#, fuzzy
-#| msgid "is choosing location..."
 msgid "is uploading a video..."
-msgstr "valitsee sijaintia..."
+msgstr "lähettää videota..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:104
 #, fuzzy
@@ -974,10 +936,8 @@ msgid "are uploading a voice note..."
 msgstr "lähetti puheviestin"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:127
-#, fuzzy
-#| msgid "is choosing location..."
 msgid "is choosing a sticker..."
-msgstr "valitsee sijaintia..."
+msgstr "valitsee tarraa..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:128
 #, fuzzy
@@ -1057,7 +1017,7 @@ msgstr "Vastaamaton puhelu"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:86
 msgid "Call"
-msgstr "Soita"
+msgstr "Puhelu"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
 msgid "added one or more members"
@@ -1146,10 +1106,8 @@ msgid "Photo,"
 msgstr "Kuva,"
 
 #: ../libs/qtdlib/messages/content/qtdmessagepinmessage.cpp:19
-#, fuzzy
-#| msgid "Unread Messages"
 msgid "Pinned Message"
-msgstr "Lukemattomat viestit"
+msgstr "Kiinnitetty viesti"
 
 #: ../libs/qtdlib/messages/content/qtdmessagesticker.cpp:28
 msgid "Sticker"
