@@ -19,7 +19,7 @@ void QTdSetChatMessageTtlSettingRequest::setTTL(const qint32 &ttl)
 QJsonObject QTdSetChatMessageTtlSettingRequest::marshalJson()
 {
     return QJsonObject{
-        { "@type", "setChatMessageTtlSetting" },
+        { "@type", "setChatMessageTtl" },
         { "chat_id", m_chatId },
         { "ttl", m_ttl }
     };
