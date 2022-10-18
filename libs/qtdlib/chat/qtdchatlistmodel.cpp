@@ -13,7 +13,7 @@
 #include "chat/requests/qtdjoinchatrequest.h"
 #include "chat/requests/qtdcheckchatinvitelinkrequest.h"
 #include "chat/requests/qtdjoinchatbyinvitelinkrequest.h"
-#include "chat/requests/qtdsetchatmessagettlsettingrequest.h"
+#include "chat/requests/qtdsetchatmessagettlrequest.h"
 #include "messages/requests/qtdsendmessagerequest.h"
 #include "messages/requests/qtdopenmessagecontentrequest.h"
 #include "messages/requests/content/qtdinputmessagetext.h"
@@ -571,7 +571,7 @@ void QTdChatListModel::openMessageContent(const QString chatId, const QString me
 
 void QTdChatListModel::sendSetTTL(const QString &chatId, const int &ttl)
 {
-    QScopedPointer<QTdSetChatMessageTtlSettingRequest> req(new QTdSetChatMessageTtlSettingRequest);
+    QScopedPointer<QTdSetChatMessageTtlRequest> req(new QTdSetChatMessageTtlRequest);
     req->setChatId(chatId.toLong());
     req->setTTL(ttl);
     QTdClient::instance()->send(req.data());
