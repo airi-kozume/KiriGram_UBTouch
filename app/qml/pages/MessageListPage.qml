@@ -231,7 +231,6 @@ Page {
     }
 
     FlyingButton {
-        id: scrollDownButton
         onClicked: {
             AppActions.chat.jumpToMessage(Telegram.chats.currentChat.lastMessage.id)
         }
