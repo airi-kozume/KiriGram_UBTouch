@@ -165,6 +165,15 @@ Page {
         z: 10
     }
 
+    FlyingButton {
+        onClicked: {
+            chatList.currentIndex = 0;
+            chatList.positionViewAtBeginning();
+        }
+        iconName: "toolkit_chevron-up_3gu"
+        visibleState: !chatList.atYBeginning
+    }
+
     ScrollView {
         id: chatListScrollView
         anchors.fill: parent

@@ -16,8 +16,8 @@ UITK.UbuntuShape {
     anchors.bottom: parent.bottom
     anchors.right: parent.right
     anchors.margins: width / 2
-    anchors.rightMargin: -(scrollDownButton.width * 2)
-    property var bgColor: Suru.theme == Suru.Dark ? Suru.neutralColor : Suru.secondaryBackgroundColor
+    anchors.rightMargin: -(flyingButtonItem.width * 2)
+    property var bgColor: Suru.secondaryBackgroundColor
     backgroundColor: bgColor
     aspect: UITK.UbuntuShape.DropShadow
     radius: "large"
@@ -56,8 +56,8 @@ UITK.UbuntuShape {
         name: "visible"
         when: visibleState
         PropertyChanges {
-            target: scrollDownButton
-            anchors.rightMargin: scrollDownButton.width / 2
+            target: flyingButtonItem
+            anchors.rightMargin: flyingButtonItem.width / 2
         }
     }
 
