@@ -17,14 +17,10 @@ UITK.UbuntuShape {
     anchors.right: parent.right
     anchors.margins: width / 2
     anchors.rightMargin: -(flyingButtonItem.width * 2)
-    property var bgColor: Suru.secondaryBackgroundColor
-    backgroundColor: bgColor
+    backgroundColor: Suru.secondaryBackgroundColor
     aspect: UITK.UbuntuShape.DropShadow
     radius: "large"
     opacity: 0.9
-    Behavior on backgroundColor {
-        ColorAnimation { duration: 200 }
-    }
 
     z: 14
     MouseArea {
