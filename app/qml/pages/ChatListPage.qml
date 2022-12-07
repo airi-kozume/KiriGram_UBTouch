@@ -242,8 +242,8 @@ Page {
                         id: avatar
                         height: units.gu(6)
                         width: height
-                        photoPath: chat && chat.chatPhoto.small.local.path ? chat.chatPhoto.small.local.path : ""
-                        initials: chat ? chat.initials : "N/A"
+                        photoPath: chat.smallPhotoPath
+                        initials: chat.initials
                         avatarColor: chat.avatarColor(chat ? chat.rawId : 0)
                         myself: chat ? chat.isMyself : false
                         UITK.SlotsLayout.position: UITK.SlotsLayout.Leading

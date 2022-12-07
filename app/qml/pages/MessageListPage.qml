@@ -61,16 +61,10 @@ Page {
                 }
                 height: units.gu(5)
                 width: height
-                property QTdLocalFile localFile: Telegram.chats.currentChat.chatPhoto.small.local
-                photoPath: {
-                    if (localFile && localFile.canBeDownloaded && !localFile.isDownloadingCompleted) {
-                        Telegram.chats.currentChat.chatPhoto.small.downloadFile();
-                    }
-                    return Telegram.chats.currentChat && localFile.path ? localFile.path : ""
-                }
-                initials: Telegram.chats.currentChat ? Telegram.chats.currentChat.initials : "N/A"
-                avatarColor: Telegram.chats.currentChat.avatarColor(Telegram.chats.currentChat ? Telegram.chats.currentChat.rawId : 0)
-                myself: Telegram.chats.currentChat ? Telegram.chats.currentChat.isMyself : false
+                photoPath: currentChat.smallPhotoPath
+                initials: currentChat.initials
+                avatarColor: currentChat.avatarColor(currentChat.rawId)
+                myself: currentChat.isMyself
             }
 
             Rectangle {

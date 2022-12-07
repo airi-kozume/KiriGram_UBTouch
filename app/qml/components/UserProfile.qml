@@ -28,7 +28,7 @@ Column {
             id: avatar
             Layout.preferredHeight: Suru.units.gu(10)
             Layout.preferredWidth: Layout.preferredHeight
-            photoPath: isGroup ? chat.chatPhoto.small.local.path : user.profilePhoto.small.local.path
+            photoPath: isGroup ? chat.chatPhoto.smallPhotoPath : user.smallPhotoPath
             initials: isGroup ? chat.initials : user.initials
             avatarColor: isGroup ? chat.avatarColor(chat.rawId) : user.avatarColor(user.id)
             myself: false
