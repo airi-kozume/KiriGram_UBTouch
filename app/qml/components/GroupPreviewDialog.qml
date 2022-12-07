@@ -11,7 +11,7 @@ PopupDialog {
     property var inviteLinkInfo
     GenericPhoto {
         anchors.horizontalCenter: parent.horizontalCenter
-        photoPath: inviteLinkInfo.photo.small.local.path
+        photoPath: inviteLinkInfo.photo.smallPhotoPath
         initials: inviteLinkInfo.initials
         avatarColor: inviteLinkInfo.avatarColor
         height: Suru.units.gu(10)
@@ -53,7 +53,7 @@ PopupDialog {
                     spacing: Suru.units.gu(0.5)
                     GenericPhoto {
                         anchors.horizontalCenter: parent.horizontalCenter
-                        photoPath: modelData.profilePhoto.small.local.path
+                        photoPath: modelData.smallPhotoPath
                         initials: modelData.initials
                         avatarColor: modelData.avatarColor(modelData.id)
                         height: Suru.units.gu(6)

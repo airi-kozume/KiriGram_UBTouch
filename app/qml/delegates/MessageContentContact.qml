@@ -20,26 +20,10 @@ MessageContentBase {
             id: avatar
             height: units.gu(8)
             width: height
-            photoPath: user && user.profilePhoto.small.local.path ?
-                    user.profilePhoto.small.local.path : ""
-            avatarColor: user? user.avatarColor(user.id) : "#7ec455"
-            initials: user? user.initials : getInitials()
+            photoPath: user.smallPhotoPath
+            avatarColor: user.avatarColor(user.id)
+            initials: user.initials
             myself: false
-            function getInitials() {
-                if(contact.first_name != "") {
-                    if(contact.last_name != "") {
-                        return (contact.first_name.substr(0,1) + contact.last_name.substr(0,1)).toUpperCase();
-                    }
-                    return contact.first_name.substr(0,2).toUpperCase();
-                }
-                if(contact.last_name != "") {
-                    return contact.last_name.substr(0,2).toUpperCase();
-                }
-                if(user.username != "") {
-                    return user.username.substr(0,2).toUpperCase();
-                }
-                return "N/A";
-            }
         }        
         ColumnLayout {
             anchors {

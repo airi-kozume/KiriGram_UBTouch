@@ -154,5 +154,5 @@ QString QTdHelpers::initials(const QString &title)
         }
         return initials;
     }
-    return "N/A";
+    return "";
 }

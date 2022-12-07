@@ -29,7 +29,13 @@ Item {
         Rectangle {
             id: bgColorFill
             anchors.fill: parent
-            color: myself ? "#65aadd" : (photoExists ? "transparent" : avatarColor)
+            color: myself
+                    ? "#65aadd"
+                    : photoExists
+                        ? photoPath === "image://theme/account"
+                            ? Suru.secondaryBackgroundColor
+                            : "transparent"
+                        : avatarColor
         }
 
         Image {
@@ -37,7 +43,7 @@ Item {
             anchors.centerIn: parent
             width: parent.width
             height: parent.height
-            source: myself ? "qrc:/qml/icons/bookmark.svg" : (photoExists ? Qt.resolvedUrl("image://photo/" + photoPath) : "")
+            source: myself ? "qrc:/qml/icons/bookmark.svg" : photoPath
             sourceSize: Qt.size(width, height)
             antialiasing: true
             asynchronous: true

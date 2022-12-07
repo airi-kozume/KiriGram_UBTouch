@@ -12,12 +12,15 @@
 class QTdMessageSenderChat : public QTdMessageSender
 {
     Q_OBJECT
+    Q_PROPERTY(QString smallPhotoPath READ smallPhotoPath NOTIFY chatChanged)
+
 public:
     explicit QTdMessageSenderChat(QObject *parent = nullptr);
 
     QString displayName() const;
     QString fullName() const;
     QTdPhoto *photo() const;
+    QString smallPhotoPath() const;
     QString avatarColor() const;
     QString initials() const;
 

@@ -79,3 +79,7 @@ QString QTdMessageSenderChat::initials() const
 
     return m_chat->initials();
 }
+
+QString QTdMessageSenderChat::smallPhotoPath() const {
+    return photo()->smallPhotoPath();
+}

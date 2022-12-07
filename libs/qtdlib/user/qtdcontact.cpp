@@ -1,8 +1,11 @@
 #include "qtdcontact.h"
+#include "qtdusers.h"
 #include <QVariant>
+#include <QDebug>
 
 QTdContact::QTdContact(QObject *parent)
     : QTdObject(parent)
+    , m_user(new QTdUser)
     , m_first_name("")
     , m_last_name("")
     , m_phone_number("")
@@ -62,6 +65,10 @@ void QTdContact::set_user_id(qint64 value)
     m_user_id = value;
 }
 
+QTdUser *QTdContact::user() const {
+    return m_user;
+}
+
 void QTdContact::unmarshalJson(const QJsonObject &json)
 {
     m_first_name = json["first_name"].toString();
@@ -69,7 +76,15 @@ void QTdContact::unmarshalJson(const QJsonObject &json)
     m_phone_number = json["phone_number"].toString();
     m_vcard = json["vcard"].toString();
     m_user_id = json["user_id"].toVariant().toLongLong();
-    ;
+    auto user = QTdUsers::instance()->model()->getByUid(QString::number(m_user_id));
+    if (user) {
+        delete m_user;
+        m_user = user;
+        emit userChanged();
+    } else {
+        //TODO: Request user from Telegram server
+        qWarning() << "QTdContact: User was not found in users datamodel";
+    }
     emit dataChanged();
 }
 

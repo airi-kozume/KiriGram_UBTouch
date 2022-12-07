@@ -82,8 +82,13 @@ QString QTdChat::title() const
 {
     if (isMyself())
         return gettext("Saved Messages");
-    else
-        return m_title;
+    else if (isPrivate() || isSecret()) {
+        auto userChatType = qobject_cast<QTdChatTypePrivate *>(m_chatType);
+        if (userChatType->user()->isDeleted()) {
+            return gettext("Deleted User");
+        }
+    }
+    return m_title;
 }
 
 QTdMessage *QTdChat::lastMessage() const
@@ -637,4 +642,15 @@ void QTdChat::positionMessageListViewAtIndex(int index)
 QTdDraftMessage *QTdChat::draftMessage() const
 {
     return m_draftMessage.data();
+}
+
+QString QTdChat::smallPhotoPath() const
+{
+    if (isPrivate() || isSecret() ) {
+        auto userChatType = qobject_cast<QTdChatTypePrivate *>(m_chatType);
+        if (userChatType->user()->isDeleted()) {
+            return "image://theme/account";
+        }
+    }
+    return m_chatPhoto->smallPhotoPath();
 }

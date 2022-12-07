@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QPointer>
 #include "common/qabstracttdobject.h"
+#include "qtduser.h"
 
 class QTdContact: public QTdObject {
     Q_OBJECT
@@ -12,6 +13,7 @@ class QTdContact: public QTdObject {
     Q_PROPERTY(QString last_name READ last_name WRITE set_last_name NOTIFY dataChanged)
     Q_PROPERTY(QString vcard READ vcard WRITE set_vcard NOTIFY dataChanged)
     Q_PROPERTY(qint64 user_id READ user_id WRITE set_user_id NOTIFY dataChanged)
+    Q_PROPERTY(QTdUser *user READ user NOTIFY userChanged)
 
 public:
     explicit QTdContact(QObject *parent = nullptr);
@@ -21,6 +23,7 @@ public:
     QString last_name() const;
     QString vcard() const;
     qint64 user_id() const;
+    QTdUser *user() const;
 
     void set_phone_number(QString value);
     void set_first_name(QString value);
@@ -33,9 +36,11 @@ public:
 
 signals:
     void dataChanged();
+    void userChanged();
 
 private:
     Q_DISABLE_COPY(QTdContact)
+    QTdUser *m_user;
     QString m_phone_number;
     QString m_first_name;
     QString m_last_name;

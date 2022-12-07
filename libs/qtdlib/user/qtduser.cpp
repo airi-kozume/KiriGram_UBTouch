@@ -1,3 +1,4 @@
+#include "utils/i18n.h"
 #include "qtduser.h"
 #include "qtduserstatusfactory.h"
 #include "common/qtdhelpers.h"
@@ -44,6 +45,9 @@ void QTdUser::unmarshalJson(const QJsonObject &json)
         m_userType = new QTdUserTypeBot(this);
     } else if (type == "userTypeDeleted") {
         m_userType = new QTdUserTypeDeleted(this);
+        setFirstName("");
+        setLastName("");
+        emit isDeletedChanged();
     } else if (type == "userTypeUnknown") {
         m_userType = new QTdUserTypeUnknown(this);
     }
@@ -93,6 +97,16 @@ bool QTdUser::isMyself()
 bool QTdUser::isOnline() const
 {
     return m_status->typeString() == "userStatusOnline";
+}
+
+bool QTdUser::isDeleted() const
+{
+    return qobject_cast<QTdUserTypeDeleted*>(m_userType);
+}
+
+bool QTdUser::isBot() const
+{
+    return qobject_cast<QTdUserTypeBot*>(m_userType);
 }
 
 QTdProfilePhoto *QTdUser::profilePhoto() const
@@ -187,6 +201,9 @@ QString QTdUser::username() const
 
 QString QTdUser::fullName() const
 {
+    if (isDeleted()) {
+        return gettext("Deleted User");
+    }
     if (m_firstName != "") {
         auto fullName = m_firstName;
         if (m_lastName != "")
@@ -216,7 +233,14 @@ QString QTdUser::initials() const
     if (m_username != "") {
         return m_username.trimmed().left(2).toUpper();
     }
-    return "N/A";
+    return "";
+}
+
+QString QTdUser::smallPhotoPath() const {
+    if (isDeleted()) {
+        return "image://theme/account";
+    }
+    return m_profilePhoto->smallPhotoPath();
 }
 
 QString QTdUser::avatarColor(qint64 userId)

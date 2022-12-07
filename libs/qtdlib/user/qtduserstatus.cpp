@@ -14,7 +14,7 @@ QTdUserStatusEmpty::QTdUserStatusEmpty(QObject *parent)
 
 QString QTdUserStatusEmpty::toString() const
 {
-    return "n/a";
+    return "";
 }
 
 QTdUserStateLastMonth::QTdUserStateLastMonth(QObject *parent)

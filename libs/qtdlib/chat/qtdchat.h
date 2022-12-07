@@ -36,6 +36,7 @@ class QTdChat : public QAbstractInt64Id
     Q_PROPERTY(QString title READ title NOTIFY titleChanged)
     Q_PROPERTY(QTdChatPhoto *chatPhoto READ chatPhoto NOTIFY chatPhotoChanged)
     Q_PROPERTY(QString initials READ initials NOTIFY initialsChanged)
+    Q_PROPERTY(QString smallPhotoPath READ smallPhotoPath NOTIFY chatPhotoChanged)
     Q_PROPERTY(QTdMessage *lastMessage READ lastMessage NOTIFY lastMessageChanged)
     Q_PROPERTY(bool isMuted READ isMuted NOTIFY notificationSettingsChanged)
     Q_PROPERTY(bool isSecret READ isSecret NOTIFY isSecretChanged)
@@ -298,6 +299,8 @@ public:
     }
 
     Q_INVOKABLE QString formatDate(const QDateTime &dt);
+
+    QString smallPhotoPath() const;
 
 signals:
     void chatTypeChanged(QTdChatType *chatType);

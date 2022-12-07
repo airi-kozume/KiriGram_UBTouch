@@ -148,8 +148,8 @@ Page {
                     id: avatar
                     height: units.gu(6)
                     width: height
-                    photoPath: user && user.profilePhoto.small.local.path ? user.profilePhoto.small.local.path : ""
-                    initials: user ? user.initials : "N/A"
+                    photoPath: user.smallPhotoPath
+                    initials: user.initials
                     avatarColor: user.avatarColor(user ? user.id : 0)
                     myself:  false
                     UITK.SlotsLayout.position: UITK.SlotsLayout.Leading
@@ -186,7 +186,7 @@ Page {
                                 maximumLineCount: 1
                                 font.weight: Font.DemiBold
                                 font.pixelSize: units.dp(17)
-                                text: user.firstName + " " + user.lastName
+                                text: user.fullName
                                 Layout.fillWidth: true
                                 Layout.alignment: Qt.AlignBottom
                             }

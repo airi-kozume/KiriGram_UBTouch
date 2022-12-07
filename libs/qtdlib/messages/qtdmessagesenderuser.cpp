@@ -91,8 +91,12 @@ QString QTdMessageSenderUser::avatarColor() const
 QString QTdMessageSenderUser::initials() const
 {
     if (!m_user) {
-        return QString("N/A");
+        return QString();
     }
 
     return m_user->initials();
+}
+
+QString QTdMessageSenderUser::smallPhotoPath() const {
+    return m_user->smallPhotoPath();
 }
