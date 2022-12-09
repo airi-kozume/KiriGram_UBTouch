@@ -238,7 +238,7 @@ Page {
 
                     GenericPhoto {
                         isUser: chat.isSecret || chat.isPrivate
-                        isOnline: isUser ? chat.chatType.user.isOnline : false 
+                        isOnline: isUser ? chat.chatType.user.isOnline && !chat.chatType.user.isBot && !chat.chatType.user.isMyself : false 
                         id: avatar
                         height: units.gu(6)
                         width: height
@@ -267,50 +267,54 @@ Page {
                                 width: parent.width
                                 spacing: units.dp(2)
 
-                                Row {
-                                    spacing: units.dp(2)
-                                    Layout.alignment: Qt.AlignTop
-                                    Layout.topMargin: units.dp(3)
+                                UITK.Icon {
+                                    id: secret_chat_icon
+                                    visible: chat.isSecret //if chat is encrypted
+                                    name: "network-secure"
+                                    color: Suru.foregroundColor
+                                    Suru.textStyle: Suru.TertiaryText
+                                    height: units.gu(2)
+                                    width: height
+                                }
 
-                                    UITK.Icon {
-                                        id: secret_chat_icon
-                                        visible: chat.isSecret //if chat is encrypted
-                                        name: "network-secure"
-                                        color: Suru.foregroundColor
-                                        Suru.textStyle: Suru.TertiaryText
-                                        height: units.gu(2)
-                                        width: height
-                                    }
+                                UITK.Icon {
+                                    id: contact_group_icon
+                                    visible: chat.isGroup //if chat is a real chat or a supergroup, but not channel
+                                    name: "contact-group"
+                                    color: Suru.foregroundColor
+                                    Suru.textStyle: Suru.TertiaryText
+                                    height: units.gu(2)
+                                    width: height
+                                }
 
-                                    UITK.Icon {
-                                        id: contact_group_icon
-                                        visible: chat.isGroup //if chat is a real chat or a supergroup, but not channel
-                                        name: "contact-group"
-                                        color: Suru.foregroundColor
-                                        Suru.textStyle: Suru.TertiaryText
-                                        height: units.gu(2)
-                                        width: height
-                                    }
+                                UITK.Icon {
+                                    id: contact_channel_icon
+                                    visible: chat.isChannel //if chat is channel but not supergroup
+                                    source: "qrc:/qml/icons/broadcast.svg"
+                                    color: Suru.foregroundColor
+                                    Suru.textStyle: Suru.TertiaryText
+                                    height: units.gu(2)
+                                    width: height
+                                }
 
-                                    UITK.Icon {
-                                        id: contact_channel_icon
-                                        visible: chat.isChannel //if chat is channel but not supergroup
-                                        source: "qrc:/qml/icons/broadcast.svg"
-                                        color: Suru.foregroundColor
-                                        Suru.textStyle: Suru.TertiaryText
-                                        height: units.gu(2)
-                                        width: height
-                                    }
+                                UITK.Icon {
+                                    id: contact_bot_icon
+                                    visible: chat.isBot //if chat is peer is a bot
+                                    source: "qrc:/qml/icons/bot.svg"
+                                    color: Suru.foregroundColor
+                                    Suru.textStyle: Suru.TertiaryText
+                                    height: units.gu(2)
+                                    width: height
+                                }
 
-                                    UITK.Icon {
-                                        id: audio_volume_muted_icon
-                                        visible: chat.isMuted
-                                        name: "audio-volume-muted"
-                                        color: Suru.foregroundColor
-                                        Suru.textStyle: Suru.TertiaryText
-                                        height: units.gu(2)
-                                        width: height
-                                    }
+                                UITK.Icon {
+                                    id: audio_volume_muted_icon
+                                    visible: chat.isMuted
+                                    name: "audio-volume-muted"
+                                    color: Suru.foregroundColor
+                                    Suru.textStyle: Suru.TertiaryText
+                                    height: units.gu(2)
+                                    width: height
                                 }
 
                                 Label {
@@ -322,7 +326,7 @@ Page {
                                     font.pixelSize: units.dp(17)
                                     text: chat.title
                                     Layout.fillWidth: true
-                                    Layout.alignment: Qt.AlignBottom
+                                    Layout.alignment: Qt.AlignVCenter
                                 }
                             }
 

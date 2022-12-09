@@ -243,6 +243,13 @@ QString QTdUser::smallPhotoPath() const {
     return m_profilePhoto->smallPhotoPath();
 }
 
+QString QTdUser::statusString() const {
+    if (isBot()) {
+        return gettext("Bot");
+    }
+    return m_status->toString();
+}
+
 QString QTdUser::avatarColor(qint64 userId)
 {
     return QTdHelpers::avatarColor(userId);

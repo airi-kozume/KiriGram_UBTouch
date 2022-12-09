@@ -71,7 +71,7 @@ Column {
                     wrapMode: Text.Wrap
                     maximumLineCount: 3
                 }
-                subtitle.text: isGroup ? i18n.tr("Members: %1").arg(parseInt(chat.memberCount)) : user.status.string
+                subtitle.text: isGroup ? i18n.tr("Members: %1").arg(parseInt(chat.memberCount)) : user.statusString
                 subtitle.font.pixelSize: Suru.units.gu(1.5)
             }
         }

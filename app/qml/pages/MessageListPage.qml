@@ -36,7 +36,7 @@ Page {
                     }
                     return memberCountInfo;
                 }
-                return currentChat.chatType.user.status.string
+                return currentChat.chatType.user.statusString
             }
             return "";
         }

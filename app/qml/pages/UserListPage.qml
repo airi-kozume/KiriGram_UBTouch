@@ -201,7 +201,7 @@ Page {
                                 maximumLineCount: 1
                                 font.pixelSize: units.dp(15)
                                 Suru.textStyle: Suru.TertiaryText
-                                text: user.status.string
+                                text: user.statusString
                                 Layout.fillWidth: true
                             }
                         }
