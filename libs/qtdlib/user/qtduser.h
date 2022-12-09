@@ -35,6 +35,7 @@ class QTdUser : public QAbstractInt64Id
     Q_PROPERTY(bool isDeleted READ isDeleted NOTIFY isDeletedChanged)
     Q_PROPERTY(bool isBot READ isBot NOTIFY isBotChanged)
     Q_PROPERTY(QString restrictionReason READ restrictionReason NOTIFY restrictionReasonChanged)
+    Q_PROPERTY(QString statusString READ statusString NOTIFY statusChanged)
     Q_PROPERTY(QTdUserType *userType READ userType NOTIFY userTypeChanged)
     Q_PROPERTY(QString languageCode READ languageCode NOTIFY languageCodeChanged)
 public:
@@ -57,6 +58,7 @@ public:
     bool isDeleted() const;
     bool isBot() const;
     QString restrictionReason() const;
+    QString statusString() const;
     QString languageCode() const;
     QTdUserType *userType() const;
 

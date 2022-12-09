@@ -163,6 +163,16 @@ bool QTdChat::isOpen() const
     return m_chatOpen;
 }
 
+bool QTdChat::isBot() const {
+    if (isPrivate()) {
+        auto userChatType = qobject_cast<QTdChatTypePrivate *>(m_chatType);
+        if (userChatType->user()->isBot()) {
+            return true;
+        }
+    }
+    return false;
+}
+
 bool QTdChat::canBeReported() const
 {
     return m_canBeReported;
