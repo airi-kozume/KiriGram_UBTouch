@@ -67,10 +67,8 @@ Page {
                     right: parent.right
                 }
                 id: userName
-                text: '+' + user.phoneNumber
+                text: user.phoneNumber ? '+' + user.phoneNumber : i18n.tr("Hidden Number")
                 readOnly: true
-                inputMethodHints: Qt.ImhFormattedNumbersOnly
-                placeholderText: i18n.tr("Phone no")
             }
             UITK.TextField {
                 anchors {
