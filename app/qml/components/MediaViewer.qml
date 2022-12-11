@@ -198,7 +198,7 @@ Item {
                         anchors.bottom: background.bottom
                         anchors.horizontalCenter: parent.horizontalCenter
                         value: mediaOutput.position/mediaOutput.duration
-                        visible: mediaOutput.isPlaying && viewer.isAudio
+                        visible: videoPreview.isPlaying && viewer.isAudio
                     }
                 }
 
@@ -248,7 +248,7 @@ Item {
                         interval: 150
                         onTriggered: {
                             if (viewer.isAudio) {
-                                mediaOutput.isPlaying ? mediaOutput.pause() : mediaOutput.play();
+                                videoPreview.isPlaying ? videoPreview.pause() : videoPreview.play();
                             }
                             if (viewer.isVideo) {
                                 if(videoPreview.isPlaying)videoPreview.pause()
