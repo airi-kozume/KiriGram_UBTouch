@@ -11,6 +11,7 @@
 #include "qtdthread.h"
 #include "qtdhandle.h"
 #include "auth/qtdauthstatefactory.h"
+#include "requests/qtdcloserequest.h"
 #include "connections/qtdconnectionstatefactory.h"
 #include "../../common/auxdb/auxdb.h"
 #include "../../common/auxdb/avatarmaptable.h"
@@ -59,11 +60,17 @@ QTdClient::QTdClient(QObject *parent)
     m_auxdb.getAvatarMapTable()->resetUnreadMap();
     QThreadPool::globalInstance()->setMaxThreadCount(99);
     init();
-    QTdWorker *w = new QTdWorker;
-    w->moveToThread(m_worker.data());
-    connect(m_worker.data(), &QThread::started, w, &QTdWorker::run);
-    connect(w, &QTdWorker::recv, this, &QTdClient::handleRecv);
+    auto thread = m_worker.data();
+    QTdWorker *worker = new QTdWorker();
+    worker->moveToThread(thread);
+    connect(worker, &QTdWorker::recv, this, &QTdClient::handleRecv);
     connect(this, &QTdClient::updateOption, this, &QTdClient::handleUpdateOption);
+
+    connect(thread, &QThread::started, worker, &QTdWorker::run);
+    connect(worker, &QTdWorker::finished, worker, &QTdWorker::deleteLater);
+    connect(worker, &QTdWorker::destroyed, thread, &QThread::quit);
+    connect(thread, &QThread::finished, thread, &QThread::deleteLater);
+
     m_worker->start();
     qWarning() << "App Paths:" << QGuiApplication::applicationDirPath();
 }
@@ -204,7 +211,6 @@ void QTdClient::init()
     });
 
     m_events.insert(QStringLiteral("updateConnectionState"), [=](const QJsonObject &data) {
-        qDebug() << "[ConnectionStateChanged] >> " << data;
         if (m_connectionState) {
             delete m_connectionState;
             m_connectionState = 0;
@@ -374,4 +380,14 @@ void QTdClient::clearNotificationFor(const qint64 id) {
     QStringList tags;
     tags = QStringList(QString::number(id));
     m_postalClient.clearPersistent(tags);
+}
+
+void QTdClient::shutDown()
+{
+    QScopedPointer<QTdCloseRequest> req(new QTdCloseRequest);
+    req->sendAsync();
+    while (m_authState->type() != QTdAuthState::Type::AUTHORIZATION_STATE_CLOSED)
+    {
+        QCoreApplication::processEvents();
+    }
 }

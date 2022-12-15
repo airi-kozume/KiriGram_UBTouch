@@ -107,6 +107,7 @@ set(
     client/qtdclient.cpp
     client/qtdhandle.cpp
     client/qtdthread.cpp
+    client/requests/qtdcloserequest.cpp
     common/qabstractint64id.cpp
     common/qabstracttdobject.cpp
     common/qtdhelpers.cpp

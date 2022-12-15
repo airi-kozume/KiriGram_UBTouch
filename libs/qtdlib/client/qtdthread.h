@@ -21,6 +21,8 @@ public:
 
 signals:
     void recv(const QJsonObject &data);
+    void finished();
+    void destroyed();
 
 public slots:
     void run();

@@ -64,4 +64,12 @@ UITK.MainView {
         flickable.flickDeceleration = 1500 * units.gridUnit / 8
         flickable.maximumFlickVelocity = 2500 * units.gridUnit / 8
     }
+
+    Connections {
+      target: Qt.application
+      onAboutToQuit: {
+        pageStack.clear()
+        AppActions.auth.shutDown();
+      }
+    }
 }

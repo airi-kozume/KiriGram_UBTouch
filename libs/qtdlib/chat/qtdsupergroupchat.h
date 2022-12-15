@@ -76,7 +76,6 @@ private slots:
     void updateSuperGroup(const QJsonObject &json);
     void getSuperGroupFullInfo();
     void updateSuperGroupFullInfo(const QJsonObject &json);
-    void handleSuperGroupFullInfo(const QJsonObject &json);
     void superGroupFullInfo(const QJsonObject &info);
 
 private:

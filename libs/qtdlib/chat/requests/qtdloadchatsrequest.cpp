@@ -2,7 +2,7 @@
 #include "client/qtdclient.h"
 
 QTdLoadChatsRequest::QTdLoadChatsRequest(QObject *parent)
-    : QTdRequest(parent)
+    : QTdOkRequest(parent)
     , m_chatList(QStringLiteral("chatListMain"))
 {
 }
@@ -26,7 +26,3 @@ void QTdLoadChatsRequest::setLimit(const qint64 value)
     m_limit = value;
 }
 
-QFuture<QTdResponse> QTdLoadChatsRequest::sendAsync()
-{
-    return QTdClient::instance()->sendAsync(this, &QTdClient::chats);
-}

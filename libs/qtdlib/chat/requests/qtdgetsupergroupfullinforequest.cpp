@@ -16,8 +16,7 @@ QJsonObject QTdGetSuperGroupFullInfoRequest::marshalJson()
 {
     return QJsonObject{
         { "@type", "getSupergroupFullInfo" },
-        { "supergroup_id", m_id },
-        { "@extra", QString::number(m_id) },
+        { "supergroup_id", m_id }
     };
 }
 

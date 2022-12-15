@@ -11,6 +11,7 @@
 #include <QThread>
 #include <QJsonObject>
 #include <QtConcurrent>
+#include <QWaitCondition>
 #include "auth/qtdauthstate.h"
 #include "connections/qtdconnectionstate.h"
 #include "common/qtdrequest.h"
@@ -113,7 +114,8 @@ public:
     void setUnreadMapEntry(const qint64 id, const qint32 unread_count);
     void removeMapEntry(const qint64 id);
     void clearNotificationFor(const qint64 id);
-
+    void shutDown();
+    
 signals:
     void authStateChanged(QTdAuthState *state);
     void connectionStateChanged(QTdConnectionState *state);

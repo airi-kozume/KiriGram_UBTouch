@@ -4,6 +4,7 @@
 #include "chat/requests/qtdgetsupergroupfullinforequest.h"
 #include "client/qtdclient.h"
 #include "common/qabstracttdobject.h"
+#include "utils/await.h"
 
 QTdSuperGroupChat::QTdSuperGroupChat(QObject *parent)
     : QTdChat(parent)
@@ -29,7 +30,6 @@ QTdSuperGroupChat::QTdSuperGroupChat(QObject *parent)
     connect(QTdClient::instance(), &QTdClient::superGroup, this, &QTdSuperGroupChat::updateSuperGroup);
     connect(QTdClient::instance(), &QTdClient::updateSuperGroup, this, &QTdSuperGroupChat::updateSuperGroup);
     connect(QTdClient::instance(), &QTdClient::updateSupergroupFullInfo, this, &QTdSuperGroupChat::updateSuperGroupFullInfo);
-    connect(QTdClient::instance(), &QTdClient::supergroupFullInfo, this, &QTdSuperGroupChat::handleSuperGroupFullInfo);
 }
 
 QString QTdSuperGroupChat::qmlSuperGroupId() const
@@ -235,7 +235,13 @@ void QTdSuperGroupChat::getSuperGroupFullInfo()
     }
     QScopedPointer<QTdGetSuperGroupFullInfoRequest> req(new QTdGetSuperGroupFullInfoRequest);
     req->setSupergroupId(superGroupId());
-    QTdClient::instance()->send(req.data());
+    QFuture<QTdResponse> resp = req->sendAsync();
+    await(resp, 2000);
+    if (resp.result().isError()) {
+        qWarning() << "Error during fetching supergroup full info:" << resp.result().errorString();
+        return;
+    }
+    superGroupFullInfo(resp.result().json());
 }
 
 void QTdSuperGroupChat::getSuperGroupData()
@@ -297,15 +303,6 @@ void QTdSuperGroupChat::updateSuperGroupFullInfo(const QJsonObject &json)
     }
     const QJsonObject info = json["supergroup_full_info"].toObject();
     superGroupFullInfo(info);
-}
-
-void QTdSuperGroupChat::handleSuperGroupFullInfo(const QJsonObject &json)
-{
-    const QString sgid = json["@extra"].toString();
-    if (sgid != QString::number(superGroupId())) {
-        return;
-    }
-    superGroupFullInfo(json);
 }
 
 void QTdSuperGroupChat::superGroupFullInfo(const QJsonObject &info)
