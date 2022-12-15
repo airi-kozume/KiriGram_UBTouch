@@ -153,16 +153,14 @@ void QTdUsers::getAllContacts()
 void QTdUsers::handleAuthStateChanged(const QTdAuthState *state)
 {
     switch (state->type()) {
-    case QTdAuthState::Type::AUTHORIZATION_STATE_READY: {
-        getAllContacts();
-        break;
-    }
-    case QTdAuthState::Type::AUTHORIZATION_STATE_CLOSED: {
-        m_model->clear();
-        break;
-    }
-    default:
-        return;
+        case QTdAuthState::Type::AUTHORIZATION_STATE_READY: {
+            getAllContacts();
+            break;
+        }
+        case QTdAuthState::Type::AUTHORIZATION_STATE_CLOSED: {
+            m_model->clear();
+            break;
+        }
     }
 }
 

@@ -41,6 +41,7 @@ public slots:
     void sendCode(const QString &code);
     void registerUser(const QString &firstname, const QString &lastname = "");
     void sendPassword(const QString &password);
+    void shutDown();
     void logOut();
     void deleteAccount(const QString &reason);
 

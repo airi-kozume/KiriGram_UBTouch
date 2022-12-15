@@ -14,6 +14,7 @@ QTdWorker::QTdWorker(QObject *parent)
 QTdWorker::~QTdWorker()
 {
     m_tdlib.clear();
+    emit destroyed();
 }
 
 void QTdWorker::run()
@@ -29,8 +30,8 @@ void QTdWorker::run()
                 // the client.
                 if (json["@type"] == "updateAuthorizationState") {
                     const QJsonObject state = json["authorization_state"].toObject();
-                    if (state["type"] == "authorizationStateClosed") {
-                        qDebug() << "Closing connection";
+                    if (state["@type"] == "authorizationStateClosed") {
+                        emit finished();
                         break;
                     }
                 }

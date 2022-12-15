@@ -20,6 +20,7 @@ int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
 
+    qSetMessagePattern("%{time} %{type} %{if-category}%{category}: %{endif}(%{function}) %{message}");
     QQuickStyle::setStyle("Suru");
 
     QCoreApplication::setApplicationName(QStringLiteral("teleports.ubports"));

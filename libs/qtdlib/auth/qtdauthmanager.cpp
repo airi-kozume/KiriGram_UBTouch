@@ -96,6 +96,11 @@ void QTdAuthManager::sendPhoneNumber(const QString &number)
     }
 }
 
+void QTdAuthManager::shutDown()
+{
+    QTdClient::instance()->shutDown();
+}
+
 void QTdAuthManager::logOut()
 {
     QScopedPointer<QTdAuthLogOutResponse> resp(new QTdAuthLogOutResponse);
@@ -213,6 +218,7 @@ void QTdAuthManager::handleAuthStateChanged(QTdAuthState *state)
     }
     case QTdAuthState::Type::AUTHORIZATION_STATE_CLOSED: {
         m_state = Closed;
+        emit closed();
         QCoreApplication::quit();
         break;
     }

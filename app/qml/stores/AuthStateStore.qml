@@ -137,6 +137,13 @@ Store {
     }
 
     Filter {
+        type: AuthKey.shutDown
+        onDispatched: {
+            authState.shutDown()
+        }
+    }
+
+    Filter {
         type: AuthKey.logOut
         onDispatched: {
             authState.logOut()

@@ -284,15 +284,10 @@ void QTdChatListModel::handleUpdateChatLastMessage(const QJsonObject &data)
 void QTdChatListModel::handleAuthStateChanges(const QTdAuthState *state)
 {
     switch (state->type()) {
-    case QTdAuthState::Type::AUTHORIZATION_STATE_READY: {
-        break;
-    }
-    case QTdAuthState::Type::AUTHORIZATION_STATE_CLOSED: {
-        m_model->clear();
-        break;
-    }
-    default:
-        return;
+        case QTdAuthState::Type::AUTHORIZATION_STATE_CLOSED: {
+            m_model->clear();
+            break;
+        }
     }
 }
 
