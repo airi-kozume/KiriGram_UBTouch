@@ -1,8 +1,11 @@
-clickable_minimum_required: '7.5.0'
+clickable_minimum_required: '7.7.3'
+
+framework: ubuntu-sdk-16.04.5
 
 builder: cmake
 build_args:
 - -DCMAKE_INSTALL_BINDIR=.
+build_dir: ${ROOT}/build/xenial/${ARCH_TRIPLET}/app
 
 dependencies_host:
 - ccache
@@ -24,12 +27,16 @@ kill: teleports
 libraries:
   quickflux:
     src_dir: libs/quickflux
+    build_dir: ${ROOT}/build/xenial/${ARCH_TRIPLET}/${NAME}
+
     builder: cmake
     build_args:
     - -DCMAKE_CXX_FLAGS=-DQUICK_FLUX_DISABLE_AUTO_QML_REGISTER=1
 
   rlottie:
     src_dir: libs/vendor/rlottie
+    build_dir: ${ROOT}/build/xenial/${ARCH_TRIPLET}/${NAME}
+
     builder: cmake
     build_args:
     - -DCMAKE_CXX_FLAGS=-Wno-sign-compare
@@ -37,21 +44,27 @@ libraries:
 
   rlottie-qml:
     src_dir: libs/rlottie-qml
+    build_dir: ${ROOT}/build/xenial/${ARCH_TRIPLET}/${NAME}
+
     builder: cmake
-    build_args:
-    - -DCMAKE_PREFIX_PATH=${ROOT}/build/${ARCH_TRIPLET}/rlottie/install/
+
     dependencies_target:
     - libquazip5-dev
 
   tdlib-prepare:
     src_dir: libs/vendor/tdlib
+    build_dir: ${ROOT}/build/xenial/${ARCH_TRIPLET}/${NAME}
+
     builder: cmake
     make_args: prepare_cross_compiling
+
     dependencies_target:
     - gperf
 
   tdlib:
     src_dir: libs/vendor/tdlib
+    build_dir: ${ROOT}/build/xenial/${ARCH_TRIPLET}/${NAME}
+
     builder: cmake
     build_args:
     - -DTHREADS_PTHREAD_ARG=0
@@ -59,6 +72,7 @@ libraries:
     - -DCMAKE_INSTALL_LIBDIR=lib/${ARCH_TRIPLET}
     make_args: tdjson
     make_jobs: 1
+
     dependencies_target:
     - zlib1g-dev
     - libssl-dev

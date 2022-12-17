@@ -30,14 +30,17 @@ MessageContentBase {
                 top: parent.top
                 topMargin: message.isOutgoing ? Suru.units.dp(10) : Suru.units.dp(5)
             }
-            Text {
+            Label {
                 text: "<b>%1 %2</b>".arg(contact.first_name).arg(contact.last_name)
+                color: Suru.foregroundColor
             }
-            Text {
+            Label {
                 text: contact.phone_number ? contact.phone_number : ""
+                color: Suru.foregroundColor
             }
-            Text {
+            Label {
                 text: user? "@" + user.username : ""
+                color: Suru.foregroundColor
             }
         }
     }
