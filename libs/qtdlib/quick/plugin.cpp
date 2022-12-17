@@ -53,6 +53,8 @@
 #include "messages/content/qtdmessageunsupported.h"
 #include "notifications/qtdenablenotifications.h"
 #include "stickers/qtdstickersets.h"
+#include "stickers/qtdclosedvectorpath.h"
+#include "stickers/qtdvectorpathcommand.h"
 
 #include "utils/qtdtextformatter.h"
 
@@ -159,6 +161,8 @@ void QTdLib::registerQmlTypes()
     qmlRegisterUncreatableType<QTdVideo>(uri, 1, 0, "QTdVideo", "c++ class");
     qmlRegisterUncreatableType<QTdDocument>(uri, 1, 0, "QTdDocument", "c++ class");
     qmlRegisterUncreatableType<QTdSticker>(uri, 1, 0, "QTdSticker", "c++ class");
+    qmlRegisterUncreatableType<QTdVectorPathCommand>(uri, 1, 0, "QTdVectorPathCommand", "c++ class");
+    qmlRegisterUncreatableType<QTdClosedVectorPath>(uri, 1, 0, "QTdClosedVectorPath", "c++ class");
 
     // qtdlib notifications
     qmlRegisterUncreatableType<QTdNotificationSettings>(uri, 1, 0, "QTdNotificationSettings", "C++ class");

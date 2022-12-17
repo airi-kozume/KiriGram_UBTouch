@@ -114,6 +114,7 @@ set(
     common/qtdint.cpp
     common/qtdrequest.cpp
     common/qtdresponse.cpp
+    common/qtdpoint.cpp
     connections/qtdconnectionstate.cpp
     connections/qtdconnectionstatefactory.cpp
     connections/qtdconnectionmanager.cpp
@@ -220,6 +221,8 @@ set(
     quick/contacts.cpp
     stickers/qtdstickersets.cpp
     stickers/qtdstickerset.cpp
+    stickers/qtdvectorpathcommand.cpp
+    stickers/qtdclosedvectorpath.cpp
     user/qtdprofilephoto.cpp
     user/qtduser.cpp
     user/qtdcontact.cpp

@@ -48,11 +48,16 @@ Item {
                         + (isFirst ? units.gu(1) : 0)
                         + (isLast ? units.gu(1) : 0)
 
-                Connections {
-                    target: thumbnailFile
-                    onFileChanged: {
-                        thumbnailLoader.item.reload();
-                    }
+                StickerPreview {
+                    thumbnailFile: stickerSet.thumbnail.file
+                    isAnimated: stickerSet.thumbnail.format.type === QTdObject.THUMBNAIL_FORMAT_TGS
+                    width: width
+                    height: height
+
+                    topMargin: units.dp(4) + (isFirst ? units.gu(1) : 0)
+                    bottomMargin: units.dp(4) + (isLast ? units.gu(1) : 0)
+                    leftMargin: units.gu(1)
+                    rightMargin: units.gu(1)
                 }
 
                 Connections {
@@ -64,55 +69,8 @@ Item {
                 }
 
                 Component.onCompleted: {
-                    if (localFile.canBeDownloaded && !localFile.isDownloadingCompleted) {
-                        thumbnailFile.downloadFile();
-                    }
                     if (stickerSetSelection.currentIndex == index) {
                         stickerSetDelegate.stickerSet.loadDetails();
-                    }
-                }
-
-                Loader {
-                    id: thumbnailLoader
-                    sourceComponent: isThumbnailAnimated ? thumbnailAnimated : thumbnailStatic
-                    anchors {
-                        fill: parent
-                        topMargin: units.dp(4) + (isFirst ? units.gu(1) : 0)
-                        bottomMargin: units.dp(4) + (isLast ? units.gu(1) : 0)
-                        leftMargin: units.gu(1)
-                        rightMargin: units.gu(1)
-                    }
-                }
-
-                Component {
-                    id: thumbnailAnimated
-                    LottieAnimation {
-                        source: isThumbnailAnimated ? localFileSource : ''
-                        anchors.fill: parent
-                        play: true
-
-                        function reload() {
-                            source = "";
-                            source = localFileSource;
-                            play = true
-                        }
-                    }
-                }
-
-                Component {
-                    id: thumbnailStatic
-
-                    Image {
-                        source: !isThumbnailAnimated ? localFileSource : ''
-                        sourceSize.width: width
-                        sourceSize.height: height
-                        asynchronous: true
-                        anchors.fill: parent
-
-                        function reload() {
-                            source = "";
-                            source = localFileSource;
-                        }
                     }
                 }
 
@@ -174,52 +132,24 @@ Item {
                     width: gridView.cellWidth
                     height: gridView.cellHeight
 
-                    Image {
-                        id: image
+                    property QTdSticker sticker: currentStickerSet.stickers.get(index)
 
-                        anchors {
-                            fill: parent
-                            margins: d.stickerSpacing
-                        }
+                    StickerPreview {
+                        thumbnailFile: sticker.thumbnail.file
+                        stickerFile: sticker.sticker
+                        outlinePath: sticker.outlineSvg
+                        originalWidth: sticker.width
+                        originalHeight: sticker.height
+                        width: gridView.cellWidth - d.stickerSpacing
+                        height: gridView.cellHeight - d.stickerSpacing
 
-                        clip: true
+                        topMargin: d.stickerSpacing
+                        bottomMargin: d.stickerSpacing
+                        leftMargin: d.stickerSpacing
+                        rightMargin: d.stickerSpacing
 
-                        property QTdSticker sticker: currentStickerSet.stickers.get(index)
-                        property QTdFile file: sticker.thumbnail.file
-                        property QTdLocalFile localFile: file.local
-
-                        property string localFileSource: localFile && localFile.path !== ""
-                            ? "image://photo/" + localFile.path
-                            : ""
-
-                        function reload() {
-                            image.source = "";
-                            image.source = localFileSource;
-                        }
-
-                        source: localFileSource
-                        asynchronous: true
-                        sourceSize.width: gridView.cellWidth - d.stickerSpacing
-                        sourceSize.height: gridView.cellHeight - d.stickerSpacing
-
-                        Connections {
-                            target: image.file
-                            onFileChanged: {
-                                image.reload();
-                            }
-                        }
-
-                        Component.onCompleted: {
-                            if (image.localFile.canBeDownloaded && !image.localFile.isDownloadingCompleted) {
-                                image.file.downloadFile();
-                            }
-                        }
-                    }
-
-                    MouseArea {
-                        anchors.fill: parent
                         onClicked: {
-                            sendStickerRequested(image.sticker);
+                            sendStickerRequested(sticker);
                         }
                     }
                 }
