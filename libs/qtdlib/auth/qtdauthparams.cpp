@@ -14,8 +14,8 @@ QTdAuthParams::QTdAuthParams(QObject *parent)
     , m_apiID(0)
 {
     m_systemLanguageCode = QLocale().name();
-    m_deviceModel = QStringLiteral("Ubuntu Touch");
-    m_systemVersion = QStringLiteral("focal");
+    m_deviceModel = QStringLiteral(DEVICE_MODEL);
+    m_systemVersion = QStringLiteral(SYSTEM_VERSION);
     m_applicationVersion = QCoreApplication::applicationVersion();
     m_databaseDirectory = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation).append("/database");
     m_filesDirectory = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation).append("/files");
