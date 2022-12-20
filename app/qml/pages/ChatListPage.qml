@@ -1,10 +1,10 @@
 import QtQuick 2.4
 import QtQuick.Controls 2.2
 import QtQuick.Layouts 1.3
-import Ubuntu.Content 1.3
+import Lomiri.Content 1.3
 import QtQuick.Controls.Suru 2.2
-import Ubuntu.Components 1.3 as UITK
-import Ubuntu.Components.Popups 1.3 as UITK_Popups
+import Lomiri.Components 1.3 as UITK
+import Lomiri.Components.Popups 1.3 as UITK_Popups
 import QTelegram 1.0
 import "../components"
 import "../actions"
@@ -114,7 +114,7 @@ Page {
             onSelectedIndexChanged: {
                 AppActions.chat.setChatListFilter(selectedIndex);
             }
-            Behavior on height { UITK.UbuntuNumberAnimation {} }
+            Behavior on height { UITK.LomiriNumberAnimation {} }
         }
     }
 

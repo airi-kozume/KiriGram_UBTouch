@@ -1,5 +1,5 @@
 import QtQuick 2.9
-import Ubuntu.Components 1.3 as UITK
+import Lomiri.Components 1.3 as UITK
 import QTelegram 1.0
 import "../stores"
 

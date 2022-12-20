@@ -43,7 +43,7 @@
 import QtQuick 2.9
 import QtQuick.Controls 2.2
 import QtQuick.Controls.Suru 2.2
-import Ubuntu.Components 1.3 as UITK
+import Lomiri.Components 1.3 as UITK
 import "FastScroll.js" as Sections
 
 Item {
@@ -82,9 +82,9 @@ Item {
     //     }
     // }
 
-    UITK.UbuntuShape {
+    UITK.LomiriShape {
         id: magnified
-        aspect: UITK.UbuntuShape.Flat
+        aspect: UITK.LomiriShape.Flat
         color: Suru.secondaryBackgroundColor
         radius: "medium"
         height: units.gu(6)
@@ -109,7 +109,7 @@ Item {
         }
 
         Behavior on opacity {
-            UITK.UbuntuNumberAnimation {}
+            UITK.LomiriNumberAnimation {}
         }
     }
 
@@ -135,7 +135,7 @@ Item {
         }
         Behavior on y {
             enabled: !internal.fastScrolling
-            UITK.UbuntuNumberAnimation { }
+            UITK.LomiriNumberAnimation { }
         }
     }
 
@@ -166,7 +166,7 @@ Item {
         }
 
         Behavior on opacity {
-            UITK.UbuntuNumberAnimation { }
+            UITK.LomiriNumberAnimation { }
         }
 
         Repeater {

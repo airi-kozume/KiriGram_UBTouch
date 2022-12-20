@@ -1,7 +1,7 @@
 import QtQuick 2.4
 import QuickFlux 1.1
 import QTelegram 1.0
-import Ubuntu.PushNotifications 0.1
+import Lomiri.PushNotifications 0.1
 import "../actions"
 
 Store {

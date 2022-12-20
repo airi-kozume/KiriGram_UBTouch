@@ -1,6 +1,13 @@
 project(qtdlib C CXX)
 cmake_minimum_required(VERSION 3.0.0)
 
+set(DEVICE_MODEL "Ubuntu Touch")
+set(SYSTEM_VERSION "unknown")
+
+if (DEFINED ENV{SDK_FRAMEWORK})
+    string(REGEX MATCH "[0-9]+\\.[0-9]+" SYSTEM_VERSION  $ENV{SDK_FRAMEWORK})
+endif()
+
 #set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
 find_package(Td 1.8.0 REQUIRED)
@@ -12,7 +19,7 @@ find_package(Qt5Positioning REQUIRED)
 find_package(Qt5Widgets REQUIRED)
 find_package(Qt5Multimedia REQUIRED)
 
-pkg_search_module(THUMBNAILER REQUIRED libthumbnailer-qt)
+pkg_search_module(THUMBNAILER REQUIRED liblomiri-thumbnailer-qt)
 
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
@@ -246,6 +253,9 @@ target_include_directories(${QTDLIB} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 include_directories(${THUMBNAILER_INCLUDE_DIRS})
 target_link_libraries(${QTDLIB} ${THUMBNAILER_LIBRARIES})
 get_filename_component(QTDLIB_DIR ${CMAKE_CURRENT_SOURCE_DIR} DIRECTORY)
+
+target_compile_definitions(${QTDLIB} PRIVATE -DDEVICE_MODEL="${DEVICE_MODEL}")
+target_compile_definitions(${QTDLIB} PRIVATE -DSYSTEM_VERSION="${SYSTEM_VERSION}")
 
 if(DEFINED ENV{TDLIB_DEBUG})
     target_compile_definitions(${QTDLIB} PRIVATE TDLIB_DEBUG)

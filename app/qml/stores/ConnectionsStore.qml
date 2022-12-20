@@ -1,6 +1,6 @@
 import QtQuick 2.4
 import QuickFlux 1.1
-import Ubuntu.Connectivity 1.0
+import Lomiri.Connectivity 1.0
 import QTelegram 1.0
 import "../actions"
 import "../components"

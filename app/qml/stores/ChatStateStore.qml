@@ -1,8 +1,8 @@
 import QtQuick 2.4
 import QuickFlux 1.1
 import QTelegram 1.0
-import Ubuntu.Content 1.1 as ContentHub
-import Ubuntu.Components 1.3 as UITK
+import Lomiri.Content 1.1 as ContentHub
+import Lomiri.Components 1.3 as UITK
 import "../actions"
 
 Store {

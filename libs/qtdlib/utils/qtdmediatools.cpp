@@ -1,5 +1,5 @@
 #include "qtdmediatools.h"
-#include <unity/thumbnailer/qt/thumbnailer-qt.h>
+#include <lomiri/thumbnailer/qt/lomiri-thumbnailer-qt.h>
 #include <QTemporaryFile>
 #include <QDebug>
 #include <QStandardPaths>
@@ -17,7 +17,7 @@ std::tuple<QString, qint32, qint32> QTdThumbnailExtractor::extractThumbnail(QStr
 {
 
     m_originalFile = originalFile;
-    unity::thumbnailer::qt::Thumbnailer thumbnailer;
+    lomiri::thumbnailer::qt::Thumbnailer thumbnailer;
 
     auto thumbnailRequest = thumbnailer.getThumbnail(m_originalFile, QSize(maxSize, maxSize));
     thumbnailRequest->waitForFinished();

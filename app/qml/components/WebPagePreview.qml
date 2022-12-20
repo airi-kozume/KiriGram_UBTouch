@@ -2,7 +2,7 @@ import QtQuick 2.9
 import QtQuick.Layouts 1.3
 import QtQuick.Controls 2.2
 import QtQuick.Controls.Suru 2.2
-import Ubuntu.Components 1.3 as UITK
+import Lomiri.Components 1.3 as UITK
 import QTelegram 1.0
 import "../actions"
 
@@ -74,10 +74,10 @@ Item {
             }
         }
 
-        UITK.UbuntuShape {
+        UITK.LomiriShape {
             id: previewImage
-            aspect: UITK.UbuntuShape.Flat
-            sourceFillMode: UITK.UbuntuShape.PreserveAspectCrop
+            aspect: UITK.LomiriShape.Flat
+            sourceFillMode: UITK.LomiriShape.PreserveAspectCrop
             visible: preview.photo.sizes.count > 0 &&  imageOnly ? true : parent.width > Suru.units.gu(20)
             Layout.preferredWidth: imageOnly ? parent.width : height
             Layout.preferredHeight: imageOnly ? width * source.height / source.width : implicitHeight

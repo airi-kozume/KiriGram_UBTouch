@@ -2,9 +2,9 @@ import QtQuick 2.9
 import QtQuick.Layouts 1.3
 import QtQuick.Controls 2.2
 import QtQuick.Controls.Suru 2.2
-import Ubuntu.Components 1.3 as UITK
+import Lomiri.Components 1.3 as UITK
 
-UITK.UbuntuShape {
+UITK.LomiriShape {
 
     id: flyingButtonItem
     property var iconName: ""
@@ -19,7 +19,7 @@ UITK.UbuntuShape {
     anchors.rightMargin: -(scrollDownButton.width * 2)
     property var bgColor: Suru.theme == Suru.Dark ? Suru.neutralColor : Suru.secondaryBackgroundColor
     backgroundColor: bgColor
-    aspect: UITK.UbuntuShape.DropShadow
+    aspect: UITK.LomiriShape.DropShadow
     radius: "large"
     opacity: 0.9
     Behavior on backgroundColor {

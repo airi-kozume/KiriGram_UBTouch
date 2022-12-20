@@ -3,7 +3,7 @@ import QtQuick.Layouts 1.0
 import QtQuick.Controls 2.2
 import QtQuick.Controls.Suru 2.2
 import QTelegram 1.0
-import Ubuntu.Components 1.3 as UITK
+import Lomiri.Components 1.3 as UITK
 import QuickFlux 1.1
 import "../actions"
 
@@ -23,13 +23,13 @@ Item {
     visible: !hidden
     height: resizeKeyboard ? Math.min(kHeight, colLayout.height+Suru.units.gu(1)) : kHeight
     anchors {
-        bottomMargin: (hidden || UbuntuApplication.inputMethod.visible) ? -height : 0
+        bottomMargin: (hidden || LomiriApplication.inputMethod.visible) ? -height : 0
         onBottomMarginChanged: hidden = (anchors.bottomMargin==-height ? true : hidden)
 
         Behavior on bottomMargin {
             NumberAnimation {
-                duration: UITK.UbuntuAnimation.FastDuration
-                easing: UITK.UbuntuAnimation.StandardEasing
+                duration: UITK.LomiriAnimation.FastDuration
+                easing: UITK.LomiriAnimation.StandardEasing
             }
         }
     }
