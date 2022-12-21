@@ -45,8 +45,9 @@ QJsonObject QTdInputMessageVideo::marshalJson()
         { "@type", "inputMessageVideo" },
         { "video", QJsonObject
             {
-                { "@type", "inputFileLocal" },
-                { "path", m_video }    
+                { "@type", "inputFileGenerated" },
+                { "original_path", m_video },
+                { "conversion", "attachment" } 
             }
         },
         { "width", m_width},

@@ -6,7 +6,7 @@ import Ubuntu.Components 1.3 as UITK
 import QtMultimedia 5.8
 import QTelegram 1.0
 import QuickFlux 1.1
-import Ubuntu.Content 1.1
+import Ubuntu.Content 1.3
 import "../actions"
 import "../components"
 

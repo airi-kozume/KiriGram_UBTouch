@@ -41,8 +41,9 @@ QJsonObject QTdInputMessagePhoto::marshalJson()
     return QJsonObject{
         { "@type", "inputMessagePhoto" },
         { "photo", QJsonObject{
-                { "@type", "inputFileLocal" },
-                { "path", m_photo }
+                { "@type", "inputFileGenerated" },
+                { "original_path", m_photo },
+                { "conversion", "attachment" } 
             }
         },
         { "width", m_width},

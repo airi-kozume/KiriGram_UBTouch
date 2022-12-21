@@ -628,19 +628,28 @@ void QTdMessageListModel::jumpToMessage(const qint64 messageId)
 
 void QTdMessageListModel::handleUpdateFileGenerationStart(const QJsonObject &json)
 {
-    m_fileGenerationId = json["generation_id"].toString();
     QString destinationPath = json["destination_path"].toString();
-    QJsonObject finishReq = QJsonObject {
-        { "@type", "finishFileGeneration" },
-        { "generation_id", m_fileGenerationId }
-    };
     if (QFile::exists(destinationPath))
     {
         QFile::remove(destinationPath);
     }
-    if (!QFile::rename(m_tempVoiceNotePath, destinationPath))
+
+    m_fileGenerationId = json["generation_id"].toString();
+    QJsonObject finishReq = QJsonObject {
+        { "@type", "finishFileGeneration" },
+        { "generation_id", m_fileGenerationId }
+    };
+    QString originalPath = json["original_path"].toString();
+    QString conversion = json["conversion"].toString();
+    bool result;
+    if (conversion == "attachment") {
+        result = QFile::copy(originalPath, destinationPath);
+    } else {
+        result = QFile::rename(originalPath, destinationPath);
+    }
+    if (!result)
     {
-        qWarning() << "Could not move" << m_tempVoiceNotePath << "to" << destinationPath;
+        qWarning() << "Could not move" << originalPath << "to" << destinationPath;
         QJsonObject error = QJsonObject {
             { "@type", "error" },
             { "code", "500" }
@@ -648,6 +657,7 @@ void QTdMessageListModel::handleUpdateFileGenerationStart(const QJsonObject &jso
         finishReq.insert("error", error);
     }
     QTdClient::instance()->send(finishReq);
+    emit importFileFinished(originalPath);
 }
 
 void QTdMessageListModel::handleUpdateFileGenerationStop(const QJsonObject &json)
@@ -657,8 +667,7 @@ void QTdMessageListModel::handleUpdateFileGenerationStop(const QJsonObject &json
 
 void QTdMessageListModel::registerVoiceNote(const QString &filename)
 {
-    m_tempVoiceNotePath = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/" + filename + ".ogg";
-    m_voiceNoteRecorder->setOutputLocation(QUrl(m_tempVoiceNotePath));
+    m_voiceNoteRecorder->setOutputLocation(QUrl(filename));
     m_voiceNoteRecorder->record();
 }
 
@@ -670,9 +679,9 @@ void QTdMessageListModel::stopVoiceNote()
 
 void QTdMessageListModel::deleteVoiceNote(const QString &filename)
 {
-    QFile file(m_tempVoiceNotePath);
+    QFile file(filename);
     if (!file.remove())
     {
-        qWarning() << "Could not delete temp voice note:" << m_tempVoiceNotePath;
+        qWarning() << "Could not delete temp voice note:" << filename;
     }
 }

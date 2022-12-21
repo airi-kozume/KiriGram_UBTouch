@@ -34,8 +34,6 @@ QJsonObject QTdInputMessageVoiceNote::marshalJson()
     return QJsonObject {
         { "@type", "inputMessageVoiceNote" },
         { "voice_note", QJsonObject { { "@type", "inputFileGenerated" }, { "original_path", m_voiceNote }, { "conversion", "record_voice" } } },
-        // { "duration", m_duration },
-        // { "waveform", m_waveform },
         { "caption", QJsonObject { { "@type", "formattedText" }, { "text", m_caption }, { "entities", m_captionEntities } } },
     };
 }

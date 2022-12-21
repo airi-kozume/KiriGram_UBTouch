@@ -5,16 +5,22 @@ import Ubuntu.Content 1.3
 import QtQuick.Controls.Suru 2.2
 import Ubuntu.Components 1.3 as UITK
 import Ubuntu.Components.Popups 1.3 as UITK_Popups
+import QuickFlux 1.1
 import QTelegram 1.0
 import "../components"
 import "../actions"
 import "../stores"
+import "pageutils.js" as PageUtils
 
 Page {
     id: chatListPage
     property color hf: Suru.foregroundColor
     property color hb: Suru.backgroundColor
     property color hd: Suru.neutralColor
+    property bool importInProgress: false
+    property var activeTransfer: null
+    property var importFileStatus: new Map()
+
     header: UITK.PageHeader {
         title: Telegram.chats.listMode == ChatList.ForwardingMessages
             || Telegram.chats.listMode == ChatList.ImportingAttachments
@@ -515,6 +521,7 @@ Page {
 
     property string incomingTextFromContentHub: ""
     function processContentHubIncoming(transfer) {
+        activeTransfer = transfer;
         if (transfer.contentType === ContentType.Links || transfer.contentType === ContentType.Text) {
             var message = ""
             for (var i = 0; i < transfer.items.length; i++) {
@@ -531,10 +538,13 @@ Page {
             AppActions.chat.importFromContentHub(transfer.contentType, [""]) // dummy filename list with length = 1
         } else {
             var fileNames = [ ]
+            importInProgress = true;
+            importFileStatus.clear();
             for ( var i = 0; i < transfer.items.length; i++ ) {
-                var filePath = String(transfer.items[i].url).replace('file://', '')
-                var fileName = filePath.split("/").pop();
-                fileNames.push(filePath)
+                var fileName = String(transfer.items[i].url).replace('file://', '')
+                fileNames.push(fileName)
+                importFileStatus.set(fileName, false);
+                console.log("request file ", fileName);
             }
             AppActions.chat.importFromContentHub(transfer.contentType, fileNames)
         }
@@ -544,5 +554,19 @@ Page {
         target: ContentHub
         onImportRequested: processContentHubIncoming(transfer)
         onShareRequested: processContentHubIncoming(transfer)
+    }
+
+    Connections {
+        target: Telegram.chats.messageListController
+        onImportFileFinished: (fileName) => {
+            if (importInProgress !== true) {
+                return;
+            }
+            if (PageUtils.isFinishedTransferAfter(fileName, importFileStatus)) {
+                activeTransfer.finalize();
+                activeTransfer = null;
+                importInProgress = false;
+            }
+        }
     }
 }

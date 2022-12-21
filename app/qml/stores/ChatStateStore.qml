@@ -1,7 +1,7 @@
 import QtQuick 2.4
 import QuickFlux 1.1
 import QTelegram 1.0
-import Ubuntu.Content 1.1 as ContentHub
+import Ubuntu.Content 1.3 as ContentHub
 import Ubuntu.Components 1.3 as UITK
 import "../actions"
 
@@ -93,6 +93,7 @@ Store {
      *
      */
     property alias messageList: messageList.model
+    property alias messageListController: messageList 
     property alias chat: chatList.currentChat
     MessageList {
         id: messageList
