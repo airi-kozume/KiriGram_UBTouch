@@ -25,8 +25,9 @@ QJsonObject QTdInputMessageAudio::marshalJson()
     return QJsonObject{
         { "@type", "inputMessageAudio" },
         { "audio", QJsonObject{
-                           { "@type", "inputFileLocal" },
-                           { "path", m_audio } } },
+                           { "@type", "inputFileGenerated" },
+                           { "original_path", m_audio },
+                           { "conversion", "attachment" } } },
         { "caption", QJsonObject{ { "@type", "formattedText" }, { "text", m_caption }, { "entities", m_captionEntities } } },
     };
 }

@@ -58,6 +58,7 @@ public:
 signals:
     void chatChanged(QTdChat *chat);
     void modelChanged();
+    void importFileFinished(QString fileName);
     void error(const QString &errorMessage);
 
 public slots:
@@ -118,7 +119,6 @@ private:
     bool m_isHandleUpdateLastChatMessageConnected;
     qint64 m_jumpToMessageId;
     QString m_fileGenerationId;
-    QString m_tempVoiceNotePath;
 
     QTdMessage *getDateLabelIfNeeded(QTdMessage *firstMessage, QTdMessage *secondMessage);
     void setMessagesRead(QList<qint64> &messages);
