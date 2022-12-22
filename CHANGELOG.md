@@ -1,13 +1,28 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 0.16
+
+### Added
+- Preparation for focal builds
+- Show "Deleted User" text and generic icon for deleted users
+- Show a small Yumi bot and "Bot" text for chats with bots
+- Chatlist has a button now to return to its top when scrolled down
+- Hidden telephone numbers are indicated now in user details
+
+### Bugfix
+- Setting the self-destruct timer for messages in secret chats works again
+- TELEports was not able to shut down cleanly and stayed hanging in limbo
+- Files imported to TELEports were not cleaned up properly in Content Hub
+- 2 media players were instantiated on the media preview page
+
 ## 0.15
 ### Added
 - Online indicator included in the user´s avatar (p2p chats only)
 - Message options: Long-press the send button! (scheduled and silent msgs)
 
 ### Bugfix
-- Last seen status of users waas never updated after start
+- Last seen status of users were never updated after start
 - Push token is now re-registered every 4hrs to help keeping pushes coming
 - Thumbnails are being created correctly for pictures and videos
 - Chat is removed from chatlist correctly after leaving a chat
