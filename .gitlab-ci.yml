@@ -3,6 +3,7 @@ stages:
 - deps
 - build
 - publish
+- debug-deps
 - debug
 
 variables:
@@ -20,11 +21,18 @@ cache: &tdlib_cache
   untracked: true
 
 .debug: &debug
-  stage: debug
   variables:
     CLICKABLE_DEBUG_BUILD: "1"
     CLICKABLE_ENV_TDLIB_DEBUG: "1"
   when: manual
+
+.debug-app: &debug-app
+  <<: *debug
+  stage: debug
+
+.debug-deps: &debug-deps
+  <<: *debug
+  stage: debug-deps
 
 .armhf: &armhf
   variables:
@@ -59,6 +67,8 @@ tdlib-prepare:
 .tdlib:
   stage: deps
   dependencies:
+  - tdlib-prepare
+  needs:
   - tdlib-prepare
   script: 'clickable build --libs tdlib'
   cache:
@@ -185,17 +195,55 @@ teleports-amd64:
   extends: .teleports
 
 
+tdlib-armhf-debug:
+  <<: *debug-deps
+  extends: tdlib-armhf
+
+tdlib-arm64-debug:
+  <<: *debug-deps
+  extends: tdlib-arm64
+
+tdlib-amd64-debug:
+  <<: *debug-deps
+  extends: tdlib-amd64
+
+
 teleports-armhf-debug:
-  <<: *debug
+  <<: *debug-app
   extends: teleports-armhf
 
 teleports-arm64-debug:
-  <<: *debug
+  <<: *debug-app
   extends: teleports-arm64
 
 teleports-amd64-debug:
-  <<: *debug
+  <<: *debug-app
   extends: teleports-amd64
+
+
+teleports-armhf-tdlib-debug:
+  extends: teleports-armhf-debug
+  dependencies:
+  - tdlib-armhf-debug
+  - quickflux-armhf
+  - rlottie-armhf
+  - rlottie-qml-armhf
+
+teleports-arm64-tdlib-debug:
+  extends: teleports-arm64-debug
+  dependencies:
+  - tdlib-arm64-debug
+  - quickflux-arm64
+  - rlottie-arm64
+  - rlottie-qml-arm64
+
+teleports-amd64-tdlib-debug:
+  extends: teleports-amd64-debug
+  dependencies:
+  - tdlib-amd64-debug
+  - quickflux-amd64
+  - rlottie-amd64
+  - rlottie-qml-amd64
 
 
 publish:
