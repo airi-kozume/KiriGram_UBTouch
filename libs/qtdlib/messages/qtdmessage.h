@@ -141,7 +141,7 @@ private:
     QTdInt64 m_chatId;
     QTdInt64 m_replyToMessageId;
     QPointer<QTdMessageSender> m_sender;
-    QPointer<QTdMessageSendingState> m_sendingState;
+    QScopedPointer<QTdMessageSendingState> m_sendingState;
     bool m_isOutgoing;
     bool m_isEdited;
     bool m_canBeEdited;

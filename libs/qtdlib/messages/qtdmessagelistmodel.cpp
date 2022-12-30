@@ -42,7 +42,7 @@ QTdMessageListModel::QTdMessageListModel(QObject *parent)
 {
     m_model = new QQmlObjectListModel<QTdMessage>(this, "", "id");
     connect(QTdClient::instance(), &QTdClient::messages, this, &QTdMessageListModel::handleMessages);
-    connect(QTdClient::instance(), &QTdClient::updateMessageSendSucceeded, this, &QTdMessageListModel::handleUpdateMessageSendSucceeded);
+    connect(QTdClient::instance(), &QTdClient::updateMessageSendStatus, this, &QTdMessageListModel::handleUpdateMessageSendStatus);
     connect(QTdClient::instance(), &QTdClient::updateMessageContent, this, &QTdMessageListModel::handleUpdateMessageContent);
     connect(QTdClient::instance(), &QTdClient::updateDeleteMessages, this, &QTdMessageListModel::handleUpdateDeleteMessages);
     connect(QTdClient::instance(), &QTdClient::updateMessageEdited, this, &QTdMessageListModel::handleUpdateMessageEdited);
@@ -346,33 +346,36 @@ void QTdMessageListModel::handleUpdateChatLastMessage(const QJsonObject &json)
     const QJsonObject messageJson = json["last_message"].toObject();
 
     const qint64 messageId = messageJson["id"].toVariant().toLongLong();
-    if (!m_model->isEmpty() && m_model->getByUid(QString::number(messageId))) {
-        return;
+    auto *message = m_model->getByUid(QString::number(messageId));
+    bool newMessage = false;
+    if (!message) {
+        message = new QTdMessage();
+        newMessage = true;
     }
-
-    auto *message = new QTdMessage();
     message->unmarshalJson(messageJson);
-    prependMessage(message);
-
-    QList<qint64> unreadMessages;
-    unreadMessages << messageId;
-    setMessagesRead(unreadMessages);
-    unreadMessages.clear();
+    if (newMessage) {
+        prependMessage(message);
+        QList<qint64> unreadMessages;
+        unreadMessages << messageId;
+        setMessagesRead(unreadMessages);
+    }
 
     emit modelChanged();
 }
 
-void QTdMessageListModel::handleUpdateMessageSendSucceeded(const QJsonObject &json)
+void QTdMessageListModel::handleUpdateMessageSendStatus(const QJsonObject &json)
 {
     if (json.isEmpty()) {
         return;
     }
     const qint64 oldMid = json["old_message_id"].toVariant().toLongLong();
     auto *msgSent = m_model->getByUid(QString::number(oldMid));
-    const QJsonObject message = json["message"].toObject();
     if (msgSent) {
-        m_model->remove(msgSent);
-        return;
+        const QJsonObject message = json["message"].toObject();
+        msgSent->unmarshalJson(message);
+    }
+    if (json["@type"].toString() == "updateMessageSendFailed") {
+        qWarning() << "Message send error" << json["error_code"].toVariant().toLongLong() << json["error_message"].toString();
     }
 }
 
@@ -383,7 +386,7 @@ void QTdMessageListModel::handleUpdateMessageEdited(const QJsonObject &json)
     }
     auto messageId = QString::number(json["message_id"].toVariant().toLongLong(), 'f', 0);
     QTdMessage *message = m_model->getByUid(messageId);
-    if (message == nullptr) {
+    if (!message) {
         return;
     }
     message->setIsEdited(true);
@@ -398,7 +401,7 @@ void QTdMessageListModel::handleUpdateDeleteMessages(const QJsonObject &json)
     foreach (QJsonValue messageToDelete, messagesToDelete) {
         auto messageId = QString::number(messageToDelete.toVariant().toLongLong(), 'f', 0);
         QTdMessage *message = m_model->getByUid(messageId);
-        if (message == nullptr) {
+        if (!message) {
             continue;
         }
         m_model->remove(message);
@@ -414,7 +417,7 @@ void QTdMessageListModel::handleUpdateMessageContent(const QJsonObject &json)
     const qint64 messageId = json["message_id"].toVariant().toLongLong();
     const QJsonObject newContent = json["new_content"].toObject();
     QTdMessage *message = m_model->getByUid(QString::number(messageId));
-    if (message == nullptr) {
+    if (!message) {
         return;
     }
     message->unmarshalUpdateContent(newContent);

@@ -256,7 +256,8 @@ void QTdClient::init()
     m_events.insert(QStringLiteral("updateChatPosition"), [=](const QJsonObject &data) { emit updateChatPosition(data); });
     m_events.insert(QStringLiteral("updateChatLastMessage"), [=](const QJsonObject &data) { emit updateChatLastMessage(data); });
     m_events.insert(QStringLiteral("updateMessageContent"), [=](const QJsonObject &data) { emit updateMessageContent(data); });
-    m_events.insert(QStringLiteral("updateMessageSendSucceeded"), [=](const QJsonObject &data) { emit updateMessageSendSucceeded(data); });
+    m_events.insert(QStringLiteral("updateMessageSendSucceeded"), [=](const QJsonObject &data) { emit updateMessageSendStatus(data); });
+    m_events.insert(QStringLiteral("updateMessageSendFailed"), [=](const QJsonObject &data) { emit updateMessageSendStatus(data); });
     m_events.insert(QStringLiteral("updateChatReadInbox"), [=](const QJsonObject &data) { emit updateChatReadInbox(data); });
     m_events.insert(QStringLiteral("updateChatPhoto"), [=](const QJsonObject &data) { emit updateChatPhoto(data); });
     m_events.insert(QStringLiteral("updateChatReadOutbox"), [=](const QJsonObject &data) { emit updateChatReadOutbox(data); });
