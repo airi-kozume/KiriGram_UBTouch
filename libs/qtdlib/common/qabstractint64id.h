@@ -11,8 +11,12 @@ class QAbstractInt64Id : public QTdObject
     // We expose all ID's as strings to qml to make sure
     // all id bit lengths are passable. tdlib returns either
     // 32, 53 and 64 bit id's
-    Q_PROPERTY(QString id READ qmlId NOTIFY idChanged)
+    // FIXME: Due to a design flaw in the object model (QmlObjectModel)
+    // the property which is the main unique id property used in the
+    // model must come last here IF the same signal is used to trigger
+    // changes.
     Q_PROPERTY(qint64 rawId READ id NOTIFY idChanged)
+    Q_PROPERTY(QString id READ qmlId NOTIFY idChanged)
 
 public:
     explicit QAbstractInt64Id(QObject *parent = nullptr);

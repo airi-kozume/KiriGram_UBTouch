@@ -196,9 +196,9 @@ void QTdMessage::unmarshalJson(const QJsonObject &json)
         m_forwardInfo->unmarshalJson(forwardInfo);
     }
     m_ttl = json["ttl"].toInt();
-    emit messageChanged();
     QAbstractInt64Id::unmarshalJson(json);
     m_isValid = true;
+    emit messageChanged();
 }
 
 void QTdMessage::unmarshalUpdateContent(const QJsonObject &content)
@@ -221,7 +221,7 @@ void QTdMessage::unmarshalUpdateContent(const QJsonObject &content)
 
 QTdMessageSendingState *QTdMessage::sendingState() const
 {
-    return m_sendingState;
+    return m_sendingState.data();
 }
 
 bool QTdMessage::isOutgoing() const
@@ -381,18 +381,23 @@ QString QTdMessage::qmlReplyToMessageId() const
 
 void QTdMessage::updateSendingState(const QJsonObject &json)
 {
-    if (json.isEmpty() || !json.contains("sending_state")) {
+    if (json.isEmpty()) {
         return;
     }
-    const QJsonObject jsonSendingState = json["sending_state"].toObject();
-    const QString type = jsonSendingState["@type"].toString();
+
     QTdMessageSendingState *obj = Q_NULLPTR;
-    if (type == "messageSendingStatePending") {
-        obj = new QTdMessageSendingStatePending(this);
-    } else {
-        qWarning() << "Unknown user status type: " << type;
+    if (json.contains("sending_state")) {
+        const QString type  = json["sending_state"].toObject()["@type"].toString();
+        if (type == "messageSendingStatePending") {
+            obj = new QTdMessageSendingStatePending(this);
+        } else if (type == "messageSendingStateFailed") {
+            obj = new QTdMessageSendingStateFailed(this);
+        } else {
+            qWarning() << "Unknown message sending state: " << type;
+        }
     }
-    m_sendingState = obj;
+    m_sendingState.reset(obj);
+    emit sendingStateChanged();
 }
 
 bool QTdMessage::isReply() const

@@ -100,7 +100,7 @@ private slots:
     void cleanUp();
     void handleMessages(const QJsonObject &json);
     void handleUpdateChatLastMessage(const QJsonObject &json);
-    void handleUpdateMessageSendSucceeded(const QJsonObject &json);
+    void handleUpdateMessageSendStatus(const QJsonObject &json);
     void handleUpdateMessageContent(const QJsonObject &json);
     void handleUpdateDeleteMessages(const QJsonObject &json);
     void handleUpdateMessageEdited(const QJsonObject &json);
