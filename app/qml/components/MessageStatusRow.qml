@@ -11,7 +11,7 @@ Row {
 
     Row {
         id: channel_views
-        visible: message.isChannelPost
+        visible: message.views !== ""
         anchors.verticalCenter: parent.verticalCenter
         UITK.Icon {
             anchors.verticalCenter: parent.verticalCenter

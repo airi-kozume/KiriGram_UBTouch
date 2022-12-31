@@ -289,7 +289,7 @@ void QTdClient::init()
     m_events.insert(QStringLiteral("pushReceiverId"), [=](const QJsonObject &data) { emit pushReceiverId(data); });
     //Message updates to add to existing chats or channel views
     m_events.insert(QStringLiteral("updateNewMessage"), [=](const QJsonObject &data) { emit updateNewMessage(data); });
-    m_events.insert(QStringLiteral("updateMessageViews"), [=](const QJsonObject &data) { emit updateMessageViews(data); });
+    m_events.insert(QStringLiteral("updateMessageInteractionInfo"), [=](const QJsonObject &data) { emit updateMessageInteractionInfo(data); });
     m_events.insert(QStringLiteral("chats"), [=](const QJsonObject &data) { emit chats(data); });
     m_events.insert(QStringLiteral("chat"), [=](const QJsonObject &data) { emit chat(data); });
     m_events.insert(QStringLiteral("error"), [=](const QJsonObject &data) { emit error(data); });

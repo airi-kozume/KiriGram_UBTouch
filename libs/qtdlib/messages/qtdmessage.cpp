@@ -273,7 +273,7 @@ qint32 QTdMessage::ttl() const
 QString QTdMessage::views() const
 {
     if (!m_interactionInfo) {
-        return QString("0");
+        return "";
     }
 
     qint32 viewCount = m_interactionInfo->viewCount();
@@ -282,9 +282,10 @@ QString QTdMessage::views() const
         return QString("%1K").arg(((double)(viewCount / 100)) / 10, 0, 'd', 1);
     } else if (viewCount > 999999) {
         return QString("%1M").arg(((double)(viewCount / 100000)) / 10, 0, 'd', 1);
-    } else {
+    } else if (viewCount > 0) {
         return QString("%1").arg(viewCount);
     }
+    return "";
 }
 
 bool QTdMessage::containsUnreadMention() const
