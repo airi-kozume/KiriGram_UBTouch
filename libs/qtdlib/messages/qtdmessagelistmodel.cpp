@@ -48,6 +48,7 @@ QTdMessageListModel::QTdMessageListModel(QObject *parent)
     connect(QTdClient::instance(), &QTdClient::updateMessageEdited, this, &QTdMessageListModel::handleUpdateMessageEdited);
     connect(QTdClient::instance(), &QTdClient::updateFileGenerationStart, this, &QTdMessageListModel::handleUpdateFileGenerationStart);
     connect(QTdClient::instance(), &QTdClient::updateFileGenerationStop, this, &QTdMessageListModel::handleUpdateFileGenerationStop);
+    connect(QTdClient::instance(), &QTdClient::updateMessageInteractionInfo, this, &QTdMessageListModel::handleUpdateMessageInteractionInfo);
 
     // check if m_voiceNoteRecorder has already been setup
     if (m_voiceNoteRecorder->outputLocation() == QUrl("")) {
@@ -166,7 +167,6 @@ void QTdMessageListModel::loadOlder()
 void QTdMessageListModel::cleanUp()
 {
     m_isHandleUpdateLastChatMessageConnected = false;
-    qWarning() << "disconnect updateChatLastMessage";
     disconnect(QTdClient::instance(), &QTdClient::updateChatLastMessage, this, &QTdMessageListModel::handleUpdateChatLastMessage);
     if (m_model->isEmpty()) {
         return;
@@ -209,7 +209,6 @@ void QTdMessageListModel::handleMessages(const QJsonObject &json)
     }
 
     if (!hasNewer() && !m_isHandleUpdateLastChatMessageConnected) {
-        qWarning() << "handleMessages: connect updateChatLastMessage";
         connect(QTdClient::instance(), &QTdClient::updateChatLastMessage, this, &QTdMessageListModel::handleUpdateChatLastMessage);
         m_isHandleUpdateLastChatMessageConnected = true;
         m_chat->positionMessageListViewAtIndex(-1);
@@ -666,6 +665,23 @@ void QTdMessageListModel::handleUpdateFileGenerationStart(const QJsonObject &jso
 void QTdMessageListModel::handleUpdateFileGenerationStop(const QJsonObject &json)
 {
     m_fileGenerationId = "";
+}
+
+void QTdMessageListModel::handleUpdateMessageInteractionInfo(const QJsonObject &json) {
+
+    auto chatId = qint64(json["chat_id"].toDouble());
+    if (!m_chat || m_chat->id() != chatId) {
+        return;
+    }
+
+    auto messageId = qint64(json["message_id"].toDouble());
+    auto message = m_model->getByUid(QString::number(messageId));
+    if (!message) {
+        return;
+    }
+
+    auto interactionInfo = json["interaction_info"].toObject();
+    message->interactionInfo()->unmarshalJson(interactionInfo);
 }
 
 void QTdMessageListModel::registerVoiceNote(const QString &filename)

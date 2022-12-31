@@ -94,7 +94,7 @@ public slots:
     void deleteVoiceNote(const QString &filename);
     void handleUpdateFileGenerationStart(const QJsonObject &json);
     void handleUpdateFileGenerationStop(const QJsonObject &json);
-
+    void handleUpdateMessageInteractionInfo(const QJsonObject &json);
 
 private slots:
     void cleanUp();
