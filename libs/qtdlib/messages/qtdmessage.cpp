@@ -40,7 +40,7 @@ QTdMessage::QTdMessage(QObject *parent)
     , m_nextSender(Q_NULLPTR)
     , m_replyMarkup(Q_NULLPTR)
     , m_forwardInfo(Q_NULLPTR)
-    , m_interactionInfo(Q_NULLPTR)
+    , m_interactionInfo(new QTdMessageInteractionInfo)
     , m_messageRepliedTo(Q_NULLPTR)
     , m_replyToMessageId(0)
     , m_isCollapsed(false)
@@ -175,14 +175,10 @@ void QTdMessage::unmarshalJson(const QJsonObject &json)
         }
     }
 
-    if (m_interactionInfo) {
-        delete m_interactionInfo;
-        m_interactionInfo = nullptr;
-    }
     const QJsonObject interactionInfo = json["interaction_info"].toObject();
     if (!interactionInfo.isEmpty()) {
-        m_interactionInfo = new QTdMessageInteractionInfo(this);
-        m_interactionInfo->unmarshalJson(interactionInfo);
+        m_interactionInfo.reset(new QTdMessageInteractionInfo(this));
+        m_interactionInfo.data()->unmarshalJson(interactionInfo);
     }
 
     if (m_forwardInfo) {
@@ -310,7 +306,7 @@ QTdMessageForwardInfo *QTdMessage::forwardInfo() const
 
 QTdMessageInteractionInfo *QTdMessage::interactionInfo() const
 {
-    return m_interactionInfo;
+    return m_interactionInfo.data();
 }
 
 bool QTdMessage::isForwarded() const
