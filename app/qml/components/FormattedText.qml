@@ -49,6 +49,8 @@ Column {
                     id: textFormatter
                     codeColor: Suru.foregroundColor
                     linkColor: Suru.highlightColor
+                    spoilerForeground: "transparent"
+                    spoilerBackground: Suru.foregroundColor
                     textDocument: textEdit.textDocument
                     content: formattedText
                     Suru.theme: rootItem.Suru.theme
