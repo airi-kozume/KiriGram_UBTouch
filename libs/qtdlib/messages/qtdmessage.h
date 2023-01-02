@@ -155,7 +155,7 @@ private:
     QPointer<QTdMessageSender> m_previousSender, m_nextSender;
     QPointer<QTdReplyMarkup> m_replyMarkup;
     QPointer<QTdMessageForwardInfo> m_forwardInfo;
-    QPointer<QTdMessageInteractionInfo> m_interactionInfo;
+    QScopedPointer<QTdMessageInteractionInfo> m_interactionInfo;
     QPointer<QTdMessage> m_messageRepliedTo;
     bool m_isCollapsed;
     qint32 m_ttl;
