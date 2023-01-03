@@ -8,27 +8,29 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-05-19 19:35+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2023-01-06 22:50+0000\n"
+"Last-Translator: phlostically <phlostically@mailinator.com>\n"
+"Language-Team: Esperanto <https://hosted.weblate.org/projects/ubports/"
+"teleports/eo/>\n"
 "Language: eo\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.15.1-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
-msgstr ""
+msgstr "Reen"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
 msgid "Choose a country"
-msgstr ""
+msgstr "Elektu landon"
 
 #: ../app/qml/components/CountryPicker.qml:38
 msgid "Search country name..."
-msgstr ""
+msgstr "Serĉi nomon de lando…"
 
 #: ../app/qml/components/DeleteDialog.qml:9
 msgid ""
@@ -46,14 +48,14 @@ msgstr ""
 #: ../app/qml/pages/SettingsPage.qml:151 ../app/qml/pages/UserListPage.qml:121
 #: ../app/qml/pages/UserListPage.qml:215
 msgid "Delete"
-msgstr ""
+msgstr "Forigi"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
 #: ../app/qml/pages/MessageListPage.qml:33
 msgid "%1 member"
 msgid_plural "%1 members"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 ano"
+msgstr[1] "%1 anoj"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:37
 msgid "%1 members, among them:"
@@ -69,13 +71,13 @@ msgstr ""
 
 #: ../app/qml/components/PopupDialog.qml:14
 msgid "Okay"
-msgstr ""
+msgstr "Bone"
 
 #: ../app/qml/components/PopupDialog.qml:15
 #: ../app/qml/components/PopupWaitCancel.qml:13
 #: ../app/qml/pages/ChatListPage.qml:32
 msgid "Cancel"
-msgstr ""
+msgstr "Nuligi"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:18
 msgid "Send Message options"
@@ -85,7 +87,7 @@ msgstr ""
 #: ../app/qml/pages/ChatListPage.qml:466
 #: ../app/qml/pages/MessageListPage.qml:868
 msgid "Send"
-msgstr ""
+msgstr "Sendi"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:24
 msgid "Send push notification"
@@ -116,28 +118,28 @@ msgstr ""
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:24
 msgid "%1 second"
 msgid_plural "%1 seconds"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 sekundo"
+msgstr[1] "%1 sekundoj"
 
 #: ../app/qml/components/SetTTLDialog.qml:75
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:16
 msgid "1 minute"
-msgstr ""
+msgstr "1 minuto"
 
 #: ../app/qml/components/SetTTLDialog.qml:79
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:18
 msgid "1 hour"
-msgstr ""
+msgstr "1 horo"
 
 #: ../app/qml/components/SetTTLDialog.qml:83
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:20
 msgid "1 day"
-msgstr ""
+msgstr "1 tago"
 
 #: ../app/qml/components/SetTTLDialog.qml:87
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:22
 msgid "1 week"
-msgstr ""
+msgstr "1 semajno"
 
 #: ../app/qml/components/SetTTLDialog.qml:91
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:14
@@ -158,16 +160,16 @@ msgstr ""
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:49
 msgid "Copy"
-msgstr ""
+msgstr "Kopii"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:59
 #: ../app/qml/pages/ChatInfoPage.qml:34
 msgid "Edit"
-msgstr ""
+msgstr "Redakti"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:67
 msgid "Reply"
-msgstr ""
+msgstr "Respondi"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:73
 msgid "Sticker Pack info"
@@ -305,57 +307,57 @@ msgstr ""
 
 #: ../app/qml/middleware/ChatMiddleware.qml:48
 msgid "Leave"
-msgstr ""
+msgstr "Forlasi"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:63
 msgid "Join group"
-msgstr ""
+msgstr "Aliĝi al grupo"
 
 #: ../app/qml/middleware/ErrorsMiddleware.qml:19
 msgid "Close"
-msgstr ""
+msgstr "Fermi"
 
 #: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:156
 msgid "About"
-msgstr ""
+msgstr "Pri"
 
 #. TRANSLATORS: Application name.
 #: ../app/qml/pages/AboutPage.qml:65 ../push/pushhelper.cpp:114
 #: teleports.desktop.in.h:1
 msgid "TELEports"
-msgstr ""
+msgstr "TELEports"
 
 #: ../app/qml/pages/AboutPage.qml:71
 msgid "Version %1"
-msgstr ""
+msgstr "Versio %1"
 
 #: ../app/qml/pages/AboutPage.qml:73
 msgid " (git# %1)"
-msgstr ""
+msgstr " (git n-ro %1)"
 
 #: ../app/qml/pages/AboutPage.qml:92
 msgid "Get the source"
-msgstr ""
+msgstr "Akiri la fonton"
 
 #: ../app/qml/pages/AboutPage.qml:93
 msgid "Report issues"
-msgstr ""
+msgstr "Raporti problemojn"
 
 #: ../app/qml/pages/AboutPage.qml:94
 msgid "Help translate"
-msgstr ""
+msgstr "Helpi traduki"
 
 #: ../app/qml/pages/ChatInfoPage.qml:21
 msgid "Group Details"
-msgstr ""
+msgstr "Detaloj pri grupo"
 
 #: ../app/qml/pages/ChatInfoPage.qml:21
 msgid "Profile"
-msgstr ""
+msgstr "Profilo"
 
 #: ../app/qml/pages/ChatInfoPage.qml:40
 msgid "Send message"
-msgstr ""
+msgstr "Sendi mesaĝon"
 
 #: ../app/qml/pages/ChatInfoPage.qml:60
 msgid "Edit user data and press Save"
@@ -363,23 +365,23 @@ msgstr ""
 
 #: ../app/qml/pages/ChatInfoPage.qml:62
 msgid "Save"
-msgstr ""
+msgstr "Konservi"
 
 #: ../app/qml/pages/ChatInfoPage.qml:73 ../app/qml/pages/UserListPage.qml:67
 msgid "Phone no"
-msgstr ""
+msgstr "Telefonnumero"
 
 #: ../app/qml/pages/ChatInfoPage.qml:82 ../app/qml/pages/UserListPage.qml:75
 msgid "First name"
-msgstr ""
+msgstr "Persona nomo"
 
 #: ../app/qml/pages/ChatInfoPage.qml:91 ../app/qml/pages/UserListPage.qml:83
 msgid "Last name"
-msgstr ""
+msgstr "Familia nomo"
 
 #: ../app/qml/pages/ChatInfoPage.qml:130
 msgid "Notifications"
-msgstr ""
+msgstr "Sciigoj"
 
 #: ../app/qml/pages/ChatInfoPage.qml:159
 msgid "%1 group in common"
@@ -403,19 +405,19 @@ msgstr ""
 #: ../app/qml/pages/ChatListPage.qml:40 ../app/qml/pages/ChatListPage.qml:137
 #: ../app/qml/pages/SettingsPage.qml:22
 msgid "Settings"
-msgstr ""
+msgstr "Agordoj"
 
 #: ../app/qml/pages/ChatListPage.qml:63
 msgid "Search"
-msgstr ""
+msgstr "Serĉi"
 
 #: ../app/qml/pages/ChatListPage.qml:113
 msgid "All"
-msgstr ""
+msgstr "Ĉiuj"
 
 #: ../app/qml/pages/ChatListPage.qml:113
 msgid "Archived"
-msgstr ""
+msgstr "Enarĥivigitaj"
 
 #: ../app/qml/pages/ChatListPage.qml:113
 msgid "Personal"
@@ -427,15 +429,15 @@ msgstr ""
 
 #: ../app/qml/pages/ChatListPage.qml:127 ../libs/qtdlib/chat/qtdchat.cpp:83
 msgid "Saved Messages"
-msgstr ""
+msgstr "Konservitaj mesaĝoj"
 
 #: ../app/qml/pages/ChatListPage.qml:132 ../app/qml/pages/UserListPage.qml:19
 msgid "Contacts"
-msgstr ""
+msgstr "Kontaktoj"
 
 #: ../app/qml/pages/ChatListPage.qml:143
 msgid "Night mode"
-msgstr ""
+msgstr "Nokta reĝimo"
 
 #: ../app/qml/pages/ChatListPage.qml:205
 msgid "Leave chat"
@@ -443,7 +445,7 @@ msgstr ""
 
 #: ../app/qml/pages/ChatListPage.qml:221 ../app/qml/pages/UserListPage.qml:131
 msgid "Info"
-msgstr ""
+msgstr "Informoj"
 
 #: ../app/qml/pages/ChatListPage.qml:440
 msgid "Do you want to forward the selected messages to %1?"
@@ -464,7 +466,7 @@ msgstr ""
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:28
 msgid "Connecting"
-msgstr ""
+msgstr "Konektante"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:26
@@ -1082,11 +1084,11 @@ msgstr ""
 
 #: ../push/pushhelper.cpp:124
 msgid "sent you a message"
-msgstr ""
+msgstr "sendis mesaĝon al vi"
 
 #: ../push/pushhelper.cpp:128
 msgid "sent you a photo"
-msgstr ""
+msgstr "sendis foton al vi"
 
 #: ../push/pushhelper.cpp:132
 msgid "sent you a sticker"
@@ -1094,11 +1096,11 @@ msgstr ""
 
 #: ../push/pushhelper.cpp:136
 msgid "sent you a video"
-msgstr ""
+msgstr "sendis filmon al vi"
 
 #: ../push/pushhelper.cpp:140
 msgid "sent you a document"
-msgstr ""
+msgstr "sendis dokumenton al vi"
 
 #: ../push/pushhelper.cpp:144
 msgid "sent you an audio message"
@@ -1118,15 +1120,15 @@ msgstr ""
 
 #: ../push/pushhelper.cpp:161
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: ../push/pushhelper.cpp:166
 msgid "%1 sent a message to the group"
-msgstr ""
+msgstr "%1 sendis mesaĝon al la grupo"
 
 #: ../push/pushhelper.cpp:171
 msgid "%1 sent a photo to the group"
-msgstr ""
+msgstr "%1 sendis foton al la grupo"
 
 #: ../push/pushhelper.cpp:176
 msgid "%1 sent a sticker to the group"
@@ -1154,7 +1156,7 @@ msgstr ""
 
 #: ../push/pushhelper.cpp:206
 msgid "%1 sent a map to the group"
-msgstr ""
+msgstr "%1 sendis mapon al la grupo"
 
 #: ../push/pushhelper.cpp:211 ../push/pushhelper.cpp:232
 msgid "%1 invited you to the group"
@@ -1171,7 +1173,7 @@ msgstr ""
 #. TRANSLATORS: Notification message saying: person A invited person B (to a group)
 #: ../push/pushhelper.cpp:227
 msgid "%1 invited %2"
-msgstr ""
+msgstr "%1 invitis %2"
 
 #: ../push/pushhelper.cpp:243
 msgid "%1 removed you from the group"
@@ -1188,7 +1190,7 @@ msgstr ""
 #. TRANSLATORS: This format string tells location, like: @ McDonals, New York
 #: ../push/pushhelper.cpp:258
 msgid "@ %1"
-msgstr ""
+msgstr "@ %1"
 
 #. TRANSLATORS: This format string tells who has checked in (in a geographical location).
 #: ../push/pushhelper.cpp:260
@@ -1198,7 +1200,7 @@ msgstr ""
 #. TRANSLATORS: This format string tells who has just joined Telegram.
 #: ../push/pushhelper.cpp:266
 msgid "%1 joined Telegram!"
-msgstr ""
+msgstr "%1 aliĝis al Telegram!"
 
 #: ../push/pushhelper.cpp:271 ../push/pushhelper.cpp:277
 msgid "New login from unrecognized device"
@@ -1207,7 +1209,7 @@ msgstr ""
 #. TRANSLATORS: This format string indicates new login of: (device name) at (location).
 #: ../push/pushhelper.cpp:276
 msgid "%1 @ %2"
-msgstr ""
+msgstr "%1 @ %2"
 
 #: ../push/pushhelper.cpp:281
 msgid "updated profile photo"
