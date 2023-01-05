@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-05-19 19:35+0000\n"
-"PO-Revision-Date: 2022-05-23 21:37+0000\n"
-"Last-Translator: Florian Leeber <flori@bin.org.in>\n"
-"Language-Team: German <https://translate.ubports.com/projects/ubports/"
-"teleports/de/>\n"
+"PO-Revision-Date: 2023-01-06 22:50+0000\n"
+"Last-Translator: Mike Gabriel <mike.gabriel@das-netzwerkteam.de>\n"
+"Language-Team: German <https://hosted.weblate.org/projects/ubports/teleports/"
+"de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 3.11.3\n"
+"X-Generator: Weblate 4.15.1-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -98,7 +98,7 @@ msgstr "Pushnachricht senden"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:28
 msgid "Schedule message:"
-msgstr "Nachricht planen"
+msgstr "Nachricht planen:"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:40
 msgid "Send immediately"
@@ -237,7 +237,7 @@ msgstr "%1 hat das Chat-Foto gelöscht"
 
 #: ../app/qml/delegates/MessageChatSetTTL.qml:4
 msgid "Self-destruct timer was set to <b>%1</b>"
-msgstr "Selbstzerstörungs-Timer wurde auf <b>%1</b> gestellt."
+msgstr "Selbstzerstörungs-Timer wurde auf <b>%1</b> gestellt"
 
 #: ../app/qml/delegates/MessageChatUpgradeFrom.qml:4
 #: ../app/qml/delegates/MessageChatUpgradeTo.qml:4
@@ -250,7 +250,7 @@ msgstr "%1 ist Telegram beigetreten!"
 
 #: ../app/qml/delegates/MessageContentBase.qml:40
 msgid "Forwarded from %1"
-msgstr "Weitergeleitet von  %1"
+msgstr "Weitergeleitet von %1"
 
 #. TRANSLATORS: This is the duration of a phone call in hours:minutes:seconds format
 #: ../app/qml/delegates/MessageContentCall.qml:59
@@ -322,7 +322,7 @@ msgstr "Schließen"
 
 #: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:156
 msgid "About"
-msgstr "Info"
+msgstr "Über"
 
 #. TRANSLATORS: Application name.
 #: ../app/qml/pages/AboutPage.qml:65 ../push/pushhelper.cpp:114
@@ -952,7 +952,7 @@ msgstr "Verpasster Anruf"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:86
 msgid "Call"
-msgstr "Anruf"
+msgstr "Anrufen"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
 msgid "added one or more members"
