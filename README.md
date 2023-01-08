@@ -45,7 +45,14 @@ of TELEports on Gitlab:
 ### Enable Tdlib Debug Output
 
 Prepend the `clickable` call with `CLICKABLE_ENV_TDLIB_DEBUG=1` on building to produce
-a build with Tdlib debug output enabled or trigger the debug CI job.
+a build with Tdlib debug output enabled or trigger one of the debug CI jobs.
+
+There are debug CI jobs (`teleports-<arch>-debug`) where only Teleports has debug
+symbols while others (`teleports-<arch>-tdlib-debug`) have tdlib debug symbols, too.
+In order to debug with the CI artifacts, set the substitute path to your project
+directory within GDB:
+
+    (gdb) set substitute-path /builds/ubports/development/apps/teleports <project-dir>
 
 ### Desktop Mode
 
