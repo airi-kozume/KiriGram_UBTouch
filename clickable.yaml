@@ -73,6 +73,10 @@ libraries:
     - libssl-dev
     - gperf
 
+  absl:
+    src_dir: libs/vendor/absl
+    builder: cmake
+
   libtgowt:
     src_dir: libs/vendor/libtgowt
     builder: cmake
