@@ -18,11 +18,12 @@ ActionCreator {
     signal sendMessage(string text);
     signal showSendMessageWithOptions(string text, string replyId);
     signal sendMessageWithOptions(string text, bool disableNotification, int sendDate, string replyId);
-    signal sendPhoto(string photoUrl, string text);
-    signal sendVideo(string videoUrl, string text);
-    signal sendAudio(string audioUrl, string text);
-    signal sendContact(string contactUrl, string text);
-    signal sendDocument(string documentUrl, string text);
+    signal sendPhoto(string url, string text);
+    signal sendVideo(string url, string text);
+    signal sendAudio(string url, string text);
+    signal sendContact(string url);
+    signal sendContactParsed(string firstName, string lastName, string phone);
+    signal sendDocument(string url, string text);
     signal sendSticker(var sticker, string replyId);
     signal sendVoiceNote(string filename);
     signal sendLocation(double latitude, double longitude, int livePeriod);

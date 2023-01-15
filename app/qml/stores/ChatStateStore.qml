@@ -310,23 +310,24 @@ Store {
         onDispatched: {
             chatList.listMode = ChatList.Idle;
             AppActions.chat.setCurrentChat(message.chat);
-            if (message.text.length > 0 && importedFiles.length > 1) {
+            if (message.text.length > 0 && importedFiles.length > 1 || importedFileType === ContentHub.ContentType.Contacts) {
                 AppActions.chat.sendMessage(message.text);
-                message.text = ""
+                message.text = "";
             }
-            for (var i = 0; i < importedFiles.length; i++) {
+            for (let i = 0; i < importedFiles.length; i++) {
+                const fileName = String(importedFiles[i]).replace('file://', '');
                 switch(importedFileType) {
                     case ContentHub.ContentType.Pictures:
-                        AppActions.chat.sendPhoto(importedFiles[i], message.text);
+                        AppActions.chat.sendPhoto(fileName, message.text);
                         break;
                     case ContentHub.ContentType.Videos:
-                        AppActions.chat.sendVideo(importedFiles[i], message.text);
+                        AppActions.chat.sendVideo(fileName, message.text);
                         break;
                     case ContentHub.ContentType.Music:
-                        AppActions.chat.sendAudio(importedFiles[i], message.text);
+                        AppActions.chat.sendAudio(fileName, message.text);
                         break;
                     case ContentHub.ContentType.Contacts:
-                        AppActions.chat.sendContact(importedFiles[i], message.text);
+                        AppActions.chat.sendContact(importedFiles[i]);
                         break;
                     case ContentHub.ContentType.Text:
                         AppActions.chat.sendMessage(message.text);
@@ -335,48 +336,48 @@ Store {
                         AppActions.chat.sendMessage(message.text);
                         break;
                     default:
-                        AppActions.chat.sendDocument(importedFiles[i], message.text);
+                        AppActions.chat.sendDocument(fileName, message.text);
                 }
             }
-            importedFiles = []
-            importedFileType = ""
+            importedFiles = [];
+            importedFileType = "";
         }
     }
 
     Filter {
         type: ChatKey.sendPhoto
         onDispatched: {
-            console.log("Send photo %1".arg(message.photoUrl));
-            messageList.sendPhoto(message.photoUrl, message.text, 0);
+            console.log("Send photo %1".arg(message.url));
+            messageList.sendPhoto(message.url, message.text, 0);
         }
     }
 
     Filter {
         type: ChatKey.sendAudio
         onDispatched: {
-            console.log("Send audio %1".arg(message.photoUrl));
-            messageList.sendAudio(message.audioUrl, message.text, 0);
+            console.log("Send audio %1".arg(message.url));
+            messageList.sendAudio(message.url, message.text, 0);
         }
     }
     Filter {
         type: ChatKey.sendVideo
         onDispatched: {
-            console.log("Send video %1".arg(message.photoUrl));
-            messageList.sendVideo(message.videoUrl, message.text, 0);
+            console.log("Send video %1".arg(message.url));
+            messageList.sendVideo(message.url, message.text, 0);
         }
     }
     Filter {
-        type: ChatKey.sendContact
+        type: ChatKey.sendContactParsed
         onDispatched: {
-            console.log("Send contact %1".arg(message.photoUrl));
-            messageList.sendContact(message.contactUrl, message.text, 0);
+            console.log("Send contact %1 %2 %3".arg(message.firstName).arg(message.lastName).arg(message.phone));
+            messageList.sendContact(message.firstName, message.lastName, message.phone, 0);
         }
     }
     Filter {
         type: ChatKey.sendDocument
         onDispatched: {
-            console.log("Send document %1".arg(message.photoUrl));
-            messageList.sendDocument(message.documentUrl, message.text, 0);
+            console.log("Send document %1".arg(message.url));
+            messageList.sendDocument(message.url, message.text, 0);
         }
     }
 

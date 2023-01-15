@@ -466,7 +466,7 @@ Page {
                             AppActions.chat.sendAudio(fileName, "");
                         break;
                         case ContentHub.ContentType.Contacts:
-                            AppActions.chat.sendContact(fileName, "");
+                            AppActions.chat.sendContact(importedFiles[i].url);
                         break;
                         default:
                             AppActions.chat.sendDocument(fileName, "");

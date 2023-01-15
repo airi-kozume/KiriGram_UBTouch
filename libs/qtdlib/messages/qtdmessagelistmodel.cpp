@@ -16,6 +16,7 @@
 #include "requests/content/qtdinputmessageaudio.h"
 #include "requests/content/qtdinputmessagedocument.h"
 #include "requests/content/qtdinputmessageaudio.h"
+#include "requests/content/qtdinputmessagecontact.h"
 #include "requests/content/qtdinputmessagevideo.h"
 #include "requests/content/qtdinputmessagelocation.h"
 #include "requests/content/qtdinputmessagesticker.h"
@@ -489,6 +490,14 @@ void QTdMessageListModel::sendPhoto(const QString &url, const QString &caption, 
     prepareAndSendAttachmentMessage(messageContent.data(), replyToMessageId);
 }
 
+void QTdMessageListModel::sendAudio(const QString &url, const QString &caption, const qint64 &replyToMessageId)
+{
+    QScopedPointer<QTdInputMessageAudio> messageContent(new QTdInputMessageAudio);
+    setAttachmentProperties(messageContent.data(), url);
+    setCaptionProperties(messageContent.data(), caption);
+    prepareAndSendAttachmentMessage(messageContent.data(), replyToMessageId);
+}
+
 void QTdMessageListModel::sendVideo(const QString &url, const QString &caption, const qint64 &replyToMessageId)
 {
     QScopedPointer<QTdInputMessageVideo> messageContent(new QTdInputMessageVideo);
@@ -497,11 +506,12 @@ void QTdMessageListModel::sendVideo(const QString &url, const QString &caption, 
     prepareAndSendAttachmentMessage(messageContent.data(), replyToMessageId);
 }
 
-void QTdMessageListModel::sendAudio(const QString &url, const QString &caption, const qint64 &replyToMessageId)
+void QTdMessageListModel::sendContact(const QString &firstName, const QString &lastName, const QString &phone, const qint64 &replyToMessageId)
 {
-    QScopedPointer<QTdInputMessageAudio> messageContent(new QTdInputMessageAudio);
-    setAttachmentProperties(messageContent.data(), url);
-    setCaptionProperties(messageContent.data(), caption);
+    QScopedPointer<QTdInputMessageContact> messageContent(new QTdInputMessageContact);
+    messageContent->contact()->setFirstName(firstName);
+    messageContent->contact()->setLastName(lastName);
+    messageContent->contact()->setPhoneNumber(phone);
     prepareAndSendAttachmentMessage(messageContent.data(), replyToMessageId);
 }
 
