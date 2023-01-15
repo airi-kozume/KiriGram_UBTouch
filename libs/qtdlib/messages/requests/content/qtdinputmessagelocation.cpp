@@ -9,7 +9,7 @@ QTdInputMessageLocation::QTdInputMessageLocation(QObject *parent)
 
 void QTdInputMessageLocation::setLocation(double latitude, double longitude)
 {
-    m_location = new QTdLocation();
+    m_location.reset(new QTdLocation());
     m_location->setLatitude(latitude);
     m_location->setLongitude(longitude);
 }

@@ -68,9 +68,9 @@ void QTdUsers::addUser(const QString &userName, const QString &firstName, const 
 {
     qWarning() << "Trying to find and add user" << userName << firstName << lastName;
     QScopedPointer<QTdContact> newContact(new QTdContact);
-    newContact->set_phone_number(userName);
-    newContact->set_first_name(firstName);
-    newContact->set_last_name(lastName);
+    newContact->setPhoneNumber(userName);
+    newContact->setFirstName(firstName);
+    newContact->setLastName(lastName);
     QScopedPointer<QTdImportContactsRequest> importContactsReq(new QTdImportContactsRequest());
     QList<QTdContact *> contacts;
     contacts.append(newContact.data());

@@ -537,16 +537,16 @@ Page {
             incomingTextFromContentHub = message.trim()
             AppActions.chat.importFromContentHub(transfer.contentType, [""]) // dummy filename list with length = 1
         } else {
-            var fileNames = [ ]
+            const fileNames = [ ];
             importInProgress = true;
             importFileStatus.clear();
-            for ( var i = 0; i < transfer.items.length; i++ ) {
-                var fileName = String(transfer.items[i].url).replace('file://', '')
-                fileNames.push(fileName)
+            for ( let i = 0; i < transfer.items.length; i++ ) {
+                const fileName = String(transfer.items[i].url);
+                fileNames.push(fileName);
                 importFileStatus.set(fileName, false);
                 console.log("request file ", fileName);
             }
-            AppActions.chat.importFromContentHub(transfer.contentType, fileNames)
+            AppActions.chat.importFromContentHub(transfer.contentType, fileNames);
         }
     }
 

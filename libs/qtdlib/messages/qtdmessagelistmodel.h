@@ -71,10 +71,11 @@ public slots:
     void prepareAndSendAttachmentMessage(QTdInputMessageContent *contentObj, const qint64 &replyToMessageId);
     void sendMessage(const QString &message, const bool clearDraft = false, const bool disableNotification = false, const qint32 sendDate = 0, const QString &replyToMessageId = "0");
 
-    void sendPhoto(const QString &url, const QString &message, const qint64 &replyToMessageId);
-    void sendDocument(const QString &url, const QString &message, const qint64 &replyToMessageId);
-    void sendVideo(const QString &url, const QString &message, const qint64 &replyToMessageId);
-    void sendAudio(const QString &url, const QString &message, const qint64 &replyToMessageId);
+    void sendPhoto(const QString &url, const QString &caption, const qint64 &replyToMessageId);
+    void sendAudio(const QString &url, const QString &caption, const qint64 &replyToMessageId);
+    void sendVideo(const QString &url, const QString &caption, const qint64 &replyToMessageId);
+    void sendContact(const QString &firstName, const QString &lastName, const QString &phone, const qint64 &replyToMessageId);
+    void sendDocument(const QString &url, const QString &caption, const qint64 &replyToMessageId);
     void sendLocation(const double latitude, const double longitude, const qint32 livePeriod);
     void sendSticker(QTdSticker *sticker, const QString &replyToMessageId = "");
     void sendVoiceNote(const QString &filename, const qint64 &replyToMessageId);

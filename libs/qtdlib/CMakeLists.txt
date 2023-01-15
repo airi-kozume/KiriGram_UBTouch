@@ -189,6 +189,7 @@ set(
     messages/requests/content/qtdinputthumbnail.cpp
     messages/requests/content/qtdinputmessagedocument.cpp
     messages/requests/content/qtdinputmessagephoto.cpp
+    messages/requests/content/qtdinputmessagecontact.cpp
     messages/requests/content/qtdinputmessagevideo.cpp
     messages/requests/content/qtdinputmessageaudio.cpp
     messages/requests/content/qtdinputmessagetext.cpp

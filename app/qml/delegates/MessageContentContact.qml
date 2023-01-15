@@ -20,9 +20,9 @@ MessageContentBase {
             id: avatar
             height: units.gu(8)
             width: height
-            photoPath: user.smallPhotoPath
-            avatarColor: user.avatarColor(user.id)
-            initials: user.initials
+            photoPath: user ? user.smallPhotoPath : ""
+            avatarColor: user ? user.avatarColor(user.id) : "#65aadd"
+            initials: user ? user.initials : contact.initials
             myself: false
         }        
         ColumnLayout {
@@ -31,15 +31,15 @@ MessageContentBase {
                 topMargin: message.isOutgoing ? Suru.units.dp(10) : Suru.units.dp(5)
             }
             Label {
-                text: "<b>%1 %2</b>".arg(contact.first_name).arg(contact.last_name)
+                text: "<b>%1 %2</b>".arg(contact.firstName).arg(contact.lastName)
                 color: Suru.foregroundColor
             }
             Label {
-                text: contact.phone_number ? contact.phone_number : ""
+                text: contact.phoneNumber
                 color: Suru.foregroundColor
             }
             Label {
-                text: user? "@" + user.username : ""
+                text: user && user.username !== "" ? "@" + user.username : ""
                 color: Suru.foregroundColor
             }
         }
@@ -48,7 +48,7 @@ MessageContentBase {
     MouseArea {
         anchors.fill: parent
         onClicked: {
-            
+            //TODO: If this is a Telegram user, open a chat with them
         }
     }
 }

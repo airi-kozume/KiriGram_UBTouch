@@ -32,6 +32,51 @@ Middleware {
         SendMessageOptionsDialog {}
     }
 
+    VCardParser {
+        id: contact_parser
+
+        property int importedContactCount: 0
+        property string dialogTitle: ""
+        property string dialogText: ""
+
+        signal contactsImportedContacts(int importedCount, int retryCount)
+
+        function parseContact(vcardContact) {
+            const contact = {};
+            contact['phone'] = vcardContact.phoneNumber.number;
+            contact['firstName'] = vcardContact.name.firstName;
+            contact['lastName'] = vcardContact.name.lastName;
+            if (contact['firstName'] === "") {
+                const labelName = vcardContact.displayLabel.label.split(" ");
+                contact['firstName'] = labelName[0];
+                if (labelName.length > 1) {
+                    labelName.shift();
+                    contact['lastName'] = labelName.toString().replace(",", "");
+                } else {
+                    contact['lastName'] = "";
+                }
+            }
+            return contact;
+        }
+
+        onVcardParsed: {
+            if (contacts.length === 0) {
+                return;
+            }
+            console.log("Parsed " + contacts.length + " contacts.");
+            for (let i = 0; i < contacts.length; i++) {
+                const contact = parseContact(contacts[i]);
+                AppActions.chat.sendContactParsed(contact['firstName'], contact['lastName'], contact['phone']);
+                importedContactCount++;
+            }
+        }
+    }
+
+    function sendContact(message) {
+        console.log("Parsing vcf:", message.url);
+        contact_parser.vCardUrl = message.url;
+    }
+
     function deleteChatHistory(message) {
         var dlg = PopupUtils.open(confirmationDlg, root, {
                         title: i18n.tr("Are you sure you want to clear the history?"),
