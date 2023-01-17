@@ -76,7 +76,7 @@ void QTdUsers::addUser(const QString &userName, const QString &firstName, const 
     contacts.append(newContact.data());
     importContactsReq->setContacts(contacts);
     QFuture<QTdResponse> resp = importContactsReq->sendAsync();
-    await(resp, 2000);
+    await(resp);
     if (resp.result().isError()) {
         qWarning() << "Failed to import contacts with error: " << resp.result().errorString();
         return;
@@ -95,7 +95,7 @@ void QTdUsers::deleteUser(const int &userId)
     QScopedPointer<QTdRemoveContactsRequest> deleteUserReq(new QTdRemoveContactsRequest);
     deleteUserReq->setUserIds(deleteUserIds);
     QFuture<QTdResponse> resp = deleteUserReq->sendAsync();
-    await(resp, 2000);
+    await(resp);
     if (resp.result().isError()) {
         qWarning() << "Failed to get contacts with error: " << resp.result().errorString();
         return;
@@ -142,7 +142,7 @@ void QTdUsers::getAllContacts()
 {
     QScopedPointer<QTdGetContactsRequest> req(new QTdGetContactsRequest);
     QFuture<QTdResponse> resp = req->sendAsync();
-    await(resp, 2000);
+    await(resp);
     if (resp.result().isError()) {
         qWarning() << "Failed to get contacts with error: " << resp.result().errorString();
         return;

@@ -267,7 +267,7 @@ void QTdChat::loadReplyMarkupMessage()
     req->setChatId(id());
     req->setMessageId(m_replyMarkupMessageId.value());
     QFuture<QTdResponse> resp = req->sendAsync();
-    await(resp, 2000);
+    await(resp);
     if (resp.result().isError()) {
         qWarning() << "Failed to get reply markup message with error: " << resp.result().errorString();
         return;
