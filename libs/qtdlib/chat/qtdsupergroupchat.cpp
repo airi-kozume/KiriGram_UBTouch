@@ -236,7 +236,7 @@ void QTdSuperGroupChat::getSuperGroupFullInfo()
     QScopedPointer<QTdGetSuperGroupFullInfoRequest> req(new QTdGetSuperGroupFullInfoRequest);
     req->setSupergroupId(superGroupId());
     QFuture<QTdResponse> resp = req->sendAsync();
-    await(resp, 2000);
+    await(resp);
     if (resp.result().isError()) {
         qWarning() << "Error during fetching supergroup full info:" << resp.result().errorString();
         return;

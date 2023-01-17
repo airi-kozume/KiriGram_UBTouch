@@ -55,7 +55,7 @@ void QTdMessageForwardOriginChat::unmarshalJson(const QJsonObject &json)
         QScopedPointer<QTdGetChatRequest> req(new QTdGetChatRequest);
         req->setChatId(m_senderChatId.value());
         QFuture<QTdResponse> resp = req->sendAsync();
-        await(resp, 2000);
+        await(resp);
         if (resp.result().isError()) {
             qWarning() << "QTdMessageForwardOriginChat::unmarshalJson Failed to get chat with error: " << resp.result().errorString();
             m_senderChatname = "";
@@ -117,7 +117,7 @@ void QTdMessageForwardOriginChannel::unmarshalJson(const QJsonObject &json)
         QScopedPointer<QTdGetChatRequest> req(new QTdGetChatRequest);
         req->setChatId(m_chatId.value());
         QFuture<QTdResponse> resp = req->sendAsync();
-        await(resp, 2000);
+        await(resp);
         if (resp.result().isError()) {
             qWarning() << "QTdMessageForwardOriginChannel::unmarshalJson Failed to get channel with error: " << resp.result().errorString();
             m_senderChannelname = "";

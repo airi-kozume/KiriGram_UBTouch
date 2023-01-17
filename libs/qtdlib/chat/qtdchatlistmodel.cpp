@@ -97,7 +97,7 @@ void QTdChatListModel::createOrOpenSecretChat(const qint64 &userId)
         QScopedPointer<QTdCreateNewSecretChatRequest> req(new QTdCreateNewSecretChatRequest);
         req->setUserId(userId);
         QFuture<QTdResponse> resp = req->sendAsync();
-        await(resp, 2000);
+        await(resp);
         if (resp.result().isError()) {
             qWarning() << "Error during secret chat creation:" << resp.result().errorString();
             return;
@@ -115,7 +115,7 @@ void QTdChatListModel::createOrOpenPrivateChat(const qint64 &userId)
     QScopedPointer<QTdCreatePrivateChatRequest> req(new QTdCreatePrivateChatRequest);
     req->setUserId(userId);
     QFuture<QTdResponse> resp = req->sendAsync();
-    await(resp, 2000);
+    await(resp);
     if (resp.result().isError()) {
         qWarning() << "Error during private chat creation:" << resp.result().errorString();
         return;
@@ -140,7 +140,7 @@ void QTdChatListModel::setCurrentChatByUsername(const QString &username)
     QScopedPointer<QTdSearchPublicChatRequest> req(new QTdSearchPublicChatRequest);
     req->setChatUsername(username);
     QFuture<QTdResponse> resp = req->sendAsync();
-    await(resp, 2000);
+    await(resp);
     if (resp.result().isError()) {
         qWarning() << "Error during public chat search:" << resp.result().errorString();
         if (resp.result().errorCode() == 400)
@@ -497,7 +497,7 @@ void QTdChatListModel::joinChat(const qint64 &chatId) const
     QScopedPointer<QTdJoinChatRequest> req(new QTdJoinChatRequest);
     req->setChatId(chatId);
     QFuture<QTdResponse> resp = req->sendAsync();
-    await(resp, 2000);
+    await(resp);
     qDebug() << resp.result().json();
     if (resp.result().isError()) {
         qWarning() << "Error during chat joining:" << resp.result().errorString();
@@ -524,7 +524,7 @@ void QTdChatListModel::checkChatInviteLink(const QString &inviteLink)
     QScopedPointer<QTdCheckChatInviteLinkRequest> req(new QTdCheckChatInviteLinkRequest);
     req->setInviteLink(inviteLink);
     QFuture<QTdResponse> resp = req->sendAsync();
-    await(resp, 2000);
+    await(resp);
     if (resp.result().isError()) {
         qWarning() << "Error during checking invite link:" << resp.result().errorString();
     }
@@ -544,7 +544,7 @@ void QTdChatListModel::joinChatByInviteLink(const QString &inviteLink)
     QScopedPointer<QTdJoinChatByInviteLinkRequest> req(new QTdJoinChatByInviteLinkRequest);
     req->setInviteLink(inviteLink);
     QFuture<QTdResponse> resp = req->sendAsync();
-    await(resp, 2000);
+    await(resp);
     qDebug() << resp.result().json();
     if (resp.result().isError()) {
         qWarning() << "Error during joining chat by invite link:" << resp.result().errorString();
