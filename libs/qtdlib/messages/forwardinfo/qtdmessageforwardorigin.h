@@ -2,7 +2,6 @@
 #define QTDMESSAGEFORWARDORIGIN_H
 
 #include "common/qabstractint64id.h"
-#include <QPointer>
 
 /**
  * @brief The QTdMessageForwardOrigin class

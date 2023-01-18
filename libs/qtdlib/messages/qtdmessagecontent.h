@@ -3,7 +3,6 @@
 
 #include <QObject>
 #include <QDateTime>
-#include <QScopedPointer>
 #include <QUrl>
 #include "common/qabstracttdobject.h"
 #include "files/qtdaudio.h"

@@ -33,7 +33,7 @@ signals:
     void sourceChanged();
 
 private:
-    QPointer<QTdChatList> m_list;
+    QScopedPointer<QTdChatList> m_list;
     QTdInt64 m_order;
     bool m_isPinned;
     // QPointer<QTdChatSource> m_source

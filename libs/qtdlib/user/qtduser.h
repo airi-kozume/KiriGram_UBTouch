@@ -2,7 +2,6 @@
 #define QTDUSER_H
 
 #include <QObject>
-#include <QPointer>
 #include <QScopedPointer>
 #include <QList>
 #include "common/qabstractint64id.h"
@@ -97,12 +96,12 @@ private:
     QString m_phoneNumber;
     qint64 m_my_id;
     QScopedPointer<QTdUserFullInfo> m_fullInfo;
-    QPointer<QTdUserStatus> m_status;
+    QScopedPointer<QTdUserStatus> m_status;
     QScopedPointer<QTdProfilePhoto> m_profilePhoto;
     bool m_isVerified;
     QString m_restrictionReason;
     QString m_languageCode;
-    QPointer<QTdUserType> m_userType;
+    QScopedPointer<QTdUserType> m_userType;
 };
 
 #endif // QTDUSER_H

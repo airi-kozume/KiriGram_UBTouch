@@ -16,8 +16,7 @@ QTdInputMessageVideo::QTdInputMessageVideo(QObject *parent)
 void QTdInputMessageVideo::setAttachmentPath(const QString &url)
 {
     m_video = url;
-    delete m_inputThumbnail;
-    m_inputThumbnail = new QTdInputThumbnail(this);
+    m_inputThumbnail.reset(new QTdInputThumbnail(this));
     m_inputThumbnail->setOriginalFile(m_video);
     m_width = m_inputThumbnail->width();
     m_height = m_inputThumbnail->height();

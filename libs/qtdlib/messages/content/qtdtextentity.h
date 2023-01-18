@@ -2,7 +2,7 @@
 #define QTDTEXTENTITY_H
 
 #include <QObject>
-#include <QPointer>
+#include <QScopedPointer>
 #include "common/qabstracttdobject.h"
 #include "qtdtextentitytype.h"
 
@@ -30,7 +30,7 @@ private:
     Q_DISABLE_COPY(QTdTextEntity)
     qint32 m_offset;
     qint32 m_length;
-    QPointer<QTdTextEntityType> m_type;
+    QScopedPointer<QTdTextEntityType> m_type;
 };
 
 #endif // QTDTEXTENTITY_H

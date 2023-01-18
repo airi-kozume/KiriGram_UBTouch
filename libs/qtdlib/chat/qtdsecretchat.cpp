@@ -93,7 +93,7 @@ QObject *QTdSecretChat::keyHashMap() const
             stringRow = QByteArray::number(stringRow.toInt(&ok, 16), 2);
             // prepend "0" to reach a length of 24 bits
             stringRow.prepend(24 - stringRow.length(), *"0");
-            hashRow.data()->setRow(stringRow);
+            hashRow->setRow(stringRow);
             m_hashMap->append(hashRow.take());
         }
     }
@@ -193,7 +193,7 @@ void QTdHashRow::setRow(QByteArray stringRow) const
             //convert binary value into integer
             int pixelInt = pixel.toInt(&ok, 2);
             QColor pixelColor = colors[pixelInt];
-            hashPixel.data()->setHashPixelColor(pixelColor);
+            hashPixel->setHashPixelColor(pixelColor);
             m_hashRow->append(hashPixel.take());
         }
     }

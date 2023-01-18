@@ -3,7 +3,7 @@
 
 #include <QObject>
 #include <QJsonArray>
-#include <QPointer>
+#include <QScopedPointer>
 
 #include "common/qtdrequest.h"
 #include "qtdinputmessagecontent.h"
@@ -33,7 +33,7 @@ private:
     qint64 m_chatId;
     qint64 m_replyMessageId;
     QTdInputMessageContent *m_content;
-    QPointer<QTdMessageSendOptions> m_messageSendOptions;
+    QScopedPointer<QTdMessageSendOptions> m_messageSendOptions;
 
 };
 

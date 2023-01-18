@@ -2,7 +2,7 @@
 #define QTDMESSAGECALL_H
 
 #include <QObject>
-#include <QPointer>
+#include <QScopedPointer>
 #include "messages/qtdmessagecontent.h"
 #include "call/qtdcalldiscardreason.h"
 
@@ -39,7 +39,7 @@ signals:
 
 private:
     void updateTypeText();
-    QPointer<QTdCallDiscardReason> m_discardReason;
+    QScopedPointer<QTdCallDiscardReason> m_discardReason;
     qint32 m_duration;
     qint32 m_hours;
     qint32 m_minutes;

@@ -2,8 +2,8 @@
 #define QTDMESSAGEFORWARDINFO_H
 
 #include "common/qabstractint64id.h"
-#include <QPointer>
 #include <QDateTime>
+#include <QScopedPointer>
 #include "qtdmessageforwardorigin.h"
 
 /**
@@ -39,7 +39,7 @@ signals:
     void forwardInfoChanged();
 
 private:
-    QPointer<QTdMessageForwardOrigin> m_origin;
+    QScopedPointer<QTdMessageForwardOrigin> m_origin;
     qint32 m_date;
     QTdInt64 m_fromChatId;
     QTdInt64 m_fromMessageId;

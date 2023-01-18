@@ -51,7 +51,7 @@ qint32 QTdChatMember::joinedChatDate() const
 
 QTdChatMemberStatus *QTdChatMember::status() const
 {
-    return m_status;
+    return m_status.data();
 }
 
 void QTdChatMember::unmarshalJson(const QJsonObject &json)
@@ -60,27 +60,25 @@ void QTdChatMember::unmarshalJson(const QJsonObject &json)
     m_inviteUserId = json["inviter_user_id"].toVariant().toLongLong();
     m_joinedChatDate = json["joined_chat_date"];
 
-    if (m_status) {
-        delete m_status;
-        m_status = nullptr;
-    }
     const QJsonObject status = json["status"].toObject();
     const QString type = status["@type"].toString();
     if (type == "chatMemberStatusAdministrator") {
-        m_status = new QTdChatMemberStatusAdmin(this);
+        m_status.reset(new QTdChatMemberStatusAdmin(this));
     } else if (type == "chatMemberStatusBanned") {
-        m_status = new QTdChatMemberStatusBanned(this);
+        m_status.reset(new QTdChatMemberStatusBanned(this));
     } else if (type == "chatMemberStatusCreator") {
-        m_status = new QTdChatMemberStatusCreator(this);
+        m_status.reset(new QTdChatMemberStatusCreator(this));
     } else if (type == "chatMemberStatusLeft") {
-        m_status = new QTdChatMemberStatusLeft(this);
+        m_status.reset(new QTdChatMemberStatusLeft(this));
     } else if (type == "chatMemberStatusMember") {
-        m_status = new QTdChatMemberStatusMember(this);
+        m_status.reset(new QTdChatMemberStatusMember(this));
     } else if (type == "chatMemberStatusRestricted") {
-        m_status = new QTdChatMemberStatusRestricted(this);
+        m_status.reset(new QTdChatMemberStatusRestricted(this));
+    } else {
+        m_status.reset();
     }
 
-    if (m_status) {
+    if (m_status.data()) {
         m_status->unmarshalJson(status);
     }
     emit chatMemberChanged();

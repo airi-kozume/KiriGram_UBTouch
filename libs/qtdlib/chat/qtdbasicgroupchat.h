@@ -56,7 +56,7 @@ private:
     Q_DISABLE_COPY(QTdBasicGroupChat)
     QTdInt64 m_groupId;
     QTdInt32 m_memberCount;
-    QPointer<QTdChatMemberStatus> m_status;
+    QScopedPointer<QTdChatMemberStatus> m_status;
     bool m_isActive;
     QTdInt64 m_upgradedSGID;
     QTdInt64 m_creatorId;

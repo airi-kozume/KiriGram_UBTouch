@@ -2,7 +2,6 @@
 #define QTDMESSAGESCREENSHOTTAKEN_H
 
 #include <QObject>
-#include <QScopedPointer>
 #include "messages/qtdmessagecontent.h"
 
 class QTdMessageScreenshotTaken : public QTdMessageContent

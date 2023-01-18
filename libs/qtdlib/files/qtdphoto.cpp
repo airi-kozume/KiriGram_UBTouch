@@ -20,8 +20,8 @@ QTdFile *QTdPhoto::big() const
 }
 
 QString QTdPhoto::smallPhotoPath() {
-    if (m_small && !m_small.data()->local()->path().isEmpty()) {
-        return "image://photo/" + m_small.data()->local()->path();
+    if (m_small && !m_small->local()->path().isEmpty()) {
+        return "image://photo/" + m_small->local()->path();
     }
     return "";
 }

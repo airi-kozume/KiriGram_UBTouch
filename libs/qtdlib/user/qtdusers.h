@@ -3,6 +3,7 @@
 
 #include <QObject>
 #include <QJsonObject>
+#include <QPointer>
 #include <QSortFilterProxyModel>
 #include "user/qtduser.h"
 #include "auth/qtdauthstate.h"

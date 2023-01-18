@@ -180,6 +180,7 @@ set(
     messages/qtdmessagesenderchat.cpp
     messages/qtdmessagelistmodel.cpp
     messages/qtdmessagesendingstate.cpp
+    messages/qtdmessageschedulingstate.cpp
     messages/replymarkup/qtdkeyboardbutton.cpp
     messages/replymarkup/qtdkeyboardbuttontype.cpp
     messages/replymarkup/qtdreplymarkup.cpp

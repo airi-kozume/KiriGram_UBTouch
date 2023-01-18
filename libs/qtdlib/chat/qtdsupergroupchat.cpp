@@ -59,7 +59,7 @@ qint32 QTdSuperGroupChat::date() const
 
 QTdChatMemberStatus *QTdSuperGroupChat::status() const
 {
-    return m_status;
+    return m_status.data();
 }
 
 QString QTdSuperGroupChat::qmlMemberCount() const
@@ -89,19 +89,18 @@ bool QTdSuperGroupChat::isVerified() const
 
 bool QTdSuperGroupChat::isWritable() const
 {
-    auto atLeastAdmin = m_status.data()->type() == QTdObject::Type::CHAT_MEMBER_STATUS_ADMIN
-            || m_status.data()->type() == QTdObject::Type::CHAT_MEMBER_STATUS_CREATOR;
-    switch (m_status->type()) {
+    auto statusType = m_status->type();
+    switch (statusType) {
     case QTdObject::Type::CHAT_MEMBER_STATUS_ADMIN: {
-        auto adminStatus = qobject_cast<QTdChatMemberStatusAdmin *>(m_status);
         if (m_isChannel) {
+            auto adminStatus = qobject_cast<QTdChatMemberStatusAdmin *>(m_status.data());
             return adminStatus->canPostMessages();
         }
         return true;
         break;
     }
     case QTdObject::Type::CHAT_MEMBER_STATUS_CREATOR: {
-        auto creatorStatus = qobject_cast<QTdChatMemberStatusCreator *>(m_status);
+        auto creatorStatus = qobject_cast<QTdChatMemberStatusCreator *>(m_status.data());
         return creatorStatus->isMember();
         break;
     }
@@ -115,7 +114,7 @@ bool QTdSuperGroupChat::isWritable() const
         break;
     }
     case QTdObject::Type::CHAT_MEMBER_STATUS_RESTRICTED: {
-        auto restrictedStatus = qobject_cast<QTdChatMemberStatusRestricted *>(m_status);
+        auto restrictedStatus = qobject_cast<QTdChatMemberStatusRestricted *>(m_status.data());
         if (restrictedStatus->isMember()) {
             // TODO implement chatPermission in QTdChatMemberStatusRestricted and read canSendMessages
             // until them return always true as the message sending will just fail if canSendMessages == false
@@ -261,24 +260,22 @@ void QTdSuperGroupChat::updateSuperGroup(const QJsonObject &json)
         return;
     }
 
-    if (m_status) {
-        delete m_status;
-        m_status = nullptr;
-    }
     const QJsonObject status = json["status"].toObject();
     const QString type = status["@type"].toString();
     if (type == "chatMemberStatusAdministrator") {
-        m_status = new QTdChatMemberStatusAdmin(this);
+        m_status.reset(new QTdChatMemberStatusAdmin(this));
     } else if (type == "chatMemberStatusBanned") {
-        m_status = new QTdChatMemberStatusBanned(this);
+        m_status.reset(new QTdChatMemberStatusBanned(this));
     } else if (type == "chatMemberStatusCreator") {
-        m_status = new QTdChatMemberStatusCreator(this);
+        m_status.reset(new QTdChatMemberStatusCreator(this));
     } else if (type == "chatMemberStatusLeft") {
-        m_status = new QTdChatMemberStatusLeft(this);
+        m_status.reset(new QTdChatMemberStatusLeft(this));
     } else if (type == "chatMemberStatusMember") {
-        m_status = new QTdChatMemberStatusMember(this);
+        m_status.reset(new QTdChatMemberStatusMember(this));
     } else if (type == "chatMemberStatusRestricted") {
-        m_status = new QTdChatMemberStatusRestricted(this);
+        m_status.reset(new QTdChatMemberStatusRestricted(this));
+    } else {
+        m_status.reset();
     }
     if (m_status) {
         m_status->unmarshalJson(status);
