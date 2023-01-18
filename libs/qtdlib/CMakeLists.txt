@@ -134,6 +134,7 @@ set(
     files/qtdthumbnailformat.cpp
     files/qtdthumbnail.cpp
     files/qtdminithumbnail.cpp
+    files/sticker/qtdstickertype.cpp
     messages/content/qtdformattedtext.cpp
     messages/content/qtdmessageanimation.cpp
     messages/content/qtdmessageunreadlabel.cpp
