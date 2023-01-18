@@ -2,7 +2,7 @@
 #define QTDSUPERGROUPCHAT_H
 
 #include <QObject>
-#include <QPointer>
+#include <QScopedPointer>
 #include "qtdchat.h"
 #include "qtdchatmemberstatus.h"
 
@@ -84,7 +84,7 @@ private:
     QTdInt64 m_sgId;
     QString m_username;
     qint32 m_date;
-    QPointer<QTdChatMemberStatus> m_status;
+    QScopedPointer<QTdChatMemberStatus> m_status;
     QTdInt32 m_memberCount;
     bool m_signMessages;
     bool m_isChannel;

@@ -88,7 +88,7 @@ void QTdAuthManager::sendPhoneNumber(const QString &number)
     }
     QScopedPointer<QTdAuthPhoneNumberResponse> autPhoneNoResp(new QTdAuthPhoneNumberResponse);
     autPhoneNoResp->setPhoneNumber(number);
-    QFuture<QTdResponse> resp = autPhoneNoResp.data()->sendAsync();
+    QFuture<QTdResponse> resp = autPhoneNoResp->sendAsync();
     await(resp);
     if (resp.result().isError()) {
         emit phoneNumberError(resp.result().errorString());
@@ -123,7 +123,7 @@ void QTdAuthManager::sendCode(const QString &code)
     }
     QScopedPointer<QTdAuthCodeResponse> authCodeResp(new QTdAuthCodeResponse);
     authCodeResp->setCode(code);
-    QFuture<QTdResponse> resp = authCodeResp.data()->sendAsync();
+    QFuture<QTdResponse> resp = authCodeResp->sendAsync();
     await(resp);
     if (resp.result().isError()) {
         emit codeError(resp.result().errorString());
@@ -140,7 +140,7 @@ void QTdAuthManager::registerUser(const QString &firstname, const QString &lastn
     QScopedPointer<QTdAuthRegistrationResponse> authRegistrationResp(new QTdAuthRegistrationResponse);
     authRegistrationResp->setFirstName(firstname);
     authRegistrationResp->setLastName(lastname);
-    QFuture<QTdResponse> resp = authRegistrationResp.data()->sendAsync();
+    QFuture<QTdResponse> resp = authRegistrationResp->sendAsync();
     await(resp);
     if (resp.result().isError()) {
         emit codeError(resp.result().errorString());
@@ -156,7 +156,7 @@ void QTdAuthManager::sendPassword(const QString &password)
     }
     QScopedPointer<QTdAuthPasswordResponse> authPasswordResp(new QTdAuthPasswordResponse);
     authPasswordResp->setPassword(password);
-    QFuture<QTdResponse> resp = authPasswordResp.data()->sendAsync();
+    QFuture<QTdResponse> resp = authPasswordResp->sendAsync();
     await(resp);
     if (resp.result().isError()) {
         emit passwordError(resp.result().errorString());

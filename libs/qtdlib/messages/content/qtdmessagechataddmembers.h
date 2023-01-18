@@ -2,7 +2,6 @@
 #define QTDMESSAGECHATADDMEMBERS_H
 
 #include <QObject>
-#include <QPointer>
 #include "models/QmlObjectListModel.h"
 #include "messages/qtdmessagecontent.h"
 #include "user/qtdusers.h"

@@ -1,6 +1,5 @@
 #include "qtddraftmessage.h"
 #include "requests/content/qtdinputmessagetext.h"
-#include <QScopedPointer>
 #include <QJsonObject>
 
 QTdDraftMessage::QTdDraftMessage(QObject *parent)

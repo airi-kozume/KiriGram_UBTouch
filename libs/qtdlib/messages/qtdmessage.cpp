@@ -27,6 +27,7 @@ QTdMessage::QTdMessage(QObject *parent)
     , m_chatId(0)
     , m_sender(Q_NULLPTR)
     , m_sendingState(Q_NULLPTR)
+    , m_schedulingState(Q_NULLPTR)
     , m_isOutgoing(false)
     , m_canBeEdited(false)
     , m_canBeForwarded(false)
@@ -40,7 +41,7 @@ QTdMessage::QTdMessage(QObject *parent)
     , m_nextSender(Q_NULLPTR)
     , m_replyMarkup(Q_NULLPTR)
     , m_forwardInfo(Q_NULLPTR)
-    , m_interactionInfo(new QTdMessageInteractionInfo)
+    , m_interactionInfo(Q_NULLPTR)
     , m_messageRepliedTo(Q_NULLPTR)
     , m_replyToMessageId(0)
     , m_isCollapsed(false)
@@ -58,6 +59,16 @@ qint32 QTdMessage::date() const
     return m_date;
 }
 
+QDateTime QTdMessage::qmlEditDate() const
+{
+    return QDateTime::fromTime_t(m_editDate);
+}
+
+qint32 QTdMessage::editDate() const
+{
+    return m_editDate;
+}
+
 QString QTdMessage::qmlChatId() const
 {
     return m_chatId.toQmlValue();
@@ -70,17 +81,13 @@ qint64 QTdMessage::chatId() const
 
 QTdMessageSender *QTdMessage::sender() const
 {
-    return m_sender;
+    return m_sender.data();
 }
 
 void QTdMessage::unmarshalJson(const QJsonObject &json)
 {
     if (json.isEmpty()) {
         return;
-    }
-    if (m_content) {
-        delete m_content;
-        m_content = nullptr;
     }
 
     // This is a special case to insert a date and unread labels into the
@@ -89,33 +96,41 @@ void QTdMessage::unmarshalJson(const QJsonObject &json)
     if (json.keys().contains("dateLabel")) {
         auto *md = new QTdMessageDate(this);
         md->setDate(json["dateLabel"].toInt());
-        m_content = md;
+        m_content.reset(md);
         return;
     }
     if (json.keys().contains("unreadLabel")) {
         auto *md = new QTdMessageUnreadLabel(this);
         md->setLabel(json["unreadLabel"].toString());
-        m_content = md;
+        m_content.reset(md);
         return;
     }
 
     m_isValid = false;
     m_date = qint32(json["date"].toInt());
-
+    m_editDate = qint32(json["edit_date"].toInt());
+    m_isEdited = m_editDate > 0;
     const QJsonObject sender = json["sender_id"].toObject();
-    m_sender = QTdMessageSender::create(sender, this);
+    m_sender.reset(QTdMessageSender::create(sender, this));
     m_sender->unmarshalJson(sender);
 
     m_chatId = json["chat_id"].toVariant().toLongLong();
 
     updateSendingState(json);
-
+    
+    updateSchedulingState(json);
+    
     m_isOutgoing = json["is_outgoing"].toBool();
-    m_isEdited = qint32(json["edit_date"].toInt()) > 0;
+
     m_canBeEdited = json["can_be_edited"].toBool();
     m_canBeForwarded = json["can_be_forwarded"].toBool();
     m_canBeDeletedOnlyForSelf = json["can_be_deleted_only_for_self"].toBool();
     m_canBeDeletedForAllUsers = json["can_be_deleted_for_all_users"].toBool();
+    m_canGetStatistics = json["can_get_statistics"].toBool();
+    m_canGetMessageThread = json["can_get_message_thread"].toBool();
+    m_canGetViewers = json["can_get_viewers"].toBool();
+    m_canGetMediaTimestampLinks = json["can_get_media_timestamp_links"].toBool();
+    m_hasTimestampedMedia = json["has_timestamped_media"].toBool();
     m_isChannelPost = json["is_channel_post"].toBool();
     m_containsUnreadMention = json["contains_unread_mention"].toBool();
     m_replyToMessageId = json["reply_to_message_id"];
@@ -130,47 +145,41 @@ void QTdMessage::unmarshalJson(const QJsonObject &json)
     }
 
     const QJsonObject content = json["content"].toObject();
-    auto temp_content = QTdMessageContentFactory::create(content, this);
-    temp_content->unmarshalJson(content);
-    switch (temp_content->type()) {
+    m_content.reset(QTdMessageContentFactory::create(content, this));
+    m_content->unmarshalJson(content);
+    switch (m_content->type()) {
     case QTdObject::MESSAGE_CALL: {
-        auto *c = qobject_cast<QTdMessageCall *>(temp_content);
+        auto *c = qobject_cast<QTdMessageCall *>(m_content.data());
         c->setOutgoing(m_isOutgoing);
-        temp_content = qobject_cast<QTdMessageContent *>(c);
         break;
     }
     case QTdObject::MESSAGE_CHAT_ADD_MEMBERS: {
-        auto *c = qobject_cast<QTdMessageChatAddMembers *>(temp_content);
+        auto *c = qobject_cast<QTdMessageChatAddMembers *>(m_content.data());
         c->setSenderUserId(m_sender->id());
-        temp_content = qobject_cast<QTdMessageContent *>(c);
         break;
     }
     case QTdObject::MESSAGE_CHAT_DELETE_MEMBER: {
-        auto *c = qobject_cast<QTdMessageChatDeleteMember *>(temp_content);
+        auto *c = qobject_cast<QTdMessageChatDeleteMember *>(m_content.data());
         c->setSenderUserId(m_sender->id());
-        temp_content = qobject_cast<QTdMessageContent *>(c);
         break;
     }
     }
-    m_content = temp_content;
 
-    if (m_replyMarkup) {
-        delete m_replyMarkup;
-        m_replyMarkup = nullptr;
-    }
     const QJsonObject replyMarkup = json["reply_markup"].toObject();
     if (!replyMarkup.isEmpty()) {
         const QString replyMarkupType = replyMarkup["@type"].toString();
         if (replyMarkupType == "replyMarkupForceReply") {
-            m_replyMarkup = new QTdReplyMarkupForceReply(this);
+            m_replyMarkup.reset(new QTdReplyMarkupForceReply(this));
         } else if (replyMarkupType == "replyMarkupInlineKeyboard") {
-            m_replyMarkup = new QTdReplyMarkupInlineKeyboard(this);
+            m_replyMarkup.reset(new QTdReplyMarkupInlineKeyboard(this));
         } else if (replyMarkupType == "replyMarkupRemoveKeyboard") {
-            m_replyMarkup = new QTdReplyMarkupRemoveKeyboard(this);
+            m_replyMarkup.reset(new QTdReplyMarkupRemoveKeyboard(this));
         } else if (replyMarkupType == "replyMarkupShowKeyboard") {
-            m_replyMarkup = new QTdReplyMarkupShowKeyboard(this);
+            m_replyMarkup.reset(new QTdReplyMarkupShowKeyboard(this));
+        } else {
+            m_replyMarkup.reset();
         }
-        if (m_replyMarkup) {
+        if (m_replyMarkup.data()) {
             m_replyMarkup->unmarshalJson(replyMarkup);
         }
     }
@@ -178,17 +187,13 @@ void QTdMessage::unmarshalJson(const QJsonObject &json)
     const QJsonObject interactionInfo = json["interaction_info"].toObject();
     if (!interactionInfo.isEmpty()) {
         m_interactionInfo.reset(new QTdMessageInteractionInfo(this));
-        m_interactionInfo.data()->unmarshalJson(interactionInfo);
+        m_interactionInfo->unmarshalJson(interactionInfo);
     }
 
-    if (m_forwardInfo) {
-        delete m_forwardInfo;
-        m_forwardInfo = nullptr;
-    }
     qint64 forwardedFromId = 0;
     const QJsonObject forwardInfo = json["forward_info"].toObject();
     if (!forwardInfo.isEmpty()) {
-        m_forwardInfo = new QTdMessageForwardInfo(this);
+        m_forwardInfo.reset(new QTdMessageForwardInfo(this));
         m_forwardInfo->unmarshalJson(forwardInfo);
     }
     m_ttl = json["ttl"].toInt();
@@ -200,15 +205,12 @@ void QTdMessage::unmarshalJson(const QJsonObject &json)
 void QTdMessage::unmarshalUpdateContent(const QJsonObject &content)
 {
     if (content.isEmpty()) {
+        m_content.reset();
         return;
-    }
-    if (m_content) {
-        delete m_content;
-        m_content = nullptr;
     }
 
     m_isValid = false;
-    m_content = QTdMessageContentFactory::create(content, this);
+    m_content.reset(QTdMessageContentFactory::create(content, this));
     m_content->unmarshalJson(content);
 
     emit messageChanged();
@@ -220,9 +222,19 @@ QTdMessageSendingState *QTdMessage::sendingState() const
     return m_sendingState.data();
 }
 
+QTdMessageSchedulingState *QTdMessage::schedulingState() const
+{
+    return m_schedulingState.data();
+}
+
 bool QTdMessage::isOutgoing() const
 {
     return m_isOutgoing && !m_isChannelPost;
+}
+
+bool QTdMessage::isPinned() const
+{
+    return m_isPinned;
 }
 
 bool QTdMessage::isEdited() const
@@ -246,6 +258,11 @@ bool QTdMessage::canBeForwarded() const
     return m_canBeForwarded;
 }
 
+bool QTdMessage::canBeSaved() const
+{
+    return m_canBeSaved;
+}
+
 bool QTdMessage::canBeDeletedOnlyForSelf() const
 {
     return m_canBeDeletedOnlyForSelf;
@@ -254,6 +271,31 @@ bool QTdMessage::canBeDeletedOnlyForSelf() const
 bool QTdMessage::canBeDeletedForAllUsers() const
 {
     return m_canBeDeletedForAllUsers;
+}
+
+bool QTdMessage::canGetStatistics() const
+{
+    return m_canGetStatistics;
+}
+
+bool QTdMessage::canGetMessageThread() const
+{
+    return m_canGetMessageThread;
+}
+
+bool QTdMessage::canGetViewers() const
+{
+    return m_canGetViewers;
+}
+
+bool QTdMessage::canGetMediaTimestampLinks() const
+{
+    return m_canGetMediaTimestampLinks;
+}
+
+bool QTdMessage::hasTimestampedMedia() const
+{
+    return m_hasTimestampedMedia;
 }
 
 bool QTdMessage::isChannelPost() const
@@ -291,17 +333,17 @@ bool QTdMessage::containsUnreadMention() const
 
 QTdMessageContent *QTdMessage::content() const
 {
-    return m_content;
+    return m_content.data();
 }
 
 QTdReplyMarkup *QTdMessage::replyMarkup() const
 {
-    return m_replyMarkup;
+    return m_replyMarkup.data();
 }
 
 QTdMessageForwardInfo *QTdMessage::forwardInfo() const
 {
-    return m_forwardInfo;
+    return m_forwardInfo.data();
 }
 
 QTdMessageInteractionInfo *QTdMessage::interactionInfo() const
@@ -374,6 +416,36 @@ qint64 QTdMessage::replyToMessageId() const
 QString QTdMessage::qmlReplyToMessageId() const
 {
     return m_replyToMessageId.toQmlValue();
+}
+
+qint64 QTdMessage::messageThreadId() const
+{
+    return m_messageThreadId.value();
+}
+
+QString QTdMessage::qmlMessageThreadId() const
+{
+    return m_messageThreadId.toQmlValue();
+}
+
+void QTdMessage::updateSchedulingState(const QJsonObject &json)
+{
+    if (json.isEmpty()) {
+        return;
+    }
+
+    QTdMessageSchedulingState *obj = Q_NULLPTR;
+    if (json.contains("scheduling_state")) {
+        const QString type  = json["scheduling_state"].toObject()["@type"].toString();
+        if (type == "messageSchedulingStateSendAtDate") {
+            obj = new QTdMessageSchedulingStateSendAtDate(this);
+        } else if (type == "messageSchedulingStateSendWhenOnline") {
+            obj = new QTdMessageSchedulingStateSendWhenOnline(this);
+        } else {
+            qWarning() << "Unknown message sending state: " << type;
+        }
+    }
+    m_schedulingState.reset(obj);
 }
 
 void QTdMessage::updateSendingState(const QJsonObject &json)

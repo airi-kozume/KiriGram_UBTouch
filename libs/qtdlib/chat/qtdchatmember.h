@@ -2,7 +2,7 @@
 #define QTDCHATMEMBER_H
 
 #include <QObject>
-#include <QPointer>
+#include <QScopedPointer>
 #include <QDateTime>
 #include "user/qtduser.h"
 #include "qtdchatmemberstatus.h"
@@ -50,7 +50,7 @@ private:
     QTdInt64 m_userId;
     QTdInt64 m_inviteUserId;
     QTdInt32 m_joinedChatDate;
-    QPointer<QTdChatMemberStatus> m_status;
+    QScopedPointer<QTdChatMemberStatus> m_status;
     bool m_waitingForUser;
 };
 

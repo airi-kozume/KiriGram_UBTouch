@@ -52,12 +52,8 @@ void QTdChat::unmarshalJson(const QJsonObject &json)
     updateChatReadOutbox(json);
     updateChatTitle(json);
 
-    if (m_chatType) {
-        delete m_chatType;
-        m_chatType = nullptr;
-    }
-    m_chatType = QTdChatFactory::createType(json["type"].toObject(), this);
-    emit chatTypeChanged(m_chatType);
+    m_chatType.reset(QTdChatFactory::createType(json["type"].toObject(), this));
+    emit chatTypeChanged(m_chatType.data());
 
     updateChatPosition(json);
 
@@ -83,7 +79,7 @@ QString QTdChat::title() const
     if (isMyself())
         return gettext("Saved Messages");
     else if (isPrivate() || isSecret()) {
-        auto userChatType = qobject_cast<QTdChatTypePrivate *>(m_chatType);
+        auto userChatType = qobject_cast<QTdChatTypePrivate *>(m_chatType.data());
         if (userChatType->user()->isDeleted()) {
             return gettext("Deleted User");
         }
@@ -126,25 +122,25 @@ bool QTdChat::isMuted() const
 
 bool QTdChat::isPrivate() const
 {
-    return qobject_cast<QTdChatTypePrivate *>(m_chatType) != nullptr;
+    return qobject_cast<QTdChatTypePrivate *>(m_chatType.data()) != nullptr;
 }
 
 bool QTdChat::isSecret() const
 {
-    return qobject_cast<QTdChatTypeSecret *>(m_chatType) != nullptr;
+    return qobject_cast<QTdChatTypeSecret *>(m_chatType.data()) != nullptr;
 }
 
 bool QTdChat::isGroup() const
 {
-    if (qobject_cast<QTdChatTypeBasicGroup *>(m_chatType) != nullptr)
+    if (qobject_cast<QTdChatTypeBasicGroup *>(m_chatType.data()) != nullptr)
         return true;
-    auto result = qobject_cast<QTdChatTypeSuperGroup *>(m_chatType);
+    auto result = qobject_cast<QTdChatTypeSuperGroup *>(m_chatType.data());
     return result != nullptr && !result->isChannel();
 }
 
 bool QTdChat::isChannel() const
 {
-    auto result = qobject_cast<QTdChatTypeSuperGroup *>(m_chatType);
+    auto result = qobject_cast<QTdChatTypeSuperGroup *>(m_chatType.data());
     return result != nullptr && result->isChannel();
 }
 
@@ -165,7 +161,7 @@ bool QTdChat::isOpen() const
 
 bool QTdChat::isBot() const {
     if (isPrivate()) {
-        auto userChatType = qobject_cast<QTdChatTypePrivate *>(m_chatType);
+        auto userChatType = qobject_cast<QTdChatTypePrivate *>(m_chatType.data());
         if (userChatType->user()->isBot()) {
             return true;
         }
@@ -250,7 +246,7 @@ qint64 QTdChat::replyMarkupMessageId() const
 
 QTdMessage *QTdChat::replyMarkupMessage() const
 {
-    return m_replyMarkupMessage;
+    return m_replyMarkupMessage.data();
 }
 
 bool QTdChat::hasReplyMarkup() const
@@ -272,7 +268,7 @@ void QTdChat::loadReplyMarkupMessage()
         qWarning() << "Failed to get reply markup message with error: " << resp.result().errorString();
         return;
     }
-    m_replyMarkupMessage = new QTdMessage(this);
+    m_replyMarkupMessage.reset(new QTdMessage(this));
     m_replyMarkupMessage->unmarshalJson(resp.result().json());
     emit replyMarkupMessageChanged();
 }
@@ -400,7 +396,7 @@ void QTdChat::deleteChatHistory(const bool &removeFromChatlist)
         return;
     }
     if (isSecret()) {
-        auto secretChatType = qobject_cast<QTdChatTypeSecret *>(m_chatType);
+        auto secretChatType = qobject_cast<QTdChatTypeSecret *>(m_chatType.data());
         QScopedPointer<QTdCloseSecretChatRequest>
                 req(new QTdCloseSecretChatRequest);
         req->setSecretChatId(secretChatType->secretChatId());
@@ -624,7 +620,7 @@ void QTdChat::updateChatAction(const QJsonObject &json)
 
 QTdChatType *QTdChat::chatType() const
 {
-    return m_chatType;
+    return m_chatType.data();
 }
 
 QTdChatPhoto::QTdChatPhoto(QObject *parent)
@@ -657,7 +653,7 @@ QTdDraftMessage *QTdChat::draftMessage() const
 QString QTdChat::smallPhotoPath() const
 {
     if (isPrivate() || isSecret() ) {
-        auto userChatType = qobject_cast<QTdChatTypePrivate *>(m_chatType);
+        auto userChatType = qobject_cast<QTdChatTypePrivate *>(m_chatType.data());
         if (userChatType->user()->isDeleted()) {
             return "image://theme/account";
         }

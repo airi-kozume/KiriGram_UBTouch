@@ -5,7 +5,7 @@
 #include <QJsonArray>
 #include <QString>
 #include <QDebug>
-#include <QPointer>
+#include <QScopedPointer>
 
 #include "imessageattachmentcontent.h"
 #include "imessagecaptioncontent.h"
@@ -31,8 +31,8 @@ private:
     qint32 m_width, m_height;
     QString m_caption;
     QJsonArray m_captionEntities;
-    QPointer<QTdMediaSizeExtractor> m_mediaSizeExtractor;
-    QPointer<QTdInputThumbnail> m_inputThumbnail;
+    QScopedPointer<QTdMediaSizeExtractor> m_mediaSizeExtractor;
+    QScopedPointer<QTdInputThumbnail> m_inputThumbnail;
 };
 
 #endif // QTDINPUTMESSAGEPHOTO_H

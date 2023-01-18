@@ -32,24 +32,22 @@ void QTdUser::unmarshalJson(const QJsonObject &json)
     m_languageCode = json["language_code"].toString();
     emit languageCodeChanged(m_languageCode);
 
-    if (m_userType) {
-        delete m_userType;
-        m_userType = nullptr;
-    }
     const QJsonObject typeObj = json["type"].toObject();
     const QString type = typeObj["@type"].toString();
     if (type == "userTypeRegular") {
         setType(USER_TYPE_REGULAR);
-        m_userType = new QTdUserTypeRegular(this);
+        m_userType.reset(new QTdUserTypeRegular(this));
     } else if (type == "userTypeBot") {
-        m_userType = new QTdUserTypeBot(this);
+        m_userType.reset(new QTdUserTypeBot(this));
     } else if (type == "userTypeDeleted") {
-        m_userType = new QTdUserTypeDeleted(this);
+        m_userType.reset(new QTdUserTypeDeleted(this));
         setFirstName("");
         setLastName("");
         emit isDeletedChanged();
     } else if (type == "userTypeUnknown") {
-        m_userType = new QTdUserTypeUnknown(this);
+        m_userType.reset(new QTdUserTypeUnknown(this));
+    } else {
+        m_userType.reset();
     }
     if (m_userType) {
         m_userType->unmarshalJson(typeObj);
@@ -68,7 +66,7 @@ void QTdUser::unmarshalJson(const QJsonObject &json)
 
 QTdUserType *QTdUser::userType() const
 {
-    return m_userType;
+    return m_userType.data();
 }
 
 QString QTdUser::restrictionReason() const
@@ -101,12 +99,12 @@ bool QTdUser::isOnline() const
 
 bool QTdUser::isDeleted() const
 {
-    return qobject_cast<QTdUserTypeDeleted*>(m_userType);
+    return qobject_cast<QTdUserTypeDeleted*>(m_userType.data());
 }
 
 bool QTdUser::isBot() const
 {
-    return qobject_cast<QTdUserTypeBot*>(m_userType);
+    return qobject_cast<QTdUserTypeBot*>(m_userType.data());
 }
 
 QTdProfilePhoto *QTdUser::profilePhoto() const
@@ -121,7 +119,7 @@ QTdUserFullInfo *QTdUser::fullInfo()
 
 QTdUserStatus *QTdUser::status() const
 {
-    return m_status;
+    return m_status.data();
 }
 
 void QTdUser::setFirstName(QString firstName)
@@ -172,12 +170,10 @@ void QTdUser::setStatus(QTdUserStatus *status)
 
     if (m_status) {
         oldStatusString = m_status->toString();
-        delete m_status;
-        m_status = nullptr;
     }
 
-    m_status = status;
-    emit statusChanged(m_status);
+    m_status.reset(status);
+    emit statusChanged(m_status.data());
 
     if (m_status->toString() != oldStatusString) {
         emit m_status->statusStringChanged(m_status->toString());

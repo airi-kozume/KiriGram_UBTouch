@@ -2,7 +2,6 @@
 #define QTDMESSAGEUNSUPPORTED_H
 
 #include <QObject>
-#include <QScopedPointer>
 #include "messages/qtdmessagecontent.h"
 
 class QTdMessageUnsupported : public QTdMessageContent

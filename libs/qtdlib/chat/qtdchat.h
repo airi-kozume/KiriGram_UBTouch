@@ -366,7 +366,7 @@ protected:
 
 private:
     Q_DISABLE_COPY(QTdChat)
-    QPointer<QTdChatType> m_chatType;
+    QScopedPointer<QTdChatType> m_chatType;
     QString m_title;
     qint64 m_my_id;
     QScopedPointer<QTdMessage> m_lastMessage;
@@ -379,7 +379,7 @@ private:
     QTdInt32 m_unreadMentionCount;
     QTdInt32 m_onlineMemberCount;
     QTdInt64 m_replyMarkupMessageId;
-    QPointer<QTdMessage> m_replyMarkupMessage;
+    QScopedPointer<QTdMessage> m_replyMarkupMessage;
     QScopedPointer<QTdNotificationSettings> m_notifySettings;
     bool m_chatOpen;
 

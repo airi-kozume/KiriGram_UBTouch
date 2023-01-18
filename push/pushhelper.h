@@ -30,7 +30,7 @@ private:
     QString mOutfile;
     QJsonObject mPostalMessage;
     AuxDatabase m_auxdb;
-    QPointer<PostalClient> m_postalClient;
+    QScopedPointer<PostalClient> m_postalClient;
 };
 
 #endif

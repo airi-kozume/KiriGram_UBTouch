@@ -2,7 +2,6 @@
 #define QTDLOCATION_H
 
 #include <QObject>
-#include <QPointer>
 #include "common/qabstracttdobject.h"
 
 class QTdLocation : public QTdObject
