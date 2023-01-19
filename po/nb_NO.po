@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-05-19 19:35+0000\n"
-"PO-Revision-Date: 2023-01-08 01:48+0000\n"
+"PO-Revision-Date: 2023-01-20 19:54+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/ubports/"
 "teleports/nb_NO/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.15.1-dev\n"
+"X-Generator: Weblate 4.15.1\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -621,12 +621,13 @@ msgid "Toggle message status indicators"
 msgstr "Veksle indikatorer for meldingsstatus"
 
 #: ../app/qml/pages/SettingsPage.qml:139
+#, fuzzy
 msgid ""
 "Warning: Logging out will delete all local data from this device, including "
 "secret chats. Are you still sure you want to log out?"
 msgstr ""
-"Advarsel:  Å logge ut vil slette alle lokale data fra denne enheten, "
-"inkluderte lukkede chat-er. Er du sikker på at du vil logge ut?"
+"Advarsel: Å logge ut vil slette alle lokale data fra denne enheten, "
+"inkludert hemmelige sludringer. Er du sikker på at du vil logge ut?"
 
 #: ../app/qml/pages/SettingsPage.qml:149
 msgid ""
@@ -952,7 +953,7 @@ msgstr "Mislykket anrop"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:86
 msgid "Call"
-msgstr "Anrop"
+msgstr "Ring"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
 msgid "added one or more members"
