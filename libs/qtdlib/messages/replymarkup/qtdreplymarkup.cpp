@@ -123,3 +123,27 @@ void QTdReplyMarkupShowKeyboard::unmarshalJson(const QJsonObject &json)
     m_isPersonal = json["is_personal"].toBool();
     emit markupChanged();
 }
+
+QTdReplyMarkup *QTdReplyMarkupFactory::create(const QJsonObject &data, QObject *parent)
+{
+    const QString type = data["@type"].toString();
+
+    QTdReplyMarkup *result = Q_NULLPTR;
+    if (type == "replyMarkupForceReply") {
+        result = new QTdReplyMarkupForceReply(parent);
+    } else if (type == "replyMarkupInlineKeyboard") {
+        result = new QTdReplyMarkupInlineKeyboard(parent);
+    } else if (type == "replyMarkupRemoveKeyboard") {
+        result = new QTdReplyMarkupRemoveKeyboard(parent);
+    } else if (type == "replyMarkupShowKeyboard") {
+        result = new QTdReplyMarkupShowKeyboard(parent);
+    } else {
+        qWarning() << "Unknown reply markup type: " << type;
+    }
+
+    if (result) {
+        result->unmarshalJson(data);
+    }
+
+    return result;
+}

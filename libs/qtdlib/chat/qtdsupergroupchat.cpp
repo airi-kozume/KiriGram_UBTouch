@@ -93,7 +93,7 @@ bool QTdSuperGroupChat::isWritable() const
     switch (statusType) {
     case QTdObject::Type::CHAT_MEMBER_STATUS_ADMIN: {
         if (m_isChannel) {
-            auto adminStatus = qobject_cast<QTdChatMemberStatusAdmin *>(m_status.data());
+            auto adminStatus = qobject_cast<QTdChatMemberStatusAdministrator *>(m_status.data());
             return adminStatus->canPostMessages();
         }
         return true;
@@ -261,25 +261,7 @@ void QTdSuperGroupChat::updateSuperGroup(const QJsonObject &json)
     }
 
     const QJsonObject status = json["status"].toObject();
-    const QString type = status["@type"].toString();
-    if (type == "chatMemberStatusAdministrator") {
-        m_status.reset(new QTdChatMemberStatusAdmin(this));
-    } else if (type == "chatMemberStatusBanned") {
-        m_status.reset(new QTdChatMemberStatusBanned(this));
-    } else if (type == "chatMemberStatusCreator") {
-        m_status.reset(new QTdChatMemberStatusCreator(this));
-    } else if (type == "chatMemberStatusLeft") {
-        m_status.reset(new QTdChatMemberStatusLeft(this));
-    } else if (type == "chatMemberStatusMember") {
-        m_status.reset(new QTdChatMemberStatusMember(this));
-    } else if (type == "chatMemberStatusRestricted") {
-        m_status.reset(new QTdChatMemberStatusRestricted(this));
-    } else {
-        m_status.reset();
-    }
-    if (m_status) {
-        m_status->unmarshalJson(status);
-    }
+    m_status.reset(QTdChatMemberStatusFactory::create(status, this));
 
     m_signMessages = json["sign_messages"].toBool();
     m_isChannel = json["is_channel"].toBool();

@@ -19,11 +19,11 @@ public:
 };
 
 /**
- * @brief The QTdChatMemberStatusAdmin class
+ * @brief The QTdChatMemberStatusAdministrator class
  *
  * https://core.telegram.org/tdlib/docs/classtd_1_1td__api_1_1chat_member_status_administrator.html
  */
-class QTdChatMemberStatusAdmin : public QTdChatMemberStatus
+class QTdChatMemberStatusAdministrator : public QTdChatMemberStatus
 {
     Q_OBJECT
     Q_PROPERTY(bool canBeEdited READ canBeEdited NOTIFY statusChanged)
@@ -36,7 +36,7 @@ class QTdChatMemberStatusAdmin : public QTdChatMemberStatus
     Q_PROPERTY(bool canPinMessages READ canPinMessages NOTIFY statusChanged)
     Q_PROPERTY(bool canPromoteMembers READ canPromoteMembers NOTIFY statusChanged)
 public:
-    explicit QTdChatMemberStatusAdmin(QObject *parent = Q_NULLPTR);
+    explicit QTdChatMemberStatusAdministrator(QObject *parent = Q_NULLPTR);
 
     bool canBeEdited() const;
 
@@ -62,7 +62,7 @@ signals:
     void statusChanged();
 
 private:
-    Q_DISABLE_COPY(QTdChatMemberStatusAdmin)
+    Q_DISABLE_COPY(QTdChatMemberStatusAdministrator)
     bool m_canBeEdited;
     bool m_canChangeInfo;
     bool m_canPostMessages;
@@ -168,6 +168,11 @@ private:
     Q_DISABLE_COPY(QTdChatMemberStatusRestricted)
     bool m_isMember;
     qint32 m_restrictedUntil;
+};
+
+struct QTdChatMemberStatusFactory
+{
+    static QTdChatMemberStatus *create(const QJsonObject &json, QObject *parent = Q_NULLPTR);
 };
 
 #endif // QTDCHATMEMBERSTATUS_H
