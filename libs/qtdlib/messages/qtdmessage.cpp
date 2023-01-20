@@ -167,21 +167,9 @@ void QTdMessage::unmarshalJson(const QJsonObject &json)
 
     const QJsonObject replyMarkup = json["reply_markup"].toObject();
     if (!replyMarkup.isEmpty()) {
-        const QString replyMarkupType = replyMarkup["@type"].toString();
-        if (replyMarkupType == "replyMarkupForceReply") {
-            m_replyMarkup.reset(new QTdReplyMarkupForceReply(this));
-        } else if (replyMarkupType == "replyMarkupInlineKeyboard") {
-            m_replyMarkup.reset(new QTdReplyMarkupInlineKeyboard(this));
-        } else if (replyMarkupType == "replyMarkupRemoveKeyboard") {
-            m_replyMarkup.reset(new QTdReplyMarkupRemoveKeyboard(this));
-        } else if (replyMarkupType == "replyMarkupShowKeyboard") {
-            m_replyMarkup.reset(new QTdReplyMarkupShowKeyboard(this));
-        } else {
-            m_replyMarkup.reset();
-        }
-        if (m_replyMarkup.data()) {
-            m_replyMarkup->unmarshalJson(replyMarkup);
-        }
+        m_replyMarkup.reset(QTdReplyMarkupFactory::create(replyMarkup, this));
+    } else {
+        m_replyMarkup.reset();
     }
 
     const QJsonObject interactionInfo = json["interaction_info"].toObject();
@@ -206,6 +194,7 @@ void QTdMessage::unmarshalUpdateContent(const QJsonObject &content)
 {
     if (content.isEmpty()) {
         m_content.reset();
+                qWarning() << "Empty updated message content";
         return;
     }
 
@@ -442,7 +431,7 @@ void QTdMessage::updateSchedulingState(const QJsonObject &json)
         } else if (type == "messageSchedulingStateSendWhenOnline") {
             obj = new QTdMessageSchedulingStateSendWhenOnline(this);
         } else {
-            qWarning() << "Unknown message sending state: " << type;
+            qWarning() << "Unknown message scheduling state: " << type;
         }
     }
     m_schedulingState.reset(obj);

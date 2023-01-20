@@ -120,25 +120,7 @@ void QTdBasicGroupChat::updateGroupData(const QJsonObject &json)
     m_memberCount = json["member_count"];
 
     const QJsonObject status = json["status"].toObject();
-    const QString type = status["@type"].toString();
-    if (type == "chatMemberStatusAdministrator") {
-        m_status.reset(new QTdChatMemberStatusAdmin(this));
-    } else if (type == "chatMemberStatusBanned") {
-        m_status.reset(new QTdChatMemberStatusBanned(this));
-    } else if (type == "chatMemberStatusCreator") {
-        m_status.reset(new QTdChatMemberStatusCreator(this));
-    } else if (type == "chatMemberStatusLeft") {
-        m_status.reset(new QTdChatMemberStatusLeft(this));
-    } else if (type == "chatMemberStatusMember") {
-        m_status.reset(new QTdChatMemberStatusMember(this));
-    } else if (type == "chatMemberStatusRestricted") {
-        m_status.reset(new QTdChatMemberStatusRestricted(this));
-    } else {
-        m_status.reset();
-    }
-    if (m_status) {
-        m_status->unmarshalJson(status);
-    }
+    m_status.reset(QTdChatMemberStatusFactory::create(status, this));
 
     m_isActive = json["is_active"].toBool();
     m_upgradedSGID = json["upgraded_to_supergroup_id"];
