@@ -52,12 +52,8 @@ void QTdChat::unmarshalJson(const QJsonObject &json)
     updateChatReadOutbox(json);
     updateChatTitle(json);
 
-    if (m_chatType) {
-        delete m_chatType;
-        m_chatType = nullptr;
-    }
-    m_chatType = QTdChatFactory::createType(json["type"].toObject(), this);
-    emit chatTypeChanged(m_chatType);
+    m_chatType.reset(QTdChatFactory::createType(json["type"].toObject(), this));
+    emit chatTypeChanged(m_chatType.data());
 
     updateChatPosition(json);
 
@@ -82,8 +78,13 @@ QString QTdChat::title() const
 {
     if (isMyself())
         return gettext("Saved Messages");
-    else
-        return m_title;
+    else if (isPrivate() || isSecret()) {
+        auto userChatType = qobject_cast<QTdChatTypePrivate *>(m_chatType.data());
+        if (userChatType->user()->isDeleted()) {
+            return gettext("Deleted User");
+        }
+    }
+    return m_title;
 }
 
 QTdMessage *QTdChat::lastMessage() const
@@ -121,25 +122,25 @@ bool QTdChat::isMuted() const
 
 bool QTdChat::isPrivate() const
 {
-    return qobject_cast<QTdChatTypePrivate *>(m_chatType) != nullptr;
+    return qobject_cast<QTdChatTypePrivate *>(m_chatType.data()) != nullptr;
 }
 
 bool QTdChat::isSecret() const
 {
-    return qobject_cast<QTdChatTypeSecret *>(m_chatType) != nullptr;
+    return qobject_cast<QTdChatTypeSecret *>(m_chatType.data()) != nullptr;
 }
 
 bool QTdChat::isGroup() const
 {
-    if (qobject_cast<QTdChatTypeBasicGroup *>(m_chatType) != nullptr)
+    if (qobject_cast<QTdChatTypeBasicGroup *>(m_chatType.data()) != nullptr)
         return true;
-    auto result = qobject_cast<QTdChatTypeSuperGroup *>(m_chatType);
+    auto result = qobject_cast<QTdChatTypeSuperGroup *>(m_chatType.data());
     return result != nullptr && !result->isChannel();
 }
 
 bool QTdChat::isChannel() const
 {
-    auto result = qobject_cast<QTdChatTypeSuperGroup *>(m_chatType);
+    auto result = qobject_cast<QTdChatTypeSuperGroup *>(m_chatType.data());
     return result != nullptr && result->isChannel();
 }
 
@@ -156,6 +157,16 @@ bool QTdChat::isWritable() const
 bool QTdChat::isOpen() const
 {
     return m_chatOpen;
+}
+
+bool QTdChat::isBot() const {
+    if (isPrivate()) {
+        auto userChatType = qobject_cast<QTdChatTypePrivate *>(m_chatType.data());
+        if (userChatType->user()->isBot()) {
+            return true;
+        }
+    }
+    return false;
 }
 
 bool QTdChat::canBeReported() const
@@ -235,7 +246,7 @@ qint64 QTdChat::replyMarkupMessageId() const
 
 QTdMessage *QTdChat::replyMarkupMessage() const
 {
-    return m_replyMarkupMessage;
+    return m_replyMarkupMessage.data();
 }
 
 bool QTdChat::hasReplyMarkup() const
@@ -252,12 +263,12 @@ void QTdChat::loadReplyMarkupMessage()
     req->setChatId(id());
     req->setMessageId(m_replyMarkupMessageId.value());
     QFuture<QTdResponse> resp = req->sendAsync();
-    await(resp, 2000);
+    await(resp);
     if (resp.result().isError()) {
         qWarning() << "Failed to get reply markup message with error: " << resp.result().errorString();
         return;
     }
-    m_replyMarkupMessage = new QTdMessage(this);
+    m_replyMarkupMessage.reset(new QTdMessage(this));
     m_replyMarkupMessage->unmarshalJson(resp.result().json());
     emit replyMarkupMessageChanged();
 }
@@ -385,7 +396,7 @@ void QTdChat::deleteChatHistory(const bool &removeFromChatlist)
         return;
     }
     if (isSecret()) {
-        auto secretChatType = qobject_cast<QTdChatTypeSecret *>(m_chatType);
+        auto secretChatType = qobject_cast<QTdChatTypeSecret *>(m_chatType.data());
         QScopedPointer<QTdCloseSecretChatRequest>
                 req(new QTdCloseSecretChatRequest);
         req->setSecretChatId(secretChatType->secretChatId());
@@ -609,7 +620,7 @@ void QTdChat::updateChatAction(const QJsonObject &json)
 
 QTdChatType *QTdChat::chatType() const
 {
-    return m_chatType;
+    return m_chatType.data();
 }
 
 QTdChatPhoto::QTdChatPhoto(QObject *parent)
@@ -637,4 +648,15 @@ void QTdChat::positionMessageListViewAtIndex(int index)
 QTdDraftMessage *QTdChat::draftMessage() const
 {
     return m_draftMessage.data();
+}
+
+QString QTdChat::smallPhotoPath() const
+{
+    if (isPrivate() || isSecret() ) {
+        auto userChatType = qobject_cast<QTdChatTypePrivate *>(m_chatType.data());
+        if (userChatType->user()->isDeleted()) {
+            return "image://theme/account";
+        }
+    }
+    return m_chatPhoto->smallPhotoPath();
 }

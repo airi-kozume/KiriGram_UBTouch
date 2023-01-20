@@ -80,6 +80,7 @@ ActionCreator {
     signal authPasswordAccepted()
     signal authPasswordError(string error)
 
+    signal shutDown()
     signal logOut()
     signal deleteAccount()
 }

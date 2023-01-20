@@ -13,6 +13,7 @@ class QTdMessageSenderUser : public QTdMessageSender
 {
     Q_OBJECT
     Q_PROPERTY(QTdUser *user READ user NOTIFY userChanged)
+    Q_PROPERTY(QString smallPhotoPath READ smallPhotoPath NOTIFY userChanged)
 public:
     explicit QTdMessageSenderUser(QObject *parent = nullptr);
 
@@ -20,6 +21,7 @@ public:
     QString displayName() const;
     QString fullName() const;
     QTdPhoto *photo() const;
+    QString smallPhotoPath() const;
     QString avatarColor() const;
     QString initials() const;
 

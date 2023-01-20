@@ -40,6 +40,18 @@ public:
 };
 
 /**
+ * @brief The QTdKeyboardButtonTypeRequestPoll class
+ *
+ * https://core.telegram.org/tdlib/docs/classtd_1_1td__api_1_1keyboard_button_type_request_poll.html
+ */
+class QTdKeyboardButtonTypeRequestPoll : public QTdKeyboardButtonType
+{
+    Q_OBJECT
+public:
+    explicit QTdKeyboardButtonTypeRequestPoll(QObject *parent = nullptr);
+};
+
+/**
  * @brief The QTdKeyboardButtonTypeText class
  *
  * https://core.telegram.org/tdlib/docs/classtd_1_1td__api_1_1keyboard_button_type_text.html
@@ -49,6 +61,67 @@ class QTdKeyboardButtonTypeText : public QTdKeyboardButtonType
     Q_OBJECT
 public:
     explicit QTdKeyboardButtonTypeText(QObject *parent = nullptr);
+};
+
+class QTdInlineKeyboardButtonTypeBuy : public QTdKeyboardButtonType
+{
+    Q_OBJECT
+public:
+    explicit QTdInlineKeyboardButtonTypeBuy(QObject *parent = nullptr);
+};
+
+class QTdInlineKeyboardButtonTypeCallback : public QTdKeyboardButtonType
+{
+    Q_OBJECT
+public:
+    explicit QTdInlineKeyboardButtonTypeCallback(QObject *parent = nullptr);
+};
+
+class QTdInlineKeyboardButtonTypeCallbackGame : public QTdKeyboardButtonType
+{
+    Q_OBJECT
+public:
+    explicit QTdInlineKeyboardButtonTypeCallbackGame(QObject *parent = nullptr);
+};
+
+class QTdInlineKeyboardButtonTypeCallbackWithPassword : public QTdKeyboardButtonType
+{
+    Q_OBJECT
+public:
+    explicit QTdInlineKeyboardButtonTypeCallbackWithPassword(QObject *parent = nullptr);
+};
+
+class QTdInlineKeyboardButtonTypeLoginUrl : public QTdKeyboardButtonType
+{
+    Q_OBJECT
+public:
+    explicit QTdInlineKeyboardButtonTypeLoginUrl(QObject *parent = nullptr);
+};
+
+class QTdInlineKeyboardButtonTypeSwitchinline : public QTdKeyboardButtonType
+{
+    Q_OBJECT
+public:
+    explicit QTdInlineKeyboardButtonTypeSwitchinline(QObject *parent = nullptr);
+};
+
+class QTdInlineKeyboardButtonTypeUrl : public QTdKeyboardButtonType
+{
+    Q_OBJECT
+public:
+    explicit QTdInlineKeyboardButtonTypeUrl(QObject *parent = nullptr);
+};
+
+class QTdInlineKeyboardButtonTypeUser : public QTdKeyboardButtonType
+{
+    Q_OBJECT
+public:
+    explicit QTdInlineKeyboardButtonTypeUser(QObject *parent = nullptr);
+};
+
+struct QTdKeyboardButtonTypeFactory
+{
+    static QTdKeyboardButtonType *create(const QJsonObject &data, QObject *parent);
 };
 
 #endif // QTDKEYBOARDBUTTONTYPE_H

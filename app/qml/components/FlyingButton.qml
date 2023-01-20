@@ -16,15 +16,12 @@ UITK.LomiriShape {
     anchors.bottom: parent.bottom
     anchors.right: parent.right
     anchors.margins: width / 2
-    anchors.rightMargin: -(scrollDownButton.width * 2)
-    property var bgColor: Suru.theme == Suru.Dark ? Suru.neutralColor : Suru.secondaryBackgroundColor
-    backgroundColor: bgColor
+    anchors.rightMargin: -(flyingButtonItem.width * 2)
+    property var bgColor: Suru.secondaryBackgroundColor
+    backgroundColor: Suru.secondaryBackgroundColor
     aspect: UITK.LomiriShape.DropShadow
     radius: "large"
     opacity: 0.9
-    Behavior on backgroundColor {
-        ColorAnimation { duration: 200 }
-    }
 
     z: 14
     MouseArea {
@@ -56,8 +53,9 @@ UITK.LomiriShape {
         name: "visible"
         when: visibleState
         PropertyChanges {
-            target: scrollDownButton
-            anchors.rightMargin: scrollDownButton.width / 2
+            target: flyingButtonItem
+            anchors.rightMargin: flyingButtonItem.width / 2
+            backgroundColor: bgColor
         }
     }
 

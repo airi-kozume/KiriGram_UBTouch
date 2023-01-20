@@ -10,6 +10,7 @@
 #include "qtdmessageinteractioninfo.h"
 #include "qtdmessagesender.h"
 #include "qtdmessagesendingstate.h"
+#include "qtdmessageschedulingstate.h"
 #include "replymarkup/qtdreplymarkup.h"
 #include "forwardinfo/qtdmessageforwardinfo.h"
 #include "user/qtduser.h"
@@ -17,23 +18,36 @@
 class QTdMessage : public QAbstractInt64Id
 {
     Q_OBJECT
-    Q_PROPERTY(QDateTime date READ qmlDate NOTIFY messageChanged)
     Q_PROPERTY(QTdMessageSender *sender READ sender NOTIFY senderChanged)
     Q_PROPERTY(QString chatId READ qmlChatId NOTIFY messageChanged)
     Q_PROPERTY(QTdMessageSendingState *sendingState READ sendingState NOTIFY sendingStateChanged)
+    Q_PROPERTY(QTdMessageSchedulingState *schedulingState READ schedulingState NOTIFY messageChanged)
     Q_PROPERTY(bool isOutgoing READ isOutgoing NOTIFY messageChanged)
-    Q_PROPERTY(bool isEdited READ isEdited WRITE setIsEdited NOTIFY messageChanged)
+    Q_PROPERTY(bool isPinned READ isPinned NOTIFY messageChanged)
     Q_PROPERTY(bool canBeEdited READ canBeEdited NOTIFY messageChanged)
     Q_PROPERTY(bool canBeForwarded READ canBeForwarded NOTIFY messageChanged)
+    Q_PROPERTY(bool canBeSaved READ canBeSaved NOTIFY messageChanged)
     Q_PROPERTY(bool canBeDeletedOnlyForSelf READ canBeDeletedOnlyForSelf NOTIFY messageChanged)
     Q_PROPERTY(bool canBeDeletedForAllUsers READ canBeDeletedForAllUsers NOTIFY messageChanged)
+    Q_PROPERTY(bool canGetStatistics READ canGetStatistics NOTIFY messageChanged)
+    Q_PROPERTY(bool canGetMessageThread READ canGetMessageThread NOTIFY messageChanged)
+    Q_PROPERTY(bool canGetViewers READ canGetViewers NOTIFY messageChanged)
+    Q_PROPERTY(bool canGetMediaTimestampLinks READ canGetMediaTimestampLinks NOTIFY messageChanged)
+    Q_PROPERTY(bool hasTimestampedMedia READ hasTimestampedMedia NOTIFY messageChanged)
     Q_PROPERTY(bool isChannelPost READ isChannelPost NOTIFY messageChanged)
-    Q_PROPERTY(QString views READ views NOTIFY messageChanged)
     Q_PROPERTY(bool containsUnreadMention READ containsUnreadMention NOTIFY messageChanged)
-    Q_PROPERTY(QTdMessageContent *content READ content NOTIFY messageChanged)
-    Q_PROPERTY(QTdReplyMarkup *replyMarkup READ replyMarkup NOTIFY messageChanged)
+    Q_PROPERTY(QDateTime date READ qmlDate NOTIFY messageChanged)
+    Q_PROPERTY(QDateTime editDate READ qmlEditDate NOTIFY messageChanged)
     Q_PROPERTY(QTdMessageForwardInfo *forwardInfo READ forwardInfo NOTIFY messageChanged)
     Q_PROPERTY(QTdMessageInteractionInfo *interactionInfo READ interactionInfo NOTIFY messageChanged)
+    Q_PROPERTY(QString replyToMessageId READ qmlReplyToMessageId NOTIFY messageChanged)
+    Q_PROPERTY(QString messageThreadId READ qmlMessageThreadId NOTIFY messageChanged)
+    Q_PROPERTY(qint32 ttl READ ttl NOTIFY messageChanged)
+
+    Q_PROPERTY(bool isEdited READ isEdited WRITE setIsEdited NOTIFY messageChanged)
+    Q_PROPERTY(QString views READ views NOTIFY messageChanged)
+    Q_PROPERTY(QTdMessageContent *content READ content NOTIFY messageChanged)
+    Q_PROPERTY(QTdReplyMarkup *replyMarkup READ replyMarkup NOTIFY messageChanged)
     // These aren't original properties of the tdlib message class but we can
     // can make life easier for use in QML.
     // Provide a summary text for display in the chatlist
@@ -44,18 +58,14 @@ class QTdMessage : public QAbstractInt64Id
     Q_PROPERTY(bool sameSenderAsNextMessage READ sameSenderAsNextMessage NOTIFY nextSenderChanged)
     // Indicates if this message is the first/latest message in the model
     Q_PROPERTY(bool isLatest READ isLatest NOTIFY nextSenderChanged)
-    Q_PROPERTY(QString replyToMessageId READ qmlReplyToMessageId NOTIFY messageChanged)
     Q_PROPERTY(QTdMessage *messageRepliedTo READ messageRepliedTo NOTIFY messageRepliedToChanged)
     Q_PROPERTY(bool isReply READ isReply NOTIFY messageChanged)
     Q_PROPERTY(bool isCollapsed READ isCollapsed NOTIFY messageChanged)
     Q_PROPERTY(bool isForwarded READ isForwarded NOTIFY messageChanged)
-    Q_PROPERTY(qint32 ttl READ ttl NOTIFY messageChanged)
 
 public:
     explicit QTdMessage(QObject *parent = nullptr);
 
-    QDateTime qmlDate() const;
-    qint32 date() const;
     QString qmlChatId() const;
     qint64 chatId() const;
     QString getSenderInitials() const;
@@ -67,7 +77,11 @@ public:
 
     QTdMessageSendingState *sendingState() const;
 
+    QTdMessageSchedulingState *schedulingState() const;
+
     bool isOutgoing() const;
+
+    bool isPinned() const;
 
     bool isEdited() const;
 
@@ -77,23 +91,52 @@ public:
 
     bool canBeForwarded() const;
 
+    bool canBeSaved() const;
+
     bool canBeDeletedOnlyForSelf() const;
 
     bool canBeDeletedForAllUsers() const;
 
-    bool isChannelPost() const;
+    bool canGetStatistics() const;
 
-    QString views() const;
+    bool canGetMessageThread() const;
+
+    bool canGetViewers() const;
+
+    bool canGetMediaTimestampLinks() const;
+
+    bool hasTimestampedMedia() const;
+
+    bool isChannelPost() const;
 
     bool containsUnreadMention() const;
 
-    QTdMessageContent *content() const;
+    QDateTime qmlDate() const;
+    qint32 date() const;
 
-    QTdReplyMarkup *replyMarkup() const;
+    QDateTime qmlEditDate() const;
+    qint32 editDate() const;
 
     QTdMessageForwardInfo *forwardInfo() const;
 
     QTdMessageInteractionInfo *interactionInfo() const;
+
+    qint64 replyToMessageId() const;
+    QString qmlReplyToMessageId() const;
+
+    qint64 messageThreadId() const;
+    QString qmlMessageThreadId() const;
+
+    qint32 ttl() const;
+
+
+
+    QString views() const;
+
+
+    QTdMessageContent *content() const;
+
+    QTdReplyMarkup *replyMarkup() const;
 
     bool isForwarded() const;
 
@@ -117,10 +160,6 @@ public:
 
     void collapse();
 
-    qint32 ttl() const;
-
-    qint64 replyToMessageId() const;
-    QString qmlReplyToMessageId() const;
     bool isReply() const;
     QTdMessage *messageRepliedTo();
 
@@ -134,31 +173,48 @@ signals:
 
 private slots:
     void updateSendingState(const QJsonObject &json);
+    void updateSchedulingState(const QJsonObject &json);
     void handleMessage(const QJsonObject &json);
 
 private:
-    qint32 m_date;
+    QScopedPointer<QTdMessageSender> m_sender;
     QTdInt64 m_chatId;
-    QTdInt64 m_replyToMessageId;
-    QPointer<QTdMessageSender> m_sender;
-    QPointer<QTdMessageSendingState> m_sendingState;
+    QScopedPointer<QTdMessageSendingState> m_sendingState;
+    QScopedPointer<QTdMessageSchedulingState> m_schedulingState;
     bool m_isOutgoing;
-    bool m_isEdited;
+    bool m_isPinned;
     bool m_canBeEdited;
     bool m_canBeForwarded;
+    bool m_canBeSaved;
     bool m_canBeDeletedOnlyForSelf;
     bool m_canBeDeletedForAllUsers;
+    bool m_canGetStatistics;
+    bool m_canGetMessageThread;
+    bool m_canGetViewers;
+    bool m_canGetMediaTimestampLinks;
+    bool m_hasTimestampedMedia;
     bool m_isChannelPost;
     bool m_containsUnreadMention;
-    QPointer<QTdMessageContent> m_content;
+    qint32 m_date;
+    qint32 m_editDate;
+    QScopedPointer<QTdMessageForwardInfo> m_forwardInfo;
+    QScopedPointer<QTdMessageInteractionInfo> m_interactionInfo;
+    qint64 m_replyInChatId;
+    QTdInt64 m_replyToMessageId;
+    QTdInt64 m_messageThreadId;
+    qint32 m_ttl;
+    qint64 m_viaBotUserId;
+    qint64 m_mediaAlbumId;
+    QString m_restrictionReason;
+    QScopedPointer<QTdMessageContent> m_content;
+    QScopedPointer<QTdReplyMarkup> m_replyMarkup;
+
+    bool m_isEdited;
     bool m_isValid;
     QPointer<QTdMessageSender> m_previousSender, m_nextSender;
-    QPointer<QTdReplyMarkup> m_replyMarkup;
-    QPointer<QTdMessageForwardInfo> m_forwardInfo;
-    QPointer<QTdMessageInteractionInfo> m_interactionInfo;
     QPointer<QTdMessage> m_messageRepliedTo;
     bool m_isCollapsed;
-    qint32 m_ttl;
+
 };
 
 #endif // QTDMESSAGE_H

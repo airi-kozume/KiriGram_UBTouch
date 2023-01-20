@@ -10,7 +10,7 @@ QTdChatPosition::QTdChatPosition(QObject *parent)
 }
 QTdChatList *QTdChatPosition::list() const
 {
-    return m_list;
+    return m_list.data();
 }
 
 QString QTdChatPosition::qmlOrder() const
@@ -31,9 +31,6 @@ void QTdChatPosition::unmarshalJson(const QJsonObject &json)
 {
     m_order = json["order"].toVariant().toLongLong();
     m_isPinned = json["is_pinned"].toBool();
-    if (m_list) {
-        delete m_list;
-    }
-    m_list = QTdChatFactory::createList(json["list"].toObject(), this);
+    m_list.reset(QTdChatFactory::createList(json["list"].toObject(), this));
     m_list->unmarshalJson(json["list"].toObject());
 }

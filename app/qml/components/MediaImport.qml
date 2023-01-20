@@ -24,8 +24,10 @@ Item {
 
     property var importDialog: null
     property var contentType: ContentHub.ContentType.All
+    property var activeTransfer: null
 
     signal mediaReceived(var importedFiles)
+    signal importFinished()
 
     function requestMedia() {
         if (!root.importDialog) {
@@ -41,7 +43,6 @@ Item {
         Popups.Popover {
             id: dialogue
 
-            property alias activeTransfer: signalConnections.target
             focus: true
             autoClose: true
             contentWidth: parent.width
@@ -59,7 +60,8 @@ Item {
 
                     onPeerSelected: {
                         peer.selectionType = ContentHub.ContentTransfer.Multiple
-                        dialogue.activeTransfer = peer.request()
+                        activeTransfer = peer.request()
+                        signalConnections.target = activeTransfer
                     }
 
                     onCancelPressed: {
@@ -72,16 +74,11 @@ Item {
                 id: signalConnections
 
                 onStateChanged: {
-                    var done = (dialogue.activeTransfer.state === ContentHub.ContentTransfer.Charged)
-
-                    if (dialogue.activeTransfer.state === ContentHub.ContentTransfer.Charged) {
+                    if (activeTransfer.state === ContentHub.ContentTransfer.Charged) {
                         dialogue.hide()
-                        if (dialogue.activeTransfer.items.length > 0) {
-                            root.mediaReceived(dialogue.activeTransfer.items)
+                        if (activeTransfer.items.length > 0) {
+                            root.mediaReceived(activeTransfer.items)
                         }
-                    }
-
-                    if (done) {
                         acceptTimer.restart()
                     }
                 }
@@ -105,8 +102,11 @@ Item {
                    }
                 }
             }
-
             Component.onDestruction: root.importDialog = null
         }
+    }
+    onImportFinished: {
+        activeTransfer.finalize();
+        activeTransfer = null;
     }
 }

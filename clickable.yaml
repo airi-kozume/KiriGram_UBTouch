@@ -5,6 +5,7 @@ framework: ubuntu-sdk-20.04
 builder: cmake
 build_args:
 - -DCMAKE_INSTALL_BINDIR=.
+build_dir: ${ROOT}/build/xenial/${ARCH_TRIPLET}/app
 
 dependencies_host:
 - ccache

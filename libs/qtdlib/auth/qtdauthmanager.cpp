@@ -88,12 +88,17 @@ void QTdAuthManager::sendPhoneNumber(const QString &number)
     }
     QScopedPointer<QTdAuthPhoneNumberResponse> autPhoneNoResp(new QTdAuthPhoneNumberResponse);
     autPhoneNoResp->setPhoneNumber(number);
-    QFuture<QTdResponse> resp = autPhoneNoResp.data()->sendAsync();
-    await(resp, 2000);
+    QFuture<QTdResponse> resp = autPhoneNoResp->sendAsync();
+    await(resp);
     if (resp.result().isError()) {
         emit phoneNumberError(resp.result().errorString());
         return;
     }
+}
+
+void QTdAuthManager::shutDown()
+{
+    QTdClient::instance()->shutDown();
 }
 
 void QTdAuthManager::logOut()
@@ -118,8 +123,8 @@ void QTdAuthManager::sendCode(const QString &code)
     }
     QScopedPointer<QTdAuthCodeResponse> authCodeResp(new QTdAuthCodeResponse);
     authCodeResp->setCode(code);
-    QFuture<QTdResponse> resp = authCodeResp.data()->sendAsync();
-    await(resp, 2000);
+    QFuture<QTdResponse> resp = authCodeResp->sendAsync();
+    await(resp);
     if (resp.result().isError()) {
         emit codeError(resp.result().errorString());
         return;
@@ -135,8 +140,8 @@ void QTdAuthManager::registerUser(const QString &firstname, const QString &lastn
     QScopedPointer<QTdAuthRegistrationResponse> authRegistrationResp(new QTdAuthRegistrationResponse);
     authRegistrationResp->setFirstName(firstname);
     authRegistrationResp->setLastName(lastname);
-    QFuture<QTdResponse> resp = authRegistrationResp.data()->sendAsync();
-    await(resp, 2000);
+    QFuture<QTdResponse> resp = authRegistrationResp->sendAsync();
+    await(resp);
     if (resp.result().isError()) {
         emit codeError(resp.result().errorString());
         return;
@@ -151,8 +156,8 @@ void QTdAuthManager::sendPassword(const QString &password)
     }
     QScopedPointer<QTdAuthPasswordResponse> authPasswordResp(new QTdAuthPasswordResponse);
     authPasswordResp->setPassword(password);
-    QFuture<QTdResponse> resp = authPasswordResp.data()->sendAsync();
-    await(resp, 2000);
+    QFuture<QTdResponse> resp = authPasswordResp->sendAsync();
+    await(resp);
     if (resp.result().isError()) {
         emit passwordError(resp.result().errorString());
         return;
@@ -213,6 +218,7 @@ void QTdAuthManager::handleAuthStateChanged(QTdAuthState *state)
     }
     case QTdAuthState::Type::AUTHORIZATION_STATE_CLOSED: {
         m_state = Closed;
+        emit closed();
         QCoreApplication::quit();
         break;
     }

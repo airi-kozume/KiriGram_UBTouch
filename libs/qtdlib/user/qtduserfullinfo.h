@@ -2,8 +2,6 @@
 #define QTDUSERFULLINFO_H
 
 #include <QObject>
-#include <QPointer>
-#include <QScopedPointer>
 #include <QList>
 #include "qtduserstatus.h"
 #include "qtdprofilephoto.h"

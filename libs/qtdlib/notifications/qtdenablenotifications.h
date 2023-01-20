@@ -18,6 +18,8 @@ public:
 
     void setToken(const QString &token);
 
+    ~QTdEnableNotifications();
+
 signals:
     void enabled();
     void error(QString error);
@@ -31,6 +33,8 @@ private:
     Q_DISABLE_COPY(QTdEnableNotifications)
     QString m_token;
     QFutureWatcher<QTdResponse> m_watcher;
+    QScopedPointer<QThread> m_registrationThread;
+
 };
 
 #endif // QTDENABLENOTIFICATIONS_H

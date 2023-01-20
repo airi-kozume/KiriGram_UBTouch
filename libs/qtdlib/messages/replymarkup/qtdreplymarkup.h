@@ -112,4 +112,9 @@ private:
     bool m_oneTime;
     bool m_isPersonal;
 };
+
+struct QTdReplyMarkupFactory
+{
+    static QTdReplyMarkup *create(const QJsonObject &data, QObject *parent);
+};
 #endif // QTDREPLYMARKUP_H

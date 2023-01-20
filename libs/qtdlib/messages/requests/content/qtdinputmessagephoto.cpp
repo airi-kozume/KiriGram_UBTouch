@@ -17,8 +17,7 @@ QTdInputMessagePhoto::QTdInputMessagePhoto(QObject *parent)
 void QTdInputMessagePhoto::setAttachmentPath(const QString &url)
 {   
     m_photo = url;
-    delete m_inputThumbnail;
-    m_inputThumbnail = new QTdInputThumbnail(this);
+    m_inputThumbnail.reset(new QTdInputThumbnail(this));
     m_inputThumbnail->setOriginalFile(m_photo);
     auto mediaSize = m_mediaSizeExtractor->extractPictureSize(m_photo);
     m_width = std::get<0>(mediaSize);
@@ -41,8 +40,9 @@ QJsonObject QTdInputMessagePhoto::marshalJson()
     return QJsonObject{
         { "@type", "inputMessagePhoto" },
         { "photo", QJsonObject{
-                { "@type", "inputFileLocal" },
-                { "path", m_photo }
+                { "@type", "inputFileGenerated" },
+                { "original_path", m_photo },
+                { "conversion", "attachment" } 
             }
         },
         { "width", m_width},

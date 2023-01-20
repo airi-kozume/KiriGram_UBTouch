@@ -1,7 +1,6 @@
 #include "qtdmessagesupergroupchatcreate.h"
 #include <QDebug>
 #include <QJsonArray>
-#include <QScopedPointer>
 #include "user/requests/qtdgetuserrequest.h"
 #include "utils/await.h"
 #include "utils/i18n.h"

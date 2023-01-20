@@ -16,6 +16,7 @@
 #include "requests/content/qtdinputmessageaudio.h"
 #include "requests/content/qtdinputmessagedocument.h"
 #include "requests/content/qtdinputmessageaudio.h"
+#include "requests/content/qtdinputmessagecontact.h"
 #include "requests/content/qtdinputmessagevideo.h"
 #include "requests/content/qtdinputmessagelocation.h"
 #include "requests/content/qtdinputmessagesticker.h"
@@ -42,12 +43,13 @@ QTdMessageListModel::QTdMessageListModel(QObject *parent)
 {
     m_model = new QQmlObjectListModel<QTdMessage>(this, "", "id");
     connect(QTdClient::instance(), &QTdClient::messages, this, &QTdMessageListModel::handleMessages);
-    connect(QTdClient::instance(), &QTdClient::updateMessageSendSucceeded, this, &QTdMessageListModel::handleUpdateMessageSendSucceeded);
+    connect(QTdClient::instance(), &QTdClient::updateMessageSendStatus, this, &QTdMessageListModel::handleUpdateMessageSendStatus);
     connect(QTdClient::instance(), &QTdClient::updateMessageContent, this, &QTdMessageListModel::handleUpdateMessageContent);
     connect(QTdClient::instance(), &QTdClient::updateDeleteMessages, this, &QTdMessageListModel::handleUpdateDeleteMessages);
     connect(QTdClient::instance(), &QTdClient::updateMessageEdited, this, &QTdMessageListModel::handleUpdateMessageEdited);
     connect(QTdClient::instance(), &QTdClient::updateFileGenerationStart, this, &QTdMessageListModel::handleUpdateFileGenerationStart);
     connect(QTdClient::instance(), &QTdClient::updateFileGenerationStop, this, &QTdMessageListModel::handleUpdateFileGenerationStop);
+    connect(QTdClient::instance(), &QTdClient::updateMessageInteractionInfo, this, &QTdMessageListModel::handleUpdateMessageInteractionInfo);
 
     // check if m_voiceNoteRecorder has already been setup
     if (m_voiceNoteRecorder->outputLocation() == QUrl("")) {
@@ -166,7 +168,6 @@ void QTdMessageListModel::loadOlder()
 void QTdMessageListModel::cleanUp()
 {
     m_isHandleUpdateLastChatMessageConnected = false;
-    qWarning() << "disconnect updateChatLastMessage";
     disconnect(QTdClient::instance(), &QTdClient::updateChatLastMessage, this, &QTdMessageListModel::handleUpdateChatLastMessage);
     if (m_model->isEmpty()) {
         return;
@@ -209,7 +210,6 @@ void QTdMessageListModel::handleMessages(const QJsonObject &json)
     }
 
     if (!hasNewer() && !m_isHandleUpdateLastChatMessageConnected) {
-        qWarning() << "handleMessages: connect updateChatLastMessage";
         connect(QTdClient::instance(), &QTdClient::updateChatLastMessage, this, &QTdMessageListModel::handleUpdateChatLastMessage);
         m_isHandleUpdateLastChatMessageConnected = true;
         m_chat->positionMessageListViewAtIndex(-1);
@@ -346,33 +346,36 @@ void QTdMessageListModel::handleUpdateChatLastMessage(const QJsonObject &json)
     const QJsonObject messageJson = json["last_message"].toObject();
 
     const qint64 messageId = messageJson["id"].toVariant().toLongLong();
-    if (!m_model->isEmpty() && m_model->getByUid(QString::number(messageId))) {
-        return;
+    auto *message = m_model->getByUid(QString::number(messageId));
+    bool newMessage = false;
+    if (!message) {
+        message = new QTdMessage();
+        newMessage = true;
     }
-
-    auto *message = new QTdMessage();
     message->unmarshalJson(messageJson);
-    prependMessage(message);
-
-    QList<qint64> unreadMessages;
-    unreadMessages << messageId;
-    setMessagesRead(unreadMessages);
-    unreadMessages.clear();
+    if (newMessage) {
+        prependMessage(message);
+        QList<qint64> unreadMessages;
+        unreadMessages << messageId;
+        setMessagesRead(unreadMessages);
+    }
 
     emit modelChanged();
 }
 
-void QTdMessageListModel::handleUpdateMessageSendSucceeded(const QJsonObject &json)
+void QTdMessageListModel::handleUpdateMessageSendStatus(const QJsonObject &json)
 {
     if (json.isEmpty()) {
         return;
     }
     const qint64 oldMid = json["old_message_id"].toVariant().toLongLong();
     auto *msgSent = m_model->getByUid(QString::number(oldMid));
-    const QJsonObject message = json["message"].toObject();
     if (msgSent) {
-        m_model->remove(msgSent);
-        return;
+        const QJsonObject message = json["message"].toObject();
+        msgSent->unmarshalJson(message);
+    }
+    if (json["@type"].toString() == "updateMessageSendFailed") {
+        qWarning() << "Message send error" << json["error_code"].toVariant().toLongLong() << json["error_message"].toString();
     }
 }
 
@@ -383,7 +386,7 @@ void QTdMessageListModel::handleUpdateMessageEdited(const QJsonObject &json)
     }
     auto messageId = QString::number(json["message_id"].toVariant().toLongLong(), 'f', 0);
     QTdMessage *message = m_model->getByUid(messageId);
-    if (message == nullptr) {
+    if (!message) {
         return;
     }
     message->setIsEdited(true);
@@ -398,7 +401,7 @@ void QTdMessageListModel::handleUpdateDeleteMessages(const QJsonObject &json)
     foreach (QJsonValue messageToDelete, messagesToDelete) {
         auto messageId = QString::number(messageToDelete.toVariant().toLongLong(), 'f', 0);
         QTdMessage *message = m_model->getByUid(messageId);
-        if (message == nullptr) {
+        if (!message) {
             continue;
         }
         m_model->remove(message);
@@ -414,7 +417,7 @@ void QTdMessageListModel::handleUpdateMessageContent(const QJsonObject &json)
     const qint64 messageId = json["message_id"].toVariant().toLongLong();
     const QJsonObject newContent = json["new_content"].toObject();
     QTdMessage *message = m_model->getByUid(QString::number(messageId));
-    if (message == nullptr) {
+    if (!message) {
         return;
     }
     message->unmarshalUpdateContent(newContent);
@@ -487,6 +490,14 @@ void QTdMessageListModel::sendPhoto(const QString &url, const QString &caption, 
     prepareAndSendAttachmentMessage(messageContent.data(), replyToMessageId);
 }
 
+void QTdMessageListModel::sendAudio(const QString &url, const QString &caption, const qint64 &replyToMessageId)
+{
+    QScopedPointer<QTdInputMessageAudio> messageContent(new QTdInputMessageAudio);
+    setAttachmentProperties(messageContent.data(), url);
+    setCaptionProperties(messageContent.data(), caption);
+    prepareAndSendAttachmentMessage(messageContent.data(), replyToMessageId);
+}
+
 void QTdMessageListModel::sendVideo(const QString &url, const QString &caption, const qint64 &replyToMessageId)
 {
     QScopedPointer<QTdInputMessageVideo> messageContent(new QTdInputMessageVideo);
@@ -495,11 +506,12 @@ void QTdMessageListModel::sendVideo(const QString &url, const QString &caption, 
     prepareAndSendAttachmentMessage(messageContent.data(), replyToMessageId);
 }
 
-void QTdMessageListModel::sendAudio(const QString &url, const QString &caption, const qint64 &replyToMessageId)
+void QTdMessageListModel::sendContact(const QString &firstName, const QString &lastName, const QString &phone, const qint64 &replyToMessageId)
 {
-    QScopedPointer<QTdInputMessageAudio> messageContent(new QTdInputMessageAudio);
-    setAttachmentProperties(messageContent.data(), url);
-    setCaptionProperties(messageContent.data(), caption);
+    QScopedPointer<QTdInputMessageContact> messageContent(new QTdInputMessageContact);
+    messageContent->contact()->setFirstName(firstName);
+    messageContent->contact()->setLastName(lastName);
+    messageContent->contact()->setPhoneNumber(phone);
     prepareAndSendAttachmentMessage(messageContent.data(), replyToMessageId);
 }
 
@@ -628,19 +640,28 @@ void QTdMessageListModel::jumpToMessage(const qint64 messageId)
 
 void QTdMessageListModel::handleUpdateFileGenerationStart(const QJsonObject &json)
 {
-    m_fileGenerationId = json["generation_id"].toString();
     QString destinationPath = json["destination_path"].toString();
-    QJsonObject finishReq = QJsonObject {
-        { "@type", "finishFileGeneration" },
-        { "generation_id", m_fileGenerationId }
-    };
     if (QFile::exists(destinationPath))
     {
         QFile::remove(destinationPath);
     }
-    if (!QFile::rename(m_tempVoiceNotePath, destinationPath))
+
+    m_fileGenerationId = json["generation_id"].toString();
+    QJsonObject finishReq = QJsonObject {
+        { "@type", "finishFileGeneration" },
+        { "generation_id", m_fileGenerationId }
+    };
+    QString originalPath = json["original_path"].toString();
+    QString conversion = json["conversion"].toString();
+    bool result;
+    if (conversion == "attachment") {
+        result = QFile::copy(originalPath, destinationPath);
+    } else {
+        result = QFile::rename(originalPath, destinationPath);
+    }
+    if (!result)
     {
-        qWarning() << "Could not move" << m_tempVoiceNotePath << "to" << destinationPath;
+        qWarning() << "Could not move" << originalPath << "to" << destinationPath;
         QJsonObject error = QJsonObject {
             { "@type", "error" },
             { "code", "500" }
@@ -648,6 +669,7 @@ void QTdMessageListModel::handleUpdateFileGenerationStart(const QJsonObject &jso
         finishReq.insert("error", error);
     }
     QTdClient::instance()->send(finishReq);
+    emit importFileFinished(originalPath);
 }
 
 void QTdMessageListModel::handleUpdateFileGenerationStop(const QJsonObject &json)
@@ -655,10 +677,26 @@ void QTdMessageListModel::handleUpdateFileGenerationStop(const QJsonObject &json
     m_fileGenerationId = "";
 }
 
+void QTdMessageListModel::handleUpdateMessageInteractionInfo(const QJsonObject &json) {
+
+    auto chatId = qint64(json["chat_id"].toDouble());
+    if (!m_chat || m_chat->id() != chatId) {
+        return;
+    }
+
+    auto messageId = qint64(json["message_id"].toDouble());
+    auto message = m_model->getByUid(QString::number(messageId));
+    if (!message) {
+        return;
+    }
+
+    auto interactionInfo = json["interaction_info"].toObject();
+    message->interactionInfo()->unmarshalJson(interactionInfo);
+}
+
 void QTdMessageListModel::registerVoiceNote(const QString &filename)
 {
-    m_tempVoiceNotePath = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/" + filename + ".ogg";
-    m_voiceNoteRecorder->setOutputLocation(QUrl(m_tempVoiceNotePath));
+    m_voiceNoteRecorder->setOutputLocation(QUrl(filename));
     m_voiceNoteRecorder->record();
 }
 
@@ -670,9 +708,9 @@ void QTdMessageListModel::stopVoiceNote()
 
 void QTdMessageListModel::deleteVoiceNote(const QString &filename)
 {
-    QFile file(m_tempVoiceNotePath);
+    QFile file(filename);
     if (!file.remove())
     {
-        qWarning() << "Could not delete temp voice note:" << m_tempVoiceNotePath;
+        qWarning() << "Could not delete temp voice note:" << filename;
     }
 }

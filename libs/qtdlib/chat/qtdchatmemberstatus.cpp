@@ -1,11 +1,13 @@
 #include "qtdchatmemberstatus.h"
 
+#include <QDebug>
+
 QTdChatMemberStatus::QTdChatMemberStatus(QObject *parent)
     : QTdObject(parent)
 {
 }
 
-QTdChatMemberStatusAdmin::QTdChatMemberStatusAdmin(QObject *parent)
+QTdChatMemberStatusAdministrator::QTdChatMemberStatusAdministrator(QObject *parent)
     : QTdChatMemberStatus(parent)
     , m_canBeEdited(false)
     , m_canChangeInfo(false)
@@ -20,52 +22,52 @@ QTdChatMemberStatusAdmin::QTdChatMemberStatusAdmin(QObject *parent)
     setType(CHAT_MEMBER_STATUS_ADMIN);
 }
 
-bool QTdChatMemberStatusAdmin::canBeEdited() const
+bool QTdChatMemberStatusAdministrator::canBeEdited() const
 {
     return m_canBeEdited;
 }
 
-bool QTdChatMemberStatusAdmin::canChangeInfo() const
+bool QTdChatMemberStatusAdministrator::canChangeInfo() const
 {
     return m_canChangeInfo;
 }
 
-bool QTdChatMemberStatusAdmin::canPostMessages() const
+bool QTdChatMemberStatusAdministrator::canPostMessages() const
 {
     return m_canPostMessages;
 }
 
-bool QTdChatMemberStatusAdmin::canEditMessages() const
+bool QTdChatMemberStatusAdministrator::canEditMessages() const
 {
     return m_canEditMessages;
 }
 
-bool QTdChatMemberStatusAdmin::canDeleteMessages() const
+bool QTdChatMemberStatusAdministrator::canDeleteMessages() const
 {
     return m_canDeleteMessages;
 }
 
-bool QTdChatMemberStatusAdmin::canInviteUsers() const
+bool QTdChatMemberStatusAdministrator::canInviteUsers() const
 {
     return m_canInviteUsers;
 }
 
-bool QTdChatMemberStatusAdmin::canRestrictMembers() const
+bool QTdChatMemberStatusAdministrator::canRestrictMembers() const
 {
     return m_canRestrictMembers;
 }
 
-bool QTdChatMemberStatusAdmin::canPinMessages() const
+bool QTdChatMemberStatusAdministrator::canPinMessages() const
 {
     return m_canPinMessages;
 }
 
-bool QTdChatMemberStatusAdmin::canPromoteMembers() const
+bool QTdChatMemberStatusAdministrator::canPromoteMembers() const
 {
     return m_canPromoteMembers;
 }
 
-void QTdChatMemberStatusAdmin::unmarshalJson(const QJsonObject &json)
+void QTdChatMemberStatusAdministrator::unmarshalJson(const QJsonObject &json)
 {
     m_canBeEdited = json["can_be_edited"].toBool();
     m_canChangeInfo = json["can_change_info"].toBool();
@@ -160,4 +162,31 @@ QDateTime QTdChatMemberStatusRestricted::qmlRestrictedUntil() const
 qint32 QTdChatMemberStatusRestricted::restrictedUntil() const
 {
     return m_restrictedUntil;
+}
+
+QTdChatMemberStatus *QTdChatMemberStatusFactory::create(const QJsonObject &json, QObject *parent)
+{
+    QTdChatMemberStatus *result = Q_NULLPTR;
+    const QString type = json["@type"].toString();
+    if (type == "chatMemberStatusAdministrator") {
+        result = new QTdChatMemberStatusAdministrator(parent);
+    } else if (type == "chatMemberStatusBanned") {
+        result = new QTdChatMemberStatusBanned(parent);
+    } else if (type == "chatMemberStatusCreator") {
+        result = new QTdChatMemberStatusCreator(parent);
+    } else if (type == "chatMemberStatusLeft") {
+        result = new QTdChatMemberStatusLeft(parent);
+    } else if (type == "chatMemberStatusMember") {
+        result = new QTdChatMemberStatusMember(parent);
+    } else if (type == "chatMemberStatusRestricted") {
+        result = new QTdChatMemberStatusRestricted(parent);
+    } else {
+        qWarning() << "Received unknown chat member status" << type;
+    }
+
+    if (result) {
+        result->unmarshalJson(json);
+    }
+
+    return result;
 }

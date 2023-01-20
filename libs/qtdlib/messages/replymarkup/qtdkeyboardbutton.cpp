@@ -15,37 +15,23 @@ QString QTdKeyboardButton::text() const
 void QTdKeyboardButton::unmarshalJson(const QJsonObject &json)
 {
     m_text = json["text"].toString();
-
-    if (m_type) {
-        delete m_type;
-        m_type = nullptr;
-    }
-    const QJsonObject typeObj = json["type"].toObject();
-    const QString type = typeObj["@type"].toString();
-    if (type == "keyboardButtonTypeRequestLocation") {
-        m_type = new QTdKeyboardButtonTypeRequestLocation(this);
-    } else if (type == "keyboardButtonTypeRequestPhoneNumber") {
-        m_type = new QTdKeyboardButtonTypeRequestPhoneNumber(this);
-    } else if (type == "keyboardButtonTypeText") {
-        m_type = new QTdKeyboardButtonTypeText(this);
-    }
+    m_type.reset(QTdKeyboardButtonTypeFactory::create(json["type"].toObject(), this));   
 }
 
 QTdKeyboardButtonType *QTdKeyboardButton::type() const
 {
-    return m_type;
+    return m_type.data();
 }
 
 QTdKeyboardRow::QTdKeyboardRow(QObject *parent)
     : QTdObject(parent)
-    , m_row(Q_NULLPTR)
 {
-    m_row = new QQmlObjectListModel<QTdKeyboardButton>(this);
+    m_row.reset(new QQmlObjectListModel<QTdKeyboardButton>(this));
 }
 
 QObject *QTdKeyboardRow::row() const
 {
-    return m_row;
+    return m_row.data();
 }
 
 void QTdKeyboardRow::unmarshalJson(const QJsonValue &json)

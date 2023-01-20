@@ -12,6 +12,7 @@ KeyTable {
     property string setPassword
     property string authPasswordAccepted
     property string authPasswordError
+    property string shutDown
     property string logOut
     property string deleteAccount
     property string registerUser

@@ -11,6 +11,7 @@
 #include "qtdthread.h"
 #include "qtdhandle.h"
 #include "auth/qtdauthstatefactory.h"
+#include "requests/qtdcloserequest.h"
 #include "connections/qtdconnectionstatefactory.h"
 #include "../../common/auxdb/auxdb.h"
 #include "../../common/auxdb/avatarmaptable.h"
@@ -59,11 +60,17 @@ QTdClient::QTdClient(QObject *parent)
     m_auxdb.getAvatarMapTable()->resetUnreadMap();
     QThreadPool::globalInstance()->setMaxThreadCount(99);
     init();
-    QTdWorker *w = new QTdWorker;
-    w->moveToThread(m_worker.data());
-    connect(m_worker.data(), &QThread::started, w, &QTdWorker::run);
-    connect(w, &QTdWorker::recv, this, &QTdClient::handleRecv);
+    auto thread = m_worker.data();
+    QTdWorker *worker = new QTdWorker();
+    worker->moveToThread(thread);
+    connect(worker, &QTdWorker::recv, this, &QTdClient::handleRecv);
     connect(this, &QTdClient::updateOption, this, &QTdClient::handleUpdateOption);
+
+    connect(thread, &QThread::started, worker, &QTdWorker::run);
+    connect(worker, &QTdWorker::finished, worker, &QTdWorker::deleteLater);
+    connect(worker, &QTdWorker::destroyed, thread, &QThread::quit);
+    connect(thread, &QThread::finished, thread, &QThread::deleteLater);
+
     m_worker->start();
     qWarning() << "App Paths:" << QGuiApplication::applicationDirPath();
 }
@@ -204,7 +211,6 @@ void QTdClient::init()
     });
 
     m_events.insert(QStringLiteral("updateConnectionState"), [=](const QJsonObject &data) {
-        qDebug() << "[ConnectionStateChanged] >> " << data;
         if (m_connectionState) {
             delete m_connectionState;
             m_connectionState = 0;
@@ -250,7 +256,8 @@ void QTdClient::init()
     m_events.insert(QStringLiteral("updateChatPosition"), [=](const QJsonObject &data) { emit updateChatPosition(data); });
     m_events.insert(QStringLiteral("updateChatLastMessage"), [=](const QJsonObject &data) { emit updateChatLastMessage(data); });
     m_events.insert(QStringLiteral("updateMessageContent"), [=](const QJsonObject &data) { emit updateMessageContent(data); });
-    m_events.insert(QStringLiteral("updateMessageSendSucceeded"), [=](const QJsonObject &data) { emit updateMessageSendSucceeded(data); });
+    m_events.insert(QStringLiteral("updateMessageSendSucceeded"), [=](const QJsonObject &data) { emit updateMessageSendStatus(data); });
+    m_events.insert(QStringLiteral("updateMessageSendFailed"), [=](const QJsonObject &data) { emit updateMessageSendStatus(data); });
     m_events.insert(QStringLiteral("updateChatReadInbox"), [=](const QJsonObject &data) { emit updateChatReadInbox(data); });
     m_events.insert(QStringLiteral("updateChatPhoto"), [=](const QJsonObject &data) { emit updateChatPhoto(data); });
     m_events.insert(QStringLiteral("updateChatReadOutbox"), [=](const QJsonObject &data) { emit updateChatReadOutbox(data); });
@@ -282,7 +289,7 @@ void QTdClient::init()
     m_events.insert(QStringLiteral("pushReceiverId"), [=](const QJsonObject &data) { emit pushReceiverId(data); });
     //Message updates to add to existing chats or channel views
     m_events.insert(QStringLiteral("updateNewMessage"), [=](const QJsonObject &data) { emit updateNewMessage(data); });
-    m_events.insert(QStringLiteral("updateMessageViews"), [=](const QJsonObject &data) { emit updateMessageViews(data); });
+    m_events.insert(QStringLiteral("updateMessageInteractionInfo"), [=](const QJsonObject &data) { emit updateMessageInteractionInfo(data); });
     m_events.insert(QStringLiteral("chats"), [=](const QJsonObject &data) { emit chats(data); });
     m_events.insert(QStringLiteral("chat"), [=](const QJsonObject &data) { emit chat(data); });
     m_events.insert(QStringLiteral("error"), [=](const QJsonObject &data) { emit error(data); });
@@ -374,4 +381,14 @@ void QTdClient::clearNotificationFor(const qint64 id) {
     QStringList tags;
     tags = QStringList(QString::number(id));
     m_postalClient.clearPersistent(tags);
+}
+
+void QTdClient::shutDown()
+{
+    QScopedPointer<QTdCloseRequest> req(new QTdCloseRequest);
+    req->sendAsync();
+    while (m_authState->type() != QTdAuthState::Type::AUTHORIZATION_STATE_CLOSED)
+    {
+        QCoreApplication::processEvents();
+    }
 }

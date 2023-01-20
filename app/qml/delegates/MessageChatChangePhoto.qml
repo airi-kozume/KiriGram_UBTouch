@@ -52,7 +52,7 @@ Item {
             property QTdLocalFile photoLocal: photo ? photo.local : null
 
             property string localFileSource: photo && photoLocal.path !== ""
-                                                      ? photoLocal.path
+                                                      ? Qt.resolvedUrl("image://photo/" + photoLocal.path)
                                                       : ""
 
             function reload() {

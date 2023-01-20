@@ -2,7 +2,6 @@
 #define QTDUSER_H
 
 #include <QObject>
-#include <QPointer>
 #include <QScopedPointer>
 #include <QList>
 #include "common/qabstractint64id.h"
@@ -25,13 +24,17 @@ class QTdUser : public QAbstractInt64Id
     Q_PROPERTY(QString fullName READ fullName NOTIFY nameChanged)
     Q_PROPERTY(QString phoneNumber READ phoneNumber WRITE setPhoneNumber NOTIFY phoneNumberChanged)
     Q_PROPERTY(QString initials READ initials NOTIFY initialsChanged)
+    Q_PROPERTY(QString smallPhotoPath READ smallPhotoPath NOTIFY smallPhotoPathChanged)
     Q_PROPERTY(QTdUserFullInfo *fullInfo READ fullInfo WRITE setFullInfo NOTIFY fullInfoChanged)
     Q_PROPERTY(QTdUserStatus *status READ status WRITE setStatus NOTIFY statusChanged)
     Q_PROPERTY(QTdProfilePhoto *profilePhoto READ profilePhoto NOTIFY profilePhotoChanged)
     Q_PROPERTY(bool isVerified READ isVerified NOTIFY isVerifiedChanged)
     Q_PROPERTY(bool isMyself READ isMyself NOTIFY isMyselfChanged)
-    Q_PROPERTY(bool isOnline READ isOnline NOTIFY statusChanged)    
+    Q_PROPERTY(bool isOnline READ isOnline NOTIFY statusChanged)
+    Q_PROPERTY(bool isDeleted READ isDeleted NOTIFY isDeletedChanged)
+    Q_PROPERTY(bool isBot READ isBot NOTIFY isBotChanged)
     Q_PROPERTY(QString restrictionReason READ restrictionReason NOTIFY restrictionReasonChanged)
+    Q_PROPERTY(QString statusString READ statusString NOTIFY statusChanged)
     Q_PROPERTY(QTdUserType *userType READ userType NOTIFY userTypeChanged)
     Q_PROPERTY(QString languageCode READ languageCode NOTIFY languageCodeChanged)
 public:
@@ -43,6 +46,7 @@ public:
     QString fullName() const;
     QString phoneNumber() const;
     QString initials() const;
+    QString smallPhotoPath() const;
     Q_INVOKABLE QString avatarColor(qint64 userId);
     QTdUserFullInfo *fullInfo();
     QTdUserStatus *status() const;
@@ -50,7 +54,10 @@ public:
     bool isVerified() const;
     bool isMyself();
     bool isOnline() const;
+    bool isDeleted() const;
+    bool isBot() const;
     QString restrictionReason() const;
+    QString statusString() const;
     QString languageCode() const;
     QTdUserType *userType() const;
 
@@ -60,11 +67,14 @@ signals:
     void nameChanged(QString name);
     void phoneNumberChanged(QString phoneNumber);
     void initialsChanged(QString initials);
+    void smallPhotoPathChanged();
     void fullInfoChanged(QTdUserFullInfo *fullInfo);
     void statusChanged(QTdUserStatus *status);
     void profilePhotoChanged(QTdProfilePhoto *profilePhoto);
     void isVerifiedChanged(bool isVerified);
     void isMyselfChanged(bool isMyself);
+    void isDeletedChanged();
+    void isBotChanged();
     void restrictionReasonChanged(QString restrictionReason);
     void languageCodeChanged(QString languageCode);
 
@@ -86,12 +96,12 @@ private:
     QString m_phoneNumber;
     qint64 m_my_id;
     QScopedPointer<QTdUserFullInfo> m_fullInfo;
-    QPointer<QTdUserStatus> m_status;
+    QScopedPointer<QTdUserStatus> m_status;
     QScopedPointer<QTdProfilePhoto> m_profilePhoto;
     bool m_isVerified;
     QString m_restrictionReason;
     QString m_languageCode;
-    QPointer<QTdUserType> m_userType;
+    QScopedPointer<QTdUserType> m_userType;
 };
 
 #endif // QTDUSER_H

@@ -10,7 +10,7 @@ endif()
 
 #set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
-find_package(Td 1.8.0 REQUIRED)
+find_package(Td 1.8.2 REQUIRED)
 find_package(Qt5Core REQUIRED)
 find_package(Qt5Qml REQUIRED)
 find_package(Qt5Quick REQUIRED)
@@ -110,10 +110,11 @@ set(
     chat/requests/qtdjoinchatrequest.cpp
     chat/requests/qtdcheckchatinvitelinkrequest.cpp
     chat/requests/qtdjoinchatbyinvitelinkrequest.cpp
-    chat/requests/qtdsetchatmessagettlsettingrequest.cpp
+    chat/requests/qtdsetchatmessagettlrequest.cpp
     client/qtdclient.cpp
     client/qtdhandle.cpp
     client/qtdthread.cpp
+    client/requests/qtdcloserequest.cpp
     common/qabstractint64id.cpp
     common/qabstracttdobject.cpp
     common/qtdhelpers.cpp
@@ -140,6 +141,7 @@ set(
     files/qtdthumbnailformat.cpp
     files/qtdthumbnail.cpp
     files/qtdminithumbnail.cpp
+    files/sticker/qtdstickertype.cpp
     messages/content/qtdformattedtext.cpp
     messages/content/qtdmessageanimation.cpp
     messages/content/qtdmessageunreadlabel.cpp
@@ -186,6 +188,7 @@ set(
     messages/qtdmessagesenderchat.cpp
     messages/qtdmessagelistmodel.cpp
     messages/qtdmessagesendingstate.cpp
+    messages/qtdmessageschedulingstate.cpp
     messages/replymarkup/qtdkeyboardbutton.cpp
     messages/replymarkup/qtdkeyboardbuttontype.cpp
     messages/replymarkup/qtdreplymarkup.cpp
@@ -195,6 +198,7 @@ set(
     messages/requests/content/qtdinputthumbnail.cpp
     messages/requests/content/qtdinputmessagedocument.cpp
     messages/requests/content/qtdinputmessagephoto.cpp
+    messages/requests/content/qtdinputmessagecontact.cpp
     messages/requests/content/qtdinputmessagevideo.cpp
     messages/requests/content/qtdinputmessageaudio.cpp
     messages/requests/content/qtdinputmessagetext.cpp

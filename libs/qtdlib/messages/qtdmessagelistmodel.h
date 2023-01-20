@@ -58,6 +58,7 @@ public:
 signals:
     void chatChanged(QTdChat *chat);
     void modelChanged();
+    void importFileFinished(QString fileName);
     void error(const QString &errorMessage);
 
 public slots:
@@ -70,10 +71,11 @@ public slots:
     void prepareAndSendAttachmentMessage(QTdInputMessageContent *contentObj, const qint64 &replyToMessageId);
     void sendMessage(const QString &message, const bool clearDraft = false, const bool disableNotification = false, const qint32 sendDate = 0, const QString &replyToMessageId = "0");
 
-    void sendPhoto(const QString &url, const QString &message, const qint64 &replyToMessageId);
-    void sendDocument(const QString &url, const QString &message, const qint64 &replyToMessageId);
-    void sendVideo(const QString &url, const QString &message, const qint64 &replyToMessageId);
-    void sendAudio(const QString &url, const QString &message, const qint64 &replyToMessageId);
+    void sendPhoto(const QString &url, const QString &caption, const qint64 &replyToMessageId);
+    void sendAudio(const QString &url, const QString &caption, const qint64 &replyToMessageId);
+    void sendVideo(const QString &url, const QString &caption, const qint64 &replyToMessageId);
+    void sendContact(const QString &firstName, const QString &lastName, const QString &phone, const qint64 &replyToMessageId);
+    void sendDocument(const QString &url, const QString &caption, const qint64 &replyToMessageId);
     void sendLocation(const double latitude, const double longitude, const qint32 livePeriod);
     void sendSticker(QTdSticker *sticker, const QString &replyToMessageId = "");
     void sendVoiceNote(const QString &filename, const qint64 &replyToMessageId);
@@ -93,13 +95,13 @@ public slots:
     void deleteVoiceNote(const QString &filename);
     void handleUpdateFileGenerationStart(const QJsonObject &json);
     void handleUpdateFileGenerationStop(const QJsonObject &json);
-
+    void handleUpdateMessageInteractionInfo(const QJsonObject &json);
 
 private slots:
     void cleanUp();
     void handleMessages(const QJsonObject &json);
     void handleUpdateChatLastMessage(const QJsonObject &json);
-    void handleUpdateMessageSendSucceeded(const QJsonObject &json);
+    void handleUpdateMessageSendStatus(const QJsonObject &json);
     void handleUpdateMessageContent(const QJsonObject &json);
     void handleUpdateDeleteMessages(const QJsonObject &json);
     void handleUpdateMessageEdited(const QJsonObject &json);
@@ -118,7 +120,6 @@ private:
     bool m_isHandleUpdateLastChatMessageConnected;
     qint64 m_jumpToMessageId;
     QString m_fileGenerationId;
-    QString m_tempVoiceNotePath;
 
     QTdMessage *getDateLabelIfNeeded(QTdMessage *firstMessage, QTdMessage *secondMessage);
     void setMessagesRead(QList<qint64> &messages);

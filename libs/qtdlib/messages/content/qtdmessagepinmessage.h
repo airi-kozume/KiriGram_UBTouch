@@ -2,7 +2,6 @@
 #define QTDMESSAGEPINMESSAGE_H
 
 #include <QObject>
-#include <QScopedPointer>
 #include "messages/qtdmessagecontent.h"
 
 class QTdMessagePinMessage : public QTdMessageContent

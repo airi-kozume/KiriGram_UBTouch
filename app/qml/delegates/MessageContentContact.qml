@@ -20,26 +20,10 @@ MessageContentBase {
             id: avatar
             height: units.gu(8)
             width: height
-            photoPath: user && user.profilePhoto.small.local.path ?
-                    user.profilePhoto.small.local.path : ""
-            avatarColor: user? user.avatarColor(user.id) : "#7ec455"
-            initials: user? user.initials : getInitials()
+            photoPath: user ? user.smallPhotoPath : ""
+            avatarColor: user ? user.avatarColor(user.id) : "#65aadd"
+            initials: user ? user.initials : contact.initials
             myself: false
-            function getInitials() {
-                if(contact.first_name != "") {
-                    if(contact.last_name != "") {
-                        return (contact.first_name.substr(0,1) + contact.last_name.substr(0,1)).toUpperCase();
-                    }
-                    return contact.first_name.substr(0,2).toUpperCase();
-                }
-                if(contact.last_name != "") {
-                    return contact.last_name.substr(0,2).toUpperCase();
-                }
-                if(user.username != "") {
-                    return user.username.substr(0,2).toUpperCase();
-                }
-                return "N/A";
-            }
         }        
         ColumnLayout {
             anchors {
@@ -47,15 +31,18 @@ MessageContentBase {
                 topMargin: message.isOutgoing ? Suru.units.dp(10) : Suru.units.dp(5)
             }
             Label {
-                text: "<b>%1 %2</b>".arg(contact.first_name).arg(contact.last_name)
+                text: "<b>%1 %2</b>".arg(contact.firstName).arg(contact.lastName)
+                color: Suru.foregroundColor
                 color: Suru.foregroundColor
             }
             Label {
-                text: contact.phone_number ? contact.phone_number : ""
+                text: contact.phoneNumber
+                color: Suru.foregroundColor
                 color: Suru.foregroundColor
             }
             Label {
-                text: user? "@" + user.username : ""
+                text: user && user.username !== "" ? "@" + user.username : ""
+                color: Suru.foregroundColor
                 color: Suru.foregroundColor
             }
         }
@@ -64,7 +51,7 @@ MessageContentBase {
     MouseArea {
         anchors.fill: parent
         onClicked: {
-            
+            //TODO: If this is a Telegram user, open a chat with them
         }
     }
 }

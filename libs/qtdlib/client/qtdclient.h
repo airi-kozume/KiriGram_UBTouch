@@ -11,6 +11,7 @@
 #include <QThread>
 #include <QJsonObject>
 #include <QtConcurrent>
+#include <QWaitCondition>
 #include "auth/qtdauthstate.h"
 #include "connections/qtdconnectionstate.h"
 #include "common/qtdrequest.h"
@@ -113,7 +114,8 @@ public:
     void setUnreadMapEntry(const qint64 id, const qint32 unread_count);
     void removeMapEntry(const qint64 id);
     void clearNotificationFor(const qint64 id);
-
+    void shutDown();
+    
 signals:
     void authStateChanged(QTdAuthState *state);
     void connectionStateChanged(QTdConnectionState *state);
@@ -124,7 +126,7 @@ signals:
     void updateNewChat(const QJsonObject &chat);
     void updateChatPosition(const QJsonObject &chat);
     void updateChatLastMessage(const QJsonObject &chat);
-    void updateMessageSendSucceeded(const QJsonObject &chat);
+    void updateMessageSendStatus(const QJsonObject &chat);
     void updateMessageContent(const QJsonObject &chat);
     void updateBasicGroup(const QJsonObject &group);
     void updateBasicGroupFullInfo(const QJsonObject &group);
@@ -147,7 +149,7 @@ signals:
     void updateMessageEdited(const QJsonObject &message);
     void updateUnreadChatCount(const QJsonObject &message);
     void updateNewMessage(const QJsonObject &message);
-    void updateMessageViews(const QJsonObject &message);
+    void updateMessageInteractionInfo(const QJsonObject &message);
     void updateChatOnlineMemberCount(const QJsonObject &data);
     void updateFileGenerationStart(const QJsonObject &data);
     void updateFileGenerationStop(const QJsonObject &data);

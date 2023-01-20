@@ -4,7 +4,7 @@
 #include <QObject>
 #include <QJsonArray>
 #include <QString>
-#include <QPointer>
+#include <QScopedPointer>
 
 #include "../../../utils/qtdmediatools.h"
 
@@ -29,7 +29,7 @@ public:
 private:
     QString m_originalFile, m_thumbnailFile;
     qint32 m_width, m_height;
-    QPointer<QTdThumbnailExtractor> m_thumbnailExtractor;
+    QScopedPointer<QTdThumbnailExtractor> m_thumbnailExtractor;
 };
 
 #endif // QTDINPUTTHUMBNAIL_H

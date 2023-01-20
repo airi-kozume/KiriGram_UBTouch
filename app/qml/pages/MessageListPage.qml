@@ -8,10 +8,12 @@ import Lomiri.Content 1.1 as ContentHub
 import QuickFlux 1.1
 import QTelegram 1.0
 import QtFeedback 5.0
+import Qt.labs.platform 1.1
 import "../components"
 import "../actions"
 import "../delegates"
 import "../stores"
+import "pageutils.js" as PageUtils
 
 Page {
     id: messageListPage
@@ -19,6 +21,8 @@ Page {
     property var draftReplyId: currentChat.draftMessage ? currentChat.draftMessage.replyToMessageId : 0
     property int currentMessageIndex: currentChat.currentMessageIndex
     property var locationWaitDialog: null
+    property bool importInProgress: false
+    property var importFileStatus: new Map()
     Suru.highlightType: Suru.PositiveHighlight
     StackView.onRemoved: AppActions.chat.closeCurrentChat()
 
@@ -36,7 +40,7 @@ Page {
                     }
                     return memberCountInfo;
                 }
-                return currentChat.chatType.user.status.string
+                return currentChat.chatType.user.statusString
             }
             return "";
         }
@@ -61,16 +65,10 @@ Page {
                 }
                 height: units.gu(5)
                 width: height
-                property QTdLocalFile localFile: Telegram.chats.currentChat.chatPhoto.small.local
-                photoPath: {
-                    if (localFile && localFile.canBeDownloaded && !localFile.isDownloadingCompleted) {
-                        Telegram.chats.currentChat.chatPhoto.small.downloadFile();
-                    }
-                    return Telegram.chats.currentChat && localFile.path ? localFile.path : ""
-                }
-                initials: Telegram.chats.currentChat ? Telegram.chats.currentChat.initials : "N/A"
-                avatarColor: Telegram.chats.currentChat.avatarColor(Telegram.chats.currentChat ? Telegram.chats.currentChat.rawId : 0)
-                myself: Telegram.chats.currentChat ? Telegram.chats.currentChat.isMyself : false
+                photoPath: currentChat.smallPhotoPath
+                initials: currentChat.initials
+                avatarColor: currentChat.avatarColor(currentChat.rawId)
+                myself: currentChat.isMyself
             }
 
             Rectangle {
@@ -231,7 +229,6 @@ Page {
     }
 
     FlyingButton {
-        id: scrollDownButton
         onClicked: {
             AppActions.chat.jumpToMessage(Telegram.chats.currentChat.lastMessage.id)
         }
@@ -453,28 +450,26 @@ Page {
             id: mediaImporter
 
             onMediaReceived: {
-                var fileNames = [ ]
+                importInProgress = true;
+                importFileStatus.clear();
                 for ( var i = 0; i < importedFiles.length; i++ ) {
-                    var filePath = String(importedFiles[i].url).replace('file://', '')
-                    var fileName = filePath.split("/").pop();
-                    fileNames.push(filePath)
-                }
-                for (var i = 0; i < fileNames.length; i++) {
+                    var fileName = String(importedFiles[i].url).replace('file://', '')
+                    importFileStatus.set(fileName, false);
                     switch(contentType) {
                         case ContentHub.ContentType.Pictures:
-                            AppActions.chat.sendPhoto(fileNames[i], "");
+                            AppActions.chat.sendPhoto(fileName, "");
                         break;
                         case ContentHub.ContentType.Videos:
-                            AppActions.chat.sendVideo(fileNames[i], "");
+                            AppActions.chat.sendVideo(fileName, "");
                         break;
                         case ContentHub.ContentType.Music:
-                            AppActions.chat.sendAudio(fileNames[i], "");
+                            AppActions.chat.sendAudio(fileName, "");
                         break;
                         case ContentHub.ContentType.Contacts:
-                            AppActions.chat.sendContact(fileNames[i], "");
+                            AppActions.chat.sendContact(importedFiles[i].url);
                         break;
                         default:
-                            AppActions.chat.sendDocument(fileNames[i], "");
+                            AppActions.chat.sendDocument(fileName, "");
                     }
                 }
             }
@@ -688,7 +683,7 @@ Page {
                         property var mouseXstart
                         onPressed: {
                             var now = new Date()
-                            voiceNoteItem.filename = now.getTime()
+                            voiceNoteItem.filename = StandardPaths.writableLocation(StandardPaths.CacheLocation) + "/" + now.getTime() + ".ogg"
                             AppActions.chat.registerVoiceNote(voiceNoteItem.filename)
                             voiceNoteItem.recording = true
                             mouseXstart = mouse.x
@@ -699,7 +694,7 @@ Page {
                                 AppActions.chat.stopVoiceNote()
                                 voiceNoteItem.recording = false
                                 pressEffect.start()
-                                AppActions.chat.sendVoiceNote(voiceNoteItem.filename)
+                                AppActions.chat.sendVoiceNote(voiceNoteItem.filename.replace('file://', ''))
                             }
                         }
                         onCanceled: {
@@ -955,5 +950,18 @@ Page {
     onCurrentMessageIndexChanged: {
         msgList.currentIndex = currentMessageIndex
         msgList.positionViewAtIndex(currentMessageIndex, ListView.Center);
+    }
+
+    Connections {
+        target: Telegram.chats.messageListController
+        onImportFileFinished: (fileName) => {
+            if (importInProgress !== true) {
+                return;
+            }
+            if (PageUtils.isFinishedTransferAfter(fileName, importFileStatus)) {
+                mediaImporter.importFinished();
+                importInProgress = false;
+            }
+        }
     }
 }

@@ -53,11 +53,9 @@ Item {
     }
 
     function reset() {
-        if (viewer.isVideo) {
+        if (viewer.isVideo || viewer.isAudio) {
             // Intentionally pausing, not stopping, as resuming is faster.
             videoPreview.pause();
-        } else if (viewer.isAudio) {
-            audioOutput.pause();
         } else {
             zoomOut();
         }
@@ -176,12 +174,12 @@ Item {
 
                         autoLoad: false
                         autoPlay: false
-                        source: videoPreviewSource
+                        source: viewer.isVideo ? videoPreviewSource : audioPreviewSource
                         onStopped: playIcon.name = "media-playback-start"
                     }
 
                     VideoOutput {
-                        id: videoOutput
+                        id: mediaOutput
                         anchors.fill: parent
                         visible: videoPreviewSource !== ""
                         source: videoPreview
@@ -199,15 +197,8 @@ Item {
                         id: progressBar
                         anchors.bottom: background.bottom
                         anchors.horizontalCenter: parent.horizontalCenter
-                        value: audioOutput.position/audioOutput.duration
-                        visible: audioOutput.isPlaying
-                    }
-
-                    Audio {
-                        id: audioOutput
-                        property bool isPlaying: playbackState === MediaPlayer.PlayingState
-                        source: audioPreviewSource
-                        onStopped: playIcon.name = "media-playback-start"
+                        value: mediaOutput.position/mediaOutput.duration
+                        visible: videoPreview.isPlaying && viewer.isAudio
                     }
                 }
 
@@ -227,13 +218,7 @@ Item {
                     onDoubleClicked: {
                         clickTimer.stop();
 
-                        if (viewer.isAudio) {
-                            // Rewind.
-                            audioOutput.stop();
-                            audioOutput.play();
-                            return;
-                        }
-                        if (viewer.isVideo) {
+                        if (viewer.isAudio || viewer.isVideo) {
                             // Rewind.
                             videoPreview.stop();
                             videoPreview.play();
@@ -263,7 +248,7 @@ Item {
                         interval: 150
                         onTriggered: {
                             if (viewer.isAudio) {
-                                audioOutput.isPlaying ? audioOutput.pause() : audioOutput.play();
+                                videoPreview.isPlaying ? videoPreview.pause() : videoPreview.play();
                             }
                             if (viewer.isVideo) {
                                 if(videoPreview.isPlaying)videoPreview.pause()
@@ -272,7 +257,7 @@ Item {
                                 videoSinkTimer.start();
                                 }
                             }
-                            if (videoPreview.isPlaying || audioOutput.isPlaying) {
+                            if (videoPreview.isPlaying) {
                                     playIcon.name = "media-playback-pause"
                             } else {
                                     playIcon.name = "media-playback-start"

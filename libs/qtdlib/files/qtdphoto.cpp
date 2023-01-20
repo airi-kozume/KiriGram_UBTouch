@@ -19,6 +19,13 @@ QTdFile *QTdPhoto::big() const
     return m_big.data();
 }
 
+QString QTdPhoto::smallPhotoPath() {
+    if (m_small && !m_small->local()->path().isEmpty()) {
+        return "image://photo/" + m_small->local()->path();
+    }
+    return "";
+}
+
 void QTdPhoto::unmarshalJson(const QJsonObject &json)
 {
     if (!json.isEmpty()) {

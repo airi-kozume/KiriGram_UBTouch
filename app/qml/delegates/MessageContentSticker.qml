@@ -18,7 +18,7 @@ MessageContentBase {
 
     Loader {
         id: stickerLoader
-        sourceComponent: stickerContent.sticker.isAnimated ? lottie : image
+        sourceComponent: stickerContent.sticker.stickerType == "stickerTypeAnimated" ? lottie : image
         width: Math.min(d.maxStickerSize, maximumAvailableContentWidth)
         height: width * (stickerContent.sticker.height/stickerContent.sticker.width)
     }

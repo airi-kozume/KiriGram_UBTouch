@@ -12,7 +12,7 @@
  *
  * https://core.telegram.org/tdlib/docs/classtd_1_1td__api_1_1load_chats.html
  */
-class QTdLoadChatsRequest : public QTdRequest
+class QTdLoadChatsRequest : public QTdOkRequest
 {
     Q_OBJECT
 public:
@@ -23,8 +23,6 @@ public:
     void setLimit(const qint64 value);
 
     QJsonObject marshalJson() Q_DECL_FINAL;
-
-    QFuture<QTdResponse> sendAsync() Q_DECL_FINAL;
 
 private:
     QString m_chatList;

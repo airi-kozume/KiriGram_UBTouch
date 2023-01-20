@@ -47,5 +47,5 @@ QString QTdMessageSenderUnimplemented::avatarColor() const
 
 QString QTdMessageSenderUnimplemented::initials() const
 {
-    return "N/A";
+    return "";
 }

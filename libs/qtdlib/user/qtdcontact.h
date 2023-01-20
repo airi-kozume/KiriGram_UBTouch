@@ -4,43 +4,50 @@
 #include <QObject>
 #include <QPointer>
 #include "common/qabstracttdobject.h"
+#include "qtduser.h"
 
 class QTdContact: public QTdObject {
     Q_OBJECT
-    Q_PROPERTY(QString phone_number READ phone_number WRITE set_phone_number NOTIFY dataChanged)
-    Q_PROPERTY(QString first_name READ first_name WRITE set_first_name NOTIFY dataChanged)
-    Q_PROPERTY(QString last_name READ last_name WRITE set_last_name NOTIFY dataChanged)
-    Q_PROPERTY(QString vcard READ vcard WRITE set_vcard NOTIFY dataChanged)
-    Q_PROPERTY(qint64 user_id READ user_id WRITE set_user_id NOTIFY dataChanged)
+    Q_PROPERTY(QString phoneNumber READ phoneNumber WRITE setPhoneNumber NOTIFY dataChanged)
+    Q_PROPERTY(QString firstName READ firstName WRITE setFirstName NOTIFY dataChanged)
+    Q_PROPERTY(QString lastName READ lastName WRITE setLastName NOTIFY dataChanged)
+    Q_PROPERTY(QString initials READ initials NOTIFY dataChanged)
+    Q_PROPERTY(QString vcard READ vcard WRITE setVcard NOTIFY dataChanged)
+    Q_PROPERTY(qint64 userId READ userId WRITE setUserId NOTIFY dataChanged)
+    Q_PROPERTY(QTdUser *user READ user NOTIFY userChanged)
 
 public:
     explicit QTdContact(QObject *parent = nullptr);
 
-    QString phone_number() const;
-    QString first_name() const;
-    QString last_name() const;
+    QString phoneNumber() const;
+    QString firstName() const;
+    QString lastName() const;
     QString vcard() const;
-    qint64 user_id() const;
+    qint64 userId() const;
+    QTdUser *user() const;
+    QString initials() const;
 
-    void set_phone_number(QString value);
-    void set_first_name(QString value);
-    void set_last_name(QString value);
-    void set_vcard(QString value);
-    void set_user_id(qint64 value);
+    void setPhoneNumber(QString value);
+    void setFirstName(QString value);
+    void setLastName(QString value);
+    void setVcard(QString value);
+    void setUserId(qint64 value);
 
     void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
     QJsonObject marshalJson();
 
 signals:
     void dataChanged();
+    void userChanged();
 
 private:
     Q_DISABLE_COPY(QTdContact)
-    QString m_phone_number;
-    QString m_first_name;
-    QString m_last_name;
+    QPointer<QTdUser> m_user;
+    QString m_phoneNumber;
+    QString m_firstName;
+    QString m_lastName;
     QString m_vcard;
-    qint64 m_user_id;
+    qint64 m_userId;
 };
 
 #endif // QTDCONTACT_H

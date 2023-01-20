@@ -48,7 +48,7 @@ void QTdSticker::unmarshalJson(const QJsonObject &json)
     m_width = qint32(json["width"].toInt());
     m_height = qint32(json["height"].toInt());
     m_emoji = json["emoji"].toString();
-    m_isAnimated = json["is_animated"].toBool();
+    m_type.reset(QTdStickerTypeFactory::create(json["type"].toObject(), this));
     m_isMask = json["is_mask"].toBool();
     if (json.contains("thumbnail")) {
         m_thumbnail->unmarshalJson(json["thumbnail"].toObject());
@@ -67,7 +67,18 @@ bool QTdSticker::isMask() const
     return m_isMask;
 }
 
-bool QTdSticker::isAnimated() const
+QString QTdSticker::qmlType() const
 {
-    return m_isAnimated;
+    switch(m_type->type()) {
+    case STICKER_TYPE_STATIC:
+        return "stickerTypeStatic";
+    case STICKER_TYPE_ANIMATED:
+        return "stickerTypeAnimated";
+    case STICKER_TYPE_VIDEO:
+        return "stickerTypeVideo";
+    case STICKER_TYPE_MASK:
+        return "stickerTypeMask";
+    default:
+        return "";
+    }
 }

@@ -68,15 +68,15 @@ void QTdUsers::addUser(const QString &userName, const QString &firstName, const 
 {
     qWarning() << "Trying to find and add user" << userName << firstName << lastName;
     QScopedPointer<QTdContact> newContact(new QTdContact);
-    newContact->set_phone_number(userName);
-    newContact->set_first_name(firstName);
-    newContact->set_last_name(lastName);
+    newContact->setPhoneNumber(userName);
+    newContact->setFirstName(firstName);
+    newContact->setLastName(lastName);
     QScopedPointer<QTdImportContactsRequest> importContactsReq(new QTdImportContactsRequest());
     QList<QTdContact *> contacts;
     contacts.append(newContact.data());
     importContactsReq->setContacts(contacts);
     QFuture<QTdResponse> resp = importContactsReq->sendAsync();
-    await(resp, 2000);
+    await(resp);
     if (resp.result().isError()) {
         qWarning() << "Failed to import contacts with error: " << resp.result().errorString();
         return;
@@ -95,7 +95,7 @@ void QTdUsers::deleteUser(const int &userId)
     QScopedPointer<QTdRemoveContactsRequest> deleteUserReq(new QTdRemoveContactsRequest);
     deleteUserReq->setUserIds(deleteUserIds);
     QFuture<QTdResponse> resp = deleteUserReq->sendAsync();
-    await(resp, 2000);
+    await(resp);
     if (resp.result().isError()) {
         qWarning() << "Failed to get contacts with error: " << resp.result().errorString();
         return;
@@ -142,7 +142,7 @@ void QTdUsers::getAllContacts()
 {
     QScopedPointer<QTdGetContactsRequest> req(new QTdGetContactsRequest);
     QFuture<QTdResponse> resp = req->sendAsync();
-    await(resp, 2000);
+    await(resp);
     if (resp.result().isError()) {
         qWarning() << "Failed to get contacts with error: " << resp.result().errorString();
         return;
@@ -153,16 +153,14 @@ void QTdUsers::getAllContacts()
 void QTdUsers::handleAuthStateChanged(const QTdAuthState *state)
 {
     switch (state->type()) {
-    case QTdAuthState::Type::AUTHORIZATION_STATE_READY: {
-        getAllContacts();
-        break;
-    }
-    case QTdAuthState::Type::AUTHORIZATION_STATE_CLOSED: {
-        m_model->clear();
-        break;
-    }
-    default:
-        return;
+        case QTdAuthState::Type::AUTHORIZATION_STATE_READY: {
+            getAllContacts();
+            break;
+        }
+        case QTdAuthState::Type::AUTHORIZATION_STATE_CLOSED: {
+            m_model->clear();
+            break;
+        }
     }
 }
 
