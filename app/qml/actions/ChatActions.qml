@@ -35,7 +35,7 @@ ActionCreator {
     signal leaveChat(string chatId);
     signal deleteChatHistory(string chatId);
 
-    signal deleteMessage(string id)
+    signal deleteMessage(string id, bool forAllUsers)
     signal forwardMessage(string id)
     signal sendForwardMessage(var chat, string text)
     signal importFromContentHub(var contentType, var filePaths)

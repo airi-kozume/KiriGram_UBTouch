@@ -87,8 +87,8 @@ public slots:
     //void sendReplyToMessage(const qint64 &replyToMessageId, const QString &message, const bool disableNotification = false, const qint32 sendDate = 0);
     //void sendReplyToMessage(const QString &replyToMessageId, const QString &message, const bool disableNotification = false, const qint32 sendDate = 0);
     //sendMessage(message, true, replyToMessageId, disableNotification, sendDate);
-    void deleteMessage(const qint64 messageId);
-    void deleteMessages(const QList<qint64> &messageIds);
+    void deleteMessage(const qint64 messageId, const bool revoke);
+    void deleteMessages(const QList<qint64> &messageIds, const bool revoke);
     void jumpToMessage(const qint64 messageId);
     void registerVoiceNote(const QString &filename);
     void stopVoiceNote();

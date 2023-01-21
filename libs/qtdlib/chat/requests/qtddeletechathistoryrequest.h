@@ -14,11 +14,13 @@ class QTdDeleteChatHistoryRequest : public QTdOkRequest
     Q_OBJECT
     qint64 m_chatId;
     bool m_removeFromChatList;
+    bool m_revoke;
 
 public:
     explicit QTdDeleteChatHistoryRequest(QObject *parent = nullptr);
     void setChatId(const qint64 &id);
     void setRemoveFromChatList(const bool &remove);
+    void setRevoke(const bool &value);
     QJsonObject marshalJson() Q_DECL_FINAL;
 };
 

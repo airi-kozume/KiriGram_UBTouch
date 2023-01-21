@@ -413,7 +413,7 @@ Store {
     Filter {
         type: ChatKey.deleteMessage
         onDispatched: {
-            messageList.deleteMessage(message.id)
+            messageList.deleteMessage(message.id, message.forAllUsers)
         }
     }
 
@@ -447,7 +447,7 @@ Store {
         onDispatched: {
             var chat = chatList.model.get(message.chatId)
             if (chat) {
-                chat.deleteChatHistory()
+                chat.deleteChatHistory(false, message.forAllUsers)
             }
         }
     }
