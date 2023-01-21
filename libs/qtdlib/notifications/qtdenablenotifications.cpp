@@ -50,16 +50,22 @@ void QTdEnableNotifications::registerDevice()
         qWarning() << "Cannot register device. No push token set";
         return;
     }
+    threadLocker.lock();
+    if (m_registrationThread) {
+        qWarning() << "push notification registration thread already running!";
+        return;
+    }
     m_registrationThread.reset(QThread::create([this]{
+    QScopedPointer<QTdRegisterDeviceRequest> req(new QTdRegisterDeviceRequest);
+    req->setToken(m_token);
         while(true) {
             qDebug() << "Registering device for push notifications";
-            QScopedPointer<QTdRegisterDeviceRequest> req(new QTdRegisterDeviceRequest);
-            req->setToken(m_token);
             m_watcher.setFuture(req->sendAsync());
             QThread::sleep(PUSHTOKEN_REREGISTER_TIME);
         }
     }));
     m_registrationThread->start();
+    threadLocker.unlock();
 }
 
 void QTdEnableNotifications::handleResponse()
