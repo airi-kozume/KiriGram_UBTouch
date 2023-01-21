@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-01-16 14:30+0000\n"
+"POT-Creation-Date: 2023-01-21 14:07+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -31,24 +31,28 @@ msgstr ""
 msgid "Search country name..."
 msgstr ""
 
-#: ../app/qml/components/DeleteDialog.qml:10
-msgid "Do you really want to delete it?"
+#: ../app/qml/components/DeleteDialog.qml:9
+msgid "Delete Message"
 msgstr ""
 
 #: ../app/qml/components/DeleteDialog.qml:11
+msgid "Do you really want to delete it?"
+msgstr ""
+
+#: ../app/qml/components/DeleteDialog.qml:12
 msgid ""
 "The message will be deleted only for you. Do you really want to delete it?"
 msgstr ""
 
-#: ../app/qml/components/DeleteDialog.qml:13
+#: ../app/qml/components/DeleteDialog.qml:14
 #: ../app/qml/delegates/MessageBubbleItem.qml:37
 #: ../app/qml/pages/SettingsPage.qml:151 ../app/qml/pages/UserListPage.qml:121
 #: ../app/qml/pages/UserListPage.qml:215
 msgid "Delete"
 msgstr ""
 
-#: ../app/qml/components/DeleteDialog.qml:22
-#: ../app/qml/middleware/ChatMiddleware.qml:31
+#: ../app/qml/components/DeleteDialog.qml:26
+#: ../app/qml/middleware/ChatMiddleware.qml:65
 msgid "Delete for all users"
 msgstr ""
 
@@ -294,28 +298,24 @@ msgstr ""
 msgid "Unknown message type, see logfile for details..."
 msgstr ""
 
-#: ../app/qml/middleware/ChatMiddleware.qml:55
+#: ../app/qml/middleware/ChatMiddleware.qml:63
 msgid "Are you sure you want to clear the history?"
 msgstr ""
 
-#: ../app/qml/middleware/ChatMiddleware.qml:56
+#: ../app/qml/middleware/ChatMiddleware.qml:64
 #: ../app/qml/pages/ChatListPage.qml:225
 msgid "Clear history"
 msgstr ""
 
-#: ../app/qml/middleware/ChatMiddleware.qml:57
-msgid "Delete for all"
-msgstr ""
-
-#: ../app/qml/middleware/ChatMiddleware.qml:67
+#: ../app/qml/middleware/ChatMiddleware.qml:75
 msgid "Are you sure you want to leave this chat?"
 msgstr ""
 
-#: ../app/qml/middleware/ChatMiddleware.qml:68
+#: ../app/qml/middleware/ChatMiddleware.qml:76
 msgid "Leave"
 msgstr ""
 
-#: ../app/qml/middleware/ChatMiddleware.qml:84
+#: ../app/qml/middleware/ChatMiddleware.qml:92
 msgid "Join group"
 msgstr ""
 
