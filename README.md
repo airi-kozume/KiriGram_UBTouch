@@ -25,7 +25,7 @@ Alternatively one can download the tdlib build from our CI. Open the
 [latest master pipeline](https://gitlab.com/ubports/apps/teleports/-/pipelines?page=1&scope=all&ref=master),
 navigate to the respective job (`tdlib-armhf`, `tdlib-arm64` or `tdlib-amd64`),
 download the Job Artifacts and extract them to your project directory conserving
-the structure (`build/xenial/<ARCH_TRIPLET>/tdlib/install`).
+the structure (`build/<ARCH_TRIPLET>/tdlib/install`).
 
 ### App
 
