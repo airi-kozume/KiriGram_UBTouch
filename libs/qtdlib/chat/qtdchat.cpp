@@ -389,7 +389,7 @@ void QTdChat::setTitle(const QString &title)
     }
 }
 
-void QTdChat::deleteChatHistory(const bool &removeFromChatlist)
+void QTdChat::deleteChatHistory(const bool &removeFromChatlist, const bool &forAllUsers)
 {
     if (m_chatType->type() == QTdChat::CHAT_TYPE_SUPERGROUP || isChannel()) {
         qWarning() << "Cannot delete chat history for supergroups or channels";
@@ -405,6 +405,7 @@ void QTdChat::deleteChatHistory(const bool &removeFromChatlist)
     QScopedPointer<QTdDeleteChatHistoryRequest> req(new QTdDeleteChatHistoryRequest);
     req->setChatId(id());
     req->setRemoveFromChatList(removeFromChatlist);
+    req->setRevoke(forAllUsers);
     QTdClient::instance()->send(req.data());
 }
 

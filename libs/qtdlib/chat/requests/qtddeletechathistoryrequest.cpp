@@ -17,11 +17,17 @@ void QTdDeleteChatHistoryRequest::setRemoveFromChatList(const bool &remove)
     m_removeFromChatList = remove;
 }
 
+void QTdDeleteChatHistoryRequest::setRevoke(const bool &value)
+{
+    m_revoke = value;
+}
+
 QJsonObject QTdDeleteChatHistoryRequest::marshalJson()
 {
     return QJsonObject{
         { "@type", "deleteChatHistory" },
         { "chat_id", m_chatId },
-        { "remove_from_chat_list", m_removeFromChatList }
+        { "remove_from_chat_list", m_removeFromChatList },
+        { "revoke", m_revoke }
     };
 }

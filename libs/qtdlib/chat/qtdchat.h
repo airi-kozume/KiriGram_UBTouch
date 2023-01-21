@@ -277,7 +277,7 @@ public:
     /**
      * @brief Delete own messages in the chat
      */
-    Q_INVOKABLE void deleteChatHistory(const bool &removeFromChatlist = false);
+    Q_INVOKABLE void deleteChatHistory(const bool &removeFromChatlist = false, const bool &forAllUsers = false);
 
     /**
      * @brief Leave chat and clear any history if possible

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-12-20 21:22+0000\n"
+"POT-Creation-Date: 2023-01-16 14:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -31,26 +31,29 @@ msgstr ""
 msgid "Search country name..."
 msgstr ""
 
-#: ../app/qml/components/DeleteDialog.qml:9
-msgid ""
-"The message will be deleted for all users in the chat. Do you really want to "
-"delete it?"
+#: ../app/qml/components/DeleteDialog.qml:10
+msgid "Do you really want to delete it?"
 msgstr ""
 
-#: ../app/qml/components/DeleteDialog.qml:10
+#: ../app/qml/components/DeleteDialog.qml:11
 msgid ""
 "The message will be deleted only for you. Do you really want to delete it?"
 msgstr ""
 
-#: ../app/qml/components/DeleteDialog.qml:12
+#: ../app/qml/components/DeleteDialog.qml:13
 #: ../app/qml/delegates/MessageBubbleItem.qml:37
 #: ../app/qml/pages/SettingsPage.qml:151 ../app/qml/pages/UserListPage.qml:121
 #: ../app/qml/pages/UserListPage.qml:215
 msgid "Delete"
 msgstr ""
 
+#: ../app/qml/components/DeleteDialog.qml:22
+#: ../app/qml/middleware/ChatMiddleware.qml:31
+msgid "Delete for all users"
+msgstr ""
+
 #: ../app/qml/components/GroupPreviewDialog.qml:35
-#: ../app/qml/pages/MessageListPage.qml:36
+#: ../app/qml/pages/MessageListPage.qml:37
 msgid "%1 member"
 msgid_plural "%1 members"
 msgstr[0] ""
@@ -74,7 +77,7 @@ msgstr ""
 
 #: ../app/qml/components/PopupDialog.qml:15
 #: ../app/qml/components/PopupWaitCancel.qml:13
-#: ../app/qml/pages/ChatListPage.qml:37
+#: ../app/qml/pages/ChatListPage.qml:38
 msgid "Cancel"
 msgstr ""
 
@@ -83,8 +86,8 @@ msgid "Send Message options"
 msgstr ""
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
-#: ../app/qml/pages/ChatListPage.qml:484
-#: ../app/qml/pages/MessageListPage.qml:864
+#: ../app/qml/pages/ChatListPage.qml:485
+#: ../app/qml/pages/MessageListPage.qml:865
 msgid "Send"
 msgstr ""
 
@@ -175,7 +178,7 @@ msgid "Sticker Pack info"
 msgstr ""
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:79
-#: ../app/qml/pages/ChatListPage.qml:460
+#: ../app/qml/pages/ChatListPage.qml:461
 msgid "Forward"
 msgstr ""
 
@@ -291,24 +294,28 @@ msgstr ""
 msgid "Unknown message type, see logfile for details..."
 msgstr ""
 
-#: ../app/qml/middleware/ChatMiddleware.qml:37
+#: ../app/qml/middleware/ChatMiddleware.qml:55
 msgid "Are you sure you want to clear the history?"
 msgstr ""
 
-#: ../app/qml/middleware/ChatMiddleware.qml:38
-#: ../app/qml/pages/ChatListPage.qml:224
+#: ../app/qml/middleware/ChatMiddleware.qml:56
+#: ../app/qml/pages/ChatListPage.qml:225
 msgid "Clear history"
 msgstr ""
 
-#: ../app/qml/middleware/ChatMiddleware.qml:47
+#: ../app/qml/middleware/ChatMiddleware.qml:57
+msgid "Delete for all"
+msgstr ""
+
+#: ../app/qml/middleware/ChatMiddleware.qml:67
 msgid "Are you sure you want to leave this chat?"
 msgstr ""
 
-#: ../app/qml/middleware/ChatMiddleware.qml:48
+#: ../app/qml/middleware/ChatMiddleware.qml:68
 msgid "Leave"
 msgstr ""
 
-#: ../app/qml/middleware/ChatMiddleware.qml:64
+#: ../app/qml/middleware/ChatMiddleware.qml:84
 msgid "Join group"
 msgstr ""
 
@@ -316,7 +323,7 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:161
+#: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:162
 msgid "About"
 msgstr ""
 
@@ -397,68 +404,68 @@ msgstr ""
 msgid "Set self-destruct timer"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:26
+#: ../app/qml/pages/ChatListPage.qml:27
 msgid "Select destination or cancel..."
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:45 ../app/qml/pages/ChatListPage.qml:142
+#: ../app/qml/pages/ChatListPage.qml:46 ../app/qml/pages/ChatListPage.qml:143
 #: ../app/qml/pages/SettingsPage.qml:22
 msgid "Settings"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:68
+#: ../app/qml/pages/ChatListPage.qml:69
 msgid "Search"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:118
+#: ../app/qml/pages/ChatListPage.qml:119
 msgid "All"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:118
+#: ../app/qml/pages/ChatListPage.qml:119
 msgid "Archived"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:118
+#: ../app/qml/pages/ChatListPage.qml:119
 msgid "Personal"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:118
+#: ../app/qml/pages/ChatListPage.qml:119
 msgid "Unread"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:132 ../libs/qtdlib/chat/qtdchat.cpp:84
+#: ../app/qml/pages/ChatListPage.qml:133 ../libs/qtdlib/chat/qtdchat.cpp:84
 msgid "Saved Messages"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:137 ../app/qml/pages/UserListPage.qml:19
+#: ../app/qml/pages/ChatListPage.qml:138 ../app/qml/pages/UserListPage.qml:19
 msgid "Contacts"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:148
+#: ../app/qml/pages/ChatListPage.qml:149
 msgid "Night mode"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:219
+#: ../app/qml/pages/ChatListPage.qml:220
 msgid "Leave chat"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:235 ../app/qml/pages/UserListPage.qml:131
+#: ../app/qml/pages/ChatListPage.qml:236 ../app/qml/pages/UserListPage.qml:131
 msgid "Info"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:458
+#: ../app/qml/pages/ChatListPage.qml:459
 msgid "Do you want to forward the selected messages to %1?"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:473 ../app/qml/pages/ChatListPage.qml:498
+#: ../app/qml/pages/ChatListPage.qml:474 ../app/qml/pages/ChatListPage.qml:499
 msgid "Enter optional message..."
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:481
+#: ../app/qml/pages/ChatListPage.qml:482
 msgid "Do you want to send the imported files to %1?"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:482
+#: ../app/qml/pages/ChatListPage.qml:483
 msgid "Do you want to send the imported text to %1?"
 msgstr ""
 
@@ -520,61 +527,61 @@ msgid ""
 "Please, don't close it manually!"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:38
+#: ../app/qml/pages/MessageListPage.qml:39
 msgid ", %1 online"
 msgid_plural ", %1 online"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../app/qml/pages/MessageListPage.qml:128
+#: ../app/qml/pages/MessageListPage.qml:129
 msgid "Telegram"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:333
+#: ../app/qml/pages/MessageListPage.qml:334
 msgid "You are not allowed to post in this channel"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:337
+#: ../app/qml/pages/MessageListPage.qml:338
 msgid "Waiting for other party to accept the secret chat..."
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:339
+#: ../app/qml/pages/MessageListPage.qml:340
 msgid "Secret chat has been closed"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:347
+#: ../app/qml/pages/MessageListPage.qml:348
 msgid "You left this group"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:350
+#: ../app/qml/pages/MessageListPage.qml:351
 msgid "You have been banned"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:353
+#: ../app/qml/pages/MessageListPage.qml:354
 msgid "You are not allowed to post in this group"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:357
+#: ../app/qml/pages/MessageListPage.qml:358
 msgid "You can't write here. Reason unkown"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:380
+#: ../app/qml/pages/MessageListPage.qml:381
 msgid "Join"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:518
+#: ../app/qml/pages/MessageListPage.qml:519
 msgid "Type a message..."
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:752
+#: ../app/qml/pages/MessageListPage.qml:753
 msgid "<<< Swipe to cancel"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:862
+#: ../app/qml/pages/MessageListPage.qml:863
 msgid "Do you want to share your location with %1?"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:875
+#: ../app/qml/pages/MessageListPage.qml:876
 msgid "Requesting location from OS..."
 msgstr ""
 
@@ -1065,7 +1072,7 @@ msgstr ""
 msgid "Unimplemented:"
 msgstr ""
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:249
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:248
 msgid "Unread Messages"
 msgstr ""
 
