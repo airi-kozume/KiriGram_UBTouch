@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-05-19 19:35+0000\n"
-"PO-Revision-Date: 2023-01-22 14:26+0000\n"
+"PO-Revision-Date: 2023-01-23 20:52+0000\n"
 "Last-Translator: HudobniVolk <hudobni.volk@tuta.io>\n"
 "Language-Team: Slovenian <https://hosted.weblate.org/projects/ubports/"
 "teleports/sl/>\n"
@@ -18,89 +18,93 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || "
 "n%100==4 ? 2 : 3;\n"
-"X-Generator: Weblate 4.15.1\n"
+"X-Generator: Weblate 4.16-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
-msgstr ""
+msgstr "Nazaj"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
 msgid "Choose a country"
-msgstr ""
+msgstr "Izberite državo"
 
 #: ../app/qml/components/CountryPicker.qml:38
 msgid "Search country name..."
-msgstr ""
+msgstr "Iskanje imena države..."
 
 #: ../app/qml/components/DeleteDialog.qml:9
 msgid ""
 "The message will be deleted for all users in the chat. Do you really want to "
 "delete it?"
 msgstr ""
+"Sporočilo bo izbrisano za vse uporabnike v klepetu. Ali ga res želite "
+"izbrisati?"
 
 #: ../app/qml/components/DeleteDialog.qml:10
 msgid ""
 "The message will be deleted only for you. Do you really want to delete it?"
-msgstr ""
+msgstr "Sporočilo bo izbrisano samo za vas. Ali ga res želite izbrisati?"
 
 #: ../app/qml/components/DeleteDialog.qml:12
 #: ../app/qml/delegates/MessageBubbleItem.qml:37
 #: ../app/qml/pages/SettingsPage.qml:151 ../app/qml/pages/UserListPage.qml:121
 #: ../app/qml/pages/UserListPage.qml:215
 msgid "Delete"
-msgstr ""
+msgstr "Izbriši"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
 #: ../app/qml/pages/MessageListPage.qml:33
 msgid "%1 member"
 msgid_plural "%1 members"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 član"
+msgstr[1] "%1 člana"
+msgstr[2] "%1 članov"
+msgstr[3] ""
 
 #: ../app/qml/components/GroupPreviewDialog.qml:37
 msgid "%1 members, among them:"
-msgstr ""
+msgstr "%1 članov, med katerimi so:"
 
 #: ../app/qml/components/InputInfoBox.qml:91
 msgid "Edit message"
-msgstr ""
+msgstr "Uredi sporočilo"
 
 #: ../app/qml/components/MessageStatusRow.qml:36
 msgid "Edited"
-msgstr ""
+msgstr "Urejeno"
 
 #: ../app/qml/components/PopupDialog.qml:14
 msgid "Okay"
-msgstr ""
+msgstr "V redu"
 
 #: ../app/qml/components/PopupDialog.qml:15
 #: ../app/qml/components/PopupWaitCancel.qml:13
 #: ../app/qml/pages/ChatListPage.qml:32
 msgid "Cancel"
-msgstr ""
+msgstr "Prekliči"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:18
 msgid "Send Message options"
-msgstr ""
+msgstr "Možnosti pošiljanja sporočil"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:19
 #: ../app/qml/pages/ChatListPage.qml:466
 #: ../app/qml/pages/MessageListPage.qml:868
 msgid "Send"
-msgstr ""
+msgstr "Pošlji"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:24
 msgid "Send push notification"
-msgstr ""
+msgstr "Pošlji potisno obvestilo"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:28
 msgid "Schedule message:"
-msgstr ""
+msgstr "Razpored sporočila:"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:40
 msgid "Send immediately"
-msgstr ""
+msgstr "Pošlji takoj"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:45
 msgid "Wait until specified date and time"
@@ -320,7 +324,7 @@ msgstr ""
 
 #: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:156
 msgid "About"
-msgstr "O UBports"
+msgstr "O Launcher modular"
 
 #. TRANSLATORS: Application name.
 #: ../app/qml/pages/AboutPage.qml:65 ../push/pushhelper.cpp:114
@@ -406,7 +410,7 @@ msgstr ""
 #: ../app/qml/pages/ChatListPage.qml:40 ../app/qml/pages/ChatListPage.qml:137
 #: ../app/qml/pages/SettingsPage.qml:22
 msgid "Settings"
-msgstr ""
+msgstr "Nastavitve"
 
 #: ../app/qml/pages/ChatListPage.qml:63
 msgid "Search"
@@ -937,7 +941,7 @@ msgstr ""
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:86
 msgid "Call"
-msgstr ""
+msgstr "Kliči"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
 msgid "added one or more members"
