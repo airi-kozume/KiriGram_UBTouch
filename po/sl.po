@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-05-19 19:35+0000\n"
-"PO-Revision-Date: 2023-01-23 20:52+0000\n"
+"PO-Revision-Date: 2023-01-26 16:54+0000\n"
 "Last-Translator: HudobniVolk <hudobni.volk@tuta.io>\n"
 "Language-Team: Slovenian <https://hosted.weblate.org/projects/ubports/"
 "teleports/sl/>\n"
@@ -59,8 +59,8 @@ msgid "%1 member"
 msgid_plural "%1 members"
 msgstr[0] "%1 član"
 msgstr[1] "%1 člana"
-msgstr[2] "%1 članov"
-msgstr[3] ""
+msgstr[2] "%1 člani"
+msgstr[3] "%1 članov"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:37
 msgid "%1 members, among them:"
@@ -108,52 +108,54 @@ msgstr "Pošlji takoj"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:45
 msgid "Wait until specified date and time"
-msgstr ""
+msgstr "Počakajte do določenega datuma in ure"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:49
 msgid "Wait until the receiver goes online"
-msgstr ""
+msgstr "Počakajte dokler se prejemnik ne poveže"
 
 #: ../app/qml/components/SetTTLDialog.qml:17
 msgid "Self-destruct timer for messages in this chat:"
-msgstr ""
+msgstr "Časovnik samouničenja za sporočila v tem klepetu:"
 
 #: ../app/qml/components/SetTTLDialog.qml:67
 #: ../app/qml/components/SetTTLDialog.qml:71
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:24
 msgid "%1 second"
 msgid_plural "%1 seconds"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 sekunda"
+msgstr[1] "%1 sekundi"
+msgstr[2] "%1 sekunde"
+msgstr[3] "%1 sekund"
 
 #: ../app/qml/components/SetTTLDialog.qml:75
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:16
 msgid "1 minute"
-msgstr ""
+msgstr "1 minuta"
 
 #: ../app/qml/components/SetTTLDialog.qml:79
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:18
 msgid "1 hour"
-msgstr ""
+msgstr "1 ura"
 
 #: ../app/qml/components/SetTTLDialog.qml:83
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:20
 msgid "1 day"
-msgstr ""
+msgstr "1 dan"
 
 #: ../app/qml/components/SetTTLDialog.qml:87
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:22
 msgid "1 week"
-msgstr ""
+msgstr "1 teden"
 
 #: ../app/qml/components/SetTTLDialog.qml:91
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:14
 msgid "Off"
-msgstr ""
+msgstr "Izklopljeno"
 
 #: ../app/qml/components/UserProfile.qml:74
 msgid "Members: %1"
-msgstr ""
+msgstr "Člani: %1"
 
 #: ../app/qml/delegates/MessageBasicGroupChatCreate.qml:6
 msgid "Channel called <b>%1</b> created"
