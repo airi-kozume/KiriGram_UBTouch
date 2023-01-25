@@ -306,6 +306,15 @@ void QTdClient::init()
     m_events.insert(QStringLiteral("users"), [=](const QJsonObject &data) {
         emit users(data);
     });
+    m_events.insert(QStringLiteral("proxies"), [=](const QJsonObject &data) {
+        emit proxies(data);
+    });
+    m_events.insert(QStringLiteral("proxy"), [=](const QJsonObject &data) {
+        emit proxy(data);
+    });
+        m_events.insert(QStringLiteral("seconds"), [=](const QJsonObject &data) {
+        emit seconds(data);
+    });
     m_events.insert(QStringLiteral("importedContacts"), [=](const QJsonObject &data) {
         emit importedContacts(data);
     });
@@ -338,6 +347,8 @@ void QTdClient::handleUpdateOption(const QJsonObject &json)
         option_value = value_obj["value"].toVariant().toLongLong();
     } else if (type == "optionValueBoolean") {
         option_value = value_obj["value"].toBool();
+    } else if (type == "optionValueEmpty") {
+        option_value.clear();
     } else {
         qWarning() << "Unknown option type: " << type;
     }

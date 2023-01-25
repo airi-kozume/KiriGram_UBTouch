@@ -25,24 +25,24 @@ Page {
         }
 
         leadingActionBar.actions: [
-        BackAction {
-            enableShortcut: pageStack.currentItem == userListPage
-            onTriggered: {
-                AppActions.view.popFromStack()
+            BackAction {
+                enableShortcut: pageStack.currentItem == userListPage
+                onTriggered: {
+                    AppActions.view.popFromStack()
+                }
             }
-        }
         ]
         trailingActionBar.actions: [
-        UITK.Action {
-            iconName: "add"
-            text: i18n.tr('Add Contact')
-            onTriggered: UITK_Popups.PopupUtils.open(addDialog)
-        },
-        UITK.Action {
-            iconName: "address-book-app-symbolic"   // "import"
-            text: i18n.tr('Import Contact')
-            onTriggered: contactsImporter.requestMedia();
-        }
+            UITK.Action {
+                iconName: "add"
+                text: i18n.tr('Add Contact')
+                onTriggered: UITK_Popups.PopupUtils.open(addDialog)
+            },
+            UITK.Action {
+                iconName: "address-book-app-symbolic"   // "import"
+                text: i18n.tr('Import Contact')
+                onTriggered: contactsImporter.requestMedia();
+            }
         ]
     }
 

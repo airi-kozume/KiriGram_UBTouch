@@ -71,34 +71,6 @@ Page {
                 myself: currentChat.isMyself
             }
 
-            Rectangle {
-                id: connectingIndicator
-                anchors.fill: avatar
-                visible: false
-                color: theme.palette.normal.background
-                UITK.Icon {
-                    name: "sync-updating" // telegram.busy? "sync-updating" : isConnecting? "sync-error" : "sync-paused"
-                    anchors.fill: parent
-                    color: Theme.palette.normal.backgroundSecondaryText
-                }
-                SequentialAnimation {
-                    running: visible
-                    loops: Animation.Infinite
-                    PropertyAnimation {
-                        target: connectingIndicator;property: "opacity";to: 1;duration: 500
-                    }
-                    PropertyAnimation {
-                        duration: 300
-                    }
-                    PropertyAnimation {
-                        target: connectingIndicator;property: "opacity";to: 0.0;duration: 800
-                    }
-                    PropertyAnimation {
-                        duration: 300
-                    }
-                }
-            }
-
             UITK.Icon {
                 id: secret_chat_icon
                 visible: Telegram.chats.currentChat.isSecret
@@ -270,7 +242,7 @@ Page {
                     Component.onCompleted: setSource(delegateMap.findComponent(modelData.content.type), {
                         message: modelData,
                         chat: Telegram.chats.chat,
-                        indicatorsEnabled: Telegram.settings.indicators
+                        indicatorsEnabled: Telegram.settingsStore.indicators
                     })
                     asynchronous: false
                 }

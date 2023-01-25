@@ -22,7 +22,7 @@ Store {
         id: notificationsStateStore
     }
 
-    property alias settings: settingsStore
+    property alias settingsStore: settingsStore
     SettingsStore {
         id: settingsStore
     }

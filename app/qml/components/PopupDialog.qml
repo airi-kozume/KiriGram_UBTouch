@@ -23,8 +23,6 @@ UITK_Popups.Dialog {
     signal confirmed();
     signal canceled();
 
-    text: dialogue.text
-
     Column {
         id: top_col
         spacing: Suru.units.gu(2)

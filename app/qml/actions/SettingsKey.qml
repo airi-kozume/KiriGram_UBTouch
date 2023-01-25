@@ -14,4 +14,16 @@ KeyTable {
 
     property string viewConnectivity
     property string viewUserList
+
+    //Proxy management
+    property string showProxyManagementPage
+    property string addOrEditProxyServer
+    property string deleteProxyServer
+    property string enableProxyServer
+    property string disableProxyServer
+    property string fetchProxyServers
+    property string openProxyEditDialog
+    property string openProxyAddDialog
+    property string openProxyDeleteDialog
+    property string proxyPingError
 }
