@@ -221,6 +221,16 @@ set(
     quick/plugin.cpp
     quick/users.cpp
     quick/contacts.cpp
+    settings/qtdproxy.cpp
+    settings/qtdproxytype.cpp
+    settings/qtdsettings.cpp
+    settings/requests/qtdgetproxiesrequest.cpp
+    settings/requests/qtdaddproxyrequest.cpp
+    settings/requests/qtdeditproxyrequest.cpp
+    settings/requests/qtdenableproxyrequest.cpp
+    settings/requests/qtddisableproxyrequest.cpp
+    settings/requests/qtdpingproxyrequest.cpp
+    settings/requests/qtdremoveproxyrequest.cpp
     stickers/qtdstickersets.cpp
     stickers/qtdstickerset.cpp
     user/qtdprofilephoto.cpp

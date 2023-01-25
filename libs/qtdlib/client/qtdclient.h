@@ -175,7 +175,10 @@ signals:
     void updateInstalledStickerSets(QJsonObject stickerSetsUpdate);
     void chatInviteLinkInfo(QJsonObject chatInviteLinkInfo);
     void pushReceiverId(QJsonObject);
-
+    void proxies(QJsonObject);
+    void proxy(QJsonObject);
+    void seconds(QJsonObject);
+    
 private slots:
     void handleRecv(const QJsonObject &data);
 

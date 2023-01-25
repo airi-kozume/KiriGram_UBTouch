@@ -18,7 +18,7 @@ Store {
         appId: "teleports.ubports_teleports"
         onTokenChanged: console.log("Got push token: ", token)
         onError: {
-            if ( error === "bad auth" && !settings.u1DialogShown ) {
+            if ( error === "bad auth" && !settingsStore.u1DialogShown ) {
                 AppActions.view.showError(
                             i18n.tr("No Ubuntu One"),
                             i18n.tr("Please connect to Ubuntu One to receive push notifications."),
