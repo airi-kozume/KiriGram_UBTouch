@@ -2,6 +2,7 @@
 #define QTDENABLENOTIFICATIONS_H
 
 #include <QObject>
+#include <QMutex>
 #include <QFutureWatcher>
 #include "auth/qtdauthstate.h"
 #include "common/qtdrequest.h"
@@ -32,6 +33,7 @@ private slots:
 private:
     Q_DISABLE_COPY(QTdEnableNotifications)
     QString m_token;
+    QMutex threadLocker;
     QFutureWatcher<QTdResponse> m_watcher;
     QScopedPointer<QThread> m_registrationThread;
 

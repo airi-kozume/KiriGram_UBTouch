@@ -191,7 +191,7 @@ void QTdMessageForwardOriginUser::unmarshalJson(const QJsonObject &json)
         QScopedPointer<QTdGetUserRequest> req(new QTdGetUserRequest);
         req->setUserId(m_senderUserId.value());
         QFuture<QTdResponse> resp = req->sendAsync();
-        await(resp, 2000);
+        await(resp);
         if (resp.result().isError()) {
             qWarning() << "Failed to get user with error: " << resp.result().errorString();
         } else {

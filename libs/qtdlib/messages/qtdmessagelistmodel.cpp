@@ -601,18 +601,19 @@ void QTdMessageListModel::editMessageCaption(const QString &messageId, const QSt
     editMessageCaption(messageId.toLongLong(), message);
 }
 
-void QTdMessageListModel::deleteMessage(const qint64 messageId)
+void QTdMessageListModel::deleteMessage(const qint64 messageId, const bool revoke)
 {
     QList<qint64> messages;
     messages << messageId;
-    deleteMessages(messages);
+    deleteMessages(messages, revoke);
 }
 
-void QTdMessageListModel::deleteMessages(const QList<qint64> &messageIds)
+void QTdMessageListModel::deleteMessages(const QList<qint64> &messageIds, const bool revoke)
 {
     QScopedPointer<QTdDeleteMessagesRequest> req(new QTdDeleteMessagesRequest);
     req->setChatId(m_chat->id());
     req->setMessageIds(messageIds);
+    req->setRevoke(revoke);
     QTdClient::instance()->send(req.data());
 }
 

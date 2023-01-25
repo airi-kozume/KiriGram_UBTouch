@@ -54,5 +54,15 @@ int main(int argc, char *argv[])
     view->setResizeMode(QQuickView::SizeRootObjectToView);
     view->show();
 
-    return app.exec();
+    int exitCode;
+    try
+    {
+        exitCode = app.exec();
+    }
+    catch(std::exception& e)
+    {
+        qWarning() << e.what();
+        return -99;
+    }
+    return exitCode;
 }

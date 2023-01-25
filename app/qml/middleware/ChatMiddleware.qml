@@ -18,6 +18,32 @@ Middleware {
     }
 
     Component {
+        id: confirmationDlgWithCheckBox
+        PopupDialog {
+            id: dialogue
+            property var deleteForAllUsers: checkBox.checked
+            property var checkBoxText
+            Row {
+                spacing: 8
+                bottomPadding: 24
+
+                UITK.CheckBox {
+                    id: checkBox
+                }
+                UITK.Label {
+                    id: label
+                    text: dialogue.checkBoxText
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: checkBox.checked = !checkBox.checked
+                    }
+                }
+            }
+            confirmButtonColor: theme.palette.normal.negative
+        }
+    }
+
+    Component {
         id: inviteLinkDialog
         GroupPreviewDialog {}
     }
@@ -78,11 +104,13 @@ Middleware {
     }
 
     function deleteChatHistory(message) {
-        var dlg = PopupUtils.open(confirmationDlg, root, {
+        var dlg = PopupUtils.open(confirmationDlgWithCheckBox, root, {
                         title: i18n.tr("Are you sure you want to clear the history?"),
                         confirmButtonText: i18n.tr("Clear history"),
+                        checkBoxText: i18n.tr("Delete for all users"),
                         })
         dlg.confirmed.connect(function(){
+            message.forAllUsers = dlg.deleteForAllUsers
             next(ChatKey.deleteChatHistory, message)
         })
     }

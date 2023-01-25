@@ -172,9 +172,9 @@ void QTdMessage::unmarshalJson(const QJsonObject &json)
         m_replyMarkup.reset();
     }
 
+    m_interactionInfo.reset(new QTdMessageInteractionInfo(this));
     const QJsonObject interactionInfo = json["interaction_info"].toObject();
     if (!interactionInfo.isEmpty()) {
-        m_interactionInfo.reset(new QTdMessageInteractionInfo(this));
         m_interactionInfo->unmarshalJson(interactionInfo);
     }
 
