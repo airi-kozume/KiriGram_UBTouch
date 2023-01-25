@@ -15,4 +15,20 @@ ActionCreator {
     function viewUserList() {
         view.pushToStack("qrc:/pages/UserListPage.qml", { })
     }
+
+    //Proxy management
+    signal openProxyEditDialog(var proxy)
+    signal openProxyAddDialog()
+    signal openProxyDeleteDialog(int id)
+    signal addOrEditProxyServer(int id, string server, int port, int type, string username, string password, string secret, bool httpOnly)
+    signal deleteProxyServer(int id)
+    signal enableProxyServer(int id)
+    signal disableProxyServer()
+    signal fetchProxyServers()
+    signal proxyPingError(int id, string error)
+    
+    function showProxyManagementPage() {
+        view.pushToStack("qrc:/pages/ProxyManagementPage.qml", { })
+    }
+
 }

@@ -52,6 +52,7 @@
 #include "messages/content/qtdmessagecontact.h"
 #include "messages/content/qtdmessageunsupported.h"
 #include "notifications/qtdenablenotifications.h"
+#include "settings/qtdsettings.h"
 #include "stickers/qtdstickersets.h"
 
 #include "utils/qtdtextformatter.h"
@@ -66,6 +67,7 @@ void QTdLib::registerQmlTypes()
 
     static const char *uri = "QTelegram";
     //@uri QTelegram
+    qmlRegisterType<QTdSettings>(uri, 1, 0, "Settings");
     qmlRegisterType<QTdAuthManager>(uri, 1, 0, "AuthState");
     // ConnectionManager singleton
     qmlRegisterSingletonType<QTdConnectionManager>(uri, 1, 0, "ConnectionManager", [](QQmlEngine *engine, QJSEngine *scriptEngine) -> QObject * {
@@ -195,6 +197,10 @@ void QTdLib::registerQmlTypes()
     qmlRegisterUncreatableType<QTdWebPage>(uri, 1, 0, "QTdWebPage", "C++ class");
     qmlRegisterUncreatableType<QTdContact>(uri, 1, 0, "QTdContact", "c++ class");
     qmlRegisterUncreatableType<QTdMessageContact>(uri, 1, 0, "QTdMessageContact", "C++ class");
+
+    // Settings
+    qmlRegisterUncreatableType<QTdProxy>(uri, 1, 0, "QTdProxy", "C++ class");
+    qmlRegisterUncreatableType<QTdProxyType>(uri, 1, 0, "QTdProxyType", "C++ class");
 
     // stickers
     qmlRegisterUncreatableType<QTdStickerSet>(uri, 1, 0, "QTdStickerSet", "C++ class");

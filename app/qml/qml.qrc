@@ -96,6 +96,7 @@
         <file>delegates/MessageVoiceNote.qml</file>
         <file>delegates/NotImplementedYet.qml</file>
         <file>middleware/ChatMiddleware.qml</file>
+        <file>middleware/SettingsMiddleware.qml</file>
         <file>middleware/ErrorsMiddleware.qml</file>
         <file>middleware/StackMiddleware.qml</file>
         <file>pages/AboutPage.qml</file>
@@ -106,6 +107,7 @@
         <file>pages/MessageListPage.qml</file>
         <file>pages/PickerPage.qml</file>
         <file>pages/PreviewPage.qml</file>
+        <file>pages/ProxyManagementPage.qml</file>
         <file>pages/SecretChatKeyHashPage.qml</file>
         <file>pages/SettingsPage.qml</file>
         <file>pages/UserListPage.qml</file>
@@ -114,6 +116,7 @@
         <file>pages/WaitPhoneNumberPage.qml</file>
         <file>pages/WaitRegistrationPage.qml</file>
         <file>pages/pageutils.js</file>
+        <file>pages/settings/AddOrEditProxyPage.qml</file>
         <file>stores/AuthStateStore.qml</file>
         <file>stores/ChatStateStore.qml</file>
         <file>stores/ConnectionsStore.qml</file>

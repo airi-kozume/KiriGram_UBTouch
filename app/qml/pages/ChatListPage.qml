@@ -147,12 +147,11 @@ Page {
             id: nightModeMenuItem
             iconName: "night-mode"
             label: i18n.tr("Night mode")
-            Switch {
+            UITK.Switch {
                 id: theme_switch
                 anchors.verticalCenter: parent.verticalCenter
                 anchors.right: parent.right
-                checked: Telegram.settings.theme === Suru.Dark
-                Suru.highlightType: Suru.PositiveHighlight
+                checked: Telegram.settingsStore.theme === Suru.Dark
                 onCheckedChanged: AppActions.settings.setTheme(checked ? Suru.Dark : Suru.Light)
             }
             onTriggered: AppActions.settings.setTheme(theme_switch.checked ? Suru.Light : Suru.Dark)
