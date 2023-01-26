@@ -26,23 +26,16 @@ MessageContentBase {
             myself: false
         }        
         ColumnLayout {
-            anchors {
-                top: parent.top
-                topMargin: message.isOutgoing ? Suru.units.dp(10) : Suru.units.dp(5)
-            }
             Label {
                 text: "<b>%1 %2</b>".arg(contact.firstName).arg(contact.lastName)
-                color: Suru.foregroundColor
                 color: Suru.foregroundColor
             }
             Label {
                 text: contact.phoneNumber
                 color: Suru.foregroundColor
-                color: Suru.foregroundColor
             }
             Label {
                 text: user && user.username !== "" ? "@" + user.username : ""
-                color: Suru.foregroundColor
                 color: Suru.foregroundColor
             }
         }
