@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-05-19 19:35+0000\n"
-"PO-Revision-Date: 2023-01-06 22:50+0000\n"
+"PO-Revision-Date: 2023-01-28 19:47+0000\n"
 "Last-Translator: phlostically <phlostically@mailinator.com>\n"
 "Language-Team: Esperanto <https://hosted.weblate.org/projects/ubports/"
 "teleports/eo/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.15.1-dev\n"
+"X-Generator: Weblate 4.16-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -63,7 +63,7 @@ msgstr ""
 
 #: ../app/qml/components/InputInfoBox.qml:91
 msgid "Edit message"
-msgstr ""
+msgstr "Redakti mesaĝon"
 
 #: ../app/qml/components/MessageStatusRow.qml:36
 msgid "Edited"
@@ -99,7 +99,7 @@ msgstr ""
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:40
 msgid "Send immediately"
-msgstr ""
+msgstr "Sendi tuje"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:45
 msgid "Wait until specified date and time"
@@ -148,7 +148,7 @@ msgstr ""
 
 #: ../app/qml/components/UserProfile.qml:74
 msgid "Members: %1"
-msgstr ""
+msgstr "Anoj: %1"
 
 #: ../app/qml/delegates/MessageBasicGroupChatCreate.qml:6
 msgid "Channel called <b>%1</b> created"
@@ -195,8 +195,8 @@ msgstr ""
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:32
 msgid "%1 user(s)"
 msgid_plural ""
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 uzanto"
+msgstr[1] "%1 uzantoj"
 
 #: ../app/qml/delegates/MessageChatChangePhoto.qml:32
 msgid "Channel photo has been changed:"
@@ -243,7 +243,7 @@ msgstr ""
 
 #: ../app/qml/delegates/MessageContactRegistered.qml:5
 msgid "%1 has joined Telegram!"
-msgstr ""
+msgstr "%1 aliĝis al Telegram!"
 
 #: ../app/qml/delegates/MessageContentBase.qml:40
 msgid "Forwarded from %1"
