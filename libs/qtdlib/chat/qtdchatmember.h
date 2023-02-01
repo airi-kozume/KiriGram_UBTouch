@@ -34,7 +34,7 @@ public:
     qint32 joinedChatDate() const;
     QTdChatMemberStatus *status() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
     // TODO: allow admins to set status on a member
     //    Q_INVOKABLE void setStatus();
 

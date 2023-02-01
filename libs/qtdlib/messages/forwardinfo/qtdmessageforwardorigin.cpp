@@ -42,6 +42,7 @@ QString QTdMessageForwardOriginChat::authorSignature() const
 
 void QTdMessageForwardOriginChat::unmarshalJson(const QJsonObject &json)
 {
+     QTdMessageForwardOrigin::unmarshalJson(json);
     if (json.isEmpty()) {
         return;
     }
@@ -104,6 +105,7 @@ QString QTdMessageForwardOriginChannel::authorSignature() const
 
 void QTdMessageForwardOriginChannel::unmarshalJson(const QJsonObject &json)
 {
+    QTdMessageForwardOrigin::unmarshalJson(json);
     if (json.isEmpty()) {
         return;
     }
@@ -149,6 +151,7 @@ void QTdMessageForwardOriginHiddenUser::unmarshalJson(const QJsonObject &json)
     if (json.isEmpty()) {
         return;
     }
+    QTdMessageForwardOrigin::unmarshalJson(json);
     m_senderName = json["sender_name"].toString();
     emit forwardOriginChanged();
 }
@@ -182,6 +185,7 @@ void QTdMessageForwardOriginUser::unmarshalJson(const QJsonObject &json)
     if (json.isEmpty()) {
         return;
     }
+    QTdMessageForwardOrigin::unmarshalJson(json);
     m_senderUserId = json["sender_user_id"].toVariant().toLongLong();
     auto *user = QTdUsers::instance()->model()->getByUid(QString::number(m_senderUserId.value()));
     if (user) {

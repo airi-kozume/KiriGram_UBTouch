@@ -17,6 +17,7 @@ class QTdUserStatus : public QTdObject
 public:
     explicit QTdUserStatus(QObject *parent = Q_NULLPTR);
     virtual QString toString() const = 0;
+
 signals:
     void statusStringChanged(QString status);
 };
@@ -76,7 +77,7 @@ class QTdUserStatusOffline : public QTdUserStatus
 public:
     explicit QTdUserStatusOffline(QObject *parent = Q_NULLPTR);
     QDateTime wasOnline() const;
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
     QString toString() const override;
 signals:
     void wasOnlineChanged(QDateTime wasOnline);
@@ -98,7 +99,7 @@ class QTdUserStatusOnline : public QTdUserStatus
 public:
     explicit QTdUserStatusOnline(QObject *parent = Q_NULLPTR);
     QDateTime expires() const;
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
     QString toString() const override;
 signals:
     void expiresChanged();

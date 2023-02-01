@@ -71,6 +71,7 @@ bool QTdNotificationSettings::useDefaultDisableMentionNotes() const
 
 void QTdNotificationSettings::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     auto muteFor = json["mute_for"].toInt();
     auto useDefaultMuteFor = json["use_default_mute_for"].toBool();
     if (m_muteFor != muteFor || m_useDefaultMuteFor != useDefaultMuteFor) {
@@ -110,8 +111,6 @@ void QTdNotificationSettings::unmarshalJson(const QJsonObject &json)
         m_useDefaultDisableMentionNotes = useDefaultDisableMentionNotes;
         emit disableMentionNotesChanged();
     }
-
-    QTdObject::unmarshalJson(json);
 }
 
 QJsonObject QTdNotificationSettings::marshalJson()

@@ -56,6 +56,7 @@ QTdChatMemberStatus *QTdChatMember::status() const
 
 void QTdChatMember::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_userId = json["user_id"].toVariant().toLongLong();
     m_inviteUserId = json["inviter_user_id"].toVariant().toLongLong();
     m_joinedChatDate = json["joined_chat_date"];

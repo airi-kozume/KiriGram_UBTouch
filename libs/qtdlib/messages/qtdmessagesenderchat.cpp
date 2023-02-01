@@ -12,7 +12,7 @@ QTdMessageSenderChat::QTdMessageSenderChat(QObject *parent)
 
 void QTdMessageSenderChat::unmarshalJson(const QJsonObject &json, const QString &id_key)
 {
-    QTdMessageSender::unmarshalJson(json, "chat_id");
+    QTdMessageSender::unmarshalJson(json);
     updateChat(id());
 }
 

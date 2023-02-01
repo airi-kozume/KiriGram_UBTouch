@@ -27,7 +27,7 @@ public:
      * @brief marshalJson
      * @return QJsonObject of the request suitable for sending to tdlib
      */
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 };
 
 #endif // QTDCLOSECHATREQUEST_H

@@ -33,7 +33,7 @@ public:
     void setVcard(QString value);
     void setUserId(qint64 value);
 
-    void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
+    void unmarshalJson(const QJsonObject &json) override;
     QJsonObject marshalJson();
 
 signals:

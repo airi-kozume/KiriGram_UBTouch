@@ -26,7 +26,7 @@ public:
     void setText(const QString &text);
     void setClearDraft(const bool clear_draft);
     void setEntities(const QJsonArray &entities);
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
     QString text() const;
     bool clearDraft() const;
     bool disableWebPagePreview() const;

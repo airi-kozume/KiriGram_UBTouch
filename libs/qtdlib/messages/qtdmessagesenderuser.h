@@ -25,7 +25,7 @@ public:
     QString avatarColor() const;
     QString initials() const;
 
-    void unmarshalJson(const QJsonObject &json, const QString &id_key = "user_id") override;
+    void unmarshalJson(const QJsonObject &json, const QString &id_key = "user_id");
 signals:
     void userChanged();
 

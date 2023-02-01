@@ -18,7 +18,7 @@ public:
     QTdFormattedText *text() const;
     QTdWebPage *webPage() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void dataChanged();

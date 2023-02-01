@@ -6,7 +6,7 @@
 #include "common/qtdhelpers.h"
 
 QTdChatInviteLinkInfo::QTdChatInviteLinkInfo(QObject *parent)
-    : QObject(parent)
+    : QTdObject(parent)
     , m_inviteLink("")
     , m_chatId(0)
     , m_type(new QTdChatType)
@@ -89,6 +89,7 @@ QString QTdChatInviteLinkInfo::avatarColor() const
 
 void QTdChatInviteLinkInfo::unmarshalJson(QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_inviteLink = json["invite_link"].toString();
     m_chatId = json["chat_id"].toVariant().toLongLong();
     m_type->unmarshalJson(json["type"].toObject());

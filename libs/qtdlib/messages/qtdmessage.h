@@ -72,7 +72,7 @@ public:
 
     QTdMessageSender *sender() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
     void unmarshalUpdateContent(const QJsonObject &content);
 
     QTdMessageSendingState *sendingState() const;

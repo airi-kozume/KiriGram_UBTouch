@@ -90,6 +90,8 @@ void QTdMessage::unmarshalJson(const QJsonObject &json)
         return;
     }
 
+    QAbstractInt64Id::unmarshalJson(json);
+
     // This is a special case to insert a date and unread labels into the
     // model so messages can be grouped by day and by read-state. No data
     // beyond so we just return early.
@@ -185,7 +187,6 @@ void QTdMessage::unmarshalJson(const QJsonObject &json)
         m_forwardInfo->unmarshalJson(forwardInfo);
     }
     m_ttl = json["ttl"].toInt();
-    QAbstractInt64Id::unmarshalJson(json);
     m_isValid = true;
     emit messageChanged();
 }

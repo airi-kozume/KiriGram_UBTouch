@@ -15,6 +15,7 @@ QTdLocation *QTdMessageLocation::location() const
 
 void QTdMessageLocation::unmarshalJson(const QJsonObject &json)
 {
+    QTdMessageContent::unmarshalJson(json);
     m_location->unmarshalJson(json["location"].toObject());
     m_typeText = gettext("Location");
 }

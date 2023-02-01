@@ -61,7 +61,7 @@ public:
     QString languageCode() const;
     QTdUserType *userType() const;
 
-    void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void nameChanged(QString name);

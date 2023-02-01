@@ -27,6 +27,7 @@ QString QTdMessageChatSetTTL::ttl() const
 
 void QTdMessageChatSetTTL::unmarshalJson(const QJsonObject &json)
 {
+    QTdMessageContent::unmarshalJson(json);
     if (json.contains("ttl")) {
         m_ttl = json["ttl"].toInt();
         m_typeText = gettext("Self-destruct timer was set");

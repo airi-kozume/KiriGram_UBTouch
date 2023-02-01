@@ -11,7 +11,7 @@
  *
  * https://core.telegram.org/tdlib/docs/classtd_1_1td__api_1_1chat_invite_link_info.html
  */
-class QTdChatInviteLinkInfo : public QObject
+class QTdChatInviteLinkInfo : public QTdObject
 {
     Q_OBJECT
     Q_PROPERTY(QString inviteLink READ inviteLink NOTIFY chatInviteLinkInfoChanged)

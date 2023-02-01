@@ -9,6 +9,8 @@ class QTdUserType : public QTdObject
     Q_DISABLE_COPY(QTdUserType)
 public:
     explicit QTdUserType(QObject *parent = Q_NULLPTR);
+
+    virtual void unmarshalJson(const QJsonObject &json) override;
 };
 
 class QTdUserTypeBot : public QTdUserType
@@ -27,7 +29,7 @@ public:
     QString placeholder() const;
     bool needLocation() const;
 
-    void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
+    void unmarshalJson(const QJsonObject &json) override;
 signals:
     void userTypeDataChanged();
 

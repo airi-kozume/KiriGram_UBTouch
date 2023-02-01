@@ -18,7 +18,7 @@ public:
     QTdVideo *video() const;
     QTdFormattedText *caption() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void dataChanged();

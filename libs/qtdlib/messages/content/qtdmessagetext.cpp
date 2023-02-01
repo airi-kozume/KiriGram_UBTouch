@@ -24,6 +24,7 @@ QTdWebPage *QTdMessageText::webPage() const
 
 void QTdMessageText::unmarshalJson(const QJsonObject &json)
 {
+    QTdMessageContent::unmarshalJson(json);
     m_hasWebPage = false;
     m_text->unmarshalJson(json["text"].toObject());
     m_infoText = m_text->oneLineText();

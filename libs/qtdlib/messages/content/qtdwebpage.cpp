@@ -123,7 +123,8 @@ bool QTdWebPage::hasInstantView() const
 
 void QTdWebPage::unmarshalJson(const QJsonObject &json)
 {
-    m_url = json["url"].toString();
+    QTdObject::unmarshalJson(json);
+        m_url = json["url"].toString();
     m_displayUrl = json["display_url"].toString();
     m_type = json["type"].toString();
     m_siteName = json["site_name"].toString();

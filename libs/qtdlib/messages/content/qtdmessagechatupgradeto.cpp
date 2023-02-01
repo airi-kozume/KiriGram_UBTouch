@@ -22,6 +22,7 @@ qint64 QTdMessageChatUpgradeTo::superGroupId() const
 
 void QTdMessageChatUpgradeTo::unmarshalJson(const QJsonObject &json)
 {
+    QTdMessageContent::unmarshalJson(json);
     if (json.isEmpty()) {
         return;
     }

@@ -9,5 +9,6 @@ QTdMessageUnsupported::QTdMessageUnsupported(QObject *parent)
 
 void QTdMessageUnsupported::unmarshalJson(const QJsonObject &json)
 {
+    QTdMessageContent::unmarshalJson(json);
     m_typeText = gettext("Unsupported message");
 }

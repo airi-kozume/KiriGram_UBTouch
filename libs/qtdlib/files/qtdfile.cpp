@@ -47,11 +47,11 @@ QTdRemoteFile *QTdFile::remote() const
 
 void QTdFile::unmarshalJson(const QJsonObject &json)
 {
+    QAbstractInt64Id::unmarshalJson(json);
     m_local->unmarshalJson(json["local"].toObject());
     m_remote->unmarshalJson(json["remote"].toObject());
     m_size = json["size"];
     m_expectedSize = json["expected_size"];
-    QAbstractInt64Id::unmarshalJson(json);
     emit fileChanged();
 }
 

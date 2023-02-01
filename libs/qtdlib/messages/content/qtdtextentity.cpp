@@ -26,6 +26,7 @@ QTdTextEntityType *QTdTextEntity::entityType() const
 
 void QTdTextEntity::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_offset = qint32(json["offset"].toInt());
     m_length = qint32(json["length"].toInt());
     m_type.reset(QTdTextEntityFactory::create(json["type"].toObject(), this));

@@ -27,7 +27,7 @@ public:
 
     QString qmlDuration() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void voiceNoteChanged();

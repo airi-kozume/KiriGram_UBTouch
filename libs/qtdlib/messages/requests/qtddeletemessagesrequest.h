@@ -21,7 +21,7 @@ public:
     void setMessageIds(const QList<qint64> &messageIds);
     void setChatId(const qint64 &id);
     void setRevoke(bool value);
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 };
 
 #endif // QTDVIEWMESSAGESREQUEST_H

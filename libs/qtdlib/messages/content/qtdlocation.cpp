@@ -30,6 +30,7 @@ void QTdLocation::setLongitude(const double value)
 
 void QTdLocation::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_latitude = double(json["latitude"].toDouble());
     m_longitude = double(json["longitude"].toDouble());
     emit entityChanged();

@@ -22,7 +22,7 @@ public:
     explicit QTdOpenMessageContentRequest(QObject *parent = nullptr);
     void setChatId(const QString &id);
     void setMessageId(const QString &id);
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
     QFuture<QTdResponse> sendAsync();
 };
 

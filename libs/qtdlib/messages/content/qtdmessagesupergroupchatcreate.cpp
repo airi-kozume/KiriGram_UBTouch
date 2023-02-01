@@ -18,6 +18,7 @@ QString QTdMessageSuperGroupChatCreate::title() const
 
 void QTdMessageSuperGroupChatCreate::unmarshalJson(const QJsonObject &json)
 {
+    QTdMessageContent::unmarshalJson(json);
     m_title = json["title"].toString();
     m_typeText = gettext("created this group");
     emit titleChanged();

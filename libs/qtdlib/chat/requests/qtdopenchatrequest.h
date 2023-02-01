@@ -17,7 +17,7 @@ class QTdOpenChatRequest : public QTdOkRequest
 public:
     explicit QTdOpenChatRequest(QObject *parent = nullptr);
     void setChatId(const qint64 &id);
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 };
 
 #endif // QTDOPENCHATREQUEST_H

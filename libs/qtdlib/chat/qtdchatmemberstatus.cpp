@@ -69,6 +69,7 @@ bool QTdChatMemberStatusAdministrator::canPromoteMembers() const
 
 void QTdChatMemberStatusAdministrator::unmarshalJson(const QJsonObject &json)
 {
+    QTdChatMemberStatus::unmarshalJson(json);
     m_canBeEdited = json["can_be_edited"].toBool();
     m_canChangeInfo = json["can_change_info"].toBool();
     m_canPostMessages = json["can_post_messages"].toBool();
@@ -100,6 +101,7 @@ qint32 QTdChatMemberStatusBanned::bannedUntilDate() const
 
 void QTdChatMemberStatusBanned::unmarshalJson(const QJsonObject &json)
 {
+    QTdChatMemberStatus::unmarshalJson(json);
     m_bannedTil = qint32(json["banned_until_date"].toInt());
     emit statusChanged();
 }
@@ -118,6 +120,7 @@ bool QTdChatMemberStatusCreator::isMember() const
 
 void QTdChatMemberStatusCreator::unmarshalJson(const QJsonObject &json)
 {
+    QTdChatMemberStatus::unmarshalJson(json);
     m_isMember = json["is_member"].toBool();
     emit statusChanged();
 }
@@ -144,6 +147,7 @@ QTdChatMemberStatusRestricted::QTdChatMemberStatusRestricted(QObject *parent)
 
 void QTdChatMemberStatusRestricted::unmarshalJson(const QJsonObject &json)
 {
+    QTdChatMemberStatus::unmarshalJson(json);
     m_isMember = json["is_member"].toBool();
     m_restrictedUntil = qint32(json["restricted_until_date"].toInt());
     emit statusChanged();

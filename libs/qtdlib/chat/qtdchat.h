@@ -72,7 +72,7 @@ class QTdChat : public QAbstractInt64Id
 
 public:
     explicit QTdChat(QObject *parent = nullptr);
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
     /**
      * @brief Type of the chat
      */

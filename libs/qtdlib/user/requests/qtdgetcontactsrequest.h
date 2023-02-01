@@ -16,9 +16,9 @@ class QTdGetContactsRequest : public QTdRequest
 public:
     explicit QTdGetContactsRequest(QObject *parent = nullptr);
 
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 
-    QFuture<QTdResponse> sendAsync() Q_DECL_FINAL;
+    QFuture<QTdResponse> sendAsync();
 
 };
 

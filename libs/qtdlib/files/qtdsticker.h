@@ -38,7 +38,7 @@ public:
 
     QTdFile *sticker() const;
 
-    void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
+    void unmarshalJson(const QJsonObject &json) override;
 
     QTdThumbnail *thumbnail() const;
 

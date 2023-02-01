@@ -69,6 +69,7 @@ void QTdStickerSet::handleDetails(const QJsonObject &json)
 
 void QTdStickerSet::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_id = json["id"];
     m_title = json["title"].toString();
     m_name = json["name"].toString();

@@ -15,7 +15,7 @@ class QTdDisableProxyRequest : public QTdOkRequest
 
 public:
     explicit QTdDisableProxyRequest(QObject *parent = nullptr);
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 
 };
 

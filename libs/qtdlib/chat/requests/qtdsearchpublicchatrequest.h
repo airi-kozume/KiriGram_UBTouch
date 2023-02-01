@@ -16,8 +16,8 @@ public:
     explicit QTdSearchPublicChatRequest(QObject *parent = nullptr);
 
     void setChatUsername(const QString &username);
-    QJsonObject marshalJson() Q_DECL_FINAL;
-    QFuture<QTdResponse> sendAsync() Q_DECL_FINAL;
+    QJsonObject marshalJson();
+    QFuture<QTdResponse> sendAsync();
 
 private:
     QString m_username;

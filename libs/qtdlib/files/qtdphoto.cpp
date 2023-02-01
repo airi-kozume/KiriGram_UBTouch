@@ -28,6 +28,7 @@ QString QTdPhoto::smallPhotoPath() {
 
 void QTdPhoto::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     if (!json.isEmpty()) {
         m_small->unmarshalJson(json["small"].toObject());
         emit smallChanged(m_small.data());
