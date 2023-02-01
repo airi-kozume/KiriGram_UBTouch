@@ -20,7 +20,7 @@ public:
     QTdFormattedText *caption() const;
     bool isListened() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void dataChanged();

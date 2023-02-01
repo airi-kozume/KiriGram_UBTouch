@@ -15,8 +15,8 @@ class QTdGetProxiesRequest : public QTdRequest
 
 public:
     explicit QTdGetProxiesRequest(QObject *parent = nullptr);
-    QJsonObject marshalJson() Q_DECL_FINAL;
-    QFuture<QTdResponse> sendAsync() Q_DECL_FINAL;
+    QJsonObject marshalJson();
+    QFuture<QTdResponse> sendAsync();
 };
 
 #endif // QTDGETPROXIESREQUEST_H

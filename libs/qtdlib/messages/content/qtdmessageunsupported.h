@@ -10,7 +10,7 @@ class QTdMessageUnsupported : public QTdMessageContent
 public:
     explicit QTdMessageUnsupported(QObject *parent = nullptr);
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 private:
     Q_DISABLE_COPY(QTdMessageUnsupported)

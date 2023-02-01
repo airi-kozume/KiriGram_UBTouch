@@ -6,7 +6,7 @@
 #include "qtdinputthumbnail.h"
 
 QTdInputThumbnail::QTdInputThumbnail(QObject *parent)
-    : QObject(parent)
+    : QTdObject(parent)
     , m_width(0)
     , m_height(0)
     , m_thumbnailExtractor(new QTdThumbnailExtractor(this))

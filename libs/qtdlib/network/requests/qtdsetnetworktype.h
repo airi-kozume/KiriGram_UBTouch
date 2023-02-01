@@ -18,7 +18,7 @@ public:
 
     void setNetworkType(QTdNetworkType *networkType);
 
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 
 private:
     Q_DISABLE_COPY(QTdSetNetworkTypeRequest)

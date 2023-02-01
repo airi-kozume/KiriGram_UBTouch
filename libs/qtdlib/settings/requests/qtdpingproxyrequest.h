@@ -15,8 +15,8 @@ class QTdPingProxyRequest : public QTdRequest
 
 public:
     explicit QTdPingProxyRequest(QObject *parent = nullptr);
-    QJsonObject marshalJson() Q_DECL_FINAL;
-    QFuture<QTdResponse> sendAsync() Q_DECL_FINAL;
+    QJsonObject marshalJson();
+    QFuture<QTdResponse> sendAsync();
     
     void setId(qint32 value);
     

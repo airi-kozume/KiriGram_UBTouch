@@ -18,7 +18,7 @@ public:
     explicit QTdProxyType(QObject *parent = nullptr);
     static QTdProxyType *create(const QJsonObject &json, QObject *parent);
     QJsonObject marshalJson();
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
     int qmlType() const;
     QString typeString() const;

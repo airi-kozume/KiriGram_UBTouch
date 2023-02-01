@@ -44,6 +44,7 @@ QTdFile *QTdSticker::sticker() const
 
 void QTdSticker::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_setId = json["set_id"];
     m_width = qint32(json["width"].toInt());
     m_height = qint32(json["height"].toInt());

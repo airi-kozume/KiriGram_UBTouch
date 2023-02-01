@@ -24,6 +24,7 @@ qint64 QTdMessageChatUpgradeFrom::basicGroupId() const
 
 void QTdMessageChatUpgradeFrom::unmarshalJson(const QJsonObject &json)
 {
+    QTdMessageContent::unmarshalJson(json);
     m_title = json["title"].toString();
     m_groupdId = json["basic_group_id"];
     m_typeText = gettext("upgraded to supergroup");

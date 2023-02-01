@@ -85,6 +85,7 @@ QString QTdContact::initials() const
 
 void QTdContact::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_firstName = json["first_name"].toString();
     m_lastName = json["last_name"].toString();
     m_phoneNumber = json["phone_number"].toString();

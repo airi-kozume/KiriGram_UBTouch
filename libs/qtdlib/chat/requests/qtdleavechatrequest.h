@@ -17,7 +17,7 @@ class QTdLeaveChatRequest : public QTdOkRequest
 public:
     explicit QTdLeaveChatRequest(QObject *parent = nullptr);
     void setChatId(const qint64 &id);
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 };
 
 #endif // QTDLEAVECHATREQUEST_H

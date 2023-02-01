@@ -17,7 +17,7 @@ public:
 
     void setSticker(QTdSticker *sticker);
 
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 
 private:
     QTdSticker *m_sticker;

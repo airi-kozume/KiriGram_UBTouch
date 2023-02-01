@@ -35,7 +35,7 @@ public:
     QString shareText() const;
     qint32 groupInCommonCount() const;
 
-    void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void userFullInfoChanged();

@@ -40,6 +40,7 @@ void QTdMessageChatDeleteMember::setSenderUserId(const qint64 senderUserId)
 
 void QTdMessageChatDeleteMember::unmarshalJson(const QJsonObject &json)
 {
+    QTdMessageContent::unmarshalJson(json);
     if (json.contains("user_id")) {
         m_uid = json["user_id"].toVariant().toLongLong();
         emit contentChanged();

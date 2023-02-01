@@ -30,6 +30,7 @@ public:
     virtual QTdPhoto *photo() const = 0;
     virtual QString avatarColor() const = 0;
     virtual QString initials() const = 0;
+
 signals:
     void dataChanged();
 };

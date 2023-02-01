@@ -14,6 +14,7 @@ QTdContact *QTdMessageContact::contact() const
 }
 
 void QTdMessageContact::unmarshalJson(const QJsonObject &json) {
+    QTdMessageContent::unmarshalJson(json);
     m_contact->unmarshalJson(json["contact"].toObject());
     m_typeText = gettext("Contact");
 }

@@ -17,9 +17,9 @@ class QTdGetChatRequest : public QTdRequest
 public:
     explicit QTdGetChatRequest(QObject *parent = nullptr);
 
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 
-    QFuture<QTdResponse> sendAsync() Q_DECL_FINAL;
+    QFuture<QTdResponse> sendAsync();
 
     void setChatId(const QString &id);
 

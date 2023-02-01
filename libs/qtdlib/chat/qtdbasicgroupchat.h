@@ -38,7 +38,7 @@ public:
     QQmlObjectListModel<QTdChatMember> *members() const;
     QString inviteLink() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void groupChanged();

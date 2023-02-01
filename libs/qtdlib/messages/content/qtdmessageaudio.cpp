@@ -19,6 +19,7 @@ QTdFormattedText *QTdMessageAudio::caption() const
 }
 void QTdMessageAudio::unmarshalJson(const QJsonObject &json)
 {
+    QTdMessageContent::unmarshalJson(json);
     m_audio->unmarshalJson(json["audio"].toObject());
     m_caption->unmarshalJson(json["caption"].toObject());
     m_infoText = m_caption->text() != "" ? m_caption->oneLineText() : "";

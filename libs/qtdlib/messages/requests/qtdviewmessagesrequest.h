@@ -19,7 +19,7 @@ public:
     explicit QTdViewMessagesRequest(QObject *parent = nullptr);
     void setMessageIds(const QList<qint64> &messageIds);
     void setChatId(const qint64 &id);
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 };
 
 #endif // QTDVIEWMESSAGESREQUEST_H

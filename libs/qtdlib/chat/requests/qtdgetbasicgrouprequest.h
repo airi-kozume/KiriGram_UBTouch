@@ -17,9 +17,9 @@ public:
 
     void setGroupId(const qint64 groupId);
 
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 
-    QFuture<QTdResponse> sendAsync() Q_DECL_FINAL;
+    QFuture<QTdResponse> sendAsync();
 
 private:
     Q_DISABLE_COPY(QTdGetBasicGroupRequest)

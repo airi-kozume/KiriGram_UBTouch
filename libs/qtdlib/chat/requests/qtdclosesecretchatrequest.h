@@ -18,7 +18,7 @@ class QTdCloseSecretChatRequest : public QTdOkRequest
 public:
     explicit QTdCloseSecretChatRequest(QObject *parent = nullptr);
     void setSecretChatId(const qint64 &id);
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 };
 
 #endif // QTDCLOSESECRETCHATREQUEST_H

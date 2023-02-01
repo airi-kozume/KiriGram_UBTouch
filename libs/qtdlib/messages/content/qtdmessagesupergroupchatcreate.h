@@ -22,7 +22,7 @@ public:
 
     QString title() const;
 
-    void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void titleChanged();

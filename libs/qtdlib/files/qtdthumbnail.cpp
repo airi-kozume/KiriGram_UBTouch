@@ -32,6 +32,7 @@ qint32 QTdThumbnail::height() const
 
 void QTdThumbnail::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     const QJsonObject format = json["format"].toObject();
     m_format.reset(QTdThumbnailFormat::create(format, this));
     m_file->unmarshalJson(json["file"].toObject());
@@ -40,6 +41,5 @@ void QTdThumbnail::unmarshalJson(const QJsonObject &json)
     }
     m_width = qint32(json["width"].toInt());
     m_height = qint32(json["height"].toInt());
-    QTdObject::unmarshalJson(json);
     emit thumbnailChanged();
 }

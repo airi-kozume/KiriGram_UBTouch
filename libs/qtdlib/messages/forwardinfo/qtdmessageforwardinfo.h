@@ -33,7 +33,7 @@ public:
     qint64 fromMessageId() const;
     QString displayedName() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void forwardInfoChanged();

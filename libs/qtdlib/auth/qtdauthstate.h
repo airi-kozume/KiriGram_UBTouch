@@ -57,7 +57,7 @@ private:
 
     // QAbstractTdObject interface
 public:
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 };
 
 /**
@@ -98,7 +98,7 @@ public:
     explicit QTdAuthStateWaitCode(QObject *parent = Q_NULLPTR);
 
     QTdAuthCodeInfo *info() const;
-    void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void infoChanged();
@@ -127,7 +127,7 @@ public:
     QString recoveryEmail() const;
     bool hasRecoveryEmail() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 signals:
     void dataChanged();
 

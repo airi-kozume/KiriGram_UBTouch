@@ -51,6 +51,7 @@ void QTdMessageCall::setOutgoing(const bool isOutgoing)
 
 void QTdMessageCall::unmarshalJson(const QJsonObject &json)
 {
+    QTdMessageContent::unmarshalJson(json);
     m_duration = json["duration"].toInt();
     m_hours = m_duration / 3600;
     m_minutes = m_duration / 60 - m_hours * 60;
@@ -58,7 +59,6 @@ void QTdMessageCall::unmarshalJson(const QJsonObject &json)
     const QJsonObject reasonObj = json["discard_reason"].toObject();
     m_reason = reasonObj["@type"].toString();
     updateTypeText();
-    QTdMessageContent::unmarshalJson(json);
     emit contentChanged();
 }
 

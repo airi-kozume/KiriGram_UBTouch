@@ -30,7 +30,7 @@ public:
     QString qmlDownloadedSize() const;
     qint32 downloadedSize() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void pathChanged(QString path);

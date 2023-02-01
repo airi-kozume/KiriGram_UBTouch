@@ -24,7 +24,7 @@ public:
      */
     QTdFile *big() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
     QString smallPhotoPath();
 

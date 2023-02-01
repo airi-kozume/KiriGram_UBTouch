@@ -25,6 +25,7 @@ QTdInputMessageText *QTdDraftMessage::inputMessageText() const
 
 void QTdDraftMessage::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     if (!json.isEmpty()) {
         m_replyToMessageId = json["reply_to_message_id"].toVariant().toLongLong();
         emit replyToMessageIdChanged();

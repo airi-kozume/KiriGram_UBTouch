@@ -24,7 +24,7 @@ public:
     qint32 forwardCount() const;
     QString qmlForwardCount() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 signals:
     void interactionInfoChanged();
 

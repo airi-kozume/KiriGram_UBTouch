@@ -28,10 +28,10 @@ void QTdAuthStateWaitEncryptionKey::setIsEncrypted(const bool encrypted)
 
 void QTdAuthStateWaitEncryptionKey::unmarshalJson(const QJsonObject &json)
 {
+    QTdAuthState::unmarshalJson(json);
     if (json.contains("is_encrypted")) {
         setIsEncrypted(json["is_encrypted"].toBool());
     }
-    QTdAuthState::unmarshalJson(json);
 }
 
 QTdAuthStateWaitRegistration::QTdAuthStateWaitRegistration(QObject *parent)
@@ -60,6 +60,7 @@ QTdAuthCodeInfo *QTdAuthStateWaitCode::info() const
 
 void QTdAuthStateWaitCode::unmarshalJson(const QJsonObject &json)
 {
+    QTdAuthState::unmarshalJson(json);
     m_info = new QTdAuthCodeInfo(this);
     emit infoChanged();
 }
@@ -88,10 +89,10 @@ bool QTdAuthStateWaitPassword::hasRecoveryEmail() const
 
 void QTdAuthStateWaitPassword::unmarshalJson(const QJsonObject &json)
 {
+    QTdAuthState::unmarshalJson(json);
     m_hint = json["password_hint"].toString();
     m_recovery = json["recovery_email_address_pattern"].toString();
     m_hasRecovery = json["has_recovery_email_address"].toBool();
-    QTdAuthState::unmarshalJson(json);
     emit dataChanged();
 }
 

@@ -18,7 +18,8 @@ void QTdMessageCustomServiceAction::unmarshalJson(const QJsonObject &json)
     if (json.isEmpty()) {
         return;
     }
-
+    
+    QTdMessageContent::unmarshalJson(json);
     m_text = json["text"].toString();
     m_typeText = m_text;
     emit contentChanged();

@@ -19,7 +19,7 @@ public:
     qint32 width() const;
     qint32 height() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void miniThumbnailChanged();

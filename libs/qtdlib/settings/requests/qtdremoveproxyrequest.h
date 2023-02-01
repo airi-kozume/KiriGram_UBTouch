@@ -15,7 +15,7 @@ class QTdRemoveProxyRequest : public QTdOkRequest
 
 public:
     explicit QTdRemoveProxyRequest(QObject *parent = nullptr);
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 
     void setId(qint32 value);
     

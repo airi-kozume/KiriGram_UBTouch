@@ -18,7 +18,7 @@ public:
     explicit QTdImportContactsRequest(QObject *parent = nullptr);
 
     void setContacts(const QList<QTdContact *> &contacts);
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
     QFuture<QTdResponse> sendAsync();
 
 private:

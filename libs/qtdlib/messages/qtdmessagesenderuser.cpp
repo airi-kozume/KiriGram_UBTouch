@@ -19,7 +19,7 @@ QTdUser *QTdMessageSenderUser::user() const
 
 void QTdMessageSenderUser::unmarshalJson(const QJsonObject &json, const QString &id_key)
 {
-    QTdMessageSender::unmarshalJson(json, "user_id");
+    QTdMessageSender::unmarshalJson(json);
     updateUser(id());
 }
 
