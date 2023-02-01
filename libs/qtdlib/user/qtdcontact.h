@@ -42,6 +42,7 @@ signals:
 
 private:
     Q_DISABLE_COPY(QTdContact)
+    void getUserFromModel(qint64 id);
     QPointer<QTdUser> m_user;
     QString m_phoneNumber;
     QString m_firstName;

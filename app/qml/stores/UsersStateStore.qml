@@ -20,7 +20,6 @@ Store {
     Filter {
         type: UserStateKey.deleteUser
         onDispatched: {
-            console.log("Deleting user with id " + message.userId)
             usersStore.deleteUser(message.userId)
         }
     }
@@ -28,7 +27,6 @@ Store {
         Filter {
         type: UserStateKey.addUser
         onDispatched: {
-            console.log("Adding user with name " + message.userName)
             usersStore.addUser(message.userName, message.firstName, message.lastName)
         }
     }

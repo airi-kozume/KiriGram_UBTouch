@@ -1,7 +1,12 @@
 #include "qtdcontact.h"
-#include "qtdusers.h"
+
 #include <QVariant>
 #include <QDebug>
+#include <QScopedPointer>
+
+#include "qtdusers.h"
+#include "requests/qtdsearchuserbyphonenumberrequest.h"
+#include "utils/asyncfuture.h"
 
 QTdContact::QTdContact(QObject *parent)
     : QTdObject(parent)
@@ -83,6 +88,15 @@ QString QTdContact::initials() const
     return "";
 }
 
+void QTdContact::getUserFromModel(qint64 userId) {
+    auto user = QTdUsers::instance()->model()->getByUid(QString::number(userId));
+    if (user) {
+        m_userId = userId;
+        m_user = user;
+        emit userChanged();
+    }
+}
+
 void QTdContact::unmarshalJson(const QJsonObject &json)
 {
     QTdObject::unmarshalJson(json);
@@ -90,14 +104,22 @@ void QTdContact::unmarshalJson(const QJsonObject &json)
     m_lastName = json["last_name"].toString();
     m_phoneNumber = json["phone_number"].toString();
     m_vcard = json["vcard"].toString();
-    m_userId = json["user_id"].toVariant().toLongLong();
-    auto user = QTdUsers::instance()->model()->getByUid(QString::number(m_userId));
-    if (user) {
-        m_user = user;
-        emit userChanged();
-    } else {
-        //TODO: Request user from Telegram server
-        qWarning() << "QTdContact: User was not found in users datamodel";
+    getUserFromModel(json["user_id"].toVariant().toLongLong());
+    if (!m_user) {
+        qWarning() << "QTdContact: User was not found in users datamodel, trying to search on Telegram server...";
+        QScopedPointer<QTdSearchUserByPhoneNumberRequest> req(new QTdSearchUserByPhoneNumberRequest());
+        req->setPhoneNumber(m_phoneNumber);
+        auto future = req->sendAsync();
+        AsyncFuture::observe(future).subscribe([this](QTdResponse resp) {
+            if (resp.isError()) {
+                auto errorMessage = resp.errorString();
+                qWarning() << "Error:" << errorMessage;
+                return;
+            }
+            auto id = resp.json()["id"].toVariant().toLongLong();
+            QTdUsers::instance()->handleUpdateUser(resp.json());
+            getUserFromModel(id);
+        });
     }
     emit dataChanged();
 }

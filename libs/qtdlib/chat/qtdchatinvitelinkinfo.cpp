@@ -109,9 +109,8 @@ void QTdChatInviteLinkInfo::unmarshalJson(QJsonObject &json)
             req->setUserId(userId);
             QFuture<QTdResponse> resp = req->sendAsync();
             await(resp);
-            qDebug() << "Requested user" << resp.result().json();
             if (resp.result().isError()) {
-                qWarning() << "Failed to get contacts with error: " << resp.result().errorString();
+                qWarning() << "Failed to get user with error: " << resp.result().errorString();
                 return;
             }
             QScopedPointer<QTdUser> reqUser(new QTdUser);

@@ -2,8 +2,13 @@ import QtQuick 2.9
 import QtQuick.Layouts 1.3
 import QtQuick.Controls 2.2
 import QtQuick.Controls.Suru 2.2
+import Ubuntu.Components 1.3 as UITK
+import QuickFlux 1.1
 import QTelegram 1.0
 import "../components"
+import "../actions"
+import "../delegates"
+import "../stores"
 
 MessageContentBase {
     id: item
@@ -26,29 +31,47 @@ MessageContentBase {
             myself: false
         }        
         ColumnLayout {
-            anchors {
-                top: parent.top
-                topMargin: message.isOutgoing ? Suru.units.dp(10) : Suru.units.dp(5)
-            }
-            Label {
+            UITK.Label {
+                Layout.fillWidth: true
                 text: "<b>%1 %2</b>".arg(contact.firstName).arg(contact.lastName)
                 color: Suru.foregroundColor
             }
-            Label {
-                text: contact.phoneNumber
-                color: Suru.foregroundColor
+
+            RowLayout {
+                visible: contact.phoneNumber != ""
+                UITK.Icon {
+                    height: units.gu(2)
+                    width: height
+                    name: "call-start"
+                }
+                UITK.Label {
+                    text: "<a href='tel:///"+contact.phoneNumber+"'>" + contact.phoneNumber + "</a>"
+                }
             }
-            Label {
-                text: user && user.username !== "" ? "@" + user.username : ""
-                color: Suru.foregroundColor
+
+            RowLayout {
+                visible: user && user.username != ""
+                UITK.Icon {
+                    height: units.gu(2)
+                    width: height
+                    name: "contact"
+                }
+                UITK.Label {
+                    text: user ? "@" + user.username : ""
+                }
             }
         }
     }
 
     MouseArea {
         anchors.fill: parent
+        enabled: user || contacct.phoneNumber != ""
         onClicked: {
-            //TODO: If this is a Telegram user, open a chat with them
+            if (user) {
+                AppActions.user.showUserInfo(user, currentChat);
+            } else if (contact.phoneNumber != "") {
+                Qt.openUrlExternally("tel:///" + contact.phoneNumber);
+            }
         }
     }
 }

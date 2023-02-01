@@ -91,39 +91,35 @@ bool QTdSuperGroupChat::isWritable() const
 {
     auto statusType = m_status->type();
     switch (statusType) {
-    case QTdObject::Type::CHAT_MEMBER_STATUS_ADMIN: {
-        if (m_isChannel) {
-            auto adminStatus = qobject_cast<QTdChatMemberStatusAdministrator *>(m_status.data());
-            return adminStatus->canPostMessages();
-        }
-        return true;
-        break;
-    }
-    case QTdObject::Type::CHAT_MEMBER_STATUS_CREATOR: {
-        auto creatorStatus = qobject_cast<QTdChatMemberStatusCreator *>(m_status.data());
-        return creatorStatus->isMember();
-        break;
-    }
-    case QTdObject::Type::CHAT_MEMBER_STATUS_BANNED:
-    case QTdObject::Type::CHAT_MEMBER_STATUS_LEFT: {
-        return false;
-        break;
-    }
-    case QTdObject::Type::CHAT_MEMBER_STATUS_MEMBER: {
-        return !m_isChannel;
-        break;
-    }
-    case QTdObject::Type::CHAT_MEMBER_STATUS_RESTRICTED: {
-        auto restrictedStatus = qobject_cast<QTdChatMemberStatusRestricted *>(m_status.data());
-        if (restrictedStatus->isMember()) {
-            // TODO implement chatPermission in QTdChatMemberStatusRestricted and read canSendMessages
-            // until them return always true as the message sending will just fail if canSendMessages == false
+        case QTdObject::Type::CHAT_MEMBER_STATUS_ADMIN: {
+            if (m_isChannel) {
+                auto adminStatus = qobject_cast<QTdChatMemberStatusAdministrator *>(m_status.data());
+                return adminStatus->canPostMessages();
+            }
             return true;
         }
-        return false;
-        break;
+        case QTdObject::Type::CHAT_MEMBER_STATUS_CREATOR: {
+            auto creatorStatus = qobject_cast<QTdChatMemberStatusCreator *>(m_status.data());
+            return creatorStatus->isMember();
+        }
+        case QTdObject::Type::CHAT_MEMBER_STATUS_BANNED:
+        case QTdObject::Type::CHAT_MEMBER_STATUS_LEFT: {
+            return false;
+        }
+        case QTdObject::Type::CHAT_MEMBER_STATUS_MEMBER: {
+            return !m_isChannel;
+        }
+        case QTdObject::Type::CHAT_MEMBER_STATUS_RESTRICTED: {
+            auto restrictedStatus = qobject_cast<QTdChatMemberStatusRestricted *>(m_status.data());
+            if (restrictedStatus->isMember()) {
+                // TODO implement chatPermission in QTdChatMemberStatusRestricted and read canSendMessages
+                // until them return always true as the message sending will just fail if canSendMessages == false
+                return true;
+            }
+            return false;
+        }
     }
-    }
+    return false;
 }
 
 QString QTdSuperGroupChat::restrictionReason() const

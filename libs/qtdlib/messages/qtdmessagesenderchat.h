@@ -21,7 +21,6 @@ public:
     QString fullName() const;
     QTdPhoto *photo() const;
     QString smallPhotoPath() const;
-    QString avatarColor() const;
     QString initials() const;
 
     void unmarshalJson(const QJsonObject &json, const QString &id_key = "chat_id") override;
