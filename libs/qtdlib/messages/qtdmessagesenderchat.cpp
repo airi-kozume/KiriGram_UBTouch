@@ -1,6 +1,5 @@
 #include "qtdmessagesenderchat.h"
 #include "client/qtdclient.h"
-#include "common/qtdhelpers.h"
 #include "chat/qtdchatlistmodel.h"
 #include "utils/debug.h"
 
@@ -64,11 +63,6 @@ QTdPhoto *QTdMessageSenderChat::photo() const
     }
 
     return m_chat->chatPhoto();
-}
-
-QString QTdMessageSenderChat::avatarColor() const
-{
-    return QTdHelpers::avatarColor(id());
 }
 
 QString QTdMessageSenderChat::initials() const

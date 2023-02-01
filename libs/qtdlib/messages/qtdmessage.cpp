@@ -113,8 +113,7 @@ void QTdMessage::unmarshalJson(const QJsonObject &json)
     m_editDate = qint32(json["edit_date"].toInt());
     m_isEdited = m_editDate > 0;
     const QJsonObject sender = json["sender_id"].toObject();
-    m_sender.reset(QTdMessageSender::create(sender, this));
-    m_sender->unmarshalJson(sender);
+    m_sender.reset(QTdMessageSenderFactory::create(sender, this));
 
     m_chatId = json["chat_id"].toVariant().toLongLong();
 
