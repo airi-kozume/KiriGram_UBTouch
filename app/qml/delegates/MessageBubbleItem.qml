@@ -35,7 +35,7 @@ UITK.ListItem {
             UITK.Action {
                 iconName: "delete"
                 text: i18n.tr("Delete")
-                onTriggered: UITK_Popups.PopupUtils.open("qrc:/components/DeleteDialog.qml", base, {message:base.message})
+                onTriggered: UITK_Popups.PopupUtils.open("qrc:/components/DeleteDialog.qml", base, {message:base.message, chat: base.chat})
 
                 visible: message.canBeDeletedOnlyForSelf || message.canBeDeletedForAllUsers
             }

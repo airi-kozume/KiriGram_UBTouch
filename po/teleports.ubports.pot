@@ -43,20 +43,26 @@ msgstr ""
 msgid "Search country name..."
 msgstr ""
 
-#: ../app/qml/components/DeleteDialog.qml:9
+#: ../app/qml/components/DeleteDialog.qml:11
 msgid "Delete Message"
 msgstr ""
 
-#: ../app/qml/components/DeleteDialog.qml:11
+#: ../app/qml/components/DeleteDialog.qml:13
 msgid "Do you really want to delete it?"
 msgstr ""
 
-#: ../app/qml/components/DeleteDialog.qml:12
+#: ../app/qml/components/DeleteDialog.qml:13
+msgid ""
+"The message will be deleted for all users in the chat. Do you really want to "
+"delete it?"
+msgstr ""
+
+#: ../app/qml/components/DeleteDialog.qml:14
 msgid ""
 "The message will be deleted only for you. Do you really want to delete it?"
 msgstr ""
 
-#: ../app/qml/components/DeleteDialog.qml:14
+#: ../app/qml/components/DeleteDialog.qml:16
 #: ../app/qml/delegates/MessageBubbleItem.qml:37
 #: ../app/qml/middleware/SettingsMiddleware.qml:28
 #: ../app/qml/pages/ProxyManagementPage.qml:78

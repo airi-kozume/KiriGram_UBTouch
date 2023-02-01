@@ -500,7 +500,7 @@ Page {
                         switch (d.messageOfInterest.content.type) {
                             case QTdObject.MESSAGE_TEXT:
                                 if(text.trim() == "")
-                                    UITK_Popups.PopupUtils.open("qrc:/components/DeleteDialog.qml", entry, {message:d.messageOfInterest})
+                                    UITK_Popups.PopupUtils.open("qrc:/components/DeleteDialog.qml", entry, {message:d.messageOfInterest, chat: Telegram.chats.chat})
                                 else
                                     AppActions.chat.sendEditMessageText(d.messageOfInterest.id, text.trim())
                                 break;
