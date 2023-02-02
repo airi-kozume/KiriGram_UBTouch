@@ -17,7 +17,7 @@ class QTdInputMessageAudio : public QTdInputMessageContent, public IMessageCapti
 
 public:
     explicit QTdInputMessageAudio(QObject *parent = nullptr);
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
     void setAttachmentPath(const QString &url);
     void setCaption(const QString &text);
     void setCaptionEntities(const QJsonArray &entities);

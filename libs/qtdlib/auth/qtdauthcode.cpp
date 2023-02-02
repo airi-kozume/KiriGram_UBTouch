@@ -25,11 +25,11 @@ qint32 QTdAuthCodeTelegramMessage::length() const
 
 void QTdAuthCodeTelegramMessage::unmarshalJson(const QJsonObject &json)
 {
+    QTdAuthCode::unmarshalJson(json);
     if (json.contains("length")) {
         m_length = json["length"];
         emit lengthChanged();
     }
-    QTdAuthCode::unmarshalJson(json);
 }
 
 QTdAuthCodeSms::QTdAuthCodeSms(QObject *parent)
@@ -51,11 +51,11 @@ qint32 QTdAuthCodeSms::length() const
 
 void QTdAuthCodeSms::unmarshalJson(const QJsonObject &json)
 {
+    QTdAuthCode::unmarshalJson(json);
     if (json.contains("length")) {
         m_length = json["length"];
         emit lengthChanged();
     }
-    QTdAuthCode::unmarshalJson(json);
 }
 
 QTdAuthCodeCall::QTdAuthCodeCall(QObject *parent)
@@ -77,11 +77,11 @@ qint32 QTdAuthCodeCall::length() const
 
 void QTdAuthCodeCall::unmarshalJson(const QJsonObject &json)
 {
+    QTdAuthCode::unmarshalJson(json);
     if (json.contains("length")) {
         m_length = json["length"];
         emit lengthChanged();
     }
-    QTdAuthCode::unmarshalJson(json);
 }
 
 QTdAuthCodeFlashCall::QTdAuthCodeFlashCall(QObject *parent)
@@ -97,12 +97,11 @@ QString QTdAuthCodeFlashCall::pattern() const
 
 void QTdAuthCodeFlashCall::unmarshalJson(const QJsonObject &json)
 {
-
+    QTdAuthCode::unmarshalJson(json);
     if (json.contains("pattern")) {
         m_pattern = json["pattern"].toString();
         emit patternChanged();
     }
-    QTdAuthCode::unmarshalJson(json);
 }
 
 QTdAuthCodeInfo::QTdAuthCodeInfo(QObject *parent)
@@ -135,6 +134,7 @@ QTdAuthCode *QTdAuthCodeInfo::nextType() const
 
 void QTdAuthCodeInfo::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_timeout = json["timeout"];
     if (m_type) {
         delete m_type;

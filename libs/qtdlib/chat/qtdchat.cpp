@@ -132,8 +132,16 @@ bool QTdChat::isSecret() const
 
 bool QTdChat::isGroup() const
 {
-    if (qobject_cast<QTdChatTypeBasicGroup *>(m_chatType.data()) != nullptr)
-        return true;
+    return isBasicGroup() || isSuperGroup();
+}
+
+bool QTdChat::isBasicGroup() const
+{
+    return qobject_cast<QTdChatTypeBasicGroup *>(m_chatType.data()) != nullptr;
+}
+
+bool QTdChat::isSuperGroup() const
+{
     auto result = qobject_cast<QTdChatTypeSuperGroup *>(m_chatType.data());
     return result != nullptr && !result->isChannel();
 }

@@ -21,7 +21,7 @@ public:
     void setChatId(const qint64 &id);
     void setRemoveFromChatList(const bool &remove);
     void setRevoke(const bool &value);
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 };
 
 #endif // QTDDELETECHATHISTORYREQUEST_H

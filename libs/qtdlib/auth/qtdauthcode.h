@@ -32,7 +32,7 @@ public:
     QString qmlLength() const;
     qint32 length() const;
 
-    void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
+    void unmarshalJson(const QJsonObject &json) override;
 signals:
     void lengthChanged();
 
@@ -55,7 +55,7 @@ public:
     QString qmlLength() const;
     qint32 length() const;
 
-    void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
+    void unmarshalJson(const QJsonObject &json) override;
 signals:
     void lengthChanged();
 
@@ -78,7 +78,7 @@ public:
     QString qmlLength() const;
     qint32 length() const;
 
-    void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
+    void unmarshalJson(const QJsonObject &json) override;
 signals:
     void lengthChanged();
 
@@ -100,7 +100,7 @@ public:
 
     QString pattern() const;
 
-    void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
+    void unmarshalJson(const QJsonObject &json) override;
 signals:
     void patternChanged();
 
@@ -128,7 +128,7 @@ public:
     QTdAuthCode *type() const;
     QTdAuthCode *nextType() const;
 
-    void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
+    void unmarshalJson(const QJsonObject &json) override;
 
     static QTdAuthCode *create(const QJsonObject &json, QObject *parent);
 

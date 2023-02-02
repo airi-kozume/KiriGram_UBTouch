@@ -24,6 +24,7 @@ bool QTdMessageVoiceNote::isListened() const
 }
 void QTdMessageVoiceNote::unmarshalJson(const QJsonObject &json)
 {
+    QTdMessageContent::unmarshalJson(json);
     m_voiceNote->unmarshalJson(json["voice_note"].toObject());
     m_caption->unmarshalJson(json["caption"].toObject());
     m_isListened = json["is_listened"].toBool();

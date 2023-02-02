@@ -17,6 +17,7 @@ QTdPhotos::~QTdPhotos()
 
 void QTdPhotos::unmarshalJson(const QJsonObject &json)
 {
+    QAbstractInt64Id::unmarshalJson(json);
     m_hasStickers = json["has_stickers"].toBool();
     const QJsonArray sizes = json["sizes"].toArray();
     for (const QJsonValue &size : sizes) {

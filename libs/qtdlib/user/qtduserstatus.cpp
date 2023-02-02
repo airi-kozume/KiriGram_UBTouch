@@ -57,9 +57,9 @@ QString QTdUserStatusOffline::toString() const
 
 void QTdUserStatusOffline::unmarshalJson(const QJsonObject &json)
 {
+    QTdUserStatus::unmarshalJson(json);
     m_wasOnline.setTime_t(qint32(json["was_online"].toInt()));
     emit wasOnlineChanged(m_wasOnline);
-    QTdObject::unmarshalJson(json);
 }
 
 QTdUserStatusOnline::QTdUserStatusOnline(QObject *parent)
@@ -80,9 +80,9 @@ QString QTdUserStatusOnline::toString() const
 
 void QTdUserStatusOnline::unmarshalJson(const QJsonObject &json)
 {
+    QTdUserStatus::unmarshalJson(json);
     m_expires.setTime_t(qint32(json["expires"].toInt()));
     emit expiresChanged();
-    QTdObject::unmarshalJson(json);
 }
 
 QTdUserStatusRecently::QTdUserStatusRecently(QObject *parent)

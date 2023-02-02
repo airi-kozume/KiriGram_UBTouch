@@ -20,6 +20,7 @@ QTdUser::QTdUser(QObject *parent)
 
 void QTdUser::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     setFirstName(json["first_name"].toString());
     setLastName(json["last_name"].toString());
     setUsername(json["username"].toString());

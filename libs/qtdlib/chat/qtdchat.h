@@ -41,6 +41,8 @@ class QTdChat : public QAbstractInt64Id
     Q_PROPERTY(bool isMuted READ isMuted NOTIFY notificationSettingsChanged)
     Q_PROPERTY(bool isSecret READ isSecret NOTIFY isSecretChanged)
     Q_PROPERTY(bool isGroup READ isGroup NOTIFY isGroupChanged)
+    Q_PROPERTY(bool isBasicGroup READ isBasicGroup NOTIFY isBasicGroupChanged)
+    Q_PROPERTY(bool isSuperGroup READ isSuperGroup NOTIFY isSuperGroupChanged)
     Q_PROPERTY(bool isWritable READ isWritable NOTIFY isWritableChanged)
     Q_PROPERTY(bool isChannel READ isChannel NOTIFY isChannelChanged)
     Q_PROPERTY(bool isPrivate READ isPrivate NOTIFY isPrivateChanged)
@@ -70,7 +72,7 @@ class QTdChat : public QAbstractInt64Id
 
 public:
     explicit QTdChat(QObject *parent = nullptr);
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
     /**
      * @brief Type of the chat
      */
@@ -114,6 +116,14 @@ public:
      * @brief True if chat is a group chat (normal or supergroup)
      */
     bool isGroup() const;
+    /**
+     * @brief True if chat is a basic group chat
+     */
+    bool isBasicGroup() const;
+    /**
+     * @brief True if chat is a super group chat
+     */
+    bool isSuperGroup() const;
     /**
      * @brief True if chat is a channel
      */
@@ -313,6 +323,8 @@ signals:
     void initialsChanged(QString initials);
     void isSecretChanged();
     void isGroupChanged();
+    void isBasicGroupChanged();
+    void isSuperGroupChanged();
     void isChannelChanged();
     void isPrivateChanged();
     void isMyselfChanged();

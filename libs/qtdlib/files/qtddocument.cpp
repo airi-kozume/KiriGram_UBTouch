@@ -30,6 +30,7 @@ QTdFile *QTdDocument::document() const
 
 void QTdDocument::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_fileName = json["file_name"].toString();
     m_mimeType = json["mime_type"].toString();
     if (json.contains("thumbnail")) {

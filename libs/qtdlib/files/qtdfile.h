@@ -27,7 +27,7 @@ public:
 
     QTdRemoteFile *remote() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
     Q_INVOKABLE void downloadFile();
 

@@ -1,6 +1,7 @@
 #include "chat/qtdchattype.h"
 #include "client/qtdclient.h"
 #include "user/qtdusers.h"
+#include "qtdchattype.h"
 
 QTdChatType::QTdChatType(QObject *parent)
     : QTdObject(parent)
@@ -26,9 +27,9 @@ qint64 QTdChatTypeBasicGroup::basicGroupId() const
 
 void QTdChatTypeBasicGroup::unmarshalJson(const QJsonObject &json)
 {
+    QTdChatType::unmarshalJson(json);
     m_groupId = json["basic_group_id"];
     emit groupIdChanged();
-    QTdChatType::unmarshalJson(json);
 }
 
 QTdChatTypePrivate::QTdChatTypePrivate(QObject *parent)
@@ -56,10 +57,10 @@ QTdUser *QTdChatTypePrivate::user() const
 
 void QTdChatTypePrivate::unmarshalJson(const QJsonObject &json)
 {
+    QTdChatType::unmarshalJson(json);
     m_userId = json["user_id"].toVariant().toLongLong();
     emit userIdChanged();
     updateUser(m_userId.value());
-    QTdChatType::unmarshalJson(json);
 }
 
 void QTdChatTypePrivate::updateUser(const qint64 &userId)
@@ -107,9 +108,9 @@ qint64 QTdChatTypeSecret::secretChatId() const
 
 void QTdChatTypeSecret::unmarshalJson(const QJsonObject &json)
 {
+    QTdChatTypePrivate::unmarshalJson(json);
     m_chatId = json["secret_chat_id"].toVariant().toLongLong();
     emit secretChatIdChanged();
-    QTdChatTypePrivate::unmarshalJson(json);
 }
 
 QTdChatTypeSuperGroup::QTdChatTypeSuperGroup(QObject *parent)
@@ -137,9 +138,9 @@ bool QTdChatTypeSuperGroup::isChannel() const
 
 void QTdChatTypeSuperGroup::unmarshalJson(const QJsonObject &json)
 {
+    QTdChatType::unmarshalJson(json);
     m_groupId = json["supergroup_id"];
     emit superGroupIdChanged();
     m_isChannel = json["is_channel"].toBool();
     emit isChannelChanged();
-    QTdChatType::unmarshalJson(json);
 }

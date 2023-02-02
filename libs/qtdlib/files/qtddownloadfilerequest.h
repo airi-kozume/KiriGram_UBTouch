@@ -25,9 +25,9 @@ public:
     void setPriority(const Priority &priority);
     void setFileId(const qint64 &fileId);
 
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 
-    QFuture<QTdResponse> sendAsync() Q_DECL_FINAL;
+    QFuture<QTdResponse> sendAsync();
 
 private:
     Q_DISABLE_COPY(QTdDownloadFileRequest)

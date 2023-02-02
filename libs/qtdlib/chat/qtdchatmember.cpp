@@ -1,32 +1,25 @@
 #include "qtdchatmember.h"
+
+#include <QScopedPointer>
+
 #include "user/qtdusers.h"
 #include "client/qtdclient.h"
 #include "qtdchatactionfactory.h"
+#include "utils/await.h"
+#include "user/requests/qtdgetuserrequest.h"
 
 QTdChatMember::QTdChatMember(QObject *parent)
     : QTdObject(parent)
-    , m_userId(0)
     , m_inviteUserId(0)
     , m_joinedChatDate(0)
     , m_status(Q_NULLPTR)
-    , m_waitingForUser(false)
 {
     setType(CHAT_MEMBER);
 }
 
-QString QTdChatMember::qmlUserId() const
+QTdMessageSender *QTdChatMember::memberId() const
 {
-    return m_userId.toQmlValue();
-}
-
-qint64 QTdChatMember::userId() const
-{
-    return m_userId.value();
-}
-
-QTdUser *QTdChatMember::user() const
-{
-    return QTdUsers::instance()->model()->getByUid(qmlUserId());
+    return m_memberId.data();
 }
 
 QString QTdChatMember::qmlInviteUserId() const
@@ -56,35 +49,11 @@ QTdChatMemberStatus *QTdChatMember::status() const
 
 void QTdChatMember::unmarshalJson(const QJsonObject &json)
 {
-    m_userId = json["user_id"].toVariant().toLongLong();
+    QTdObject::unmarshalJson(json);
+    m_memberId.reset(QTdMessageSenderFactory::create(json["member_id"].toObject(), this));
     m_inviteUserId = json["inviter_user_id"].toVariant().toLongLong();
     m_joinedChatDate = json["joined_chat_date"];
-
-    const QJsonObject status = json["status"].toObject();
-    m_status.reset(QTdChatMemberStatusFactory::create(status, this));
+    m_status.reset(QTdChatMemberStatusFactory::create(json["status"].toObject(), this));
 
     emit chatMemberChanged();
-
-    auto *users = QTdUsers::instance()->model();
-    if (users->getByUid(qmlUserId())) {
-        emit userChanged();
-        return;
-    }
-    connect(QTdUsers::instance(), &QTdUsers::userCreated, this, &QTdChatMember::isUserAvailable);
-    QTdClient::instance()->send(QJsonObject{
-            { "@type", "getUser" },
-            { "user_id", m_userId.value() } });
-    m_waitingForUser = true;
-}
-
-void QTdChatMember::isUserAvailable(const qint64 &userId)
-{
-    if (userId != m_userId.value()) {
-        return;
-    }
-    if (m_waitingForUser) {
-        disconnect(QTdUsers::instance(), &QTdUsers::userCreated, this, &QTdChatMember::isUserAvailable);
-        m_waitingForUser = false;
-    }
-    emit userChanged();
 }

@@ -19,7 +19,7 @@ public:
 
     QString ttl() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void contentChanged();

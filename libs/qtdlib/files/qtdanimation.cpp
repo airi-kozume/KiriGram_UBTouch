@@ -54,6 +54,7 @@ QTdFile *QTdAnimation::animation() const
 
 void QTdAnimation::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_duration = qint32(json["duration"].toInt());
     m_width = qint32(json["width"].toInt());
     m_height = qint32(json["height"].toInt());

@@ -17,8 +17,8 @@ class QTdGetSuperGroupRequest : public QTdRequest
 public:
     explicit QTdGetSuperGroupRequest(QObject *parent = nullptr);
     void setSuperGroupId(const qint64 &id);
-    QJsonObject marshalJson() Q_DECL_FINAL;
-    QFuture<QTdResponse> sendAsync() Q_DECL_FINAL;
+    QJsonObject marshalJson();
+    QFuture<QTdResponse> sendAsync();
 };
 
 #endif // QTDGETSUPERGROUPREQUEST_H

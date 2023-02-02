@@ -90,6 +90,8 @@ void QTdMessage::unmarshalJson(const QJsonObject &json)
         return;
     }
 
+    QAbstractInt64Id::unmarshalJson(json);
+
     // This is a special case to insert a date and unread labels into the
     // model so messages can be grouped by day and by read-state. No data
     // beyond so we just return early.
@@ -111,8 +113,7 @@ void QTdMessage::unmarshalJson(const QJsonObject &json)
     m_editDate = qint32(json["edit_date"].toInt());
     m_isEdited = m_editDate > 0;
     const QJsonObject sender = json["sender_id"].toObject();
-    m_sender.reset(QTdMessageSender::create(sender, this));
-    m_sender->unmarshalJson(sender);
+    m_sender.reset(QTdMessageSenderFactory::create(sender, this));
 
     m_chatId = json["chat_id"].toVariant().toLongLong();
 
@@ -185,7 +186,6 @@ void QTdMessage::unmarshalJson(const QJsonObject &json)
         m_forwardInfo->unmarshalJson(forwardInfo);
     }
     m_ttl = json["ttl"].toInt();
-    QAbstractInt64Id::unmarshalJson(json);
     m_isValid = true;
     emit messageChanged();
 }

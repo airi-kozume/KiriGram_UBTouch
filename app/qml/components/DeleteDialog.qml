@@ -6,17 +6,19 @@ import "../actions"
 
 PopupDialog {
     property var message
+    property var chat
+    property bool isNormalChatOrNormalGroup: !(chat.isSecret || chat.isChannel || chat.isSuperGroup)
     title: i18n.tr("Delete Message")
     text: message.canBeDeletedForAllUsers ?
-    i18n.tr("Do you really want to delete it?") :
-    i18n.tr("The message will be deleted only for you. Do you really want to delete it?")
+        (isNormalChatOrNormalGroup ? i18n.tr("Do you really want to delete it?") : i18n.tr("The message will be deleted for all users in the chat. Do you really want to delete it?"))
+        : i18n.tr("The message will be deleted only for you. Do you really want to delete it?")
     confirmButtonColor: theme.palette.normal.negative
     confirmButtonText: i18n.tr("Delete")
 
     Row {
         spacing: 8
         bottomPadding: 24
-        visible: message.canBeDeletedForAllUsers
+        visible: message.canBeDeletedForAllUsers && isNormalChatOrNormalGroup
 
         UITK.CheckBox {
             id: checkBox

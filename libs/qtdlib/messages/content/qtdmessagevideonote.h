@@ -18,7 +18,7 @@ public:
     QTdVideoNote *videoNote() const;
     bool isViewed() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void dataChanged();

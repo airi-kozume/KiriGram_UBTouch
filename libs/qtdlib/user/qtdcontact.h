@@ -33,7 +33,7 @@ public:
     void setVcard(QString value);
     void setUserId(qint64 value);
 
-    void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
+    void unmarshalJson(const QJsonObject &json) override;
     QJsonObject marshalJson();
 
 signals:
@@ -42,6 +42,7 @@ signals:
 
 private:
     Q_DISABLE_COPY(QTdContact)
+    void getUserFromModel(qint64 id);
     QPointer<QTdUser> m_user;
     QString m_phoneNumber;
     QString m_firstName;

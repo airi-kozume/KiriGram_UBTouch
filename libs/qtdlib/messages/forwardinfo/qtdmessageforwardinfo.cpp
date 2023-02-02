@@ -67,6 +67,7 @@ void QTdMessageForwardInfo::unmarshalJson(const QJsonObject &json)
     if (json.isEmpty()) {
         return;
     }
+    QTdObject::unmarshalJson(json);
     const QJsonObject origin = json["origin"].toObject();
     m_origin.reset(QTdMessageForwardOriginFactory::create(origin, this));
     connect(m_origin.data(), &QTdMessageForwardOrigin::forwardOriginChanged, this, &QTdMessageForwardInfo::forwardInfoChanged);

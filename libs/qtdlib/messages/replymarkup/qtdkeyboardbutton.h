@@ -23,7 +23,7 @@ public:
 
     QString text() const;
     QTdKeyboardButtonType *type() const;
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void textChanged();

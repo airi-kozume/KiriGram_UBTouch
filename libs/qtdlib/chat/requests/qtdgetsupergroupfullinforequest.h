@@ -18,8 +18,8 @@ public:
     explicit QTdGetSuperGroupFullInfoRequest(QObject *parent = nullptr);
 
     void setSupergroupId(const qint64 &id);
-    QJsonObject marshalJson() Q_DECL_FINAL;
-    QFuture<QTdResponse> sendAsync() Q_DECL_FINAL;
+    QJsonObject marshalJson();
+    QFuture<QTdResponse> sendAsync();
 };
 
 #endif // QTDGETSUPERGROUPFULLINFOREQUEST_H

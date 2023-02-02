@@ -126,7 +126,7 @@ public:
             }
         }
     }
-    bool setData(const QModelIndex &index, const QVariant &value, int role) Q_DECL_FINAL
+    bool setData(const QModelIndex &index, const QVariant &value, int role)
     {
         bool ret = false;
         ItemType *item = at(index.row());
@@ -136,7 +136,7 @@ public:
         }
         return ret;
     }
-    QVariant data(const QModelIndex &index, int role) const Q_DECL_FINAL
+    QVariant data(const QModelIndex &index, int role) const
     {
         QVariant ret;
         ItemType *item = at(index.row());
@@ -146,7 +146,7 @@ public:
         }
         return ret;
     }
-    QHash<int, QByteArray> roleNames(void) const Q_DECL_FINAL
+    QHash<int, QByteArray> roleNames(void) const
     {
         return m_roles;
     }
@@ -181,19 +181,19 @@ public: // C++ API
     {
         return (!m_indexByUid.isEmpty() ? m_indexByUid.value(uid, Q_NULLPTR) : Q_NULLPTR);
     }
-    int roleForName(const QByteArray &name) const Q_DECL_FINAL
+    int roleForName(const QByteArray &name) const
     {
         return m_roles.key(name, -1);
     }
-    int count(void) const Q_DECL_FINAL
+    int count(void) const
     {
         return m_count;
     }
-    int size(void) const Q_DECL_FINAL
+    int size(void) const
     {
         return m_count;
     }
-    bool isEmpty(void) const Q_DECL_FINAL
+    bool isEmpty(void) const
     {
         return m_items.isEmpty();
     }
@@ -205,7 +205,7 @@ public: // C++ API
     {
         return m_items.indexOf(item);
     }
-    void clear(void) Q_DECL_FINAL
+    void clear(void)
     {
         if (!m_items.isEmpty()) {
             beginRemoveRows(noParent(), 0, m_items.count() - 1);
@@ -296,7 +296,7 @@ public: // C++ API
             endInsertRows();
         }
     }
-    void move(int idx, int pos) Q_DECL_FINAL
+    void move(int idx, int pos)
     {
         if (idx != pos) {
             // FIXME : use begin/end MoveRows when supported by Repeater, since then use remove/insert pair
@@ -316,7 +316,7 @@ public: // C++ API
             remove(idx);
         }
     }
-    void remove(int idx) Q_DECL_FINAL
+    void remove(int idx)
     {
         if (idx >= 0 && idx < m_items.size()) {
             beginRemoveRows(noParent(), idx, idx);
@@ -340,27 +340,27 @@ public: // C++ API
     }
 
 public: // QML slots implementation
-    void append(QObject *item) Q_DECL_FINAL
+    void append(QObject *item)
     {
         append(qobject_cast<ItemType *>(item));
     }
-    void prepend(QObject *item) Q_DECL_FINAL
+    void prepend(QObject *item)
     {
         prepend(qobject_cast<ItemType *>(item));
     }
-    void insert(int idx, QObject *item) Q_DECL_FINAL
+    void insert(int idx, QObject *item)
     {
         insert(idx, qobject_cast<ItemType *>(item));
     }
-    void remove(QObject *item) Q_DECL_FINAL
+    void remove(QObject *item)
     {
         remove(qobject_cast<ItemType *>(item));
     }
-    bool contains(QObject *item) const Q_DECL_FINAL
+    bool contains(QObject *item) const
     {
         return contains(qobject_cast<ItemType *>(item));
     }
-    int indexOf(QObject *item) const Q_DECL_FINAL
+    int indexOf(QObject *item) const
     {
         return indexOf(qobject_cast<ItemType *>(item));
     }
@@ -368,23 +368,23 @@ public: // QML slots implementation
     {
         return indexOf(get(uid));
     }
-    QObject *get(int idx) const Q_DECL_FINAL
+    QObject *get(int idx) const
     {
         return static_cast<QObject *>(at(idx));
     }
-    QObject *get(const QString &uid) const Q_DECL_FINAL
+    QObject *get(const QString &uid) const
     {
         return static_cast<QObject *>(getByUid(uid));
     }
-    QObject *getFirst(void) const Q_DECL_FINAL
+    QObject *getFirst(void) const
     {
         return static_cast<QObject *>(first());
     }
-    QObject *getLast(void) const Q_DECL_FINAL
+    QObject *getLast(void) const
     {
         return static_cast<QObject *>(last());
     }
-    QVariantList toVarArray(void) const Q_DECL_FINAL
+    QVariantList toVarArray(void) const
     {
         return qListToVariant<ItemType *>(m_items);
     }
@@ -410,7 +410,7 @@ protected: // internal stuff
         static const int ret = Qt::UserRole;
         return ret;
     }
-    int rowCount(const QModelIndex &parent = QModelIndex()) const Q_DECL_FINAL
+    int rowCount(const QModelIndex &parent = QModelIndex()) const
     {
         return (!parent.isValid() ? m_items.count() : 0);
     }
@@ -452,7 +452,7 @@ protected: // internal stuff
             }
         }
     }
-    void onItemPropertyChanged(void) Q_DECL_FINAL
+    void onItemPropertyChanged(void)
     {
         ItemType *item = qobject_cast<ItemType *>(sender());
         const int row = m_items.indexOf(item);

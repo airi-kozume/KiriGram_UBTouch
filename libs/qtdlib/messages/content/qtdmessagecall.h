@@ -32,7 +32,7 @@ public:
     QString typeText() const;
 
     void setOutgoing(const bool isOutgoing);
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void contentChanged();

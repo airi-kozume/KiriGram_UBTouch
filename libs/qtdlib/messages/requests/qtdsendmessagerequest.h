@@ -25,7 +25,7 @@ public:
     void setReplyToMessageId(const qint64 &id);
     void setDisableNotification(const bool value);
     void setSendDate(const qint32 value);
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
     QFuture<QTdResponse> sendAsync();
 
 private:

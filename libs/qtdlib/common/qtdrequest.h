@@ -39,7 +39,7 @@ public:
      * @brief sendAsync
      * @return QTdResponse - will either be resp.isOk() or resp.isError()
      */
-    QFuture<QTdResponse> sendAsync() Q_DECL_FINAL;
+    QFuture<QTdResponse> sendAsync();
 };
 
 #endif // QTDREQUEST_H

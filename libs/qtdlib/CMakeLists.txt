@@ -254,6 +254,7 @@ set(
     user/requests/qtdremovecontactsrequest.cpp
     user/requests/qtdgetcontactsrequest.cpp
     user/requests/qtdgetuserfullinforequest.cpp
+    user/requests/qtdsearchuserbyphonenumberrequest.cpp
     utils/qtdtextformatter.cpp
     utils/qtdmediatools.cpp
 )

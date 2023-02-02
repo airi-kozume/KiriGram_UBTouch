@@ -89,7 +89,6 @@ Middleware {
             if (contacts.length === 0) {
                 return;
             }
-            console.log("Parsed " + contacts.length + " contacts.");
             for (let i = 0; i < contacts.length; i++) {
                 const contact = parseContact(contacts[i]);
                 AppActions.chat.sendContactParsed(contact['firstName'], contact['lastName'], contact['phone']);
@@ -99,7 +98,6 @@ Middleware {
     }
 
     function sendContact(message) {
-        console.log("Parsing vcf:", message.url);
         contact_parser.vCardUrl = message.url;
     }
 

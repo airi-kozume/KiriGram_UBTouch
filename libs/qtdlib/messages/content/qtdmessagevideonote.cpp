@@ -20,6 +20,7 @@ bool QTdMessageVideoNote::isViewed() const
 
 void QTdMessageVideoNote::unmarshalJson(const QJsonObject &json)
 {
+    QTdMessageContent::unmarshalJson(json);
     m_videoNote->unmarshalJson(json["video_note"].toObject());
     m_isViewed = json["is_viewed"].toBool();
     m_isSecret = json["is_secret"].toBool();

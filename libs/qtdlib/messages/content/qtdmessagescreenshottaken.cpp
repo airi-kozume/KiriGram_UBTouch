@@ -8,4 +8,5 @@ QTdMessageScreenshotTaken::QTdMessageScreenshotTaken(QObject *parent)
 
 void QTdMessageScreenshotTaken::unmarshalJson(const QJsonObject &json)
 {
+    QTdMessageContent::unmarshalJson(json);
 }

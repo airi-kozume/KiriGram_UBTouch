@@ -41,6 +41,7 @@ QTdFile *QTdVoiceNote::voice() const
 
 void QTdVoiceNote::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_duration = qint32(json["duration"].toInt());
     m_waveform = json["waveform"].toString();
     m_mimeType = json["mime_type"].toString();

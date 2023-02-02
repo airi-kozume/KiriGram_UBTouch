@@ -14,6 +14,7 @@ QString QTdKeyboardButton::text() const
 
 void QTdKeyboardButton::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_text = json["text"].toString();
     m_type.reset(QTdKeyboardButtonTypeFactory::create(json["type"].toObject(), this));   
 }

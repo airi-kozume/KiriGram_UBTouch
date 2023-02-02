@@ -16,6 +16,7 @@ class QTdChatMemberStatus : public QTdObject
     Q_DISABLE_COPY(QTdChatMemberStatus)
 public:
     explicit QTdChatMemberStatus(QObject *parent = nullptr);
+
 };
 
 /**
@@ -56,7 +57,7 @@ public:
 
     bool canPromoteMembers() const;
 
-    void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void statusChanged();
@@ -88,7 +89,7 @@ public:
 
     QDateTime qmlBannedUntilDate() const;
     qint32 bannedUntilDate() const;
-    void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
+    void unmarshalJson(const QJsonObject &json) override;
 signals:
     void statusChanged();
 
@@ -109,7 +110,7 @@ class QTdChatMemberStatusCreator : public QTdChatMemberStatus
 public:
     explicit QTdChatMemberStatusCreator(QObject *parent = Q_NULLPTR);
     bool isMember() const;
-    void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
+    void unmarshalJson(const QJsonObject &json) override;
 signals:
     void statusChanged();
 
@@ -156,7 +157,7 @@ class QTdChatMemberStatusRestricted : public QTdChatMemberStatus
     Q_PROPERTY(QDateTime restrictedUntil READ qmlRestrictedUntil NOTIFY statusChanged)
 public:
     explicit QTdChatMemberStatusRestricted(QObject *parent = Q_NULLPTR);
-    void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
+    void unmarshalJson(const QJsonObject &json) override;
     bool isMember() const;
     QDateTime qmlRestrictedUntil() const;
     qint32 restrictedUntil() const;

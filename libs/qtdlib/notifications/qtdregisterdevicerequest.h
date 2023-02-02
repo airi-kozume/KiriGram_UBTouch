@@ -17,9 +17,9 @@ public:
 
     void setToken(const QString &token);
 
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 
-    QFuture<QTdResponse> sendAsync() Q_DECL_FINAL;
+    QFuture<QTdResponse> sendAsync();
 
 private:
     QString m_token;

@@ -19,7 +19,7 @@ public:
     explicit QTdSetChatMessageTtlRequest(QObject *parent = nullptr);
     void setChatId(const qint64 &id);
     void setTTL(const qint32 &ttl);
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 };
 
 #endif // QTDSETCHATMESSAGETTLREQUEST_H

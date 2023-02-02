@@ -106,6 +106,7 @@ QJsonObject QTdProxyType::marshalJson()
 
 void QTdProxyType::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_username = json["username"].toString();
     m_password = json["password"].toString();
     m_secret = json["secret"].toString();

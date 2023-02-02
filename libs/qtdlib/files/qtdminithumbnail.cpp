@@ -31,9 +31,9 @@ qint32 QTdMiniThumbnail::height() const
 
 void QTdMiniThumbnail::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_data = json["data"].toString();
     m_width = qint32(json["width"].toInt());
     m_height = qint32(json["height"].toInt());
-    QTdObject::unmarshalJson(json);
     emit miniThumbnailChanged();
 }

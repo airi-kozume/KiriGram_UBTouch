@@ -35,12 +35,12 @@ public:
     bool useDefaultDisableMentionNotes() const;
     bool disableMentionNotes() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
     /**
      * @brief marshalJson
      * @return QJsonObject of the request suitable for sending to tdlib
      */
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
     
 signals:
     void muteForChanged();

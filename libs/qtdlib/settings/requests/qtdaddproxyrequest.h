@@ -22,8 +22,8 @@ public:
     void setType(QPointer<QTdProxyType> value);
     void setEnable(bool value);
 
-    QJsonObject marshalJson() Q_DECL_FINAL;
-    QFuture<QTdResponse> sendAsync() Q_DECL_FINAL;
+    QJsonObject marshalJson();
+    QFuture<QTdResponse> sendAsync();
 
 private:
     QString m_server;

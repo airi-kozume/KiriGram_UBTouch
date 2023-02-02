@@ -284,7 +284,6 @@ Page {
             if (contacts.length === 0) {
                 return;
             }
-            console.log("Parsed " + contacts.length + " contacts.");
             if (contacts.length === 1) {
                 var singleContact = parseContact(contacts[0]);
                 importedContactCount = 1;
@@ -300,7 +299,6 @@ Page {
                     var contact = parseContact(contacts[i]);
                     if (contact.phone !== "" && contact.firstName !== "") {
                         AppActions.user.addUser(contact['phone'],contact['firstName'] ,contact['lastName'])
-                        console.log("added user "+contact['firstName'])
                         importedContactCount++;
                     }
                 }

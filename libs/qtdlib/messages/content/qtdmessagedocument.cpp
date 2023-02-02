@@ -19,6 +19,7 @@ QTdFormattedText *QTdMessageDocument::caption() const
 }
 void QTdMessageDocument::unmarshalJson(const QJsonObject &json)
 {
+    QTdMessageContent::unmarshalJson(json);
     m_document->unmarshalJson(json["document"].toObject());
     m_caption->unmarshalJson(json["caption"].toObject());
     m_infoText = m_caption->text() != "" ? m_caption->oneLineText() : "";

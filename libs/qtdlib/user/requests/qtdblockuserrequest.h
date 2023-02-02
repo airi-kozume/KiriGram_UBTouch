@@ -37,7 +37,7 @@ public:
     void setUserId(const qint64 &id);
     void setUserId(const QString &id);
 
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 
 private:
     Q_DISABLE_COPY(QTdBlockUserRequest)

@@ -18,7 +18,7 @@ class QTdProxy : public QAbstractInt64Id
 
 public:
     explicit QTdProxy(QObject *parent = nullptr);
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
     QString server();
     qint32 port();

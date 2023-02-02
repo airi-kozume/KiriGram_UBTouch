@@ -19,9 +19,9 @@ public:
     void setFromChatId(const qint64 fromChatId);
     void setMessageIds(const QList<qint64> &messageIds);
 
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 
-    QFuture<QTdResponse> sendAsync() Q_DECL_FINAL;
+    QFuture<QTdResponse> sendAsync();
 
 private:
     Q_DISABLE_COPY(QTdForwardMessagesRequest)

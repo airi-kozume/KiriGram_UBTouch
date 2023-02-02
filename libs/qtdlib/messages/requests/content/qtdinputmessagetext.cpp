@@ -47,6 +47,7 @@ bool QTdInputMessageText::disableWebPagePreview() const
 
 void QTdInputMessageText::unmarshalJson(const QJsonObject &json)
 {
+    QTdInputMessageContent::unmarshalJson(json);
     m_clear_draft = json["clear_draft"].toBool();
     m_disable_web_page_preview = json["m_disable_web_page_preview"].toBool();
     QScopedPointer<QTdFormattedText> formattedText(new QTdFormattedText);

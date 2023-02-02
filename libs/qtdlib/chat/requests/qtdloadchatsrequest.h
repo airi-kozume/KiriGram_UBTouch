@@ -22,7 +22,7 @@ public:
 
     void setLimit(const qint64 value);
 
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 
 private:
     QString m_chatList;

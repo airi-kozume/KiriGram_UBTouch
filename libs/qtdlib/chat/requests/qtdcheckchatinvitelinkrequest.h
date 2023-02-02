@@ -17,8 +17,8 @@ public:
 
     void setInviteLink(const QString &inviteLink);
 
-    QJsonObject marshalJson() Q_DECL_FINAL;
-    QFuture<QTdResponse> sendAsync() Q_DECL_FINAL;
+    QJsonObject marshalJson();
+    QFuture<QTdResponse> sendAsync();
 
 private:
     QString m_inviteLink;

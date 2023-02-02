@@ -1,6 +1,28 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 0.17.1
+
+### Bugfix
+- Hotfix for crash bug in 0.17.0
+
+## 0.17
+
+### Added
+- Attaching and viewing contacts is finally released!
+- Proxy Support is here! You can manage a proxy server from settings or at login
+ 
+### Changed
+- Sent messages are no longer generating a placeholder message that got stuck when sending failed
+- Update to tdlib 1.8.2
+- Deleting messages: Show checkbox if message should be deleted for everyone
+
+### Bugfix
+- Fixed the startup crash from 0.16
+- New message interaction info could crash the App sometimes
+- Continuing to fix various App hang conditions with asynchronous requests
+- Preventing potential memory leaks by using managed pointers everywhere
+
 ## 0.16
 
 ### Added

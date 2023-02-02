@@ -25,7 +25,7 @@ public:
     void setOffset(const qint32 &offset);
     void setLimit(const qint32 &limit);
     void setOnlyLocal(bool value);
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
     QFuture<QTdResponse> sendAsync();
 };
 
