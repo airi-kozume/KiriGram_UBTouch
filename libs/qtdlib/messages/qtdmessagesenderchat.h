@@ -23,7 +23,7 @@ public:
     QString smallPhotoPath() const;
     QString initials() const;
 
-    void unmarshalJson(const QJsonObject &json, const QString &id_key = "chat_id") override;
+    void unmarshalJson(const QJsonObject &json, const QString &id_key) override;
 signals:
     void chatChanged();
 

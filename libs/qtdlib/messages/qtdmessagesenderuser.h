@@ -24,7 +24,7 @@ public:
     QString smallPhotoPath() const;
     QString initials() const;
 
-    void unmarshalJson(const QJsonObject &json, const QString &id_key = "user_id");
+    void unmarshalJson(const QJsonObject &json, const QString &id_key) override;
 signals:
     void userChanged();
 

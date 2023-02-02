@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-01-25 20:54+0000\n"
+"POT-Creation-Date: 2023-02-02 06:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -71,8 +71,8 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: ../app/qml/components/DeleteDialog.qml:26
-#: ../app/qml/middleware/ChatMiddleware.qml:110
+#: ../app/qml/components/DeleteDialog.qml:28
+#: ../app/qml/middleware/ChatMiddleware.qml:108
 msgid "Delete for all users"
 msgstr ""
 
@@ -311,7 +311,7 @@ msgid "Missing label..."
 msgstr ""
 
 #: ../app/qml/delegates/MessageUnsupported.qml:4
-#: ../libs/qtdlib/messages/content/qtdmessageunsupported.cpp:12
+#: ../libs/qtdlib/messages/content/qtdmessageunsupported.cpp:13
 msgid "Unsupported message"
 msgstr ""
 
@@ -319,24 +319,24 @@ msgstr ""
 msgid "Unknown message type, see logfile for details..."
 msgstr ""
 
-#: ../app/qml/middleware/ChatMiddleware.qml:108
+#: ../app/qml/middleware/ChatMiddleware.qml:106
 msgid "Are you sure you want to clear the history?"
 msgstr ""
 
-#: ../app/qml/middleware/ChatMiddleware.qml:109
+#: ../app/qml/middleware/ChatMiddleware.qml:107
 #: ../app/qml/pages/ChatListPage.qml:224
 msgid "Clear history"
 msgstr ""
 
-#: ../app/qml/middleware/ChatMiddleware.qml:120
+#: ../app/qml/middleware/ChatMiddleware.qml:118
 msgid "Are you sure you want to leave this chat?"
 msgstr ""
 
-#: ../app/qml/middleware/ChatMiddleware.qml:121
+#: ../app/qml/middleware/ChatMiddleware.qml:119
 msgid "Leave"
 msgstr ""
 
-#: ../app/qml/middleware/ChatMiddleware.qml:137
+#: ../app/qml/middleware/ChatMiddleware.qml:135
 msgid "Join group"
 msgstr ""
 
@@ -840,15 +840,15 @@ msgstr ""
 msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr ""
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:84 ../libs/qtdlib/user/qtduser.cpp:201
+#: ../libs/qtdlib/chat/qtdchat.cpp:84 ../libs/qtdlib/user/qtduser.cpp:202
 msgid "Deleted User"
 msgstr ""
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:323
+#: ../libs/qtdlib/chat/qtdchat.cpp:331
 msgid "Draft:"
 msgstr ""
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:334
+#: ../libs/qtdlib/chat/qtdchat.cpp:342
 msgid "Me"
 msgstr ""
 
@@ -980,16 +980,16 @@ msgstr ""
 msgid "are uploading audio..."
 msgstr ""
 
-#: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:26
+#: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF"
 msgstr ""
 
-#: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:26
+#: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF,"
 msgstr ""
 
 #: ../libs/qtdlib/messages/content/qtdmessagebasicgroupchatcreate.cpp:24
-#: ../libs/qtdlib/messages/content/qtdmessagesupergroupchatcreate.cpp:22
+#: ../libs/qtdlib/messages/content/qtdmessagesupergroupchatcreate.cpp:23
 msgid "created this group"
 msgstr ""
 
@@ -1038,7 +1038,7 @@ msgstr ""
 msgid "joined the group"
 msgstr ""
 
-#: ../libs/qtdlib/messages/content/qtdmessagechatchangephoto.cpp:20
+#: ../libs/qtdlib/messages/content/qtdmessagechatchangephoto.cpp:21
 msgid "changed the chat photo"
 msgstr ""
 
@@ -1062,16 +1062,16 @@ msgstr ""
 msgid "joined the group via the public link"
 msgstr ""
 
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:32
+#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:33
 msgid "Self-destruct timer was set"
 msgstr ""
 
-#: ../libs/qtdlib/messages/content/qtdmessagechatupgradefrom.cpp:29
-#: ../libs/qtdlib/messages/content/qtdmessagechatupgradeto.cpp:29
+#: ../libs/qtdlib/messages/content/qtdmessagechatupgradefrom.cpp:30
+#: ../libs/qtdlib/messages/content/qtdmessagechatupgradeto.cpp:30
 msgid "upgraded to supergroup"
 msgstr ""
 
-#: ../libs/qtdlib/messages/content/qtdmessagecontact.cpp:18
+#: ../libs/qtdlib/messages/content/qtdmessagecontact.cpp:19
 msgid "Contact"
 msgstr ""
 
@@ -1102,19 +1102,19 @@ msgstr ""
 msgid "dd MMMM"
 msgstr ""
 
-#: ../libs/qtdlib/messages/content/qtdmessagelocation.cpp:19
+#: ../libs/qtdlib/messages/content/qtdmessagelocation.cpp:20
 msgid "Location"
 msgstr ""
 
-#: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:27
+#: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:28
 msgid "Photo"
 msgstr ""
 
-#: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:27
+#: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:28
 msgid "Photo,"
 msgstr ""
 
-#: ../libs/qtdlib/messages/content/qtdmessagepinmessage.cpp:19
+#: ../libs/qtdlib/messages/content/qtdmessagepinmessage.cpp:20
 msgid "Pinned Message"
 msgstr ""
 
@@ -1122,23 +1122,23 @@ msgstr ""
 msgid "Sticker"
 msgstr ""
 
-#: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:26
+#: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:27
 msgid "Video"
 msgstr ""
 
-#: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:26
+#: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:27
 msgid "Video,"
 msgstr ""
 
-#: ../libs/qtdlib/messages/content/qtdmessagevideonote.cpp:26
+#: ../libs/qtdlib/messages/content/qtdmessagevideonote.cpp:27
 msgid "Video message"
 msgstr ""
 
-#: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:31
+#: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:32
 msgid "Voice message"
 msgstr ""
 
-#: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:31
+#: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:32
 msgid "Voice message,"
 msgstr ""
 
@@ -1154,7 +1154,7 @@ msgstr ""
 msgid "Unread Messages"
 msgstr ""
 
-#: ../libs/qtdlib/user/qtduser.cpp:244
+#: ../libs/qtdlib/user/qtduser.cpp:245
 msgid "Bot"
 msgstr ""
 
