@@ -1,6 +1,11 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 0.17.1
+
+### Bugfix
+- Hotfix for crash bug in 0.17.0
+
 ## 0.17
 
 ### Added
