@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-05-19 19:35+0000\n"
+"POT-Creation-Date: 2023-02-02 06:48+0000\n"
 "PO-Revision-Date: 2023-01-06 22:50+0000\n"
 "Last-Translator: Steve <steve.kueffer.ch@gmail.com>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/ubports/teleports/"
@@ -23,6 +23,18 @@ msgstr ""
 msgid "Back"
 msgstr "Retour"
 
+#: ../app/qml/components/AttachPhotoDialog.qml:9
+msgid "Do you want to attach this in compressed or uncompressed quality?"
+msgstr ""
+
+#: ../app/qml/components/AttachPhotoDialog.qml:11
+msgid "Compressed picture"
+msgstr ""
+
+#: ../app/qml/components/AttachPhotoDialog.qml:12
+msgid "Uncompressed picture"
+msgstr ""
+
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
 msgid "Choose a country"
@@ -32,7 +44,19 @@ msgstr "Choisissez un pays"
 msgid "Search country name..."
 msgstr "Rechercher le nom d'un pays..."
 
-#: ../app/qml/components/DeleteDialog.qml:9
+#: ../app/qml/components/DeleteDialog.qml:11
+#, fuzzy
+#| msgid "Schedule message:"
+msgid "Delete Message"
+msgstr "Programmer l'envoi du message:"
+
+#: ../app/qml/components/DeleteDialog.qml:13
+#, fuzzy
+#| msgid "Are you sure you want to clear the history?"
+msgid "Do you really want to delete it?"
+msgstr "Voulez-vous vraiment supprimer l'historique ?"
+
+#: ../app/qml/components/DeleteDialog.qml:13
 msgid ""
 "The message will be deleted for all users in the chat. Do you really want to "
 "delete it?"
@@ -40,22 +64,29 @@ msgstr ""
 "Ce message ne sera plus visible pour tous les membres de la discussion. "
 "Voulez-vous vraiment le supprimer ?"
 
-#: ../app/qml/components/DeleteDialog.qml:10
+#: ../app/qml/components/DeleteDialog.qml:14
 msgid ""
 "The message will be deleted only for you. Do you really want to delete it?"
 msgstr ""
 "Ce message ne sera supprimé que pour vous. Voulez-vous vraiment le "
 "supprimer ?"
 
-#: ../app/qml/components/DeleteDialog.qml:12
+#: ../app/qml/components/DeleteDialog.qml:16
 #: ../app/qml/delegates/MessageBubbleItem.qml:37
-#: ../app/qml/pages/SettingsPage.qml:151 ../app/qml/pages/UserListPage.qml:121
+#: ../app/qml/middleware/SettingsMiddleware.qml:28
+#: ../app/qml/pages/ProxyManagementPage.qml:78
+#: ../app/qml/pages/SettingsPage.qml:166 ../app/qml/pages/UserListPage.qml:121
 #: ../app/qml/pages/UserListPage.qml:215
 msgid "Delete"
 msgstr "Supprimer"
 
+#: ../app/qml/components/DeleteDialog.qml:28
+#: ../app/qml/middleware/ChatMiddleware.qml:108
+msgid "Delete for all users"
+msgstr ""
+
 #: ../app/qml/components/GroupPreviewDialog.qml:35
-#: ../app/qml/pages/MessageListPage.qml:33
+#: ../app/qml/pages/MessageListPage.qml:37
 msgid "%1 member"
 msgid_plural "%1 members"
 msgstr[0] "%1 membre"
@@ -79,37 +110,37 @@ msgstr "Valider"
 
 #: ../app/qml/components/PopupDialog.qml:15
 #: ../app/qml/components/PopupWaitCancel.qml:13
-#: ../app/qml/pages/ChatListPage.qml:32
+#: ../app/qml/pages/ChatListPage.qml:38
 msgid "Cancel"
 msgstr "Annuler"
 
-#: ../app/qml/components/SendMessageOptionsDialog.qml:18
+#: ../app/qml/components/SendMessageOptionsDialog.qml:20
 msgid "Send Message options"
 msgstr "Envoyer les options de message"
 
-#: ../app/qml/components/SendMessageOptionsDialog.qml:19
-#: ../app/qml/pages/ChatListPage.qml:466
-#: ../app/qml/pages/MessageListPage.qml:868
+#: ../app/qml/components/SendMessageOptionsDialog.qml:21
+#: ../app/qml/pages/ChatListPage.qml:484
+#: ../app/qml/pages/MessageListPage.qml:837
 msgid "Send"
 msgstr "Envoyer"
 
-#: ../app/qml/components/SendMessageOptionsDialog.qml:24
+#: ../app/qml/components/SendMessageOptionsDialog.qml:29
 msgid "Send push notification"
 msgstr "Envoyer les notifications"
 
-#: ../app/qml/components/SendMessageOptionsDialog.qml:28
+#: ../app/qml/components/SendMessageOptionsDialog.qml:34
 msgid "Schedule message:"
 msgstr "Programmer l'envoi du message:"
 
-#: ../app/qml/components/SendMessageOptionsDialog.qml:40
+#: ../app/qml/components/SendMessageOptionsDialog.qml:53
 msgid "Send immediately"
 msgstr "Envoyer immédiatement"
 
-#: ../app/qml/components/SendMessageOptionsDialog.qml:45
+#: ../app/qml/components/SendMessageOptionsDialog.qml:60
 msgid "Wait until specified date and time"
 msgstr "Attendre une date / heure spécifique"
 
-#: ../app/qml/components/SendMessageOptionsDialog.qml:49
+#: ../app/qml/components/SendMessageOptionsDialog.qml:68
 msgid "Wait until the receiver goes online"
 msgstr "Attendre que le destinataire soit en ligne"
 
@@ -168,6 +199,7 @@ msgstr "Copier"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:59
 #: ../app/qml/pages/ChatInfoPage.qml:34
+#: ../app/qml/pages/ProxyManagementPage.qml:87
 msgid "Edit"
 msgstr "Modifier"
 
@@ -180,7 +212,7 @@ msgid "Sticker Pack info"
 msgstr "Informations au sujet du pack d'autocollants"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:79
-#: ../app/qml/pages/ChatListPage.qml:442
+#: ../app/qml/pages/ChatListPage.qml:460
 msgid "Forward"
 msgstr "Transférer"
 
@@ -288,7 +320,7 @@ msgid "Missing label..."
 msgstr "Étiquette manquante..."
 
 #: ../app/qml/delegates/MessageUnsupported.qml:4
-#: ../libs/qtdlib/messages/content/qtdmessageunsupported.cpp:12
+#: ../libs/qtdlib/messages/content/qtdmessageunsupported.cpp:13
 msgid "Unsupported message"
 msgstr "Message non supporté"
 
@@ -297,24 +329,24 @@ msgid "Unknown message type, see logfile for details..."
 msgstr ""
 "Type de message inconnu, consultez les journaux pour plus de détails..."
 
-#: ../app/qml/middleware/ChatMiddleware.qml:37
+#: ../app/qml/middleware/ChatMiddleware.qml:106
 msgid "Are you sure you want to clear the history?"
 msgstr "Voulez-vous vraiment supprimer l'historique ?"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:38
-#: ../app/qml/pages/ChatListPage.qml:210
+#: ../app/qml/middleware/ChatMiddleware.qml:107
+#: ../app/qml/pages/ChatListPage.qml:224
 msgid "Clear history"
 msgstr "Effacer l'historique"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:47
+#: ../app/qml/middleware/ChatMiddleware.qml:118
 msgid "Are you sure you want to leave this chat?"
 msgstr "Voulez-vous vraiment quitter cette discussion ?"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:48
+#: ../app/qml/middleware/ChatMiddleware.qml:119
 msgid "Leave"
 msgstr "Quitter"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:63
+#: ../app/qml/middleware/ChatMiddleware.qml:135
 msgid "Join group"
 msgstr "Rejoindre le groupe"
 
@@ -322,7 +354,13 @@ msgstr "Rejoindre le groupe"
 msgid "Close"
 msgstr "Fermer"
 
-#: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:156
+#: ../app/qml/middleware/SettingsMiddleware.qml:17
+#, fuzzy
+#| msgid "Are you sure you want to clear the history?"
+msgid "Are you sure you want to delete this proxy server?"
+msgstr "Voulez-vous vraiment supprimer l'historique ?"
+
+#: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:161
 msgid "About"
 msgstr "À propos"
 
@@ -369,102 +407,103 @@ msgid "Edit user data and press Save"
 msgstr "Modifiez les données de l'utilisateur et appuyez sur Enregistrer"
 
 #: ../app/qml/pages/ChatInfoPage.qml:62
+#: ../app/qml/pages/settings/AddOrEditProxyPage.qml:45
 msgid "Save"
 msgstr "Enregistrer"
 
-#: ../app/qml/pages/ChatInfoPage.qml:73 ../app/qml/pages/UserListPage.qml:67
-msgid "Phone no"
-msgstr "Numéro de téléphone"
+#: ../app/qml/pages/ChatInfoPage.qml:70
+msgid "Hidden Number"
+msgstr ""
 
-#: ../app/qml/pages/ChatInfoPage.qml:82 ../app/qml/pages/UserListPage.qml:75
+#: ../app/qml/pages/ChatInfoPage.qml:80 ../app/qml/pages/UserListPage.qml:75
 msgid "First name"
 msgstr "Prénom"
 
-#: ../app/qml/pages/ChatInfoPage.qml:91 ../app/qml/pages/UserListPage.qml:83
+#: ../app/qml/pages/ChatInfoPage.qml:89 ../app/qml/pages/UserListPage.qml:83
 msgid "Last name"
 msgstr "Nom"
 
-#: ../app/qml/pages/ChatInfoPage.qml:130
+#: ../app/qml/pages/ChatInfoPage.qml:128
 msgid "Notifications"
 msgstr "Notifications"
 
-#: ../app/qml/pages/ChatInfoPage.qml:159
+#: ../app/qml/pages/ChatInfoPage.qml:157
 msgid "%1 group in common"
 msgid_plural "%1 groups in common"
 msgstr[0] "%1 groupe en commun"
 msgstr[1] "%1 groupes en commun"
 
-#: ../app/qml/pages/ChatInfoPage.qml:184
+#: ../app/qml/pages/ChatInfoPage.qml:182
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:15
 msgid "Encryption Key"
 msgstr "Clé de chiffrement"
 
-#: ../app/qml/pages/ChatInfoPage.qml:202
+#: ../app/qml/pages/ChatInfoPage.qml:200
 msgid "Set self-destruct timer"
 msgstr "Définir la durée de vie des messages"
 
-#: ../app/qml/pages/ChatListPage.qml:21
+#: ../app/qml/pages/ChatListPage.qml:27
 msgid "Select destination or cancel..."
 msgstr "Sélectionnez une destination ou annulez..."
 
-#: ../app/qml/pages/ChatListPage.qml:40 ../app/qml/pages/ChatListPage.qml:137
+#: ../app/qml/pages/ChatListPage.qml:46 ../app/qml/pages/ChatListPage.qml:143
 #: ../app/qml/pages/SettingsPage.qml:22
 msgid "Settings"
 msgstr "Paramètres"
 
-#: ../app/qml/pages/ChatListPage.qml:63
+#: ../app/qml/pages/ChatListPage.qml:69
 msgid "Search"
 msgstr "Rechercher"
 
-#: ../app/qml/pages/ChatListPage.qml:113
+#: ../app/qml/pages/ChatListPage.qml:119
 msgid "All"
 msgstr "Tout"
 
-#: ../app/qml/pages/ChatListPage.qml:113
+#: ../app/qml/pages/ChatListPage.qml:119
 msgid "Archived"
 msgstr "Archivé"
 
-#: ../app/qml/pages/ChatListPage.qml:113
+#: ../app/qml/pages/ChatListPage.qml:119
 msgid "Personal"
 msgstr "Personnel"
 
-#: ../app/qml/pages/ChatListPage.qml:113
+#: ../app/qml/pages/ChatListPage.qml:119
 msgid "Unread"
 msgstr "Non lu"
 
-#: ../app/qml/pages/ChatListPage.qml:127 ../libs/qtdlib/chat/qtdchat.cpp:83
+#: ../app/qml/pages/ChatListPage.qml:133 ../libs/qtdlib/chat/qtdchat.cpp:80
 msgid "Saved Messages"
 msgstr "Messages enregistrés"
 
-#: ../app/qml/pages/ChatListPage.qml:132 ../app/qml/pages/UserListPage.qml:19
+#: ../app/qml/pages/ChatListPage.qml:138 ../app/qml/pages/UserListPage.qml:19
 msgid "Contacts"
 msgstr "Contacts"
 
-#: ../app/qml/pages/ChatListPage.qml:143
+#: ../app/qml/pages/ChatListPage.qml:149
 msgid "Night mode"
 msgstr "Mode nuit"
 
-#: ../app/qml/pages/ChatListPage.qml:205
+#: ../app/qml/pages/ChatListPage.qml:219
 msgid "Leave chat"
 msgstr "Quitter la discussion"
 
-#: ../app/qml/pages/ChatListPage.qml:221 ../app/qml/pages/UserListPage.qml:131
+#: ../app/qml/pages/ChatListPage.qml:235 ../app/qml/pages/UserListPage.qml:131
 msgid "Info"
 msgstr "Informations"
 
-#: ../app/qml/pages/ChatListPage.qml:440
+#: ../app/qml/pages/ChatListPage.qml:458
 msgid "Do you want to forward the selected messages to %1?"
 msgstr "Voulez-vous transférer le message sélectionné à %1 ?"
 
-#: ../app/qml/pages/ChatListPage.qml:455 ../app/qml/pages/ChatListPage.qml:480
+#: ../app/qml/pages/ChatListPage.qml:473 ../app/qml/pages/ChatListPage.qml:498
 msgid "Enter optional message..."
 msgstr "Saisissez un message (facultatif)..."
 
-#: ../app/qml/pages/ChatListPage.qml:463
+#: ../app/qml/pages/ChatListPage.qml:481
 msgid "Do you want to send the imported files to %1?"
 msgstr "Voulez-vous envoyer les fichiers importés à %1 ?"
 
-#: ../app/qml/pages/ChatListPage.qml:464
+#: ../app/qml/pages/ChatListPage.qml:482
 msgid "Do you want to send the imported text to %1?"
 msgstr "Voulez-vous envoyer le texte importé à %1 ?"
 
@@ -529,62 +568,62 @@ msgstr ""
 "déconnexion.\n"
 "Veuillez ne pas la fermer manuellement !"
 
-#: ../app/qml/pages/MessageListPage.qml:35
+#: ../app/qml/pages/MessageListPage.qml:39
 msgid ", %1 online"
 msgid_plural ", %1 online"
 msgstr[0] ", %1 connecté(e)"
 msgstr[1] ", %1 connecté(e)s"
 
-#: ../app/qml/pages/MessageListPage.qml:131
+#: ../app/qml/pages/MessageListPage.qml:101
 msgid "Telegram"
 msgstr "Telegram"
 
-#: ../app/qml/pages/MessageListPage.qml:337
+#: ../app/qml/pages/MessageListPage.qml:306
 msgid "You are not allowed to post in this channel"
 msgstr "Vous n'êtes pas autorisé à publier sur cette chaîne"
 
-#: ../app/qml/pages/MessageListPage.qml:341
+#: ../app/qml/pages/MessageListPage.qml:310
 msgid "Waiting for other party to accept the secret chat..."
 msgstr ""
 "Attente de l'acceptation de la discussion secrète par les autres membres..."
 
-#: ../app/qml/pages/MessageListPage.qml:343
+#: ../app/qml/pages/MessageListPage.qml:312
 msgid "Secret chat has been closed"
 msgstr "La discussion secrète a été fermée"
 
-#: ../app/qml/pages/MessageListPage.qml:351
+#: ../app/qml/pages/MessageListPage.qml:320
 msgid "You left this group"
 msgstr "Vous avez quitté ce groupe"
 
-#: ../app/qml/pages/MessageListPage.qml:354
+#: ../app/qml/pages/MessageListPage.qml:323
 msgid "You have been banned"
 msgstr "Vous avez été banni"
 
-#: ../app/qml/pages/MessageListPage.qml:357
+#: ../app/qml/pages/MessageListPage.qml:326
 msgid "You are not allowed to post in this group"
 msgstr "Vous n'êtes pas autorisé(e) à poster dans ce groupe"
 
-#: ../app/qml/pages/MessageListPage.qml:361
+#: ../app/qml/pages/MessageListPage.qml:330
 msgid "You can't write here. Reason unkown"
 msgstr "Vous ne pouvez pas écrire ici. Raison inconnue"
 
-#: ../app/qml/pages/MessageListPage.qml:384
+#: ../app/qml/pages/MessageListPage.qml:353
 msgid "Join"
 msgstr "Rejoindre"
 
-#: ../app/qml/pages/MessageListPage.qml:524
+#: ../app/qml/pages/MessageListPage.qml:491
 msgid "Type a message..."
 msgstr "Saisissez un message..."
 
-#: ../app/qml/pages/MessageListPage.qml:756
+#: ../app/qml/pages/MessageListPage.qml:725
 msgid "<<< Swipe to cancel"
 msgstr "<<< Glisser pour annuler"
 
-#: ../app/qml/pages/MessageListPage.qml:866
+#: ../app/qml/pages/MessageListPage.qml:835
 msgid "Do you want to share your location with %1?"
 msgstr "Voulez-vous partager votre position avec %1 ?"
 
-#: ../app/qml/pages/MessageListPage.qml:879
+#: ../app/qml/pages/MessageListPage.qml:848
 msgid "Requesting location from OS..."
 msgstr "Demande de la position au système d'exploitation..."
 
@@ -596,6 +635,20 @@ msgstr "Sélecteur de contenu"
 msgid "Share"
 msgstr "Partager"
 
+#: ../app/qml/pages/ProxyManagementPage.qml:19
+#: ../app/qml/pages/SettingsPage.qml:101
+msgid "Proxy Management"
+msgstr ""
+
+#: ../app/qml/pages/ProxyManagementPage.qml:38
+#: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
+msgid "Add proxy server"
+msgstr ""
+
+#: ../app/qml/pages/ProxyManagementPage.qml:115
+msgid "Port: %1 Type: %2 Ping: %3ms"
+msgstr ""
+
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
 "Check the image or the text. If they match with the ones on <b>%1</b>'s "
@@ -604,7 +657,7 @@ msgstr ""
 "Vérifiez l'image ou le texte. S'ils correspondent à ceux sur l'appareil de "
 "<b>%1</b>, le chiffrement de bout en bout est accepté."
 
-#: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:141
+#: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:156
 msgid "Logout"
 msgstr "Se déconnecter"
 
@@ -612,15 +665,15 @@ msgstr "Se déconnecter"
 msgid "Delete account"
 msgstr "Supprimer le compte"
 
-#: ../app/qml/pages/SettingsPage.qml:101
+#: ../app/qml/pages/SettingsPage.qml:117
 msgid "Connectivity status"
 msgstr "Statut de connectivité"
 
-#: ../app/qml/pages/SettingsPage.qml:118
+#: ../app/qml/pages/SettingsPage.qml:134
 msgid "Toggle message status indicators"
 msgstr "Basculer les indicateurs de statut des messages"
 
-#: ../app/qml/pages/SettingsPage.qml:139
+#: ../app/qml/pages/SettingsPage.qml:154
 msgid ""
 "Warning: Logging out will delete all local data from this device, including "
 "secret chats. Are you still sure you want to log out?"
@@ -629,7 +682,7 @@ msgstr ""
 "appareil, y compris les discussions secrètes. Voulez-vous vraiment vous "
 "déconnecter ?"
 
-#: ../app/qml/pages/SettingsPage.qml:149
+#: ../app/qml/pages/SettingsPage.qml:164
 msgid ""
 "Warning: Deleting the account will delete all the data you ever received or "
 "sent using telegram except for data you have explicitly saved outside the "
@@ -656,6 +709,10 @@ msgstr "Le contact sera ajouté. Le prénom et le nom sont facultatifs"
 #: ../app/qml/pages/UserListPage.qml:57
 msgid "Add"
 msgstr "Ajouter"
+
+#: ../app/qml/pages/UserListPage.qml:67
+msgid "Phone no"
+msgstr "Numéro de téléphone"
 
 #: ../app/qml/pages/UserListPage.qml:136
 msgid "Secret Chat"
@@ -693,7 +750,7 @@ msgid "Password hint: %1"
 msgstr "Indice sur le mot de passe : %1"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:62
-#: ../app/qml/pages/WaitPhoneNumberPage.qml:92
+#: ../app/qml/pages/WaitPhoneNumberPage.qml:98
 #: ../app/qml/pages/WaitRegistrationPage.qml:57
 msgid "Next..."
 msgstr "Suivant..."
@@ -713,6 +770,10 @@ msgstr ""
 "Veuillez confirmer l'indicatif téléphonique et saisir votre numéro de "
 "téléphone."
 
+#: ../app/qml/pages/WaitPhoneNumberPage.qml:92
+msgid "Manage Proxy Servers..."
+msgstr ""
+
 #: ../app/qml/pages/WaitRegistrationPage.qml:17
 msgid "Enter your Name"
 msgstr "Renseignez votre nom"
@@ -724,6 +785,43 @@ msgstr "Prénom"
 #: ../app/qml/pages/WaitRegistrationPage.qml:44
 msgid "Last Name"
 msgstr "Nom de famille"
+
+#: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
+msgid "Edit proxy server"
+msgstr ""
+
+#: ../app/qml/pages/settings/AddOrEditProxyPage.qml:82
+msgid "Server:"
+msgstr ""
+
+#: ../app/qml/pages/settings/AddOrEditProxyPage.qml:88
+msgid "Port:"
+msgstr ""
+
+#: ../app/qml/pages/settings/AddOrEditProxyPage.qml:93
+msgid "Type:"
+msgstr ""
+
+#: ../app/qml/pages/settings/AddOrEditProxyPage.qml:99
+msgid "Username:"
+msgstr ""
+
+#: ../app/qml/pages/settings/AddOrEditProxyPage.qml:105
+#: ../app/qml/pages/settings/AddOrEditProxyPage.qml:171
+#, fuzzy
+#| msgid "Password"
+msgid "Password:"
+msgstr "Mot de passe"
+
+#: ../app/qml/pages/settings/AddOrEditProxyPage.qml:111
+#, fuzzy
+#| msgid "Secret Chat"
+msgid "Secret:"
+msgstr "Discussion secrète"
+
+#: ../app/qml/pages/settings/AddOrEditProxyPage.qml:117
+msgid "HTTP only:"
+msgstr ""
 
 #: ../app/qml/stores/AuthStateStore.qml:60
 msgid "Invalid phone number!"
@@ -751,6 +849,7 @@ msgstr "Inscription non prévue pour le moment"
 
 #: ../app/qml/stores/ChatStateStore.qml:42
 #: ../app/qml/stores/ChatStateStore.qml:48
+#: ../app/qml/stores/SettingsStore.qml:26
 msgid "Error"
 msgstr "Erreur"
 
@@ -774,11 +873,17 @@ msgstr "Aucune connexion à Ubuntu One"
 msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr "Veuillez vous connecter à Ubuntu One pour recevoir des notifications."
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:311
+#: ../libs/qtdlib/chat/qtdchat.cpp:84 ../libs/qtdlib/user/qtduser.cpp:202
+#, fuzzy
+#| msgid "Delete"
+msgid "Deleted User"
+msgstr "Supprimer"
+
+#: ../libs/qtdlib/chat/qtdchat.cpp:331
 msgid "Draft:"
 msgstr "Brouillon :"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:322
+#: ../libs/qtdlib/chat/qtdchat.cpp:342
 msgid "Me"
 msgstr "Moi"
 
@@ -910,15 +1015,15 @@ msgstr "publie un son..."
 msgid "are uploading audio..."
 msgstr "publient un son..."
 
-#: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:26
+#: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF"
 msgstr "GIF"
 
-#: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:26
+#: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF,"
 msgstr "GIF,"
 
-#: ../libs/qtdlib/messages/content/qtdmessagebasicgroupchatcreate.cpp:25
+#: ../libs/qtdlib/messages/content/qtdmessagebasicgroupchatcreate.cpp:24
 #: ../libs/qtdlib/messages/content/qtdmessagesupergroupchatcreate.cpp:23
 msgid "created this group"
 msgstr "a créé ce groupe"
@@ -968,7 +1073,7 @@ msgstr "un ou plusieurs membres ajoutés"
 msgid "joined the group"
 msgstr "a rejoint le groupe"
 
-#: ../libs/qtdlib/messages/content/qtdmessagechatchangephoto.cpp:20
+#: ../libs/qtdlib/messages/content/qtdmessagechatchangephoto.cpp:21
 msgid "changed the chat photo"
 msgstr "a changé la photo du groupe"
 
@@ -992,16 +1097,16 @@ msgstr "a supprimé la photo du groupe"
 msgid "joined the group via the public link"
 msgstr "a rejoint le groupe via le lien public"
 
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:32
+#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:33
 msgid "Self-destruct timer was set"
 msgstr "La durée de vie du message a été définie"
 
-#: ../libs/qtdlib/messages/content/qtdmessagechatupgradefrom.cpp:29
-#: ../libs/qtdlib/messages/content/qtdmessagechatupgradeto.cpp:29
+#: ../libs/qtdlib/messages/content/qtdmessagechatupgradefrom.cpp:30
+#: ../libs/qtdlib/messages/content/qtdmessagechatupgradeto.cpp:30
 msgid "upgraded to supergroup"
 msgstr "transformé en supergroupe"
 
-#: ../libs/qtdlib/messages/content/qtdmessagecontact.cpp:18
+#: ../libs/qtdlib/messages/content/qtdmessagecontact.cpp:19
 msgid "Contact"
 msgstr "Contact"
 
@@ -1032,19 +1137,19 @@ msgstr "jj MMMM aaaa"
 msgid "dd MMMM"
 msgstr "jj MMMM"
 
-#: ../libs/qtdlib/messages/content/qtdmessagelocation.cpp:19
+#: ../libs/qtdlib/messages/content/qtdmessagelocation.cpp:20
 msgid "Location"
 msgstr "Position"
 
-#: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:27
+#: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:28
 msgid "Photo"
 msgstr "Photo"
 
-#: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:27
+#: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:28
 msgid "Photo,"
 msgstr "Photo,"
 
-#: ../libs/qtdlib/messages/content/qtdmessagepinmessage.cpp:19
+#: ../libs/qtdlib/messages/content/qtdmessagepinmessage.cpp:20
 msgid "Pinned Message"
 msgstr "Message épinglé"
 
@@ -1052,23 +1157,23 @@ msgstr "Message épinglé"
 msgid "Sticker"
 msgstr "Autocollant"
 
-#: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:26
+#: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:27
 msgid "Video"
 msgstr "Vidéo"
 
-#: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:26
+#: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:27
 msgid "Video,"
 msgstr "Vidéo,"
 
-#: ../libs/qtdlib/messages/content/qtdmessagevideonote.cpp:26
+#: ../libs/qtdlib/messages/content/qtdmessagevideonote.cpp:27
 msgid "Video message"
 msgstr "Message vidéo"
 
-#: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:31
+#: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:32
 msgid "Voice message"
 msgstr "Message vocal"
 
-#: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:31
+#: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:32
 msgid "Voice message,"
 msgstr "Message vocal,"
 
@@ -1083,6 +1188,10 @@ msgstr "Non implémenté :"
 #: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:249
 msgid "Unread Messages"
 msgstr "Messages non lus"
+
+#: ../libs/qtdlib/user/qtduser.cpp:245
+msgid "Bot"
+msgstr ""
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:28
 msgid "Last seen one month ago"

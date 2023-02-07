@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-05-19 19:35+0000\n"
+"POT-Creation-Date: 2023-02-02 06:48+0000\n"
 "PO-Revision-Date: 2022-04-15 10:53+0000\n"
 "Last-Translator: P.-H. Lin <cypressyew@gmail.com>\n"
 "Language-Team: Chinese (Traditional) <https://translate.ubports.com/projects/"
@@ -23,6 +23,18 @@ msgstr ""
 msgid "Back"
 msgstr "返回"
 
+#: ../app/qml/components/AttachPhotoDialog.qml:9
+msgid "Do you want to attach this in compressed or uncompressed quality?"
+msgstr ""
+
+#: ../app/qml/components/AttachPhotoDialog.qml:11
+msgid "Compressed picture"
+msgstr ""
+
+#: ../app/qml/components/AttachPhotoDialog.qml:12
+msgid "Uncompressed picture"
+msgstr ""
+
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
 msgid "Choose a country"
@@ -32,26 +44,45 @@ msgstr "選擇國家/地區"
 msgid "Search country name..."
 msgstr "搜尋國家/地區的名稱..."
 
-#: ../app/qml/components/DeleteDialog.qml:9
+#: ../app/qml/components/DeleteDialog.qml:11
+#, fuzzy
+#| msgid "Send message"
+msgid "Delete Message"
+msgstr "傳送訊息"
+
+#: ../app/qml/components/DeleteDialog.qml:13
+#, fuzzy
+#| msgid "Are you sure you want to clear the history?"
+msgid "Do you really want to delete it?"
+msgstr "您確定要清除歷史記錄嗎？"
+
+#: ../app/qml/components/DeleteDialog.qml:13
 msgid ""
 "The message will be deleted for all users in the chat. Do you really want to "
 "delete it?"
 msgstr "將會對此聊天中所有使用者刪除這則訊息。您是否真的要刪除它？"
 
-#: ../app/qml/components/DeleteDialog.qml:10
+#: ../app/qml/components/DeleteDialog.qml:14
 msgid ""
 "The message will be deleted only for you. Do you really want to delete it?"
 msgstr "該訊息將僅為您刪除。您是否真的要刪除它？"
 
-#: ../app/qml/components/DeleteDialog.qml:12
+#: ../app/qml/components/DeleteDialog.qml:16
 #: ../app/qml/delegates/MessageBubbleItem.qml:37
-#: ../app/qml/pages/SettingsPage.qml:151 ../app/qml/pages/UserListPage.qml:121
+#: ../app/qml/middleware/SettingsMiddleware.qml:28
+#: ../app/qml/pages/ProxyManagementPage.qml:78
+#: ../app/qml/pages/SettingsPage.qml:166 ../app/qml/pages/UserListPage.qml:121
 #: ../app/qml/pages/UserListPage.qml:215
 msgid "Delete"
 msgstr "刪除"
 
+#: ../app/qml/components/DeleteDialog.qml:28
+#: ../app/qml/middleware/ChatMiddleware.qml:108
+msgid "Delete for all users"
+msgstr ""
+
 #: ../app/qml/components/GroupPreviewDialog.qml:35
-#: ../app/qml/pages/MessageListPage.qml:33
+#: ../app/qml/pages/MessageListPage.qml:37
 msgid "%1 member"
 msgid_plural "%1 members"
 msgstr[0] "%1 名成員"
@@ -74,45 +105,45 @@ msgstr "好的"
 
 #: ../app/qml/components/PopupDialog.qml:15
 #: ../app/qml/components/PopupWaitCancel.qml:13
-#: ../app/qml/pages/ChatListPage.qml:32
+#: ../app/qml/pages/ChatListPage.qml:38
 msgid "Cancel"
 msgstr "取消"
 
-#: ../app/qml/components/SendMessageOptionsDialog.qml:18
+#: ../app/qml/components/SendMessageOptionsDialog.qml:20
 #, fuzzy
 #| msgid "Saved Messages"
 msgid "Send Message options"
 msgstr "已儲存的訊息"
 
-#: ../app/qml/components/SendMessageOptionsDialog.qml:19
-#: ../app/qml/pages/ChatListPage.qml:466
-#: ../app/qml/pages/MessageListPage.qml:868
+#: ../app/qml/components/SendMessageOptionsDialog.qml:21
+#: ../app/qml/pages/ChatListPage.qml:484
+#: ../app/qml/pages/MessageListPage.qml:837
 msgid "Send"
 msgstr "傳送"
 
-#: ../app/qml/components/SendMessageOptionsDialog.qml:24
+#: ../app/qml/components/SendMessageOptionsDialog.qml:29
 #, fuzzy
 #| msgid "Notifications"
 msgid "Send push notification"
 msgstr "通知"
 
-#: ../app/qml/components/SendMessageOptionsDialog.qml:28
+#: ../app/qml/components/SendMessageOptionsDialog.qml:34
 #, fuzzy
 #| msgid "Send message"
 msgid "Schedule message:"
 msgstr "傳送訊息"
 
-#: ../app/qml/components/SendMessageOptionsDialog.qml:40
+#: ../app/qml/components/SendMessageOptionsDialog.qml:53
 #, fuzzy
 #| msgid "Send message"
 msgid "Send immediately"
 msgstr "傳送訊息"
 
-#: ../app/qml/components/SendMessageOptionsDialog.qml:45
+#: ../app/qml/components/SendMessageOptionsDialog.qml:60
 msgid "Wait until specified date and time"
 msgstr ""
 
-#: ../app/qml/components/SendMessageOptionsDialog.qml:49
+#: ../app/qml/components/SendMessageOptionsDialog.qml:68
 msgid "Wait until the receiver goes online"
 msgstr ""
 
@@ -170,6 +201,7 @@ msgstr "複製"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:59
 #: ../app/qml/pages/ChatInfoPage.qml:34
+#: ../app/qml/pages/ProxyManagementPage.qml:87
 msgid "Edit"
 msgstr "編輯"
 
@@ -182,7 +214,7 @@ msgid "Sticker Pack info"
 msgstr "貼圖資訊"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:79
-#: ../app/qml/pages/ChatListPage.qml:442
+#: ../app/qml/pages/ChatListPage.qml:460
 msgid "Forward"
 msgstr "轉寄"
 
@@ -289,7 +321,7 @@ msgid "Missing label..."
 msgstr "缺少標籤..."
 
 #: ../app/qml/delegates/MessageUnsupported.qml:4
-#: ../libs/qtdlib/messages/content/qtdmessageunsupported.cpp:12
+#: ../libs/qtdlib/messages/content/qtdmessageunsupported.cpp:13
 msgid "Unsupported message"
 msgstr "不支援的訊息"
 
@@ -297,24 +329,24 @@ msgstr "不支援的訊息"
 msgid "Unknown message type, see logfile for details..."
 msgstr "未知訊息類型，請參考日誌文件來了解詳細內容..."
 
-#: ../app/qml/middleware/ChatMiddleware.qml:37
+#: ../app/qml/middleware/ChatMiddleware.qml:106
 msgid "Are you sure you want to clear the history?"
 msgstr "您確定要清除歷史記錄嗎？"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:38
-#: ../app/qml/pages/ChatListPage.qml:210
+#: ../app/qml/middleware/ChatMiddleware.qml:107
+#: ../app/qml/pages/ChatListPage.qml:224
 msgid "Clear history"
 msgstr "清除歷史記錄"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:47
+#: ../app/qml/middleware/ChatMiddleware.qml:118
 msgid "Are you sure you want to leave this chat?"
 msgstr "您確定要離開此聊天嗎？"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:48
+#: ../app/qml/middleware/ChatMiddleware.qml:119
 msgid "Leave"
 msgstr "離開"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:63
+#: ../app/qml/middleware/ChatMiddleware.qml:135
 msgid "Join group"
 msgstr "加入群組"
 
@@ -322,7 +354,13 @@ msgstr "加入群組"
 msgid "Close"
 msgstr "關閉"
 
-#: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:156
+#: ../app/qml/middleware/SettingsMiddleware.qml:17
+#, fuzzy
+#| msgid "Are you sure you want to clear the history?"
+msgid "Are you sure you want to delete this proxy server?"
+msgstr "您確定要清除歷史記錄嗎？"
+
+#: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:161
 msgid "About"
 msgstr "關於"
 
@@ -369,101 +407,102 @@ msgid "Edit user data and press Save"
 msgstr "編輯使用者資料，然後按下保存"
 
 #: ../app/qml/pages/ChatInfoPage.qml:62
+#: ../app/qml/pages/settings/AddOrEditProxyPage.qml:45
 msgid "Save"
 msgstr "儲存"
 
-#: ../app/qml/pages/ChatInfoPage.qml:73 ../app/qml/pages/UserListPage.qml:67
-msgid "Phone no"
-msgstr "電話號碼"
+#: ../app/qml/pages/ChatInfoPage.qml:70
+msgid "Hidden Number"
+msgstr ""
 
-#: ../app/qml/pages/ChatInfoPage.qml:82 ../app/qml/pages/UserListPage.qml:75
+#: ../app/qml/pages/ChatInfoPage.qml:80 ../app/qml/pages/UserListPage.qml:75
 msgid "First name"
 msgstr "名字"
 
-#: ../app/qml/pages/ChatInfoPage.qml:91 ../app/qml/pages/UserListPage.qml:83
+#: ../app/qml/pages/ChatInfoPage.qml:89 ../app/qml/pages/UserListPage.qml:83
 msgid "Last name"
 msgstr "姓氏"
 
-#: ../app/qml/pages/ChatInfoPage.qml:130
+#: ../app/qml/pages/ChatInfoPage.qml:128
 msgid "Notifications"
 msgstr "通知"
 
-#: ../app/qml/pages/ChatInfoPage.qml:159
+#: ../app/qml/pages/ChatInfoPage.qml:157
 msgid "%1 group in common"
 msgid_plural "%1 groups in common"
 msgstr[0] "%1 個共通群組"
 
-#: ../app/qml/pages/ChatInfoPage.qml:184
+#: ../app/qml/pages/ChatInfoPage.qml:182
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:15
 msgid "Encryption Key"
 msgstr "加密金鑰"
 
-#: ../app/qml/pages/ChatInfoPage.qml:202
+#: ../app/qml/pages/ChatInfoPage.qml:200
 msgid "Set self-destruct timer"
 msgstr "閱後即焚定時器"
 
-#: ../app/qml/pages/ChatListPage.qml:21
+#: ../app/qml/pages/ChatListPage.qml:27
 msgid "Select destination or cancel..."
 msgstr "選擇目的地或者取消..."
 
-#: ../app/qml/pages/ChatListPage.qml:40 ../app/qml/pages/ChatListPage.qml:137
+#: ../app/qml/pages/ChatListPage.qml:46 ../app/qml/pages/ChatListPage.qml:143
 #: ../app/qml/pages/SettingsPage.qml:22
 msgid "Settings"
 msgstr "設定"
 
-#: ../app/qml/pages/ChatListPage.qml:63
+#: ../app/qml/pages/ChatListPage.qml:69
 msgid "Search"
 msgstr "搜尋"
 
-#: ../app/qml/pages/ChatListPage.qml:113
+#: ../app/qml/pages/ChatListPage.qml:119
 msgid "All"
 msgstr "全部"
 
-#: ../app/qml/pages/ChatListPage.qml:113
+#: ../app/qml/pages/ChatListPage.qml:119
 msgid "Archived"
 msgstr "已封存"
 
-#: ../app/qml/pages/ChatListPage.qml:113
+#: ../app/qml/pages/ChatListPage.qml:119
 msgid "Personal"
 msgstr "個人"
 
-#: ../app/qml/pages/ChatListPage.qml:113
+#: ../app/qml/pages/ChatListPage.qml:119
 msgid "Unread"
 msgstr "未讀"
 
-#: ../app/qml/pages/ChatListPage.qml:127 ../libs/qtdlib/chat/qtdchat.cpp:83
+#: ../app/qml/pages/ChatListPage.qml:133 ../libs/qtdlib/chat/qtdchat.cpp:80
 msgid "Saved Messages"
 msgstr "已儲存的訊息"
 
-#: ../app/qml/pages/ChatListPage.qml:132 ../app/qml/pages/UserListPage.qml:19
+#: ../app/qml/pages/ChatListPage.qml:138 ../app/qml/pages/UserListPage.qml:19
 msgid "Contacts"
 msgstr "聯絡人"
 
-#: ../app/qml/pages/ChatListPage.qml:143
+#: ../app/qml/pages/ChatListPage.qml:149
 msgid "Night mode"
 msgstr "夜間模式"
 
-#: ../app/qml/pages/ChatListPage.qml:205
+#: ../app/qml/pages/ChatListPage.qml:219
 msgid "Leave chat"
 msgstr "離開聊天"
 
-#: ../app/qml/pages/ChatListPage.qml:221 ../app/qml/pages/UserListPage.qml:131
+#: ../app/qml/pages/ChatListPage.qml:235 ../app/qml/pages/UserListPage.qml:131
 msgid "Info"
 msgstr "資訊"
 
-#: ../app/qml/pages/ChatListPage.qml:440
+#: ../app/qml/pages/ChatListPage.qml:458
 msgid "Do you want to forward the selected messages to %1?"
 msgstr "是否要將所選的訊息轉寄到 %1？"
 
-#: ../app/qml/pages/ChatListPage.qml:455 ../app/qml/pages/ChatListPage.qml:480
+#: ../app/qml/pages/ChatListPage.qml:473 ../app/qml/pages/ChatListPage.qml:498
 msgid "Enter optional message..."
 msgstr "輸入可選擇的訊息…"
 
-#: ../app/qml/pages/ChatListPage.qml:463
+#: ../app/qml/pages/ChatListPage.qml:481
 msgid "Do you want to send the imported files to %1?"
 msgstr "您是否要將匯入的檔案傳給 %1？"
 
-#: ../app/qml/pages/ChatListPage.qml:464
+#: ../app/qml/pages/ChatListPage.qml:482
 msgid "Do you want to send the imported text to %1?"
 msgstr "您是否要將匯入的文字傳給 %1？"
 
@@ -527,60 +566,60 @@ msgstr ""
 "應用程式將自動關閉。\n"
 "結束退出前，請不要手動關閉它！"
 
-#: ../app/qml/pages/MessageListPage.qml:35
+#: ../app/qml/pages/MessageListPage.qml:39
 msgid ", %1 online"
 msgid_plural ", %1 online"
 msgstr[0] ", %1 名上線中"
 
-#: ../app/qml/pages/MessageListPage.qml:131
+#: ../app/qml/pages/MessageListPage.qml:101
 msgid "Telegram"
 msgstr "Telegram"
 
-#: ../app/qml/pages/MessageListPage.qml:337
+#: ../app/qml/pages/MessageListPage.qml:306
 msgid "You are not allowed to post in this channel"
 msgstr "您沒有在此頻道貼文的權限"
 
-#: ../app/qml/pages/MessageListPage.qml:341
+#: ../app/qml/pages/MessageListPage.qml:310
 msgid "Waiting for other party to accept the secret chat..."
 msgstr "正在等待對方接受私密聊天中..."
 
-#: ../app/qml/pages/MessageListPage.qml:343
+#: ../app/qml/pages/MessageListPage.qml:312
 msgid "Secret chat has been closed"
 msgstr "私密聊天已結束"
 
-#: ../app/qml/pages/MessageListPage.qml:351
+#: ../app/qml/pages/MessageListPage.qml:320
 msgid "You left this group"
 msgstr "您已離開了群組"
 
-#: ../app/qml/pages/MessageListPage.qml:354
+#: ../app/qml/pages/MessageListPage.qml:323
 msgid "You have been banned"
 msgstr "您已被禁止"
 
-#: ../app/qml/pages/MessageListPage.qml:357
+#: ../app/qml/pages/MessageListPage.qml:326
 msgid "You are not allowed to post in this group"
 msgstr "您沒有在此群組貼文的權限"
 
-#: ../app/qml/pages/MessageListPage.qml:361
+#: ../app/qml/pages/MessageListPage.qml:330
 msgid "You can't write here. Reason unkown"
 msgstr "您無法在這裡輸入， 原因未知"
 
-#: ../app/qml/pages/MessageListPage.qml:384
+#: ../app/qml/pages/MessageListPage.qml:353
 msgid "Join"
 msgstr "加入"
 
-#: ../app/qml/pages/MessageListPage.qml:524
+#: ../app/qml/pages/MessageListPage.qml:491
 msgid "Type a message..."
 msgstr "輸入訊息…"
 
-#: ../app/qml/pages/MessageListPage.qml:756
+#: ../app/qml/pages/MessageListPage.qml:725
 msgid "<<< Swipe to cancel"
 msgstr "<<< 滑動以取消"
 
-#: ../app/qml/pages/MessageListPage.qml:866
+#: ../app/qml/pages/MessageListPage.qml:835
 msgid "Do you want to share your location with %1?"
 msgstr "您想要與 %1 分享您的位置資訊嗎？"
 
-#: ../app/qml/pages/MessageListPage.qml:879
+#: ../app/qml/pages/MessageListPage.qml:848
 msgid "Requesting location from OS..."
 msgstr "從作業系統要求位置資訊中..."
 
@@ -592,13 +631,27 @@ msgstr "內容選擇"
 msgid "Share"
 msgstr ""
 
+#: ../app/qml/pages/ProxyManagementPage.qml:19
+#: ../app/qml/pages/SettingsPage.qml:101
+msgid "Proxy Management"
+msgstr ""
+
+#: ../app/qml/pages/ProxyManagementPage.qml:38
+#: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
+msgid "Add proxy server"
+msgstr ""
+
+#: ../app/qml/pages/ProxyManagementPage.qml:115
+msgid "Port: %1 Type: %2 Ping: %3ms"
+msgstr ""
+
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
 "Check the image or the text. If they match with the ones on <b>%1</b>'s "
 "device, end-to-end cryptography is granted."
 msgstr "檢查圖片或文字。若其與 <b>%1</b> 的裝置上的相符，則點對點加密可用。"
 
-#: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:141
+#: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:156
 msgid "Logout"
 msgstr "登出"
 
@@ -606,15 +659,15 @@ msgstr "登出"
 msgid "Delete account"
 msgstr "刪除帳戶"
 
-#: ../app/qml/pages/SettingsPage.qml:101
+#: ../app/qml/pages/SettingsPage.qml:117
 msgid "Connectivity status"
 msgstr "連線狀態"
 
-#: ../app/qml/pages/SettingsPage.qml:118
+#: ../app/qml/pages/SettingsPage.qml:134
 msgid "Toggle message status indicators"
 msgstr "切換訊息狀態指示器"
 
-#: ../app/qml/pages/SettingsPage.qml:139
+#: ../app/qml/pages/SettingsPage.qml:154
 msgid ""
 "Warning: Logging out will delete all local data from this device, including "
 "secret chats. Are you still sure you want to log out?"
@@ -622,7 +675,7 @@ msgstr ""
 "警告：登出時將會刪除此裝置中的所有個人資料，包括私密聊天。您仍然確定要登出"
 "嗎？"
 
-#: ../app/qml/pages/SettingsPage.qml:149
+#: ../app/qml/pages/SettingsPage.qml:164
 msgid ""
 "Warning: Deleting the account will delete all the data you ever received or "
 "sent using telegram except for data you have explicitly saved outside the "
@@ -647,6 +700,10 @@ msgstr "將會新增此聯絡人。姓與名為選填"
 #: ../app/qml/pages/UserListPage.qml:57
 msgid "Add"
 msgstr "加入"
+
+#: ../app/qml/pages/UserListPage.qml:67
+msgid "Phone no"
+msgstr "電話號碼"
 
 #: ../app/qml/pages/UserListPage.qml:136
 msgid "Secret Chat"
@@ -682,7 +739,7 @@ msgid "Password hint: %1"
 msgstr "密碼提示：%1"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:62
-#: ../app/qml/pages/WaitPhoneNumberPage.qml:92
+#: ../app/qml/pages/WaitPhoneNumberPage.qml:98
 #: ../app/qml/pages/WaitRegistrationPage.qml:57
 msgid "Next..."
 msgstr "下一步..."
@@ -700,6 +757,10 @@ msgstr "電話號碼"
 msgid "Please confirm your country code and enter your phone number."
 msgstr "請先確認您的國家/地區代碼並輸入您的電話號碼。"
 
+#: ../app/qml/pages/WaitPhoneNumberPage.qml:92
+msgid "Manage Proxy Servers..."
+msgstr ""
+
 #: ../app/qml/pages/WaitRegistrationPage.qml:17
 msgid "Enter your Name"
 msgstr "輸入您的名字"
@@ -711,6 +772,43 @@ msgstr "名"
 #: ../app/qml/pages/WaitRegistrationPage.qml:44
 msgid "Last Name"
 msgstr "姓"
+
+#: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
+msgid "Edit proxy server"
+msgstr ""
+
+#: ../app/qml/pages/settings/AddOrEditProxyPage.qml:82
+msgid "Server:"
+msgstr ""
+
+#: ../app/qml/pages/settings/AddOrEditProxyPage.qml:88
+msgid "Port:"
+msgstr ""
+
+#: ../app/qml/pages/settings/AddOrEditProxyPage.qml:93
+msgid "Type:"
+msgstr ""
+
+#: ../app/qml/pages/settings/AddOrEditProxyPage.qml:99
+msgid "Username:"
+msgstr ""
+
+#: ../app/qml/pages/settings/AddOrEditProxyPage.qml:105
+#: ../app/qml/pages/settings/AddOrEditProxyPage.qml:171
+#, fuzzy
+#| msgid "Password"
+msgid "Password:"
+msgstr "密碼"
+
+#: ../app/qml/pages/settings/AddOrEditProxyPage.qml:111
+#, fuzzy
+#| msgid "Secret Chat"
+msgid "Secret:"
+msgstr "私密聊天"
+
+#: ../app/qml/pages/settings/AddOrEditProxyPage.qml:117
+msgid "HTTP only:"
+msgstr ""
 
 #: ../app/qml/stores/AuthStateStore.qml:60
 msgid "Invalid phone number!"
@@ -738,6 +836,7 @@ msgstr "現在不需要註冊"
 
 #: ../app/qml/stores/ChatStateStore.qml:42
 #: ../app/qml/stores/ChatStateStore.qml:48
+#: ../app/qml/stores/SettingsStore.qml:26
 msgid "Error"
 msgstr "錯誤"
 
@@ -761,11 +860,17 @@ msgstr "沒有 Ubuntu One"
 msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr "請連接到 Ubuntu One 來接收推送通知。"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:311
+#: ../libs/qtdlib/chat/qtdchat.cpp:84 ../libs/qtdlib/user/qtduser.cpp:202
+#, fuzzy
+#| msgid "Delete"
+msgid "Deleted User"
+msgstr "刪除"
+
+#: ../libs/qtdlib/chat/qtdchat.cpp:331
 msgid "Draft:"
 msgstr "草稿："
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:322
+#: ../libs/qtdlib/chat/qtdchat.cpp:342
 msgid "Me"
 msgstr "我"
 
@@ -935,15 +1040,15 @@ msgstr "正在選擇位置..."
 msgid "are uploading audio..."
 msgstr "正在上傳錄音中..."
 
-#: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:26
+#: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF"
 msgstr "GIF"
 
-#: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:26
+#: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF,"
 msgstr "GIF,"
 
-#: ../libs/qtdlib/messages/content/qtdmessagebasicgroupchatcreate.cpp:25
+#: ../libs/qtdlib/messages/content/qtdmessagebasicgroupchatcreate.cpp:24
 #: ../libs/qtdlib/messages/content/qtdmessagesupergroupchatcreate.cpp:23
 msgid "created this group"
 msgstr "建立了此群組"
@@ -993,7 +1098,7 @@ msgstr "新增了一位或多位成員"
 msgid "joined the group"
 msgstr "加入了群組"
 
-#: ../libs/qtdlib/messages/content/qtdmessagechatchangephoto.cpp:20
+#: ../libs/qtdlib/messages/content/qtdmessagechatchangephoto.cpp:21
 msgid "changed the chat photo"
 msgstr "更改了聊天的圖片"
 
@@ -1017,16 +1122,16 @@ msgstr "刪除了聊天的圖片"
 msgid "joined the group via the public link"
 msgstr "經由公開連結加入了群組"
 
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:32
+#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:33
 msgid "Self-destruct timer was set"
 msgstr "已設定閱後即焚定時器"
 
-#: ../libs/qtdlib/messages/content/qtdmessagechatupgradefrom.cpp:29
-#: ../libs/qtdlib/messages/content/qtdmessagechatupgradeto.cpp:29
+#: ../libs/qtdlib/messages/content/qtdmessagechatupgradefrom.cpp:30
+#: ../libs/qtdlib/messages/content/qtdmessagechatupgradeto.cpp:30
 msgid "upgraded to supergroup"
 msgstr "升級到超級群組"
 
-#: ../libs/qtdlib/messages/content/qtdmessagecontact.cpp:18
+#: ../libs/qtdlib/messages/content/qtdmessagecontact.cpp:19
 msgid "Contact"
 msgstr "聯絡人"
 
@@ -1057,19 +1162,19 @@ msgstr "yyyy MMMM dd"
 msgid "dd MMMM"
 msgstr "MMMM dd"
 
-#: ../libs/qtdlib/messages/content/qtdmessagelocation.cpp:19
+#: ../libs/qtdlib/messages/content/qtdmessagelocation.cpp:20
 msgid "Location"
 msgstr "位置"
 
-#: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:27
+#: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:28
 msgid "Photo"
 msgstr "相片"
 
-#: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:27
+#: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:28
 msgid "Photo,"
 msgstr "相片，"
 
-#: ../libs/qtdlib/messages/content/qtdmessagepinmessage.cpp:19
+#: ../libs/qtdlib/messages/content/qtdmessagepinmessage.cpp:20
 msgid "Pinned Message"
 msgstr "釘選的訊息"
 
@@ -1077,23 +1182,23 @@ msgstr "釘選的訊息"
 msgid "Sticker"
 msgstr "貼紙"
 
-#: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:26
+#: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:27
 msgid "Video"
 msgstr "影片"
 
-#: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:26
+#: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:27
 msgid "Video,"
 msgstr "影片，"
 
-#: ../libs/qtdlib/messages/content/qtdmessagevideonote.cpp:26
+#: ../libs/qtdlib/messages/content/qtdmessagevideonote.cpp:27
 msgid "Video message"
 msgstr "影片訊息"
 
-#: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:31
+#: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:32
 msgid "Voice message"
 msgstr "語音訊息"
 
-#: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:31
+#: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:32
 msgid "Voice message,"
 msgstr "語音訊息，"
 
@@ -1108,6 +1213,10 @@ msgstr "未執行："
 #: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:249
 msgid "Unread Messages"
 msgstr "未讀的訊息"
+
+#: ../libs/qtdlib/user/qtduser.cpp:245
+msgid "Bot"
+msgstr ""
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:28
 msgid "Last seen one month ago"
