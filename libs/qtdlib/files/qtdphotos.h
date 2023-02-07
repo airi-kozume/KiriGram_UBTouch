@@ -16,7 +16,7 @@ public:
     explicit QTdPhotos(QObject *parent = nullptr);
     ~QTdPhotos();
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
     bool hasStickers() const;
 

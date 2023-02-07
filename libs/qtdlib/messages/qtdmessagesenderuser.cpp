@@ -1,6 +1,5 @@
 #include "qtdmessagesenderuser.h"
 #include "client/qtdclient.h"
-#include "common/qtdhelpers.h"
 #include "user/qtdusers.h"
 #include "utils/debug.h"
 
@@ -83,16 +82,15 @@ QTdPhoto *QTdMessageSenderUser::photo() const
     return m_user->profilePhoto();
 }
 
-QString QTdMessageSenderUser::avatarColor() const
-{
-    return QTdHelpers::avatarColor(id());
-}
-
 QString QTdMessageSenderUser::initials() const
 {
     if (!m_user) {
-        return QString("N/A");
+        return QString();
     }
 
     return m_user->initials();
+}
+
+QString QTdMessageSenderUser::smallPhotoPath() const {
+    return m_user->smallPhotoPath();
 }

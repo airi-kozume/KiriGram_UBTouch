@@ -26,7 +26,7 @@ public:
     qint64 userId() const;
     void setSenderUserId(const qint64 senderUserId);
 
-    void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void contentChanged();

@@ -3,7 +3,6 @@
 
 #include <QObject>
 #include <QJsonArray>
-#include <QScopedPointer>
 #include "common/qabstracttdobject.h"
 
 class QTdInputMessageContent : public QTdObject

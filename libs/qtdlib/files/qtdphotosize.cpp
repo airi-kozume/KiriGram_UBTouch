@@ -32,6 +32,7 @@ qint32 QTdPhotoSize::height() const
 
 void QTdPhotoSize::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_type = json["type"].toString();
     m_photo->unmarshalJson(json["photo"].toObject());
     if (m_photo->local()->path().isEmpty()) {

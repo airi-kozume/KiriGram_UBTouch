@@ -9,7 +9,8 @@
 #define PUSHTOKEN_REREGISTER_TIME 14400
 
 QTdEnableNotifications::QTdEnableNotifications(QObject *parent)
-    : QObject(parent)
+    : QObject(parent),
+    m_registrationThread(Q_NULLPTR)
 {
     connect(QTdClient::instance(), &QTdClient::authStateChanged, [=](QTdAuthState *state) {
         if (!m_token.isEmpty() && state->type() == QTdAuthState::Type::AUTHORIZATION_STATE_READY) {
@@ -49,16 +50,22 @@ void QTdEnableNotifications::registerDevice()
         qWarning() << "Cannot register device. No push token set";
         return;
     }
-    QThread *thread = QThread::create([this]{
+    threadLocker.lock();
+    if (m_registrationThread) {
+        qWarning() << "push notification registration thread already running!";
+        return;
+    }
+    m_registrationThread.reset(QThread::create([this]{
+    QScopedPointer<QTdRegisterDeviceRequest> req(new QTdRegisterDeviceRequest);
+    req->setToken(m_token);
         while(true) {
             qDebug() << "Registering device for push notifications";
-            QScopedPointer<QTdRegisterDeviceRequest> req(new QTdRegisterDeviceRequest);
-            req->setToken(m_token);
             m_watcher.setFuture(req->sendAsync());
             QThread::sleep(PUSHTOKEN_REREGISTER_TIME);
         }
-    });
-    thread->start();
+    }));
+    m_registrationThread->start();
+    threadLocker.unlock();
 }
 
 void QTdEnableNotifications::handleResponse()
@@ -72,4 +79,8 @@ void QTdEnableNotifications::handleResponse()
     if (resp.isError()) {
         emit error(resp.errorString());
     }
+}
+
+QTdEnableNotifications::~QTdEnableNotifications() {
+    m_registrationThread->terminate();
 }

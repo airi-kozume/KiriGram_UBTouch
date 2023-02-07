@@ -19,9 +19,9 @@ public:
     void setUserId(const QString &id);
     void setUserId(const qint64 &id);
 
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 
-    QFuture<QTdResponse> sendAsync() Q_DECL_FINAL;
+    QFuture<QTdResponse> sendAsync();
 
 private:
     QTdInt64 m_uid;

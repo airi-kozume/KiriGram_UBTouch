@@ -36,6 +36,7 @@ qint32 QTdRemoteFile::uploadedSize() const
 
 void QTdRemoteFile::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_id = json["id"].toString();
     emit idChanged(m_id);
     m_isUploadingActive = json["is_uploading_active"].toBool();

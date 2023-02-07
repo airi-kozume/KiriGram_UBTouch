@@ -2,8 +2,13 @@ import QtQuick 2.9
 import QtQuick.Layouts 1.3
 import QtQuick.Controls 2.2
 import QtQuick.Controls.Suru 2.2
+import Lomiri.Components 1.3 as UITK
+import QuickFlux 1.1
 import QTelegram 1.0
 import "../components"
+import "../actions"
+import "../delegates"
+import "../stores"
 
 MessageContentBase {
     id: item
@@ -20,51 +25,53 @@ MessageContentBase {
             id: avatar
             height: units.gu(8)
             width: height
-            photoPath: user && user.profilePhoto.small.local.path ?
-                    user.profilePhoto.small.local.path : ""
-            avatarColor: user? user.avatarColor(user.id) : "#7ec455"
-            initials: user? user.initials : getInitials()
+            photoPath: user ? user.smallPhotoPath : ""
+            avatarColor: user ? user.avatarColor(user.id) : "#65aadd"
+            initials: user ? user.initials : contact.initials
             myself: false
-            function getInitials() {
-                if(contact.first_name != "") {
-                    if(contact.last_name != "") {
-                        return (contact.first_name.substr(0,1) + contact.last_name.substr(0,1)).toUpperCase();
-                    }
-                    return contact.first_name.substr(0,2).toUpperCase();
-                }
-                if(contact.last_name != "") {
-                    return contact.last_name.substr(0,2).toUpperCase();
-                }
-                if(user.username != "") {
-                    return user.username.substr(0,2).toUpperCase();
-                }
-                return "N/A";
-            }
         }        
         ColumnLayout {
-            anchors {
-                top: parent.top
-                topMargin: message.isOutgoing ? Suru.units.dp(10) : Suru.units.dp(5)
-            }
-            Label {
-                text: "<b>%1 %2</b>".arg(contact.first_name).arg(contact.last_name)
+            UITK.Label {
+                Layout.fillWidth: true
+                text: "<b>%1 %2</b>".arg(contact.firstName).arg(contact.lastName)
                 color: Suru.foregroundColor
             }
-            Label {
-                text: contact.phone_number ? contact.phone_number : ""
-                color: Suru.foregroundColor
+
+            RowLayout {
+                visible: contact.phoneNumber != ""
+                UITK.Icon {
+                    height: units.gu(2)
+                    width: height
+                    name: "call-start"
+                }
+                UITK.Label {
+                    text: "<a href='tel:///"+contact.phoneNumber+"'>" + contact.phoneNumber + "</a>"
+                }
             }
-            Label {
-                text: user? "@" + user.username : ""
-                color: Suru.foregroundColor
+
+            RowLayout {
+                visible: user && user.username != ""
+                UITK.Icon {
+                    height: units.gu(2)
+                    width: height
+                    name: "contact"
+                }
+                UITK.Label {
+                    text: user ? "@" + user.username : ""
+                }
             }
         }
     }
 
     MouseArea {
         anchors.fill: parent
+        enabled: user || contacct.phoneNumber != ""
         onClicked: {
-            
+            if (user) {
+                AppActions.user.showUserInfo(user, currentChat);
+            } else if (contact.phoneNumber != "") {
+                Qt.openUrlExternally("tel:///" + contact.phoneNumber);
+            }
         }
     }
 }

@@ -15,6 +15,7 @@ QTdPhotos *QTdMessageChatChangePhoto::photo() const
 
 void QTdMessageChatChangePhoto::unmarshalJson(const QJsonObject &json)
 {
+    QTdMessageContent::unmarshalJson(json);
     if (json.contains("photo")) {
         m_photo->unmarshalJson(json["photo"].toObject());
         m_typeText = gettext("changed the chat photo");

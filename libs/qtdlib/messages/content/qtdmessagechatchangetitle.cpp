@@ -14,8 +14,8 @@ QString QTdMessageChatChangeTitle::title() const
 
 void QTdMessageChatChangeTitle::unmarshalJson(const QJsonObject &json)
 {
-    m_title = json["title"].toString();
     QTdMessageContent::unmarshalJson(json);
+    m_title = json["title"].toString();
     m_typeText = gettext("changed the chat title");
     emit contentChanged();
 }

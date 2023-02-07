@@ -5,16 +5,22 @@ import Lomiri.Content 1.3
 import QtQuick.Controls.Suru 2.2
 import Lomiri.Components 1.3 as UITK
 import Lomiri.Components.Popups 1.3 as UITK_Popups
+import QuickFlux 1.1
 import QTelegram 1.0
 import "../components"
 import "../actions"
 import "../stores"
+import "pageutils.js" as PageUtils
 
 Page {
     id: chatListPage
     property color hf: Suru.foregroundColor
     property color hb: Suru.backgroundColor
     property color hd: Suru.neutralColor
+    property bool importInProgress: false
+    property var activeTransfer: null
+    property var importFileStatus: new Map()
+
     header: UITK.PageHeader {
         title: Telegram.chats.listMode == ChatList.ForwardingMessages
             || Telegram.chats.listMode == ChatList.ImportingAttachments
@@ -141,12 +147,11 @@ Page {
             id: nightModeMenuItem
             iconName: "night-mode"
             label: i18n.tr("Night mode")
-            Switch {
+            UITK.Switch {
                 id: theme_switch
                 anchors.verticalCenter: parent.verticalCenter
                 anchors.right: parent.right
-                checked: Telegram.settings.theme === Suru.Dark
-                Suru.highlightType: Suru.PositiveHighlight
+                checked: Telegram.settingsStore.theme === Suru.Dark
                 onCheckedChanged: AppActions.settings.setTheme(checked ? Suru.Dark : Suru.Light)
             }
             onTriggered: AppActions.settings.setTheme(theme_switch.checked ? Suru.Light : Suru.Dark)
@@ -163,6 +168,15 @@ Page {
         id: waitingBar
         connectionState: Telegram.connections.connectionState
         z: 10
+    }
+
+    FlyingButton {
+        onClicked: {
+            chatList.currentIndex = 0;
+            chatList.positionViewAtBeginning();
+        }
+        iconName: "toolkit_chevron-up_3gu"
+        visibleState: !chatList.atYBeginning
     }
 
     ScrollView {
@@ -229,12 +243,12 @@ Page {
 
                     GenericPhoto {
                         isUser: chat.isSecret || chat.isPrivate
-                        isOnline: isUser ? chat.chatType.user.isOnline : false 
+                        isOnline: isUser ? chat.chatType.user.isOnline && !chat.chatType.user.isBot && !chat.chatType.user.isMyself : false 
                         id: avatar
                         height: units.gu(6)
                         width: height
-                        photoPath: chat && chat.chatPhoto.small.local.path ? chat.chatPhoto.small.local.path : ""
-                        initials: chat ? chat.initials : "N/A"
+                        photoPath: chat.smallPhotoPath
+                        initials: chat.initials
                         avatarColor: chat.avatarColor(chat ? chat.rawId : 0)
                         myself: chat ? chat.isMyself : false
                         UITK.SlotsLayout.position: UITK.SlotsLayout.Leading
@@ -258,50 +272,54 @@ Page {
                                 width: parent.width
                                 spacing: units.dp(2)
 
-                                Row {
-                                    spacing: units.dp(2)
-                                    Layout.alignment: Qt.AlignTop
-                                    Layout.topMargin: units.dp(3)
+                                UITK.Icon {
+                                    id: secret_chat_icon
+                                    visible: chat.isSecret //if chat is encrypted
+                                    name: "network-secure"
+                                    color: Suru.foregroundColor
+                                    Suru.textStyle: Suru.TertiaryText
+                                    height: units.gu(2)
+                                    width: height
+                                }
 
-                                    UITK.Icon {
-                                        id: secret_chat_icon
-                                        visible: chat.isSecret //if chat is encrypted
-                                        name: "network-secure"
-                                        color: Suru.foregroundColor
-                                        Suru.textStyle: Suru.TertiaryText
-                                        height: units.gu(2)
-                                        width: height
-                                    }
+                                UITK.Icon {
+                                    id: contact_group_icon
+                                    visible: chat.isGroup //if chat is a real chat or a supergroup, but not channel
+                                    name: "contact-group"
+                                    color: Suru.foregroundColor
+                                    Suru.textStyle: Suru.TertiaryText
+                                    height: units.gu(2)
+                                    width: height
+                                }
 
-                                    UITK.Icon {
-                                        id: contact_group_icon
-                                        visible: chat.isGroup //if chat is a real chat or a supergroup, but not channel
-                                        name: "contact-group"
-                                        color: Suru.foregroundColor
-                                        Suru.textStyle: Suru.TertiaryText
-                                        height: units.gu(2)
-                                        width: height
-                                    }
+                                UITK.Icon {
+                                    id: contact_channel_icon
+                                    visible: chat.isChannel //if chat is channel but not supergroup
+                                    source: "qrc:/qml/icons/broadcast.svg"
+                                    color: Suru.foregroundColor
+                                    Suru.textStyle: Suru.TertiaryText
+                                    height: units.gu(2)
+                                    width: height
+                                }
 
-                                    UITK.Icon {
-                                        id: contact_channel_icon
-                                        visible: chat.isChannel //if chat is channel but not supergroup
-                                        source: "qrc:/qml/icons/broadcast.svg"
-                                        color: Suru.foregroundColor
-                                        Suru.textStyle: Suru.TertiaryText
-                                        height: units.gu(2)
-                                        width: height
-                                    }
+                                UITK.Icon {
+                                    id: contact_bot_icon
+                                    visible: chat.isBot //if chat is peer is a bot
+                                    source: "qrc:/qml/icons/bot.svg"
+                                    color: Suru.foregroundColor
+                                    Suru.textStyle: Suru.TertiaryText
+                                    height: units.gu(2)
+                                    width: height
+                                }
 
-                                    UITK.Icon {
-                                        id: audio_volume_muted_icon
-                                        visible: chat.isMuted
-                                        name: "audio-volume-muted"
-                                        color: Suru.foregroundColor
-                                        Suru.textStyle: Suru.TertiaryText
-                                        height: units.gu(2)
-                                        width: height
-                                    }
+                                UITK.Icon {
+                                    id: audio_volume_muted_icon
+                                    visible: chat.isMuted
+                                    name: "audio-volume-muted"
+                                    color: Suru.foregroundColor
+                                    Suru.textStyle: Suru.TertiaryText
+                                    height: units.gu(2)
+                                    width: height
                                 }
 
                                 Label {
@@ -313,7 +331,7 @@ Page {
                                     font.pixelSize: units.dp(17)
                                     text: chat.title
                                     Layout.fillWidth: true
-                                    Layout.alignment: Qt.AlignBottom
+                                    Layout.alignment: Qt.AlignVCenter
                                 }
                             }
 
@@ -502,6 +520,7 @@ Page {
 
     property string incomingTextFromContentHub: ""
     function processContentHubIncoming(transfer) {
+        activeTransfer = transfer;
         if (transfer.contentType === ContentType.Links || transfer.contentType === ContentType.Text) {
             var message = ""
             for (var i = 0; i < transfer.items.length; i++) {
@@ -517,13 +536,16 @@ Page {
             incomingTextFromContentHub = message.trim()
             AppActions.chat.importFromContentHub(transfer.contentType, [""]) // dummy filename list with length = 1
         } else {
-            var fileNames = [ ]
-            for ( var i = 0; i < transfer.items.length; i++ ) {
-                var filePath = String(transfer.items[i].url).replace('file://', '')
-                var fileName = filePath.split("/").pop();
-                fileNames.push(filePath)
+            const fileNames = [ ];
+            importInProgress = true;
+            importFileStatus.clear();
+            for ( let i = 0; i < transfer.items.length; i++ ) {
+                const fileName = String(transfer.items[i].url);
+                fileNames.push(fileName);
+                importFileStatus.set(fileName, false);
+                console.log("request file ", fileName);
             }
-            AppActions.chat.importFromContentHub(transfer.contentType, fileNames)
+            AppActions.chat.importFromContentHub(transfer.contentType, fileNames);
         }
     }
 
@@ -531,5 +553,19 @@ Page {
         target: ContentHub
         onImportRequested: processContentHubIncoming(transfer)
         onShareRequested: processContentHubIncoming(transfer)
+    }
+
+    Connections {
+        target: Telegram.chats.messageListController
+        onImportFileFinished: (fileName) => {
+            if (importInProgress !== true) {
+                return;
+            }
+            if (PageUtils.isFinishedTransferAfter(fileName, importFileStatus)) {
+                activeTransfer.finalize();
+                activeTransfer = null;
+                importInProgress = false;
+            }
+        }
     }
 }

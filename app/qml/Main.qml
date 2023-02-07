@@ -23,13 +23,13 @@ UITK.MainView {
     height: Suru.units.gu(75)
     property bool landscape: width > height
     readonly property bool tablet: landscape ? width >= units.gu(90) : height >= units.gu(90)
-    theme.name: Telegram.settings.uitkTheme
+    theme.name: Telegram.settingsStore.uitkTheme
     anchorToKeyboard: true
     applicationName: "teleports.ubports"
 
     Item {
         id: rootItem
-        Suru.theme: Telegram.settings.theme
+        Suru.theme: Telegram.settingsStore.theme
         anchors.fill: parent
 
         StackView {
@@ -54,7 +54,9 @@ UITK.MainView {
             /**
              * Chat Middleware
              */
-            ChatMiddleware{}
+            ChatMiddleware {}
+
+            SettingsMiddleware {}
         }
     }
 
@@ -63,5 +65,13 @@ UITK.MainView {
         // WORKAROUND: Fix for wrong grid unit size
         flickable.flickDeceleration = 1500 * units.gridUnit / 8
         flickable.maximumFlickVelocity = 2500 * units.gridUnit / 8
+    }
+
+    Connections {
+      target: Qt.application
+      onAboutToQuit: {
+        pageStack.clear()
+        AppActions.auth.shutDown();
+      }
     }
 }

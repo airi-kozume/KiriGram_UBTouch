@@ -36,15 +36,19 @@ class QTdChat : public QAbstractInt64Id
     Q_PROPERTY(QString title READ title NOTIFY titleChanged)
     Q_PROPERTY(QTdChatPhoto *chatPhoto READ chatPhoto NOTIFY chatPhotoChanged)
     Q_PROPERTY(QString initials READ initials NOTIFY initialsChanged)
+    Q_PROPERTY(QString smallPhotoPath READ smallPhotoPath NOTIFY chatPhotoChanged)
     Q_PROPERTY(QTdMessage *lastMessage READ lastMessage NOTIFY lastMessageChanged)
     Q_PROPERTY(bool isMuted READ isMuted NOTIFY notificationSettingsChanged)
     Q_PROPERTY(bool isSecret READ isSecret NOTIFY isSecretChanged)
     Q_PROPERTY(bool isGroup READ isGroup NOTIFY isGroupChanged)
+    Q_PROPERTY(bool isBasicGroup READ isBasicGroup NOTIFY isBasicGroupChanged)
+    Q_PROPERTY(bool isSuperGroup READ isSuperGroup NOTIFY isSuperGroupChanged)
     Q_PROPERTY(bool isWritable READ isWritable NOTIFY isWritableChanged)
     Q_PROPERTY(bool isChannel READ isChannel NOTIFY isChannelChanged)
     Q_PROPERTY(bool isPrivate READ isPrivate NOTIFY isPrivateChanged)
     Q_PROPERTY(bool isMyself READ isMyself NOTIFY isMyselfChanged)
     Q_PROPERTY(bool isOpen READ isOpen NOTIFY isOpenChanged)
+    Q_PROPERTY(bool isBot READ isBot NOTIFY isBotChanged)
     Q_PROPERTY(bool canBeReported READ canBeReported NOTIFY canBeReportedChanged)
     Q_PROPERTY(bool hasUnreadMessages READ hasUnreadMessages NOTIFY unreadCountChanged)
     Q_PROPERTY(QString unreadCount READ qmlUnreadCount NOTIFY unreadCountChanged)
@@ -68,7 +72,7 @@ class QTdChat : public QAbstractInt64Id
 
 public:
     explicit QTdChat(QObject *parent = nullptr);
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
     /**
      * @brief Type of the chat
      */
@@ -113,6 +117,14 @@ public:
      */
     bool isGroup() const;
     /**
+     * @brief True if chat is a basic group chat
+     */
+    bool isBasicGroup() const;
+    /**
+     * @brief True if chat is a super group chat
+     */
+    bool isSuperGroup() const;
+    /**
      * @brief True if chat is a channel
      */
     bool isChannel() const;
@@ -126,6 +138,8 @@ public:
     bool isMyself() const;
 
     bool isOpen() const;
+
+    bool isBot() const;
     /**
      * @brief True if chat is writable, i.e. messages can be sent by the user
      * This method must be overridden in child classes
@@ -273,7 +287,7 @@ public:
     /**
      * @brief Delete own messages in the chat
      */
-    Q_INVOKABLE void deleteChatHistory(const bool &removeFromChatlist = false);
+    Q_INVOKABLE void deleteChatHistory(const bool &removeFromChatlist = false, const bool &forAllUsers = false);
 
     /**
      * @brief Leave chat and clear any history if possible
@@ -299,6 +313,8 @@ public:
 
     Q_INVOKABLE QString formatDate(const QDateTime &dt);
 
+    QString smallPhotoPath() const;
+
 signals:
     void chatTypeChanged(QTdChatType *chatType);
     void titleChanged(QString title);
@@ -307,12 +323,15 @@ signals:
     void initialsChanged(QString initials);
     void isSecretChanged();
     void isGroupChanged();
+    void isBasicGroupChanged();
+    void isSuperGroupChanged();
     void isChannelChanged();
     void isPrivateChanged();
     void isMyselfChanged();
     void isWritableChanged();
     void isMutedChanged();
     void isOpenChanged();
+    void isBotChanged();
     void canBeReportedChanged();
     void unreadCountChanged();
     void lastReadInboxMessageIdChanged();
@@ -359,7 +378,7 @@ protected:
 
 private:
     Q_DISABLE_COPY(QTdChat)
-    QPointer<QTdChatType> m_chatType;
+    QScopedPointer<QTdChatType> m_chatType;
     QString m_title;
     qint64 m_my_id;
     QScopedPointer<QTdMessage> m_lastMessage;
@@ -372,7 +391,7 @@ private:
     QTdInt32 m_unreadMentionCount;
     QTdInt32 m_onlineMemberCount;
     QTdInt64 m_replyMarkupMessageId;
-    QPointer<QTdMessage> m_replyMarkupMessage;
+    QScopedPointer<QTdMessage> m_replyMarkupMessage;
     QScopedPointer<QTdNotificationSettings> m_notifySettings;
     bool m_chatOpen;
 

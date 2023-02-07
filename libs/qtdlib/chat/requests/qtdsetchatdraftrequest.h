@@ -23,7 +23,7 @@ public:
     explicit QTdSetChatDraftRequest(QObject *parent = nullptr);
     void setDraftMessage(QTdDraftMessage *draftMessage);
     void setChatId(const qint64 &id);
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
     QFuture<QTdResponse> sendAsync();
 };
 

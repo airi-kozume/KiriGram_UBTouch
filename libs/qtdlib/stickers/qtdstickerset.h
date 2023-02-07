@@ -2,7 +2,7 @@
 #define QTDSTICKERSET_H
 
 #include <QObject>
-#include <QPointer>
+#include <QScopedPointer>
 #include "models/QmlObjectListModel.h"
 #include "common/qabstracttdobject.h"
 #include "files/qtdthumbnail.h"
@@ -33,17 +33,17 @@ public:
 
     void handleDetails(const QJsonObject &json);
 
-    void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void stickerSetChanged();
 
 private:
-    QPointer<QQmlObjectListModel<QTdSticker>> m_stickers;
+    QScopedPointer<QQmlObjectListModel<QTdSticker>> m_stickers;
     QTdInt64 m_id;
     QString m_title;
     QString m_name;
-    QPointer<QTdThumbnail> m_thumbnail;
+    QScopedPointer<QTdThumbnail> m_thumbnail;
     bool m_hasThumbnail;
     bool m_isAnimated;
     bool m_detailsLoaded;

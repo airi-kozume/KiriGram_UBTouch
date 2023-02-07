@@ -12,16 +12,18 @@
 class QTdMessageSenderChat : public QTdMessageSender
 {
     Q_OBJECT
+    Q_PROPERTY(QString smallPhotoPath READ smallPhotoPath NOTIFY chatChanged)
+
 public:
     explicit QTdMessageSenderChat(QObject *parent = nullptr);
 
     QString displayName() const;
     QString fullName() const;
     QTdPhoto *photo() const;
-    QString avatarColor() const;
+    QString smallPhotoPath() const;
     QString initials() const;
 
-    void unmarshalJson(const QJsonObject &json, const QString &id_key = "chat_id") override;
+    void unmarshalJson(const QJsonObject &json, const QString &id_key) override;
 signals:
     void chatChanged();
 

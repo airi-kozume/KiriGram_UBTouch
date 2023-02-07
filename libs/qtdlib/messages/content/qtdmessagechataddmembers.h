@@ -2,7 +2,6 @@
 #define QTDMESSAGECHATADDMEMBERS_H
 
 #include <QObject>
-#include <QPointer>
 #include "models/QmlObjectListModel.h"
 #include "messages/qtdmessagecontent.h"
 #include "user/qtdusers.h"
@@ -28,7 +27,7 @@ public:
     qint64 firstMemberId() const;
     void setSenderUserId(const qint64 senderUserId);
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void membersChanged();

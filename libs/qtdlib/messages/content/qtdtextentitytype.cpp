@@ -47,6 +47,8 @@ QTdTextEntityType *QTdTextEntityFactory::create(const QJsonObject &json, QObject
         return entityTypeTextUrl;
     } else if (type == "textEntityTypeUrl") {
         return new QTdTextEntityTypeUrl(parent);
+    } else if (type == "textEntityTypeSpoiler") {
+        return new QTdTextEntityTypeSpoiler(parent);
     }
     return new QTdTextEntityType(parent);
 }

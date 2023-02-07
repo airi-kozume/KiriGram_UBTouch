@@ -12,7 +12,7 @@ public:
     explicit QTdRemoveContactsRequest(QObject *parent = nullptr);
 
     void setUserIds(const QList<qint64> &userIds);
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 
 private:
     Q_DISABLE_COPY(QTdRemoveContactsRequest)

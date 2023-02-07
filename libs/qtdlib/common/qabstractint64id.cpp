@@ -24,9 +24,12 @@ QJsonValue QAbstractInt64Id::jsonId() const
 
 void QAbstractInt64Id::unmarshalJson(const QJsonObject &json, const QString &id_key)
 {
-    m_id = json[id_key].toVariant().toLongLong();
-    emit idChanged(m_id.value());
     QTdObject::unmarshalJson(json);
+    auto new_id = json[id_key].toVariant().toLongLong();
+    if (m_id.value() != new_id) {
+        m_id = new_id;
+        emit idChanged(m_id.value());
+    }
 }
 
 QAbstractInt64Id *QAbstractInt64Id::create(const QJsonObject &json, QObject *parent)

@@ -22,9 +22,7 @@ bool QTdReplyMarkupForceReply::isPersonal() const
 
 void QTdReplyMarkupForceReply::unmarshalJson(const QJsonObject &json)
 {
-    if (json.isEmpty()) {
-        return;
-    }
+    QTdReplyMarkup::unmarshalJson(json);
     m_isPersonal = json["is_personal"].toBool();
     emit isPersonalChanged();
 }
@@ -44,9 +42,7 @@ QObject *QTdReplyMarkupInlineKeyboard::rows()
 
 void QTdReplyMarkupInlineKeyboard::unmarshalJson(const QJsonObject &json)
 {
-    if (json.isEmpty()) {
-        return;
-    }
+    QTdReplyMarkup::unmarshalJson(json);
     const QJsonArray rows = json["rows"].toArray();
     for (const QJsonValue &item : rows) {
         QTdKeyboardRow *keyboardRow = new QTdKeyboardRow;
@@ -70,9 +66,7 @@ bool QTdReplyMarkupRemoveKeyboard::isPersonal() const
 
 void QTdReplyMarkupRemoveKeyboard::unmarshalJson(const QJsonObject &json)
 {
-    if (json.isEmpty()) {
-        return;
-    }
+    QTdReplyMarkup::unmarshalJson(json);
     m_isPersonal = json["is_personal"].toBool();
     emit isPersonalChanged();
 }
@@ -109,9 +103,7 @@ bool QTdReplyMarkupShowKeyboard::isPersonal() const
 
 void QTdReplyMarkupShowKeyboard::unmarshalJson(const QJsonObject &json)
 {
-    if (json.isEmpty()) {
-        return;
-    }
+    QTdReplyMarkup::unmarshalJson(json);
     const QJsonArray rows = json["rows"].toArray();
     for (const auto &item : rows) {
         QTdKeyboardRow *keyboardRow = new QTdKeyboardRow;
@@ -122,4 +114,28 @@ void QTdReplyMarkupShowKeyboard::unmarshalJson(const QJsonObject &json)
     m_oneTime = json["one_time"].toBool();
     m_isPersonal = json["is_personal"].toBool();
     emit markupChanged();
+}
+
+QTdReplyMarkup *QTdReplyMarkupFactory::create(const QJsonObject &data, QObject *parent)
+{
+    const QString type = data["@type"].toString();
+
+    QTdReplyMarkup *result = Q_NULLPTR;
+    if (type == "replyMarkupForceReply") {
+        result = new QTdReplyMarkupForceReply(parent);
+    } else if (type == "replyMarkupInlineKeyboard") {
+        result = new QTdReplyMarkupInlineKeyboard(parent);
+    } else if (type == "replyMarkupRemoveKeyboard") {
+        result = new QTdReplyMarkupRemoveKeyboard(parent);
+    } else if (type == "replyMarkupShowKeyboard") {
+        result = new QTdReplyMarkupShowKeyboard(parent);
+    } else {
+        qWarning() << "Unknown reply markup type: " << type;
+    }
+
+    if (result) {
+        result->unmarshalJson(data);
+    }
+
+    return result;
 }

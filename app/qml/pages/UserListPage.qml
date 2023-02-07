@@ -25,24 +25,24 @@ Page {
         }
 
         leadingActionBar.actions: [
-        BackAction {
-            enableShortcut: pageStack.currentItem == userListPage
-            onTriggered: {
-                AppActions.view.popFromStack()
+            BackAction {
+                enableShortcut: pageStack.currentItem == userListPage
+                onTriggered: {
+                    AppActions.view.popFromStack()
+                }
             }
-        }
         ]
         trailingActionBar.actions: [
-        UITK.Action {
-            iconName: "add"
-            text: i18n.tr('Add Contact')
-            onTriggered: UITK_Popups.PopupUtils.open(addDialog)
-        },
-        UITK.Action {
-            iconName: "address-book-app-symbolic"   // "import"
-            text: i18n.tr('Import Contact')
-            onTriggered: contactsImporter.requestMedia();
-        }
+            UITK.Action {
+                iconName: "add"
+                text: i18n.tr('Add Contact')
+                onTriggered: UITK_Popups.PopupUtils.open(addDialog)
+            },
+            UITK.Action {
+                iconName: "address-book-app-symbolic"   // "import"
+                text: i18n.tr('Import Contact')
+                onTriggered: contactsImporter.requestMedia();
+            }
         ]
     }
 
@@ -148,8 +148,8 @@ Page {
                     id: avatar
                     height: units.gu(6)
                     width: height
-                    photoPath: user && user.profilePhoto.small.local.path ? user.profilePhoto.small.local.path : ""
-                    initials: user ? user.initials : "N/A"
+                    photoPath: user.smallPhotoPath
+                    initials: user.initials
                     avatarColor: user.avatarColor(user ? user.id : 0)
                     myself:  false
                     UITK.SlotsLayout.position: UITK.SlotsLayout.Leading
@@ -186,7 +186,7 @@ Page {
                                 maximumLineCount: 1
                                 font.weight: Font.DemiBold
                                 font.pixelSize: units.dp(17)
-                                text: user.firstName + " " + user.lastName
+                                text: user.fullName
                                 Layout.fillWidth: true
                                 Layout.alignment: Qt.AlignBottom
                             }
@@ -201,7 +201,7 @@ Page {
                                 maximumLineCount: 1
                                 font.pixelSize: units.dp(15)
                                 Suru.textStyle: Suru.TertiaryText
-                                text: user.status.string
+                                text: user.statusString
                                 Layout.fillWidth: true
                             }
                         }
@@ -284,7 +284,6 @@ Page {
             if (contacts.length === 0) {
                 return;
             }
-            console.log("Parsed " + contacts.length + " contacts.");
             if (contacts.length === 1) {
                 var singleContact = parseContact(contacts[0]);
                 importedContactCount = 1;
@@ -300,7 +299,6 @@ Page {
                     var contact = parseContact(contacts[i]);
                     if (contact.phone !== "" && contact.firstName !== "") {
                         AppActions.user.addUser(contact['phone'],contact['firstName'] ,contact['lastName'])
-                        console.log("added user "+contact['firstName'])
                         importedContactCount++;
                     }
                 }

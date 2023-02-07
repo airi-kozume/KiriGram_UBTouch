@@ -4,8 +4,9 @@
 #include <QObject>
 #include <QJsonArray>
 #include <QString>
-#include <QPointer>
+#include <QScopedPointer>
 
+#include "common/qabstracttdobject.h"
 #include "../../../utils/qtdmediatools.h"
 
 /**
@@ -13,7 +14,7 @@
  *
  * https://core.telegram.org/tdlib/docs/classtd_1_1td__api_1_1input_thumbnail.html
  */
-class QTdInputThumbnail : public QObject
+class QTdInputThumbnail : public QTdObject
 {
     Q_OBJECT
     Q_DISABLE_COPY(QTdInputThumbnail)
@@ -29,7 +30,7 @@ public:
 private:
     QString m_originalFile, m_thumbnailFile;
     qint32 m_width, m_height;
-    QPointer<QTdThumbnailExtractor> m_thumbnailExtractor;
+    QScopedPointer<QTdThumbnailExtractor> m_thumbnailExtractor;
 };
 
 #endif // QTDINPUTTHUMBNAIL_H

@@ -28,7 +28,7 @@ class QTdCallDiscardReasonDeclined : public QTdCallDiscardReason
     Q_DISABLE_COPY(QTdCallDiscardReasonDeclined)
 public:
     explicit QTdCallDiscardReasonDeclined(QObject *parent = nullptr);
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 };
 
 /**
@@ -42,7 +42,7 @@ class QTdCallDiscardReasonDisconnected : public QTdCallDiscardReason
     Q_DISABLE_COPY(QTdCallDiscardReasonDisconnected)
 public:
     explicit QTdCallDiscardReasonDisconnected(QObject *parent = nullptr);
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 };
 
 /**
@@ -56,7 +56,7 @@ class QTdCallDiscardReasonEmpty : public QTdCallDiscardReason
     Q_DISABLE_COPY(QTdCallDiscardReasonEmpty)
 public:
     explicit QTdCallDiscardReasonEmpty(QObject *parent = nullptr);
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 };
 
 /**
@@ -70,7 +70,7 @@ class QTdCallDiscardReasonHungUp : public QTdCallDiscardReason
     Q_DISABLE_COPY(QTdCallDiscardReasonHungUp)
 public:
     explicit QTdCallDiscardReasonHungUp(QObject *parent = nullptr);
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 };
 
 /**
@@ -84,6 +84,6 @@ class QTdCallDiscardReasonMissed : public QTdCallDiscardReason
     Q_DISABLE_COPY(QTdCallDiscardReasonMissed)
 public:
     explicit QTdCallDiscardReasonMissed(QObject *parent = nullptr);
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 };
 #endif // QTDCALLDISCARDREASON_H

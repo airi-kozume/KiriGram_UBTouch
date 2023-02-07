@@ -87,6 +87,22 @@ Page {
                 }
                 UITK.ListItem {
                     width: parent.width
+                    height: proxyManagement.height
+                    onClicked: AppActions.view.pushToStack("qrc:/pages/ProxyManagementPage.qml", { })
+                    UITK.ListItemLayout {
+                        id: proxyManagement
+                        UITK.Icon {
+                            height: parent.title.font.pixelSize * 2
+                            visible: parent.width > Suru.units.gu(20)
+                            width: height
+                            name: "stock_website"
+                            UITK.SlotsLayout.position: UITK.SlotsLayout.Leading
+                        }
+                        title.text: i18n.tr("Proxy Management")
+                    }
+                }
+                UITK.ListItem {
+                    width: parent.width
                     height: connectivityStatus.height
                     onClicked: AppActions.view.pushToStack("qrc:/pages/ConnectivityPage.qml", {connectionManager: Telegram.connections})
                     UITK.ListItemLayout {
@@ -120,11 +136,10 @@ Page {
                             maximumLineCount: 3
                             elide: Text.ElideRight
                         }
-                        Switch {
+                        UITK.Switch {
                             id: switchDelegate
-                            checked: Telegram.settings.indicators
+                            checked: Telegram.settingsStore.indicators
                             UITK.SlotsLayout.position: UITK.SlotsLayout.Trailing
-                            Suru.highlightType: Suru.PositiveHighlight
                             onCheckedChanged: AppActions.settings.toggleIndicators(checked)
                         }
                     }

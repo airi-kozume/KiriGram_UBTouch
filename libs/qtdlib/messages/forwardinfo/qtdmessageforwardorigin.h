@@ -2,7 +2,6 @@
 #define QTDMESSAGEFORWARDORIGIN_H
 
 #include "common/qabstractint64id.h"
-#include <QPointer>
 
 /**
  * @brief The QTdMessageForwardOrigin class
@@ -40,7 +39,7 @@ public:
     qint64 chatId() const;
     QString authorSignature() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 private:
     QTdInt64 m_senderChatId;
@@ -68,7 +67,7 @@ public:
     qint64 messageId() const;
     QString authorSignature() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 private:
     QTdInt64 m_chatId;
@@ -93,7 +92,7 @@ public:
     QString originSummary() const;
     QString senderName() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 private:
     QString m_senderName;
@@ -116,7 +115,7 @@ public:
     QString qmlSenderUserId() const;
     qint64 senderUserId() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 private:
     QTdInt64 m_senderUserId;

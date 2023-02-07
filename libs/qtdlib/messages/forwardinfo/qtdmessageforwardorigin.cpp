@@ -42,6 +42,7 @@ QString QTdMessageForwardOriginChat::authorSignature() const
 
 void QTdMessageForwardOriginChat::unmarshalJson(const QJsonObject &json)
 {
+     QTdMessageForwardOrigin::unmarshalJson(json);
     if (json.isEmpty()) {
         return;
     }
@@ -55,7 +56,7 @@ void QTdMessageForwardOriginChat::unmarshalJson(const QJsonObject &json)
         QScopedPointer<QTdGetChatRequest> req(new QTdGetChatRequest);
         req->setChatId(m_senderChatId.value());
         QFuture<QTdResponse> resp = req->sendAsync();
-        await(resp, 2000);
+        await(resp);
         if (resp.result().isError()) {
             qWarning() << "QTdMessageForwardOriginChat::unmarshalJson Failed to get chat with error: " << resp.result().errorString();
             m_senderChatname = "";
@@ -104,6 +105,7 @@ QString QTdMessageForwardOriginChannel::authorSignature() const
 
 void QTdMessageForwardOriginChannel::unmarshalJson(const QJsonObject &json)
 {
+    QTdMessageForwardOrigin::unmarshalJson(json);
     if (json.isEmpty()) {
         return;
     }
@@ -117,7 +119,7 @@ void QTdMessageForwardOriginChannel::unmarshalJson(const QJsonObject &json)
         QScopedPointer<QTdGetChatRequest> req(new QTdGetChatRequest);
         req->setChatId(m_chatId.value());
         QFuture<QTdResponse> resp = req->sendAsync();
-        await(resp, 2000);
+        await(resp);
         if (resp.result().isError()) {
             qWarning() << "QTdMessageForwardOriginChannel::unmarshalJson Failed to get channel with error: " << resp.result().errorString();
             m_senderChannelname = "";
@@ -149,6 +151,7 @@ void QTdMessageForwardOriginHiddenUser::unmarshalJson(const QJsonObject &json)
     if (json.isEmpty()) {
         return;
     }
+    QTdMessageForwardOrigin::unmarshalJson(json);
     m_senderName = json["sender_name"].toString();
     emit forwardOriginChanged();
 }
@@ -182,6 +185,7 @@ void QTdMessageForwardOriginUser::unmarshalJson(const QJsonObject &json)
     if (json.isEmpty()) {
         return;
     }
+    QTdMessageForwardOrigin::unmarshalJson(json);
     m_senderUserId = json["sender_user_id"].toVariant().toLongLong();
     auto *user = QTdUsers::instance()->model()->getByUid(QString::number(m_senderUserId.value()));
     if (user) {
@@ -191,7 +195,7 @@ void QTdMessageForwardOriginUser::unmarshalJson(const QJsonObject &json)
         QScopedPointer<QTdGetUserRequest> req(new QTdGetUserRequest);
         req->setUserId(m_senderUserId.value());
         QFuture<QTdResponse> resp = req->sendAsync();
-        await(resp, 2000);
+        await(resp);
         if (resp.result().isError()) {
             qWarning() << "Failed to get user with error: " << resp.result().errorString();
         } else {

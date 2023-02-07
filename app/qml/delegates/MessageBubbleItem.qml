@@ -35,7 +35,7 @@ UITK.ListItem {
             UITK.Action {
                 iconName: "delete"
                 text: i18n.tr("Delete")
-                onTriggered: UITK_Popups.PopupUtils.open("qrc:/components/DeleteDialog.qml", base, {message:base.message})
+                onTriggered: UITK_Popups.PopupUtils.open("qrc:/components/DeleteDialog.qml", base, {message:base.message, chat: base.chat})
 
                 visible: message.canBeDeletedOnlyForSelf || message.canBeDeletedForAllUsers
             }
@@ -101,9 +101,9 @@ UITK.ListItem {
             GenericPhoto {
                 visible: !message.sameSenderAsPreviousMessage
                 anchors.fill: parent
-                photoPath: message.sender && message.sender.photo ? message.sender.photo.small.local.path : ""
-                initials: message.sender ? message.sender.initials : "N/A"
-                avatarColor: message.sender ? message.sender.avatarColor : ""
+                photoPath: message.sender.smallPhotoPath
+                initials: message.sender.initials
+                avatarColor: message.sender.avatarColor
             }
             MouseArea {
                 anchors.fill: parent

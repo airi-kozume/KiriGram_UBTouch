@@ -4,6 +4,7 @@
 #include "chat/requests/qtdgetsupergroupfullinforequest.h"
 #include "client/qtdclient.h"
 #include "common/qabstracttdobject.h"
+#include "utils/await.h"
 
 QTdSuperGroupChat::QTdSuperGroupChat(QObject *parent)
     : QTdChat(parent)
@@ -29,7 +30,6 @@ QTdSuperGroupChat::QTdSuperGroupChat(QObject *parent)
     connect(QTdClient::instance(), &QTdClient::superGroup, this, &QTdSuperGroupChat::updateSuperGroup);
     connect(QTdClient::instance(), &QTdClient::updateSuperGroup, this, &QTdSuperGroupChat::updateSuperGroup);
     connect(QTdClient::instance(), &QTdClient::updateSupergroupFullInfo, this, &QTdSuperGroupChat::updateSuperGroupFullInfo);
-    connect(QTdClient::instance(), &QTdClient::supergroupFullInfo, this, &QTdSuperGroupChat::handleSuperGroupFullInfo);
 }
 
 QString QTdSuperGroupChat::qmlSuperGroupId() const
@@ -59,7 +59,7 @@ qint32 QTdSuperGroupChat::date() const
 
 QTdChatMemberStatus *QTdSuperGroupChat::status() const
 {
-    return m_status;
+    return m_status.data();
 }
 
 QString QTdSuperGroupChat::qmlMemberCount() const
@@ -89,42 +89,37 @@ bool QTdSuperGroupChat::isVerified() const
 
 bool QTdSuperGroupChat::isWritable() const
 {
-    auto atLeastAdmin = m_status.data()->type() == QTdObject::Type::CHAT_MEMBER_STATUS_ADMIN
-            || m_status.data()->type() == QTdObject::Type::CHAT_MEMBER_STATUS_CREATOR;
-    switch (m_status->type()) {
-    case QTdObject::Type::CHAT_MEMBER_STATUS_ADMIN: {
-        auto adminStatus = qobject_cast<QTdChatMemberStatusAdmin *>(m_status);
-        if (m_isChannel) {
-            return adminStatus->canPostMessages();
-        }
-        return true;
-        break;
-    }
-    case QTdObject::Type::CHAT_MEMBER_STATUS_CREATOR: {
-        auto creatorStatus = qobject_cast<QTdChatMemberStatusCreator *>(m_status);
-        return creatorStatus->isMember();
-        break;
-    }
-    case QTdObject::Type::CHAT_MEMBER_STATUS_BANNED:
-    case QTdObject::Type::CHAT_MEMBER_STATUS_LEFT: {
-        return false;
-        break;
-    }
-    case QTdObject::Type::CHAT_MEMBER_STATUS_MEMBER: {
-        return !m_isChannel;
-        break;
-    }
-    case QTdObject::Type::CHAT_MEMBER_STATUS_RESTRICTED: {
-        auto restrictedStatus = qobject_cast<QTdChatMemberStatusRestricted *>(m_status);
-        if (restrictedStatus->isMember()) {
-            // TODO implement chatPermission in QTdChatMemberStatusRestricted and read canSendMessages
-            // until them return always true as the message sending will just fail if canSendMessages == false
+    auto statusType = m_status->type();
+    switch (statusType) {
+        case QTdObject::Type::CHAT_MEMBER_STATUS_ADMIN: {
+            if (m_isChannel) {
+                auto adminStatus = qobject_cast<QTdChatMemberStatusAdministrator *>(m_status.data());
+                return adminStatus->canPostMessages();
+            }
             return true;
         }
-        return false;
-        break;
+        case QTdObject::Type::CHAT_MEMBER_STATUS_CREATOR: {
+            auto creatorStatus = qobject_cast<QTdChatMemberStatusCreator *>(m_status.data());
+            return creatorStatus->isMember();
+        }
+        case QTdObject::Type::CHAT_MEMBER_STATUS_BANNED:
+        case QTdObject::Type::CHAT_MEMBER_STATUS_LEFT: {
+            return false;
+        }
+        case QTdObject::Type::CHAT_MEMBER_STATUS_MEMBER: {
+            return !m_isChannel;
+        }
+        case QTdObject::Type::CHAT_MEMBER_STATUS_RESTRICTED: {
+            auto restrictedStatus = qobject_cast<QTdChatMemberStatusRestricted *>(m_status.data());
+            if (restrictedStatus->isMember()) {
+                // TODO implement chatPermission in QTdChatMemberStatusRestricted and read canSendMessages
+                // until them return always true as the message sending will just fail if canSendMessages == false
+                return true;
+            }
+            return false;
+        }
     }
-    }
+    return false;
 }
 
 QString QTdSuperGroupChat::restrictionReason() const
@@ -235,7 +230,13 @@ void QTdSuperGroupChat::getSuperGroupFullInfo()
     }
     QScopedPointer<QTdGetSuperGroupFullInfoRequest> req(new QTdGetSuperGroupFullInfoRequest);
     req->setSupergroupId(superGroupId());
-    QTdClient::instance()->send(req.data());
+    QFuture<QTdResponse> resp = req->sendAsync();
+    await(resp);
+    if (resp.result().isError()) {
+        qWarning() << "Error during fetching supergroup full info:" << resp.result().errorString();
+        return;
+    }
+    superGroupFullInfo(resp.result().json());
 }
 
 void QTdSuperGroupChat::getSuperGroupData()
@@ -255,28 +256,8 @@ void QTdSuperGroupChat::updateSuperGroup(const QJsonObject &json)
         return;
     }
 
-    if (m_status) {
-        delete m_status;
-        m_status = nullptr;
-    }
     const QJsonObject status = json["status"].toObject();
-    const QString type = status["@type"].toString();
-    if (type == "chatMemberStatusAdministrator") {
-        m_status = new QTdChatMemberStatusAdmin(this);
-    } else if (type == "chatMemberStatusBanned") {
-        m_status = new QTdChatMemberStatusBanned(this);
-    } else if (type == "chatMemberStatusCreator") {
-        m_status = new QTdChatMemberStatusCreator(this);
-    } else if (type == "chatMemberStatusLeft") {
-        m_status = new QTdChatMemberStatusLeft(this);
-    } else if (type == "chatMemberStatusMember") {
-        m_status = new QTdChatMemberStatusMember(this);
-    } else if (type == "chatMemberStatusRestricted") {
-        m_status = new QTdChatMemberStatusRestricted(this);
-    }
-    if (m_status) {
-        m_status->unmarshalJson(status);
-    }
+    m_status.reset(QTdChatMemberStatusFactory::create(status, this));
 
     m_signMessages = json["sign_messages"].toBool();
     m_isChannel = json["is_channel"].toBool();
@@ -297,15 +278,6 @@ void QTdSuperGroupChat::updateSuperGroupFullInfo(const QJsonObject &json)
     }
     const QJsonObject info = json["supergroup_full_info"].toObject();
     superGroupFullInfo(info);
-}
-
-void QTdSuperGroupChat::handleSuperGroupFullInfo(const QJsonObject &json)
-{
-    const QString sgid = json["@extra"].toString();
-    if (sgid != QString::number(superGroupId())) {
-        return;
-    }
-    superGroupFullInfo(json);
 }
 
 void QTdSuperGroupChat::superGroupFullInfo(const QJsonObject &info)

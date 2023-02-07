@@ -89,6 +89,12 @@ Page {
         }
 
         Button {
+            text: i18n.tr("Manage Proxy Servers...")
+            width: parent.width
+            onClicked: AppActions.view.pushToStack("qrc:/pages/ProxyManagementPage.qml", { })
+        }
+
+        Button {
             text: i18n.tr("Next...")
             width: parent.width
             enabled: countryCodeTextField.text !== "+" && countryCodeTextField.text.slice(0,1) === "+" && phoneNumberTextField.text !== ""

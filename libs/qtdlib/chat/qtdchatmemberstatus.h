@@ -16,14 +16,15 @@ class QTdChatMemberStatus : public QTdObject
     Q_DISABLE_COPY(QTdChatMemberStatus)
 public:
     explicit QTdChatMemberStatus(QObject *parent = nullptr);
+
 };
 
 /**
- * @brief The QTdChatMemberStatusAdmin class
+ * @brief The QTdChatMemberStatusAdministrator class
  *
  * https://core.telegram.org/tdlib/docs/classtd_1_1td__api_1_1chat_member_status_administrator.html
  */
-class QTdChatMemberStatusAdmin : public QTdChatMemberStatus
+class QTdChatMemberStatusAdministrator : public QTdChatMemberStatus
 {
     Q_OBJECT
     Q_PROPERTY(bool canBeEdited READ canBeEdited NOTIFY statusChanged)
@@ -36,7 +37,7 @@ class QTdChatMemberStatusAdmin : public QTdChatMemberStatus
     Q_PROPERTY(bool canPinMessages READ canPinMessages NOTIFY statusChanged)
     Q_PROPERTY(bool canPromoteMembers READ canPromoteMembers NOTIFY statusChanged)
 public:
-    explicit QTdChatMemberStatusAdmin(QObject *parent = Q_NULLPTR);
+    explicit QTdChatMemberStatusAdministrator(QObject *parent = Q_NULLPTR);
 
     bool canBeEdited() const;
 
@@ -56,13 +57,13 @@ public:
 
     bool canPromoteMembers() const;
 
-    void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void statusChanged();
 
 private:
-    Q_DISABLE_COPY(QTdChatMemberStatusAdmin)
+    Q_DISABLE_COPY(QTdChatMemberStatusAdministrator)
     bool m_canBeEdited;
     bool m_canChangeInfo;
     bool m_canPostMessages;
@@ -88,7 +89,7 @@ public:
 
     QDateTime qmlBannedUntilDate() const;
     qint32 bannedUntilDate() const;
-    void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
+    void unmarshalJson(const QJsonObject &json) override;
 signals:
     void statusChanged();
 
@@ -109,7 +110,7 @@ class QTdChatMemberStatusCreator : public QTdChatMemberStatus
 public:
     explicit QTdChatMemberStatusCreator(QObject *parent = Q_NULLPTR);
     bool isMember() const;
-    void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
+    void unmarshalJson(const QJsonObject &json) override;
 signals:
     void statusChanged();
 
@@ -156,7 +157,7 @@ class QTdChatMemberStatusRestricted : public QTdChatMemberStatus
     Q_PROPERTY(QDateTime restrictedUntil READ qmlRestrictedUntil NOTIFY statusChanged)
 public:
     explicit QTdChatMemberStatusRestricted(QObject *parent = Q_NULLPTR);
-    void unmarshalJson(const QJsonObject &json) Q_DECL_FINAL;
+    void unmarshalJson(const QJsonObject &json) override;
     bool isMember() const;
     QDateTime qmlRestrictedUntil() const;
     qint32 restrictedUntil() const;
@@ -168,6 +169,11 @@ private:
     Q_DISABLE_COPY(QTdChatMemberStatusRestricted)
     bool m_isMember;
     qint32 m_restrictedUntil;
+};
+
+struct QTdChatMemberStatusFactory
+{
+    static QTdChatMemberStatus *create(const QJsonObject &json, QObject *parent = Q_NULLPTR);
 };
 
 #endif // QTDCHATMEMBERSTATUS_H

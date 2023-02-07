@@ -2,7 +2,6 @@
 #define QTDMESSAGESCREENSHOTTAKEN_H
 
 #include <QObject>
-#include <QScopedPointer>
 #include "messages/qtdmessagecontent.h"
 
 class QTdMessageScreenshotTaken : public QTdMessageContent
@@ -11,7 +10,7 @@ class QTdMessageScreenshotTaken : public QTdMessageContent
 public:
     explicit QTdMessageScreenshotTaken(QObject *parent = nullptr);
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 private:
     Q_DISABLE_COPY(QTdMessageScreenshotTaken)

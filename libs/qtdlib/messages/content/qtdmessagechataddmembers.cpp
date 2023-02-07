@@ -42,6 +42,7 @@ void QTdMessageChatAddMembers::setSenderUserId(const qint64 senderUserId)
 
 void QTdMessageChatAddMembers::unmarshalJson(const QJsonObject &json)
 {
+    QTdMessageContent::unmarshalJson(json);
     const QJsonArray ids = json["member_user_ids"].toArray();
     QScopedPointer<QTdGetUserRequest> request(new QTdGetUserRequest);
     for (const QJsonValue &val : ids) {

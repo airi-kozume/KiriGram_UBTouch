@@ -11,7 +11,7 @@ variables:
   DOCKER_DRIVER: overlay2
   CLICKABLE_VERSION: "7.7.3"
   UT_VERSION: "20.04"
-  TDLIB_VERSION: "1.8.0"
+  TDLIB_VERSION: "1.8.2"
 
 default:
   image: "clickable/ci-$UT_VERSION-$ARCH:$CLICKABLE_VERSION"

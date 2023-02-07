@@ -23,13 +23,12 @@ class QTdMessageSender : public QAbstractInt64Id
 public:
     explicit QTdMessageSender(QObject *parent = nullptr);
 
-    static QTdMessageSender *create(const QJsonObject &json, QObject *parent = nullptr);
-
     virtual QString displayName() const = 0;
     virtual QString fullName() const = 0;
     virtual QTdPhoto *photo() const = 0;
-    virtual QString avatarColor() const = 0;
+    virtual QString avatarColor() const;
     virtual QString initials() const = 0;
+
 signals:
     void dataChanged();
 };
@@ -48,11 +47,15 @@ public:
     QString displayName() const;
     QString fullName() const;
     QTdPhoto *photo() const;
-    QString avatarColor() const;
     QString initials() const;
 
 private:
     Q_DISABLE_COPY(QTdMessageSenderUnimplemented)
+};
+
+struct QTdMessageSenderFactory
+{
+    static QTdMessageSender *create(const QJsonObject &json, QObject *parent = nullptr);
 };
 
 #endif // QTDMESSAGESENDER_H

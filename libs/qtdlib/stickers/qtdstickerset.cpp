@@ -6,12 +6,12 @@ QTdStickerSet::QTdStickerSet(QObject *parent)
     , m_id(0)
     , m_title("")
     , m_name("")
-    , m_thumbnail(new QTdThumbnail(this))
+    , m_thumbnail(new QTdThumbnail())
     , m_hasThumbnail(false)
     , m_isAnimated(false)
     , m_detailsLoaded(false)
 {
-    m_stickers = new QQmlObjectListModel<QTdSticker>(this, "", "id");
+    m_stickers.reset(new QQmlObjectListModel<QTdSticker>(this, "", "id"));
     connect(QTdClient::instance(), &QTdClient::stickerSet, this, &QTdStickerSet::handleDetails);
 }
 
@@ -42,7 +42,7 @@ bool QTdStickerSet::isAnimated() const
 
 QObject *QTdStickerSet::qmlModel() const
 {
-    return m_stickers;
+    return m_stickers.data();
 }
 
 void QTdStickerSet::loadDetails() const
@@ -69,6 +69,7 @@ void QTdStickerSet::handleDetails(const QJsonObject &json)
 
 void QTdStickerSet::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_id = json["id"];
     m_title = json["title"].toString();
     m_name = json["name"].toString();

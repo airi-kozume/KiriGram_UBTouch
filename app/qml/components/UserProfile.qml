@@ -28,7 +28,7 @@ Column {
             id: avatar
             Layout.preferredHeight: Suru.units.gu(10)
             Layout.preferredWidth: Layout.preferredHeight
-            photoPath: isGroup ? chat.chatPhoto.small.local.path : user.profilePhoto.small.local.path
+            photoPath: isGroup ? chat.chatPhoto.smallPhotoPath : user.smallPhotoPath
             initials: isGroup ? chat.initials : user.initials
             avatarColor: isGroup ? chat.avatarColor(chat.rawId) : user.avatarColor(user.id)
             myself: false
@@ -71,7 +71,7 @@ Column {
                     wrapMode: Text.Wrap
                     maximumLineCount: 3
                 }
-                subtitle.text: isGroup ? i18n.tr("Members: %1").arg(parseInt(chat.memberCount)) : user.status.string
+                subtitle.text: isGroup ? i18n.tr("Members: %1").arg(parseInt(chat.memberCount)) : user.statusString
                 subtitle.font.pixelSize: Suru.units.gu(1.5)
             }
         }

@@ -59,6 +59,7 @@ qint32 QTdLocalFile::downloadedSize() const
 
 void QTdLocalFile::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_path = json["path"].toString();
     emit pathChanged(m_path);
     m_canBeDownloaded = json["can_be_downloaded"].toBool();
@@ -73,5 +74,4 @@ void QTdLocalFile::unmarshalJson(const QJsonObject &json)
     emit downloadedPrefixSizeChanged();
     m_size = json["downloaded_size"];
     emit downloadedSizeChanged();
-    QTdObject::unmarshalJson(json);
 }

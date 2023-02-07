@@ -46,7 +46,8 @@ QTdFile *QTdAudio::audio() const
 
 void QTdAudio::unmarshalJson(const QJsonObject &json)
 {
-    m_duration = qint32(json["duration"].toInt());
+    QTdObject::unmarshalJson(json);
+        m_duration = qint32(json["duration"].toInt());
     m_title = json["title"].toString();
     m_performer = json["performer"].toString();
     m_fileName = json["file_name"].toString();

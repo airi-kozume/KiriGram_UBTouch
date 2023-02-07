@@ -2,7 +2,6 @@
 #define QTDLOCATION_H
 
 #include <QObject>
-#include <QPointer>
 #include "common/qabstracttdobject.h"
 
 class QTdLocation : public QTdObject
@@ -19,7 +18,7 @@ public:
     double longitude() const;
     void setLongitude(const double value);
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
     QJsonObject marshalJson();
 
 signals:

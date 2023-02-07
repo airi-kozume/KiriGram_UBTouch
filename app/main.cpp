@@ -20,6 +20,7 @@ int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
 
+    qSetMessagePattern("%{time} %{type} %{if-category}%{category}: %{endif}(%{function}) %{message}");
     QQuickStyle::setStyle("Suru");
 
     QCoreApplication::setApplicationName(QStringLiteral("teleports.ubports"));
@@ -53,5 +54,15 @@ int main(int argc, char *argv[])
     view->setResizeMode(QQuickView::SizeRootObjectToView);
     view->show();
 
-    return app.exec();
+    int exitCode;
+    try
+    {
+        exitCode = app.exec();
+    }
+    catch(std::exception& e)
+    {
+        qWarning() << e.what();
+        return -99;
+    }
+    return exitCode;
 }

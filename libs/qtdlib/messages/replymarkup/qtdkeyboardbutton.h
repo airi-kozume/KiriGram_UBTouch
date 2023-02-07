@@ -4,7 +4,7 @@
 #include "common/qabstracttdobject.h"
 #include "qtdkeyboardbuttontype.h"
 #include "models/QmlObjectListModel.h"
-#include <QPointer>
+#include <QScopedPointer>
 #include <QJsonArray>
 
 /**
@@ -23,7 +23,7 @@ public:
 
     QString text() const;
     QTdKeyboardButtonType *type() const;
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void textChanged();
@@ -31,7 +31,7 @@ signals:
 
 private:
     QString m_text;
-    QPointer<QTdKeyboardButtonType> m_type;
+    QScopedPointer<QTdKeyboardButtonType> m_type;
 };
 
 /**
@@ -53,7 +53,7 @@ signals:
     void rowChanged();
 
 private:
-    QPointer<QQmlObjectListModel<QTdKeyboardButton>> m_row;
+    QScopedPointer<QQmlObjectListModel<QTdKeyboardButton>> m_row;
 };
 
 #endif // QTDKEYBOARDBUTTON_H

@@ -16,9 +16,9 @@ public:
     explicit QTdGetSecretChatRequest(QObject *parent = nullptr);
 
     void setSecretChatId(const qint64 &id);
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
 
-    QFuture<QTdResponse> sendAsync() Q_DECL_FINAL;
+    QFuture<QTdResponse> sendAsync();
 
 private:
     Q_DISABLE_COPY(QTdGetSecretChatRequest)

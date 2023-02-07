@@ -17,6 +17,7 @@ class QTdChatType : public QTdObject
     Q_DISABLE_COPY(QTdChatType)
 public:
     explicit QTdChatType(QObject *parent = nullptr);
+
 };
 
 /**
@@ -34,7 +35,7 @@ public:
     QString qmlBasicGroupId() const;
     qint64 basicGroupId() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 signals:
     void groupIdChanged();
 
@@ -60,7 +61,8 @@ public:
     qint64 userId() const;
     QTdUser *user() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    virtual void unmarshalJson(const QJsonObject &json) override;
+    
 signals:
     void userIdChanged();
     void userChanged();
@@ -89,7 +91,7 @@ public:
     QString qmlSecretChatId() const;
     qint64 secretChatId() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void secretChatIdChanged();
@@ -116,7 +118,7 @@ public:
     qint64 superGroupId() const;
     bool isChannel() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void superGroupIdChanged();

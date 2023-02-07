@@ -19,7 +19,7 @@ public:
     void setLivePeriod(const qint32 live_period);
 
 private:
-    QPointer<QTdLocation> m_location;
+    QScopedPointer<QTdLocation> m_location;
     qint32 m_live_period;
     Q_DISABLE_COPY(QTdInputMessageLocation)
 };

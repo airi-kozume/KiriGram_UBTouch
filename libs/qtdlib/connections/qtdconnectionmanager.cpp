@@ -1,6 +1,5 @@
 #include "qtdconnectionmanager.h"
 #include <QDebug>
-#include <QScopedPointer>
 #include <QtGui/QGuiApplication>
 #include "client/qtdclient.h"
 

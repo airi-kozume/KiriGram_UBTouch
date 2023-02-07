@@ -6,7 +6,7 @@
 #include "common/qtdhelpers.h"
 
 QTdChatInviteLinkInfo::QTdChatInviteLinkInfo(QObject *parent)
-    : QObject(parent)
+    : QTdObject(parent)
     , m_inviteLink("")
     , m_chatId(0)
     , m_type(new QTdChatType)
@@ -89,6 +89,7 @@ QString QTdChatInviteLinkInfo::avatarColor() const
 
 void QTdChatInviteLinkInfo::unmarshalJson(QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_inviteLink = json["invite_link"].toString();
     m_chatId = json["chat_id"].toVariant().toLongLong();
     m_type->unmarshalJson(json["type"].toObject());
@@ -107,10 +108,9 @@ void QTdChatInviteLinkInfo::unmarshalJson(QJsonObject &json)
             QScopedPointer<QTdGetUserRequest> req(new QTdGetUserRequest);
             req->setUserId(userId);
             QFuture<QTdResponse> resp = req->sendAsync();
-            await(resp, 2000);
-            qDebug() << "Requested user" << resp.result().json();
+            await(resp);
             if (resp.result().isError()) {
-                qWarning() << "Failed to get contacts with error: " << resp.result().errorString();
+                qWarning() << "Failed to get user with error: " << resp.result().errorString();
                 return;
             }
             QScopedPointer<QTdUser> reqUser(new QTdUser);

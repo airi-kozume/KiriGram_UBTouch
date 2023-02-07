@@ -21,7 +21,7 @@ public:
     QString qmlUploadedSize() const;
     qint32 uploadedSize() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void idChanged(QString id);

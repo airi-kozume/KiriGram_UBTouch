@@ -31,6 +31,7 @@ QObject *QTdFormattedText::qmlEntities() const
 
 void QTdFormattedText::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_text = json["text"].toString();
     emit textChanged();
     m_oneLineText = m_text;

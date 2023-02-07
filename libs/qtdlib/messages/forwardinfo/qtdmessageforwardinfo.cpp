@@ -22,7 +22,7 @@ QTdMessageForwardInfo::QTdMessageForwardInfo(QObject *parent)
 
 QTdMessageForwardOrigin *QTdMessageForwardInfo::origin() const
 {
-    return m_origin;
+    return m_origin.data();
 }
 
 QDateTime QTdMessageForwardInfo::qmlDate() const
@@ -67,9 +67,10 @@ void QTdMessageForwardInfo::unmarshalJson(const QJsonObject &json)
     if (json.isEmpty()) {
         return;
     }
+    QTdObject::unmarshalJson(json);
     const QJsonObject origin = json["origin"].toObject();
-    m_origin = QTdMessageForwardOriginFactory::create(origin, this);
-    connect(m_origin, &QTdMessageForwardOrigin::forwardOriginChanged, this, &QTdMessageForwardInfo::forwardInfoChanged);
+    m_origin.reset(QTdMessageForwardOriginFactory::create(origin, this));
+    connect(m_origin.data(), &QTdMessageForwardOrigin::forwardOriginChanged, this, &QTdMessageForwardInfo::forwardInfoChanged);
     m_date = json["date"].toInt();
     m_fromChatId = json["forwarded_from_chat_id"].toVariant().toLongLong();
     m_fromMessageId = json["forwarded_from_message_id"].toVariant().toLongLong();

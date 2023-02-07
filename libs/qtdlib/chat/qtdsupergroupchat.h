@@ -2,7 +2,7 @@
 #define QTDSUPERGROUPCHAT_H
 
 #include <QObject>
-#include <QPointer>
+#include <QScopedPointer>
 #include "qtdchat.h"
 #include "qtdchatmemberstatus.h"
 
@@ -76,7 +76,6 @@ private slots:
     void updateSuperGroup(const QJsonObject &json);
     void getSuperGroupFullInfo();
     void updateSuperGroupFullInfo(const QJsonObject &json);
-    void handleSuperGroupFullInfo(const QJsonObject &json);
     void superGroupFullInfo(const QJsonObject &info);
 
 private:
@@ -85,7 +84,7 @@ private:
     QTdInt64 m_sgId;
     QString m_username;
     qint32 m_date;
-    QPointer<QTdChatMemberStatus> m_status;
+    QScopedPointer<QTdChatMemberStatus> m_status;
     QTdInt32 m_memberCount;
     bool m_signMessages;
     bool m_isChannel;

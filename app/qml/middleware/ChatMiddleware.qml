@@ -18,6 +18,32 @@ Middleware {
     }
 
     Component {
+        id: confirmationDlgWithCheckBox
+        PopupDialog {
+            id: dialogue
+            property var deleteForAllUsers: checkBox.checked
+            property var checkBoxText
+            Row {
+                spacing: 8
+                bottomPadding: 24
+
+                UITK.CheckBox {
+                    id: checkBox
+                }
+                UITK.Label {
+                    id: label
+                    text: dialogue.checkBoxText
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: checkBox.checked = !checkBox.checked
+                    }
+                }
+            }
+            confirmButtonColor: theme.palette.normal.negative
+        }
+    }
+
+    Component {
         id: inviteLinkDialog
         GroupPreviewDialog {}
     }
@@ -32,12 +58,57 @@ Middleware {
         SendMessageOptionsDialog {}
     }
 
+    VCardParser {
+        id: contact_parser
+
+        property int importedContactCount: 0
+        property string dialogTitle: ""
+        property string dialogText: ""
+
+        signal contactsImportedContacts(int importedCount, int retryCount)
+
+        function parseContact(vcardContact) {
+            const contact = {};
+            contact['phone'] = vcardContact.phoneNumber.number;
+            contact['firstName'] = vcardContact.name.firstName;
+            contact['lastName'] = vcardContact.name.lastName;
+            if (contact['firstName'] === "") {
+                const labelName = vcardContact.displayLabel.label.split(" ");
+                contact['firstName'] = labelName[0];
+                if (labelName.length > 1) {
+                    labelName.shift();
+                    contact['lastName'] = labelName.toString().replace(",", "");
+                } else {
+                    contact['lastName'] = "";
+                }
+            }
+            return contact;
+        }
+
+        onVcardParsed: {
+            if (contacts.length === 0) {
+                return;
+            }
+            for (let i = 0; i < contacts.length; i++) {
+                const contact = parseContact(contacts[i]);
+                AppActions.chat.sendContactParsed(contact['firstName'], contact['lastName'], contact['phone']);
+                importedContactCount++;
+            }
+        }
+    }
+
+    function sendContact(message) {
+        contact_parser.vCardUrl = message.url;
+    }
+
     function deleteChatHistory(message) {
-        var dlg = PopupUtils.open(confirmationDlg, root, {
+        var dlg = PopupUtils.open(confirmationDlgWithCheckBox, root, {
                         title: i18n.tr("Are you sure you want to clear the history?"),
                         confirmButtonText: i18n.tr("Clear history"),
+                        checkBoxText: i18n.tr("Delete for all users"),
                         })
         dlg.confirmed.connect(function(){
+            message.forAllUsers = dlg.deleteForAllUsers
             next(ChatKey.deleteChatHistory, message)
         })
     }

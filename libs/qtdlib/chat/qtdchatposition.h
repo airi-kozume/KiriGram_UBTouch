@@ -6,7 +6,7 @@
 #include "qtdchatlist.h"
 #include "common/qabstractint64id.h"
 
-class QTdChatPosition : public QObject
+class QTdChatPosition : public QTdObject
 {
     Q_OBJECT
     Q_DISABLE_COPY(QTdChatPosition)
@@ -18,7 +18,7 @@ class QTdChatPosition : public QObject
 
 public:
     explicit QTdChatPosition(QObject *parent = nullptr);
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
     QTdChatList *list() const;
     QString qmlOrder() const;
@@ -33,7 +33,7 @@ signals:
     void sourceChanged();
 
 private:
-    QPointer<QTdChatList> m_list;
+    QScopedPointer<QTdChatList> m_list;
     QTdInt64 m_order;
     bool m_isPinned;
     // QPointer<QTdChatSource> m_source

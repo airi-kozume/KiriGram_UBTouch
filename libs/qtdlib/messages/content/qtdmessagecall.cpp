@@ -15,7 +15,7 @@ QTdMessageCall::QTdMessageCall(QObject *parent)
 
 QTdCallDiscardReason *QTdMessageCall::discardReason() const
 {
-    return m_discardReason;
+    return m_discardReason.data();
 }
 
 qint32 QTdMessageCall::duration() const
@@ -51,6 +51,7 @@ void QTdMessageCall::setOutgoing(const bool isOutgoing)
 
 void QTdMessageCall::unmarshalJson(const QJsonObject &json)
 {
+    QTdMessageContent::unmarshalJson(json);
     m_duration = json["duration"].toInt();
     m_hours = m_duration / 3600;
     m_minutes = m_duration / 60 - m_hours * 60;
@@ -58,7 +59,6 @@ void QTdMessageCall::unmarshalJson(const QJsonObject &json)
     const QJsonObject reasonObj = json["discard_reason"].toObject();
     m_reason = reasonObj["@type"].toString();
     updateTypeText();
-    QTdMessageContent::unmarshalJson(json);
     emit contentChanged();
 }
 
@@ -66,24 +66,25 @@ void QTdMessageCall::updateTypeText()
 {
     if (m_reason == QStringLiteral("callDiscardReasonDeclined")) {
         m_typeText = gettext("Call Declined");
-        m_discardReason = new QTdCallDiscardReasonDeclined(this);
+        m_discardReason.reset(new QTdCallDiscardReasonDeclined(this));
     } else if (m_reason == QStringLiteral("callDiscardReasonDisconnected")) {
         m_typeText = gettext("Call Disconnected");
-        m_discardReason = new QTdCallDiscardReasonDisconnected(this);
+        m_discardReason.reset(new QTdCallDiscardReasonDisconnected(this));
     } else if (m_reason == QStringLiteral("callDiscardReasonEmpty")) {
         m_typeText = gettext("Call Ended");
-        m_discardReason = new QTdCallDiscardReasonEmpty(this);
+        m_discardReason.reset(new QTdCallDiscardReasonEmpty(this));
     } else if (m_reason == QStringLiteral("callDiscardReasonHungUp")) {
         // TRANSLATORS: This is a duration in hours:minutes:seconds format - only arrange the order, do not translate!
         auto _length = QString(gettext("%1:%2:%3")).arg(hours(), minutes(), seconds());
         m_typeText = m_isOutgoing ? QString(gettext("Outgoing Call (%1)")).arg(_length)
                                   : QString(gettext("Incoming Call (%1)")).arg(_length);
-        m_discardReason = new QTdCallDiscardReasonHungUp(this);
+        m_discardReason.reset(new QTdCallDiscardReasonHungUp(this));
     } else if (m_reason == QStringLiteral("callDiscardReasonMissed")) {
         m_typeText = m_isOutgoing ? gettext("Cancelled Call") : gettext("Missed Call");
-        m_discardReason = new QTdCallDiscardReasonMissed(this);
+        m_discardReason.reset(new QTdCallDiscardReasonMissed(this));
     } else {
         m_typeText = gettext("Call");
+        m_discardReason.reset();
         qWarning() << "Unknown call discard reason";
     }
 }

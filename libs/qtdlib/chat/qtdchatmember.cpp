@@ -1,32 +1,25 @@
 #include "qtdchatmember.h"
+
+#include <QScopedPointer>
+
 #include "user/qtdusers.h"
 #include "client/qtdclient.h"
 #include "qtdchatactionfactory.h"
+#include "utils/await.h"
+#include "user/requests/qtdgetuserrequest.h"
 
 QTdChatMember::QTdChatMember(QObject *parent)
     : QTdObject(parent)
-    , m_userId(0)
     , m_inviteUserId(0)
     , m_joinedChatDate(0)
     , m_status(Q_NULLPTR)
-    , m_waitingForUser(false)
 {
     setType(CHAT_MEMBER);
 }
 
-QString QTdChatMember::qmlUserId() const
+QTdMessageSender *QTdChatMember::memberId() const
 {
-    return m_userId.toQmlValue();
-}
-
-qint64 QTdChatMember::userId() const
-{
-    return m_userId.value();
-}
-
-QTdUser *QTdChatMember::user() const
-{
-    return QTdUsers::instance()->model()->getByUid(qmlUserId());
+    return m_memberId.data();
 }
 
 QString QTdChatMember::qmlInviteUserId() const
@@ -51,60 +44,16 @@ qint32 QTdChatMember::joinedChatDate() const
 
 QTdChatMemberStatus *QTdChatMember::status() const
 {
-    return m_status;
+    return m_status.data();
 }
 
 void QTdChatMember::unmarshalJson(const QJsonObject &json)
 {
-    m_userId = json["user_id"].toVariant().toLongLong();
+    QTdObject::unmarshalJson(json);
+    m_memberId.reset(QTdMessageSenderFactory::create(json["member_id"].toObject(), this));
     m_inviteUserId = json["inviter_user_id"].toVariant().toLongLong();
     m_joinedChatDate = json["joined_chat_date"];
+    m_status.reset(QTdChatMemberStatusFactory::create(json["status"].toObject(), this));
 
-    if (m_status) {
-        delete m_status;
-        m_status = nullptr;
-    }
-    const QJsonObject status = json["status"].toObject();
-    const QString type = status["@type"].toString();
-    if (type == "chatMemberStatusAdministrator") {
-        m_status = new QTdChatMemberStatusAdmin(this);
-    } else if (type == "chatMemberStatusBanned") {
-        m_status = new QTdChatMemberStatusBanned(this);
-    } else if (type == "chatMemberStatusCreator") {
-        m_status = new QTdChatMemberStatusCreator(this);
-    } else if (type == "chatMemberStatusLeft") {
-        m_status = new QTdChatMemberStatusLeft(this);
-    } else if (type == "chatMemberStatusMember") {
-        m_status = new QTdChatMemberStatusMember(this);
-    } else if (type == "chatMemberStatusRestricted") {
-        m_status = new QTdChatMemberStatusRestricted(this);
-    }
-
-    if (m_status) {
-        m_status->unmarshalJson(status);
-    }
     emit chatMemberChanged();
-
-    auto *users = QTdUsers::instance()->model();
-    if (users->getByUid(qmlUserId())) {
-        emit userChanged();
-        return;
-    }
-    connect(QTdUsers::instance(), &QTdUsers::userCreated, this, &QTdChatMember::isUserAvailable);
-    QTdClient::instance()->send(QJsonObject{
-            { "@type", "getUser" },
-            { "user_id", m_userId.value() } });
-    m_waitingForUser = true;
-}
-
-void QTdChatMember::isUserAvailable(const qint64 &userId)
-{
-    if (userId != m_userId.value()) {
-        return;
-    }
-    if (m_waitingForUser) {
-        disconnect(QTdUsers::instance(), &QTdUsers::userCreated, this, &QTdChatMember::isUserAvailable);
-        m_waitingForUser = false;
-    }
-    emit userChanged();
 }

@@ -26,8 +26,9 @@ QJsonObject QTdInputMessageDocument::marshalJson()
     return QJsonObject{
         { "@type", "inputMessageDocument" },
         { "document", QJsonObject{
-                              { "@type", "inputFileLocal" },
-                              { "path", m_document } } },
+                           { "@type", "inputFileGenerated" },
+                           { "original_path", m_document },
+                           { "conversion", "attachment" } } },
         { "caption", QJsonObject{ { "@type", "formattedText" }, { "text", m_caption }, { "entities", m_captionEntities } } },
     };
 }

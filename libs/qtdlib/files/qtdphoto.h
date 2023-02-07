@@ -11,6 +11,7 @@ class QTdPhoto : public QTdObject
     Q_OBJECT
     Q_PROPERTY(QTdFile *small READ small NOTIFY smallChanged)
     Q_PROPERTY(QTdFile *big READ big NOTIFY bigChanged)
+    Q_PROPERTY(QString smallPhotoPath READ smallPhotoPath NOTIFY smallChanged)
 public:
     explicit QTdPhoto(QObject *parent = nullptr);
 
@@ -23,7 +24,9 @@ public:
      */
     QTdFile *big() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
+
+    QString smallPhotoPath();
 
 signals:
     void smallChanged(QTdFile *small);

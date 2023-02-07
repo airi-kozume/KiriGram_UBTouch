@@ -19,6 +19,7 @@ QTdFormattedText *QTdMessagePhoto::caption() const
 }
 void QTdMessagePhoto::unmarshalJson(const QJsonObject &json)
 {
+    QTdMessageContent::unmarshalJson(json);
     m_photo->unmarshalJson(json["photo"].toObject());
     m_caption->unmarshalJson(json["caption"].toObject());
     m_isSecret = json["is_secret"].toBool();

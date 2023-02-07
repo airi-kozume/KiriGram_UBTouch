@@ -3,6 +3,7 @@
 
 #include <QObject>
 #include <QJsonObject>
+#include <QPointer>
 #include <QSortFilterProxyModel>
 #include "user/qtduser.h"
 #include "auth/qtdauthstate.h"
@@ -64,6 +65,7 @@ public:
 public slots:
     void deleteUser(const int &userId);
     void addUser(const QString &userName, const QString &firstName, const QString &lastName);
+    void handleUpdateUser(const QJsonObject &user);
 
 signals:
     void modelChanged(QObject* model);
@@ -73,7 +75,6 @@ signals:
     void contactsImported(int existingUsers, int importedContacts);
 
 private slots:
-    void handleUpdateUser(const QJsonObject &user);
     void handleUpdateUserStatus(const QString &userId, const QJsonObject &status);
     void handleAuthStateChanged(const QTdAuthState *state);
     void handleContacts(const QJsonObject &contacts);

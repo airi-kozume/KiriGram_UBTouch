@@ -2,8 +2,9 @@
 #define QTDREPORTCHATREQUEST_H
 
 #include <QObject>
+#include "common/qabstracttdobject.h"
 
-class QTdReportChatRequest : public QObject
+class QTdReportChatRequest : public QTdObject
 {
     Q_OBJECT
     Q_DISABLE_COPY(QTdReportChatRequest)

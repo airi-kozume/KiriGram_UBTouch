@@ -2,7 +2,7 @@
 #include "qtdchattypefactory.h"
 
 QTdChatPosition::QTdChatPosition(QObject *parent)
-    : QObject(parent)
+    : QTdObject(parent)
     , m_list(Q_NULLPTR)
     , m_order(0)
     , m_isPinned(false)
@@ -10,7 +10,7 @@ QTdChatPosition::QTdChatPosition(QObject *parent)
 }
 QTdChatList *QTdChatPosition::list() const
 {
-    return m_list;
+    return m_list.data();
 }
 
 QString QTdChatPosition::qmlOrder() const
@@ -29,11 +29,9 @@ bool QTdChatPosition::isPinned() const
 
 void QTdChatPosition::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_order = json["order"].toVariant().toLongLong();
     m_isPinned = json["is_pinned"].toBool();
-    if (m_list) {
-        delete m_list;
-    }
-    m_list = QTdChatFactory::createList(json["list"].toObject(), this);
+    m_list.reset(QTdChatFactory::createList(json["list"].toObject(), this));
     m_list->unmarshalJson(json["list"].toObject());
 }

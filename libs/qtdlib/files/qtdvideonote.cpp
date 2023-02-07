@@ -32,6 +32,7 @@ QTdFile *QTdVideoNote::video() const
 
 void QTdVideoNote::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_duration = qint32(json["duration"].toInt());
     m_length = qint32(json["length"].toInt());
     if (json.contains("thumbnail")) {

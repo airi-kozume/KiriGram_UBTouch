@@ -1,7 +1,6 @@
 #include "qtdmessagesupergroupchatcreate.h"
 #include <QDebug>
 #include <QJsonArray>
-#include <QScopedPointer>
 #include "user/requests/qtdgetuserrequest.h"
 #include "utils/await.h"
 #include "utils/i18n.h"
@@ -19,6 +18,7 @@ QString QTdMessageSuperGroupChatCreate::title() const
 
 void QTdMessageSuperGroupChatCreate::unmarshalJson(const QJsonObject &json)
 {
+    QTdMessageContent::unmarshalJson(json);
     m_title = json["title"].toString();
     m_typeText = gettext("created this group");
     emit titleChanged();

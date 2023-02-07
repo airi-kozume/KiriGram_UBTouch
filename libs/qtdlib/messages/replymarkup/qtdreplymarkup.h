@@ -17,6 +17,7 @@ class QTdReplyMarkup : public QTdObject
     Q_DISABLE_COPY(QTdReplyMarkup)
 public:
     explicit QTdReplyMarkup(QObject *parent = nullptr);
+
 };
 
 /**
@@ -32,7 +33,7 @@ public:
     explicit QTdReplyMarkupForceReply(QObject *parent = nullptr);
     bool isPersonal() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 signals:
     void isPersonalChanged();
 
@@ -53,7 +54,7 @@ public:
     explicit QTdReplyMarkupInlineKeyboard(QObject *parent = nullptr);
     QObject *rows();
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 signals:
     void rowsChanged();
 
@@ -74,7 +75,7 @@ public:
     explicit QTdReplyMarkupRemoveKeyboard(QObject *parent = nullptr);
     bool isPersonal() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 signals:
     void isPersonalChanged();
 
@@ -102,7 +103,7 @@ public:
     bool oneTime() const;
     bool isPersonal() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 signals:
     void markupChanged();
 
@@ -111,5 +112,10 @@ private:
     bool m_resizeKeyboard;
     bool m_oneTime;
     bool m_isPersonal;
+};
+
+struct QTdReplyMarkupFactory
+{
+    static QTdReplyMarkup *create(const QJsonObject &data, QObject *parent);
 };
 #endif // QTDREPLYMARKUP_H

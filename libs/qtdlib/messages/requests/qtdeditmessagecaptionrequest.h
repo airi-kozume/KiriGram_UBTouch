@@ -20,7 +20,7 @@ public:
     void setChatId(const qint64 &id);
     void setMessageId(const qint64 &id);
     void setEntities(const QJsonArray &entities);
-    QJsonObject marshalJson() Q_DECL_FINAL;
+    QJsonObject marshalJson();
     virtual QFuture<QTdResponse> sendAsync();
 };
 

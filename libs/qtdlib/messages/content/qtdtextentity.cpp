@@ -21,13 +21,14 @@ qint32 QTdTextEntity::length() const
 
 QTdTextEntityType *QTdTextEntity::entityType() const
 {
-    return m_type;
+    return m_type.data();
 }
 
 void QTdTextEntity::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_offset = qint32(json["offset"].toInt());
     m_length = qint32(json["length"].toInt());
-    m_type = QTdTextEntityFactory::create(json["type"].toObject(), this);
+    m_type.reset(QTdTextEntityFactory::create(json["type"].toObject(), this));
     emit entityChanged();
 }

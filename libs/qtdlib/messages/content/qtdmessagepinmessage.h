@@ -2,7 +2,6 @@
 #define QTDMESSAGEPINMESSAGE_H
 
 #include <QObject>
-#include <QScopedPointer>
 #include "messages/qtdmessagecontent.h"
 
 class QTdMessagePinMessage : public QTdMessageContent
@@ -14,7 +13,7 @@ public:
 
     qint64 message_id() const;
 
-    void unmarshalJson(const QJsonObject &json);
+    void unmarshalJson(const QJsonObject &json) override;
 
 signals:
     void dataChanged();

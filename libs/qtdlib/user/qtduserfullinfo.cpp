@@ -16,6 +16,7 @@ QTdUserFullInfo::QTdUserFullInfo(QObject *parent)
 
 void QTdUserFullInfo::unmarshalJson(const QJsonObject &json)
 {
+    QTdObject::unmarshalJson(json);
     m_isBlocked = json["is_blocked"].toBool();
     m_canBeCalled = json["can_be_called"].toBool();
     m_hasPrivateCalls = json["has_private_calls"].toBool();
