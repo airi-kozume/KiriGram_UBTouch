@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-05-19 19:35+0000\n"
-"PO-Revision-Date: 2023-01-26 16:54+0000\n"
+"PO-Revision-Date: 2023-02-07 00:24+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/ubports/"
 "teleports/nb_NO/>\n"
@@ -992,7 +992,7 @@ msgstr "Automatisk sletting satt"
 #: ../libs/qtdlib/messages/content/qtdmessagechatupgradefrom.cpp:29
 #: ../libs/qtdlib/messages/content/qtdmessagechatupgradeto.cpp:29
 msgid "upgraded to supergroup"
-msgstr "opoogradert til supergruppe"
+msgstr "oppgradert til supergruppe"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecontact.cpp:18
 msgid "Contact"
