@@ -1,6 +1,9 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 1.17.1
+This marks the first stable release for 20.04 focal!
+
 ## 0.17.1
 
 ### Bugfix
