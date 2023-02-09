@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-02 06:48+0000\n"
-"PO-Revision-Date: 2023-01-06 22:50+0000\n"
-"Last-Translator: Mike Gabriel <mike.gabriel@das-netzwerkteam.de>\n"
+"PO-Revision-Date: 2023-02-11 21:37+0000\n"
+"Last-Translator: Daniel Frost <one@frostinfo.de>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/ubports/teleports/"
 "de/>\n"
 "Language: de\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.15.1-dev\n"
+"X-Generator: Weblate 4.16-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -26,14 +26,15 @@ msgstr "Zurück"
 #: ../app/qml/components/AttachPhotoDialog.qml:9
 msgid "Do you want to attach this in compressed or uncompressed quality?"
 msgstr ""
+"Möchtest du das in komprimierter oder unkomprimierter Qualität anhängen?"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:11
 msgid "Compressed picture"
-msgstr ""
+msgstr "Komprimiertes Bild"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:12
 msgid "Uncompressed picture"
-msgstr ""
+msgstr "Unkomprimiertes Bild"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -45,16 +46,12 @@ msgid "Search country name..."
 msgstr "Ländernamen suchen..."
 
 #: ../app/qml/components/DeleteDialog.qml:11
-#, fuzzy
-#| msgid "Schedule message:"
 msgid "Delete Message"
-msgstr "Nachricht planen:"
+msgstr "Gelöschte Nachricht"
 
 #: ../app/qml/components/DeleteDialog.qml:13
-#, fuzzy
-#| msgid "Are you sure you want to clear the history?"
 msgid "Do you really want to delete it?"
-msgstr "Sind Sie sicher das sie den Verlauf löschen wollen?"
+msgstr "Willst du das wirklich löschen?"
 
 #: ../app/qml/components/DeleteDialog.qml:13
 msgid ""
@@ -82,7 +79,7 @@ msgstr "Löschen"
 #: ../app/qml/components/DeleteDialog.qml:28
 #: ../app/qml/middleware/ChatMiddleware.qml:108
 msgid "Delete for all users"
-msgstr ""
+msgstr "Für alle Nutzer löschen"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
 #: ../app/qml/pages/MessageListPage.qml:37
@@ -353,10 +350,8 @@ msgid "Close"
 msgstr "Schließen"
 
 #: ../app/qml/middleware/SettingsMiddleware.qml:17
-#, fuzzy
-#| msgid "Are you sure you want to clear the history?"
 msgid "Are you sure you want to delete this proxy server?"
-msgstr "Sind Sie sicher das sie den Verlauf löschen wollen?"
+msgstr "Willst du diesen Proxy Server wirklich löschen?"
 
 #: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:161
 msgid "About"
@@ -411,7 +406,7 @@ msgstr "Speichern"
 
 #: ../app/qml/pages/ChatInfoPage.qml:70
 msgid "Hidden Number"
-msgstr ""
+msgstr "Versteckte Nummer"
 
 #: ../app/qml/pages/ChatInfoPage.qml:80 ../app/qml/pages/UserListPage.qml:75
 msgid "First name"
@@ -634,16 +629,16 @@ msgstr "Teilen"
 #: ../app/qml/pages/ProxyManagementPage.qml:19
 #: ../app/qml/pages/SettingsPage.qml:101
 msgid "Proxy Management"
-msgstr ""
+msgstr "Proxyverwaltung"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:38
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Add proxy server"
-msgstr ""
+msgstr "Proxy Server hinzufügen"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:115
 msgid "Port: %1 Type: %2 Ping: %3ms"
-msgstr ""
+msgstr "Port: %1 Typ: %2 Ping: %3 ms"
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -765,7 +760,7 @@ msgstr "Bitte bestätige Deinen Ländercode und gib Deine Telefonnummer ein."
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:92
 msgid "Manage Proxy Servers..."
-msgstr ""
+msgstr "Verwalte Proxy Server..."
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:17
 msgid "Enter your Name"
@@ -781,40 +776,36 @@ msgstr "Nachname"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Edit proxy server"
-msgstr ""
+msgstr "Proxy Server ändern"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:82
 msgid "Server:"
-msgstr ""
+msgstr "Server:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:88
 msgid "Port:"
-msgstr ""
+msgstr "Port:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:93
 msgid "Type:"
-msgstr ""
+msgstr "Typ:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:99
 msgid "Username:"
-msgstr ""
+msgstr "Nutzername:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:105
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:171
-#, fuzzy
-#| msgid "Password"
 msgid "Password:"
-msgstr "Passwort"
+msgstr "Passwort:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:111
-#, fuzzy
-#| msgid "Secret Chat"
 msgid "Secret:"
-msgstr "Geheimer Chat"
+msgstr "Geheimnis:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:117
 msgid "HTTP only:"
-msgstr ""
+msgstr "nur HTTP:"
 
 #: ../app/qml/stores/AuthStateStore.qml:60
 msgid "Invalid phone number!"
@@ -868,10 +859,8 @@ msgstr ""
 "Bitte mit Ubuntu One Konto verbinden um Push-Benachrichtigungen zu erhalten."
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:84 ../libs/qtdlib/user/qtduser.cpp:202
-#, fuzzy
-#| msgid "Delete"
 msgid "Deleted User"
-msgstr "Löschen"
+msgstr "Gelöschter Nutzer"
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:331
 msgid "Draft:"
@@ -1185,7 +1174,7 @@ msgstr "Ungelesene Nachrichten"
 
 #: ../libs/qtdlib/user/qtduser.cpp:245
 msgid "Bot"
-msgstr ""
+msgstr "Bot"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:28
 msgid "Last seen one month ago"
