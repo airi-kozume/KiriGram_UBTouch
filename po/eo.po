@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-02 06:48+0000\n"
-"PO-Revision-Date: 2023-01-28 19:47+0000\n"
+"PO-Revision-Date: 2023-02-14 03:39+0000\n"
 "Last-Translator: phlostically <phlostically@mailinator.com>\n"
 "Language-Team: Esperanto <https://hosted.weblate.org/projects/ubports/"
 "teleports/eo/>\n"
@@ -45,10 +45,8 @@ msgid "Search country name..."
 msgstr "Serĉi nomon de lando…"
 
 #: ../app/qml/components/DeleteDialog.qml:11
-#, fuzzy
-#| msgid "Saved Messages"
 msgid "Delete Message"
-msgstr "Konservitaj mesaĝoj"
+msgstr "Forviŝi mesaĝon"
 
 #: ../app/qml/components/DeleteDialog.qml:13
 msgid "Do you really want to delete it?"
@@ -72,7 +70,7 @@ msgstr ""
 #: ../app/qml/pages/SettingsPage.qml:166 ../app/qml/pages/UserListPage.qml:121
 #: ../app/qml/pages/UserListPage.qml:215
 msgid "Delete"
-msgstr "Forigi"
+msgstr "Forviŝi"
 
 #: ../app/qml/components/DeleteDialog.qml:28
 #: ../app/qml/middleware/ChatMiddleware.qml:108
@@ -329,7 +327,7 @@ msgstr ""
 #: ../app/qml/middleware/ChatMiddleware.qml:107
 #: ../app/qml/pages/ChatListPage.qml:224
 msgid "Clear history"
-msgstr ""
+msgstr "Forviŝi historion"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:118
 msgid "Are you sure you want to leave this chat?"
@@ -544,11 +542,11 @@ msgstr ""
 
 #: ../app/qml/pages/LogoutPage.qml:14
 msgid "Good bye!"
-msgstr ""
+msgstr "Ĝis!"
 
 #: ../app/qml/pages/LogoutPage.qml:27
 msgid "Disconnecting..."
-msgstr ""
+msgstr "Malkonektante…"
 
 #: ../app/qml/pages/LogoutPage.qml:37
 msgid ""
@@ -564,7 +562,7 @@ msgstr[1] ""
 
 #: ../app/qml/pages/MessageListPage.qml:101
 msgid "Telegram"
-msgstr ""
+msgstr "Telegram"
 
 #: ../app/qml/pages/MessageListPage.qml:306
 msgid "You are not allowed to post in this channel"
@@ -596,11 +594,11 @@ msgstr ""
 
 #: ../app/qml/pages/MessageListPage.qml:353
 msgid "Join"
-msgstr ""
+msgstr "Aliĝi"
 
 #: ../app/qml/pages/MessageListPage.qml:491
 msgid "Type a message..."
-msgstr ""
+msgstr "Tajpu mesaĝon…"
 
 #: ../app/qml/pages/MessageListPage.qml:725
 msgid "<<< Swipe to cancel"
@@ -644,11 +642,11 @@ msgstr ""
 
 #: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:156
 msgid "Logout"
-msgstr ""
+msgstr "Adiaŭi"
 
 #: ../app/qml/pages/SettingsPage.qml:85
 msgid "Delete account"
-msgstr ""
+msgstr "Forviŝi konton"
 
 #: ../app/qml/pages/SettingsPage.qml:117
 msgid "Connectivity status"
@@ -702,11 +700,11 @@ msgstr ""
 
 #: ../app/qml/pages/WaitCodePage.qml:17
 msgid "Enter Code"
-msgstr ""
+msgstr "Tajpu kodon"
 
 #: ../app/qml/pages/WaitCodePage.qml:39
 msgid "Code"
-msgstr ""
+msgstr "Kodo"
 
 #: ../app/qml/pages/WaitCodePage.qml:54
 msgid ""
@@ -719,7 +717,7 @@ msgstr ""
 
 #: ../app/qml/pages/WaitPasswordPage.qml:39
 msgid "Password"
-msgstr ""
+msgstr "Pasvorto"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:57
 msgid "Password hint: %1"
@@ -733,12 +731,12 @@ msgstr ""
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:17
 msgid "Enter Phone Number"
-msgstr ""
+msgstr "Tajpu telefonnumeron"
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:54
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:64
 msgid "Phone number"
-msgstr ""
+msgstr "Telefonnumero"
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:88
 msgid "Please confirm your country code and enter your phone number."
@@ -750,15 +748,15 @@ msgstr ""
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:17
 msgid "Enter your Name"
-msgstr ""
+msgstr "Tajpu vian nomon"
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:38
 msgid "First Name"
-msgstr ""
+msgstr "Persona nomo"
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:44
 msgid "Last Name"
-msgstr ""
+msgstr "Familia nomo"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Edit proxy server"
@@ -766,28 +764,28 @@ msgstr ""
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:82
 msgid "Server:"
-msgstr ""
+msgstr "Servilo:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:88
 msgid "Port:"
-msgstr ""
+msgstr "Pordo:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:93
 msgid "Type:"
-msgstr ""
+msgstr "Tipo:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:99
 msgid "Username:"
-msgstr ""
+msgstr "Salutnomo:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:105
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:171
 msgid "Password:"
-msgstr ""
+msgstr "Pasvorto:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:111
 msgid "Secret:"
-msgstr ""
+msgstr "Sekreto:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:117
 msgid "HTTP only:"
@@ -795,15 +793,15 @@ msgstr ""
 
 #: ../app/qml/stores/AuthStateStore.qml:60
 msgid "Invalid phone number!"
-msgstr ""
+msgstr "Nevalida telefonnumero!"
 
 #: ../app/qml/stores/AuthStateStore.qml:67
 msgid "Invalid code!"
-msgstr ""
+msgstr "Nevalida kodo!"
 
 #: ../app/qml/stores/AuthStateStore.qml:74
 msgid "Invalid password!"
-msgstr ""
+msgstr "Nevalida pasvorto!"
 
 #: ../app/qml/stores/AuthStateStore.qml:94
 msgid "Auth code not expected right now"
@@ -821,7 +819,7 @@ msgstr ""
 #: ../app/qml/stores/ChatStateStore.qml:48
 #: ../app/qml/stores/SettingsStore.qml:26
 msgid "Error"
-msgstr ""
+msgstr "Eraro"
 
 #: ../app/qml/stores/ChatStateStore.qml:42
 msgid "No valid location received after 180 seconds!"
@@ -829,7 +827,7 @@ msgstr ""
 
 #: ../app/qml/stores/ChatStateStore.qml:48
 msgid "Username <b>@%1</b> not found"
-msgstr ""
+msgstr "Salutnomo <b>@%1</b> ne troviĝis"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:12
 msgid "Push Registration Failed"
@@ -851,11 +849,11 @@ msgstr "Forigi"
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:331
 msgid "Draft:"
-msgstr ""
+msgstr "Malneto:"
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:342
 msgid "Me"
-msgstr ""
+msgstr "Mi"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:7
 msgid "is doing something..."
@@ -883,11 +881,11 @@ msgstr ""
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
 msgid "is choosing a location..."
-msgstr ""
+msgstr "estas elektanta lokon…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:48
 msgid "are choosing a location..."
-msgstr ""
+msgstr "estas elektantaj lokon…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:55
 msgid "is recording a video note..."
@@ -915,27 +913,27 @@ msgstr ""
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:79
 msgid "is typing..."
-msgstr ""
+msgstr "estas tajpanta…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:80
 msgid "are typing..."
-msgstr ""
+msgstr "estas tajpantaj…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:87
 msgid "is uploading a document..."
-msgstr ""
+msgstr "estas alŝutanta dokumenton…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:88
 msgid "are uploading a document..."
-msgstr ""
+msgstr "estas alŝutantaj dokumenton…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:95
 msgid "is uploading a photo..."
-msgstr ""
+msgstr "estas alŝutanta foton…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:96
 msgid "are uploading a photo..."
-msgstr ""
+msgstr "estas alŝutantaj foton…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:103
 msgid "is uploading a video..."
@@ -996,7 +994,7 @@ msgstr ""
 #: ../libs/qtdlib/messages/content/qtdmessagebasicgroupchatcreate.cpp:24
 #: ../libs/qtdlib/messages/content/qtdmessagesupergroupchatcreate.cpp:23
 msgid "created this group"
-msgstr ""
+msgstr "kreis ĉi tiun grupon"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:68
 msgid "Call Declined"
@@ -1013,7 +1011,7 @@ msgstr ""
 #. TRANSLATORS: This is a duration in hours:minutes:seconds format - only arrange the order, do not translate!
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:78
 msgid "%1:%2:%3"
-msgstr ""
+msgstr "%1:%2:%3"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:79
 msgid "Outgoing Call (%1)"
@@ -1033,7 +1031,7 @@ msgstr ""
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:86
 msgid "Call"
-msgstr ""
+msgstr "Alvoki"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
 msgid "added one or more members"
@@ -1041,7 +1039,7 @@ msgstr ""
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
 msgid "joined the group"
-msgstr ""
+msgstr "aliĝis al la grupo"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatchangephoto.cpp:21
 msgid "changed the chat photo"
@@ -1086,21 +1084,21 @@ msgstr ""
 
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:19
 msgid "Today"
-msgstr ""
+msgstr "Hodiaŭ"
 
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:21
 msgid "Yesterday"
-msgstr ""
+msgstr "Hieraŭ"
 
 #. TRANSLATORS: String in date separator label. For messages within a week: full weekday name
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:24
 msgid "dddd"
-msgstr ""
+msgstr "dddd"
 
 #. TRANSLATORS: String in date separator label. For messages of pas years: date number, month name and year
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:27
 msgid "dd MMMM yyyy"
-msgstr ""
+msgstr "yyyy MMMM dd"
 
 #. TRANSLATORS: String in date separator label. For messages older that a week but within the current year: date number and month name
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:30
@@ -1109,11 +1107,11 @@ msgstr ""
 
 #: ../libs/qtdlib/messages/content/qtdmessagelocation.cpp:20
 msgid "Location"
-msgstr ""
+msgstr "Loko"
 
 #: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:28
 msgid "Photo"
-msgstr ""
+msgstr "Foto"
 
 #: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:28
 msgid "Photo,"
@@ -1161,7 +1159,7 @@ msgstr ""
 
 #: ../libs/qtdlib/user/qtduser.cpp:245
 msgid "Bot"
-msgstr ""
+msgstr "Roboto"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:28
 msgid "Last seen one month ago"
@@ -1177,7 +1175,7 @@ msgstr ""
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:55
 msgid "dd.MM.yy hh:mm"
-msgstr ""
+msgstr "yy.MM.dd hh:mm"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:96
 msgid "Seen recently"
@@ -1217,7 +1215,7 @@ msgstr ""
 
 #: ../push/pushhelper.cpp:156
 msgid "sent you a map"
-msgstr ""
+msgstr "sendis mapon al vi"
 
 #: ../push/pushhelper.cpp:161
 msgid "%1: %2"
@@ -1265,7 +1263,7 @@ msgstr ""
 
 #: ../push/pushhelper.cpp:216
 msgid "%1 changed group name"
-msgstr ""
+msgstr "%1 ŝanĝis nomon de la grupo"
 
 #: ../push/pushhelper.cpp:221
 msgid "%1 changed group photo"
@@ -1319,4 +1317,4 @@ msgstr ""
 #: ../push/pushhelper.cpp:286 ../push/pushhelper.cpp:291
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
-msgstr ""
+msgstr "Vi havas novan mesaĝon"
