@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-02 06:48+0000\n"
-"PO-Revision-Date: 2023-02-14 08:36+0000\n"
+"PO-Revision-Date: 2023-02-15 11:37+0000\n"
 "Last-Translator: Luna Jernberg <droidbittin@gmail.com>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/ubports/"
 "teleports/sv/>\n"
@@ -25,43 +25,45 @@ msgstr "Tillbaka"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:9
 msgid "Do you want to attach this in compressed or uncompressed quality?"
-msgstr ""
+msgstr "Vill du bifoga detta i komprimerad eller okomprimerad kvalitet?"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:11
 msgid "Compressed picture"
-msgstr ""
+msgstr "Komprimerad bild"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:12
 msgid "Uncompressed picture"
-msgstr ""
+msgstr "Okomprimerad bild"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
 msgid "Choose a country"
-msgstr ""
+msgstr "Välj ett land"
 
 #: ../app/qml/components/CountryPicker.qml:38
 msgid "Search country name..."
-msgstr ""
+msgstr "Sök landsnamn..."
 
 #: ../app/qml/components/DeleteDialog.qml:11
 msgid "Delete Message"
-msgstr ""
+msgstr "Ta bort meddelande"
 
 #: ../app/qml/components/DeleteDialog.qml:13
 msgid "Do you really want to delete it?"
-msgstr ""
+msgstr "Vill du verkligen ta bort det?"
 
 #: ../app/qml/components/DeleteDialog.qml:13
 msgid ""
 "The message will be deleted for all users in the chat. Do you really want to "
 "delete it?"
 msgstr ""
+"Meddelandet kommer att raderas för alla användare i chatten. Vill du "
+"verkligen ta bort det?"
 
 #: ../app/qml/components/DeleteDialog.qml:14
 msgid ""
 "The message will be deleted only for you. Do you really want to delete it?"
-msgstr ""
+msgstr "Meddelandet raderas endast för dig. Vill du verkligen ta bort det?"
 
 #: ../app/qml/components/DeleteDialog.qml:16
 #: ../app/qml/delegates/MessageBubbleItem.qml:37
@@ -70,597 +72,603 @@ msgstr ""
 #: ../app/qml/pages/SettingsPage.qml:166 ../app/qml/pages/UserListPage.qml:121
 #: ../app/qml/pages/UserListPage.qml:215
 msgid "Delete"
-msgstr ""
+msgstr "Ta bort"
 
 #: ../app/qml/components/DeleteDialog.qml:28
 #: ../app/qml/middleware/ChatMiddleware.qml:108
 msgid "Delete for all users"
-msgstr ""
+msgstr "Ta bort för alla användare"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
 #: ../app/qml/pages/MessageListPage.qml:37
 msgid "%1 member"
 msgid_plural "%1 members"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 medlem"
+msgstr[1] "%1 medlemmar"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:37
 msgid "%1 members, among them:"
-msgstr ""
+msgstr "%1 medlemmar, bland dem:"
 
 #: ../app/qml/components/InputInfoBox.qml:91
 msgid "Edit message"
-msgstr ""
+msgstr "Redigera meddelande"
 
 #: ../app/qml/components/MessageStatusRow.qml:36
 msgid "Edited"
-msgstr ""
+msgstr "Redigerad"
 
 #: ../app/qml/components/PopupDialog.qml:14
 msgid "Okay"
-msgstr ""
+msgstr "Okej"
 
 #: ../app/qml/components/PopupDialog.qml:15
 #: ../app/qml/components/PopupWaitCancel.qml:13
 #: ../app/qml/pages/ChatListPage.qml:38
 msgid "Cancel"
-msgstr ""
+msgstr "Avbryt"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:20
 msgid "Send Message options"
-msgstr ""
+msgstr "Skicka meddelandealternativ"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:484
 #: ../app/qml/pages/MessageListPage.qml:837
 msgid "Send"
-msgstr ""
+msgstr "Skicka"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:29
 msgid "Send push notification"
-msgstr ""
+msgstr "Skicka pushnotifikation"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:34
 msgid "Schedule message:"
-msgstr ""
+msgstr "Schemalägg meddelande:"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:53
 msgid "Send immediately"
-msgstr ""
+msgstr "Skicka omedelbart"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:60
 msgid "Wait until specified date and time"
-msgstr ""
+msgstr "Vänta tills angivet datum och tid"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:68
 msgid "Wait until the receiver goes online"
-msgstr ""
+msgstr "Vänta tills mottagaren går online"
 
 #: ../app/qml/components/SetTTLDialog.qml:17
 msgid "Self-destruct timer for messages in this chat:"
-msgstr ""
+msgstr "Självförstörande timer för meddelanden i den här chatten:"
 
 #: ../app/qml/components/SetTTLDialog.qml:67
 #: ../app/qml/components/SetTTLDialog.qml:71
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:24
 msgid "%1 second"
 msgid_plural "%1 seconds"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 sekund"
+msgstr[1] "%1 sekunder"
 
 #: ../app/qml/components/SetTTLDialog.qml:75
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:16
 msgid "1 minute"
-msgstr ""
+msgstr "1 minut"
 
 #: ../app/qml/components/SetTTLDialog.qml:79
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:18
 msgid "1 hour"
-msgstr ""
+msgstr "1 timme"
 
 #: ../app/qml/components/SetTTLDialog.qml:83
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:20
 msgid "1 day"
-msgstr ""
+msgstr "1 dag"
 
 #: ../app/qml/components/SetTTLDialog.qml:87
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:22
 msgid "1 week"
-msgstr ""
+msgstr "1 vecka"
 
 #: ../app/qml/components/SetTTLDialog.qml:91
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:14
 msgid "Off"
-msgstr ""
+msgstr "Av"
 
 #: ../app/qml/components/UserProfile.qml:74
 msgid "Members: %1"
-msgstr ""
+msgstr "Medlemmar: %1"
 
 #: ../app/qml/delegates/MessageBasicGroupChatCreate.qml:6
 msgid "Channel called <b>%1</b> created"
-msgstr ""
+msgstr "Kanal kallad <b>%1</b> skapad"
 
 #: ../app/qml/delegates/MessageBasicGroupChatCreate.qml:7
 msgid "%1 created a group called <b>%2</b>"
-msgstr ""
+msgstr "%1 skapade en grupp kallad <b>%2</b>"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:49
 msgid "Copy"
-msgstr ""
+msgstr "Kopiera"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:59
 #: ../app/qml/pages/ChatInfoPage.qml:34
 #: ../app/qml/pages/ProxyManagementPage.qml:87
 msgid "Edit"
-msgstr ""
+msgstr "Redigera"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:67
 msgid "Reply"
-msgstr ""
+msgstr "Svara"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:73
 msgid "Sticker Pack info"
-msgstr ""
+msgstr "Information om klistermärkespaket"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:79
 #: ../app/qml/pages/ChatListPage.qml:460
 msgid "Forward"
-msgstr ""
+msgstr "Vidarebefordra"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:8
 msgid "%1 joined the group"
-msgstr ""
+msgstr "%1 gick med i gruppen"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:9
 msgid "%1 added %2"
-msgstr ""
+msgstr "%1 la till %2"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:10
 msgid "Unknown joined group"
-msgstr ""
+msgstr "Okänd gick med i gruppen"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:32
 msgid "%1 user(s)"
 msgid_plural ""
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 användare"
+msgstr[1] "%1 användare"
 
 #: ../app/qml/delegates/MessageChatChangePhoto.qml:32
 msgid "Channel photo has been changed:"
-msgstr ""
+msgstr "Kanalfoto har ändrats:"
 
 #: ../app/qml/delegates/MessageChatChangePhoto.qml:33
 msgid "%1 changed the chat photo:"
-msgstr ""
+msgstr "%1 ändrade chattfotot:"
 
 #: ../app/qml/delegates/MessageChatChangeTitle.qml:6
 msgid "Channel title has been changed to <b>%1</b>"
-msgstr ""
+msgstr "Kanalens titel har ändrats till <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatChangeTitle.qml:7
 msgid "%1 changed the chat title to <b>%2</b>"
-msgstr ""
+msgstr "%1 ändrade chattrubriken till <b>%2</b>"
 
 #: ../app/qml/delegates/MessageChatDeleteMember.qml:6
 msgid "%1 left the group"
-msgstr ""
+msgstr "%1 lämnade gruppen"
 
 #. TRANSLATORS: Notification message saying: person A removed person B (from a group)
 #: ../app/qml/delegates/MessageChatDeleteMember.qml:7
 #: ../push/pushhelper.cpp:238
 msgid "%1 removed %2"
-msgstr ""
+msgstr "%1 tog bort %2"
 
 #: ../app/qml/delegates/MessageChatDeletePhoto.qml:6
 msgid "Channel photo has been removed"
-msgstr ""
+msgstr "Kanalfoto har tagits bort"
 
 #: ../app/qml/delegates/MessageChatDeletePhoto.qml:7
 msgid "%1 deleted the chat photo"
-msgstr ""
+msgstr "%1 tog bort chattfotot"
 
 #: ../app/qml/delegates/MessageChatSetTTL.qml:4
 msgid "Self-destruct timer was set to <b>%1</b>"
-msgstr ""
+msgstr "Självförstöringstimern var inställd på <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatUpgradeFrom.qml:4
 #: ../app/qml/delegates/MessageChatUpgradeTo.qml:4
 msgid "Group has been upgraded to Supergroup"
-msgstr ""
+msgstr "Gruppen har uppgraderats till Supergrupp"
 
 #: ../app/qml/delegates/MessageContactRegistered.qml:5
 msgid "%1 has joined Telegram!"
-msgstr ""
+msgstr "%1 har gått med i Telegram!"
 
 #: ../app/qml/delegates/MessageContentBase.qml:40
 msgid "Forwarded from %1"
-msgstr ""
+msgstr "Vidarebefordrat från %1"
 
 #. TRANSLATORS: This is the duration of a phone call in hours:minutes:seconds format
 #: ../app/qml/delegates/MessageContentCall.qml:59
 msgid "Duration: %1:%2:%3"
-msgstr ""
+msgstr "Varaktighet: %1:%2:%3"
 
 #: ../app/qml/delegates/MessageContentVoiceNote.qml:56
 msgid "Voice note"
-msgstr ""
+msgstr "Röst meddelande"
 
 #: ../app/qml/delegates/MessageDateItem.qml:4
 msgid "Some date missing"
-msgstr ""
+msgstr "Något datum saknas"
 
 #: ../app/qml/delegates/MessageJoinByLink.qml:5
 msgid "%1 joined by invite link"
-msgstr ""
+msgstr "%1 gick med via inbjudningslänk"
 
 #: ../app/qml/delegates/MessagePinMessage.qml:6
 #: ../app/qml/delegates/MessagePinMessage.qml:7 ../push/pushhelper.cpp:301
 msgid "%1 pinned a message"
-msgstr ""
+msgstr "%1 fäste ett meddelande"
 
 #: ../app/qml/delegates/MessageScreenshotTaken.qml:4
 msgid "A screenshot has been taken"
-msgstr ""
+msgstr "En skärmdump har tagits"
 
 #: ../app/qml/delegates/MessageUnavailable.qml:11
 msgid "Message Unavailable..."
-msgstr ""
+msgstr "Meddelandet är inte tillgängligt..."
 
 #: ../app/qml/delegates/MessageUnreadLabelItem.qml:4
 msgid "Missing label..."
-msgstr ""
+msgstr "Saknar etikett..."
 
 #: ../app/qml/delegates/MessageUnsupported.qml:4
 #: ../libs/qtdlib/messages/content/qtdmessageunsupported.cpp:13
 msgid "Unsupported message"
-msgstr ""
+msgstr "Meddelandet stöds inte"
 
 #: ../app/qml/delegates/NotImplementedYet.qml:12
 msgid "Unknown message type, see logfile for details..."
-msgstr ""
+msgstr "Okänd meddelandetyp, se loggfilen för detaljer..."
 
 #: ../app/qml/middleware/ChatMiddleware.qml:106
 msgid "Are you sure you want to clear the history?"
-msgstr ""
+msgstr "Är du säker på att du vill rensa historiken?"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:107
 #: ../app/qml/pages/ChatListPage.qml:224
 msgid "Clear history"
-msgstr ""
+msgstr "Rensa historik"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:118
 msgid "Are you sure you want to leave this chat?"
-msgstr ""
+msgstr "Är du säker på att du vill lämna den här chatten?"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:119
 msgid "Leave"
-msgstr ""
+msgstr "Lämna"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:135
 msgid "Join group"
-msgstr ""
+msgstr "Gå med i grupp"
 
 #: ../app/qml/middleware/ErrorsMiddleware.qml:19
 msgid "Close"
-msgstr ""
+msgstr "Stäng"
 
 #: ../app/qml/middleware/SettingsMiddleware.qml:17
 msgid "Are you sure you want to delete this proxy server?"
-msgstr ""
+msgstr "Är du säker på att du vill ta bort den här proxyservern?"
 
 #: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:161
 msgid "About"
-msgstr ""
+msgstr "Om"
 
 #. TRANSLATORS: Application name.
 #: ../app/qml/pages/AboutPage.qml:65 ../push/pushhelper.cpp:114
 #: teleports.desktop.in.h:1
 msgid "TELEports"
-msgstr ""
+msgstr "TELEports"
 
 #: ../app/qml/pages/AboutPage.qml:71
 msgid "Version %1"
-msgstr ""
+msgstr "Version %1"
 
 #: ../app/qml/pages/AboutPage.qml:73
 msgid " (git# %1)"
-msgstr ""
+msgstr " (git# %1)"
 
 #: ../app/qml/pages/AboutPage.qml:92
 msgid "Get the source"
-msgstr ""
+msgstr "Hämta källkoden"
 
 #: ../app/qml/pages/AboutPage.qml:93
 msgid "Report issues"
-msgstr ""
+msgstr "Rapportera problem"
 
 #: ../app/qml/pages/AboutPage.qml:94
 msgid "Help translate"
-msgstr ""
+msgstr "Hjälp oss att översätta"
 
 #: ../app/qml/pages/ChatInfoPage.qml:21
 msgid "Group Details"
-msgstr ""
+msgstr "Gruppdetaljer"
 
 #: ../app/qml/pages/ChatInfoPage.qml:21
 msgid "Profile"
-msgstr ""
+msgstr "Profil"
 
 #: ../app/qml/pages/ChatInfoPage.qml:40
 msgid "Send message"
-msgstr ""
+msgstr "Skicka meddelande"
 
 #: ../app/qml/pages/ChatInfoPage.qml:60
 msgid "Edit user data and press Save"
-msgstr ""
+msgstr "Redigera användardata och tryck på Spara"
 
 #: ../app/qml/pages/ChatInfoPage.qml:62
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:45
 msgid "Save"
-msgstr ""
+msgstr "Spara"
 
 #: ../app/qml/pages/ChatInfoPage.qml:70
 msgid "Hidden Number"
-msgstr ""
+msgstr "Dolt nummer"
 
 #: ../app/qml/pages/ChatInfoPage.qml:80 ../app/qml/pages/UserListPage.qml:75
 msgid "First name"
-msgstr ""
+msgstr "Förnamn"
 
 #: ../app/qml/pages/ChatInfoPage.qml:89 ../app/qml/pages/UserListPage.qml:83
 msgid "Last name"
-msgstr ""
+msgstr "Efternamn"
 
 #: ../app/qml/pages/ChatInfoPage.qml:128
 msgid "Notifications"
-msgstr ""
+msgstr "Aviseringar"
 
 #: ../app/qml/pages/ChatInfoPage.qml:157
 msgid "%1 group in common"
 msgid_plural "%1 groups in common"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 grupp gemensamt"
+msgstr[1] "%1 grupper gemensamt"
 
 #: ../app/qml/pages/ChatInfoPage.qml:182
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:15
 msgid "Encryption Key"
-msgstr ""
+msgstr "Krypteringsnyckel"
 
 #: ../app/qml/pages/ChatInfoPage.qml:200
 msgid "Set self-destruct timer"
-msgstr ""
+msgstr "Ställ in självförstörande timer"
 
 #: ../app/qml/pages/ChatListPage.qml:27
 msgid "Select destination or cancel..."
-msgstr ""
+msgstr "Välj destination eller avbryt..."
 
 #: ../app/qml/pages/ChatListPage.qml:46 ../app/qml/pages/ChatListPage.qml:143
 #: ../app/qml/pages/SettingsPage.qml:22
 msgid "Settings"
-msgstr ""
+msgstr "Inställningar"
 
 #: ../app/qml/pages/ChatListPage.qml:69
 msgid "Search"
-msgstr ""
+msgstr "Sök"
 
 #: ../app/qml/pages/ChatListPage.qml:119
 msgid "All"
-msgstr ""
+msgstr "Alla"
 
 #: ../app/qml/pages/ChatListPage.qml:119
 msgid "Archived"
-msgstr ""
+msgstr "Arkiverad"
 
 #: ../app/qml/pages/ChatListPage.qml:119
 msgid "Personal"
-msgstr ""
+msgstr "Personlig"
 
 #: ../app/qml/pages/ChatListPage.qml:119
 msgid "Unread"
-msgstr ""
+msgstr "Oläst"
 
 #: ../app/qml/pages/ChatListPage.qml:133 ../libs/qtdlib/chat/qtdchat.cpp:80
 msgid "Saved Messages"
-msgstr ""
+msgstr "Sparade meddelanden"
 
 #: ../app/qml/pages/ChatListPage.qml:138 ../app/qml/pages/UserListPage.qml:19
 msgid "Contacts"
-msgstr ""
+msgstr "Kontakter"
 
 #: ../app/qml/pages/ChatListPage.qml:149
 msgid "Night mode"
-msgstr ""
+msgstr "Nattläge"
 
 #: ../app/qml/pages/ChatListPage.qml:219
 msgid "Leave chat"
-msgstr ""
+msgstr "Lämna chatt"
 
 #: ../app/qml/pages/ChatListPage.qml:235 ../app/qml/pages/UserListPage.qml:131
 msgid "Info"
-msgstr ""
+msgstr "Info"
 
 #: ../app/qml/pages/ChatListPage.qml:458
 msgid "Do you want to forward the selected messages to %1?"
-msgstr ""
+msgstr "Vill du vidarebefordra de markerade meddelandena till %1?"
 
 #: ../app/qml/pages/ChatListPage.qml:473 ../app/qml/pages/ChatListPage.qml:498
 msgid "Enter optional message..."
-msgstr ""
+msgstr "Ange valfritt meddelande..."
 
 #: ../app/qml/pages/ChatListPage.qml:481
 msgid "Do you want to send the imported files to %1?"
-msgstr ""
+msgstr "Vill du skicka de importerade filerna till %1?"
 
 #: ../app/qml/pages/ChatListPage.qml:482
 msgid "Do you want to send the imported text to %1?"
-msgstr ""
+msgstr "Vill du skicka den importerade texten till %1?"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:28
 msgid "Connecting"
-msgstr ""
+msgstr "Ansluter"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:26
 msgid "Offline"
-msgstr ""
+msgstr "Offline"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:30
 #: ../libs/qtdlib/user/qtduserstatus.cpp:78
 msgid "Online"
-msgstr ""
+msgstr "Online"
 
 #: ../app/qml/pages/ConnectivityPage.qml:27
 msgid "Connecting To Proxy"
-msgstr ""
+msgstr "Ansluter till proxy"
 
 #: ../app/qml/pages/ConnectivityPage.qml:29
 msgid "Updating"
-msgstr ""
+msgstr "Uppdaterar"
 
 #: ../app/qml/pages/ConnectivityPage.qml:35
 msgid "Connectivity"
-msgstr ""
+msgstr "Anslutning"
 
 #: ../app/qml/pages/ConnectivityPage.qml:73
 msgid "Telegram connectivity status:"
-msgstr ""
+msgstr "Telegramanslutningsstatus:"
 
 #: ../app/qml/pages/ConnectivityPage.qml:80
 msgid "Ubuntu Touch connectivity status:"
-msgstr ""
+msgstr "Ubuntu Touch anslutningsstatus:"
 
 #: ../app/qml/pages/ConnectivityPage.qml:87
 msgid "Ubuntu Touch bandwith limited"
-msgstr ""
+msgstr "Ubuntu Touch bandbredd begränsad"
 
 #: ../app/qml/pages/ConnectivityPage.qml:87
 msgid "Ubuntu Touch bandwith not limited"
-msgstr ""
+msgstr "Ubuntu Touch bandbredd är inte begränsad"
 
 #: ../app/qml/pages/LogoutPage.qml:14
 msgid "Good bye!"
-msgstr ""
+msgstr "Hej då!"
 
 #: ../app/qml/pages/LogoutPage.qml:27
 msgid "Disconnecting..."
-msgstr ""
+msgstr "Kopplar från..."
 
 #: ../app/qml/pages/LogoutPage.qml:37
 msgid ""
 "The app will close automatically when the logout process ends.\n"
 "Please, don't close it manually!"
 msgstr ""
+"Appen stängs automatiskt när utloggningsprocessen avslutas.\n"
+"Snälla, stäng den inte manuellt!"
 
 #: ../app/qml/pages/MessageListPage.qml:39
 msgid ", %1 online"
 msgid_plural ", %1 online"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] ", %1 online"
+msgstr[1] ", %1 online"
 
 #: ../app/qml/pages/MessageListPage.qml:101
 msgid "Telegram"
-msgstr ""
+msgstr "Telegram"
 
 #: ../app/qml/pages/MessageListPage.qml:306
 msgid "You are not allowed to post in this channel"
-msgstr ""
+msgstr "Du är inte tillåten att posta i den här kanalen"
 
 #: ../app/qml/pages/MessageListPage.qml:310
 msgid "Waiting for other party to accept the secret chat..."
-msgstr ""
+msgstr "Väntar på att den andra parten ska acceptera den hemliga chatten..."
 
 #: ../app/qml/pages/MessageListPage.qml:312
 msgid "Secret chat has been closed"
-msgstr ""
+msgstr "Den hemliga chatten har stängts"
 
 #: ../app/qml/pages/MessageListPage.qml:320
 msgid "You left this group"
-msgstr ""
+msgstr "Du lämnade den här gruppen"
 
 #: ../app/qml/pages/MessageListPage.qml:323
 msgid "You have been banned"
-msgstr ""
+msgstr "Du har blivit bannad"
 
 #: ../app/qml/pages/MessageListPage.qml:326
 msgid "You are not allowed to post in this group"
-msgstr ""
+msgstr "Du har inte tillåtelse att posta i den här gruppen"
 
 #: ../app/qml/pages/MessageListPage.qml:330
 msgid "You can't write here. Reason unkown"
-msgstr ""
+msgstr "Du kan inte skriva här. Orsak okänd"
 
 #: ../app/qml/pages/MessageListPage.qml:353
 msgid "Join"
-msgstr ""
+msgstr "Gå med"
 
 #: ../app/qml/pages/MessageListPage.qml:491
 msgid "Type a message..."
-msgstr ""
+msgstr "Skriv ett meddelande..."
 
 #: ../app/qml/pages/MessageListPage.qml:725
 msgid "<<< Swipe to cancel"
-msgstr ""
+msgstr "<<< Svep för att avbryta"
 
 #: ../app/qml/pages/MessageListPage.qml:835
 msgid "Do you want to share your location with %1?"
-msgstr ""
+msgstr "Vill du dela din plats med %1?"
 
 #: ../app/qml/pages/MessageListPage.qml:848
 msgid "Requesting location from OS..."
-msgstr ""
+msgstr "Begär plats från OS..."
 
 #: ../app/qml/pages/PickerPage.qml:16
 msgid "Content Picker"
-msgstr ""
+msgstr "Innehållsväljare"
 
 #: ../app/qml/pages/PreviewPage.qml:55
 msgid "Share"
-msgstr ""
+msgstr "Dela"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:19
 #: ../app/qml/pages/SettingsPage.qml:101
 msgid "Proxy Management"
-msgstr ""
+msgstr "Proxyhantering"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:38
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Add proxy server"
-msgstr ""
+msgstr "Lägg till proxyserver"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:115
 msgid "Port: %1 Type: %2 Ping: %3ms"
-msgstr ""
+msgstr "Port: %1 Typ: %2 Ping: %3ms"
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
 "Check the image or the text. If they match with the ones on <b>%1</b>'s "
 "device, end-to-end cryptography is granted."
 msgstr ""
+"Kontrollera bilden eller texten. Om de matchar de på <b>%1</b>s enhet, "
+"beviljas end-to-end-kryptering."
 
 #: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:156
 msgid "Logout"
-msgstr ""
+msgstr "Logga ut"
 
 #: ../app/qml/pages/SettingsPage.qml:85
 msgid "Delete account"
-msgstr ""
+msgstr "Ta bort konto"
 
 #: ../app/qml/pages/SettingsPage.qml:117
 msgid "Connectivity status"
-msgstr ""
+msgstr "Anslutningsstatus"
 
 #: ../app/qml/pages/SettingsPage.qml:134
 msgid "Toggle message status indicators"
-msgstr ""
+msgstr "Växla meddelandestatusindikatorer"
 
 #: ../app/qml/pages/SettingsPage.qml:154
 msgid ""
 "Warning: Logging out will delete all local data from this device, including "
 "secret chats. Are you still sure you want to log out?"
 msgstr ""
+"Varning: Om du loggar ut raderas all lokal data från den här enheten, "
+"inklusive hemliga chattar. Är du fortfarande säker på att du vill logga ut?"
 
 #: ../app/qml/pages/SettingsPage.qml:164
 msgid ""
@@ -669,650 +677,654 @@ msgid ""
 "telegram cloud. Are you really really sure you want to delete your telegram "
 "account?"
 msgstr ""
+"Varning: Om du raderar kontot raderas all data du någonsin tagit emot eller "
+"skickat med telegram förutom data som du explicit har sparat utanför "
+"telegrammolnet. Är du verkligen säker på att du vill ta bort ditt "
+"telegramkonto?"
 
 #: ../app/qml/pages/UserListPage.qml:38
 msgid "Add Contact"
-msgstr ""
+msgstr "Lägg till kontakt"
 
 #: ../app/qml/pages/UserListPage.qml:43
 msgid "Import Contact"
-msgstr ""
+msgstr "Importera kontakt"
 
 #: ../app/qml/pages/UserListPage.qml:55
 msgid "The contact will be added. First and last name are optional"
-msgstr ""
+msgstr "Kontakten kommer att läggas till. För och efternamn är valfria"
 
 #: ../app/qml/pages/UserListPage.qml:57
 msgid "Add"
-msgstr ""
+msgstr "Lägg till"
 
 #: ../app/qml/pages/UserListPage.qml:67
 msgid "Phone no"
-msgstr ""
+msgstr "Telefonnummer"
 
 #: ../app/qml/pages/UserListPage.qml:136
 msgid "Secret Chat"
-msgstr ""
+msgstr "Hemlig chatt"
 
 #: ../app/qml/pages/UserListPage.qml:213
 msgid "The contact will be deleted. Are you sure?"
-msgstr ""
+msgstr "Kontakten kommer att raderas. Är du säker?"
 
 #: ../app/qml/pages/WaitCodePage.qml:17
 msgid "Enter Code"
-msgstr ""
+msgstr "Ange kod"
 
 #: ../app/qml/pages/WaitCodePage.qml:39
 msgid "Code"
-msgstr ""
+msgstr "Kod"
 
 #: ../app/qml/pages/WaitCodePage.qml:54
 msgid ""
 "A code was sent via Telegram to your other devices. Please enter it here."
-msgstr ""
+msgstr "En kod skickades via Telegram på dina andra enheter. Ange den här."
 
 #: ../app/qml/pages/WaitPasswordPage.qml:18
 msgid "Enter Password"
-msgstr ""
+msgstr "Ange lösenord"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:39
 msgid "Password"
-msgstr ""
+msgstr "Lösenord"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:57
 msgid "Password hint: %1"
-msgstr ""
+msgstr "Lösenordstips: %1"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:62
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:98
 #: ../app/qml/pages/WaitRegistrationPage.qml:57
 msgid "Next..."
-msgstr ""
+msgstr "Nästa..."
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:17
 msgid "Enter Phone Number"
-msgstr ""
+msgstr "Ange telefonnummer"
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:54
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:64
 msgid "Phone number"
-msgstr ""
+msgstr "Telefonnummer"
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:88
 msgid "Please confirm your country code and enter your phone number."
-msgstr ""
+msgstr "Vänligen bekräfta din landskod och ange ditt telefonnummer."
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:92
 msgid "Manage Proxy Servers..."
-msgstr ""
+msgstr "Hantera proxyservrar..."
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:17
 msgid "Enter your Name"
-msgstr ""
+msgstr "Ange ditt namn"
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:38
 msgid "First Name"
-msgstr ""
+msgstr "Förnamn"
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:44
 msgid "Last Name"
-msgstr ""
+msgstr "Efternamn"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Edit proxy server"
-msgstr ""
+msgstr "Redigera proxyserver"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:82
 msgid "Server:"
-msgstr ""
+msgstr "Server:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:88
 msgid "Port:"
-msgstr ""
+msgstr "Port:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:93
 msgid "Type:"
-msgstr ""
+msgstr "Typ:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:99
 msgid "Username:"
-msgstr ""
+msgstr "Användarnamn:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:105
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:171
 msgid "Password:"
-msgstr ""
+msgstr "Lösenord:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:111
 msgid "Secret:"
-msgstr ""
+msgstr "Hemligt:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:117
 msgid "HTTP only:"
-msgstr ""
+msgstr "HTTP endast:"
 
 #: ../app/qml/stores/AuthStateStore.qml:60
 msgid "Invalid phone number!"
-msgstr ""
+msgstr "Ogiltigt telefonnummer!"
 
 #: ../app/qml/stores/AuthStateStore.qml:67
 msgid "Invalid code!"
-msgstr ""
+msgstr "Ogiltig kod!"
 
 #: ../app/qml/stores/AuthStateStore.qml:74
 msgid "Invalid password!"
-msgstr ""
+msgstr "Ogiltigt lösenord!"
 
 #: ../app/qml/stores/AuthStateStore.qml:94
 msgid "Auth code not expected right now"
-msgstr ""
+msgstr "Autentiserings-kod förväntas inte just nu"
 
 #: ../app/qml/stores/AuthStateStore.qml:100
 msgid "Oops! Internal error."
-msgstr ""
+msgstr "Hoppsan! Internt fel."
 
 #: ../app/qml/stores/AuthStateStore.qml:119
 msgid "Registration not expected right now"
-msgstr ""
+msgstr "Registrering förväntas inte just nu"
 
 #: ../app/qml/stores/ChatStateStore.qml:42
 #: ../app/qml/stores/ChatStateStore.qml:48
 #: ../app/qml/stores/SettingsStore.qml:26
 msgid "Error"
-msgstr ""
+msgstr "Fel"
 
 #: ../app/qml/stores/ChatStateStore.qml:42
 msgid "No valid location received after 180 seconds!"
-msgstr ""
+msgstr "Ingen giltig plats mottagen efter 180 sekunder!"
 
 #: ../app/qml/stores/ChatStateStore.qml:48
 msgid "Username <b>@%1</b> not found"
-msgstr ""
+msgstr "Användarnamn <b>@%1</b> hittades inte"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:12
 msgid "Push Registration Failed"
-msgstr ""
+msgstr "Push-registrering misslyckades"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:23
 msgid "No Ubuntu One"
-msgstr ""
+msgstr "Ingen Ubuntu One"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:24
 msgid "Please connect to Ubuntu One to receive push notifications."
-msgstr ""
+msgstr "Vänligen anslut till Ubuntu One för att få push-meddelanden."
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:84 ../libs/qtdlib/user/qtduser.cpp:202
 msgid "Deleted User"
-msgstr ""
+msgstr "Borttagen användare"
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:331
 msgid "Draft:"
-msgstr ""
+msgstr "Utkast:"
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:342
 msgid "Me"
-msgstr ""
+msgstr "Mig"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:7
 msgid "is doing something..."
-msgstr ""
+msgstr "gör något..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:8
 msgid "are doing something..."
-msgstr ""
+msgstr "gör något..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:31
 msgid "is choosing a contact..."
-msgstr ""
+msgstr "väljer en kontakt..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:32
 msgid "are choosing a contact..."
-msgstr ""
+msgstr "väljer en kontakt..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:39
 msgid "is recording a video..."
-msgstr ""
+msgstr "spelar in en video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:40
 msgid "are recording a video..."
-msgstr ""
+msgstr "spelar in en video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
 msgid "is choosing a location..."
-msgstr ""
+msgstr "väljer en plats..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:48
 msgid "are choosing a location..."
-msgstr ""
+msgstr "väljer en plats..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:55
 msgid "is recording a video note..."
-msgstr ""
+msgstr "spelar in en videoanteckning..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:56
 msgid "are recording a video note..."
-msgstr ""
+msgstr "spelar in en videoanteckning..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:63
 msgid "is recording a voice note..."
-msgstr ""
+msgstr "spelar in en röstanteckning..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:64
 msgid "are recording a voice note..."
-msgstr ""
+msgstr "spelar in en röstanteckning..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:71
 msgid "is starting a game..."
-msgstr ""
+msgstr "börjar ett spel..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:72
 msgid "are starting a game..."
-msgstr ""
+msgstr "börjar ett spel..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:79
 msgid "is typing..."
-msgstr ""
+msgstr "skriver..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:80
 msgid "are typing..."
-msgstr ""
+msgstr "skriver..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:87
 msgid "is uploading a document..."
-msgstr ""
+msgstr "laddar upp ett dokument..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:88
 msgid "are uploading a document..."
-msgstr ""
+msgstr "laddar upp ett dokument..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:95
 msgid "is uploading a photo..."
-msgstr ""
+msgstr "laddar upp ett foto..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:96
 msgid "are uploading a photo..."
-msgstr ""
+msgstr "laddar upp ett foto..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:103
 msgid "is uploading a video..."
-msgstr ""
+msgstr "laddar upp en video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:104
 msgid "are uploading a video..."
-msgstr ""
+msgstr "laddar upp en video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:111
 msgid "is uploading a video note..."
-msgstr ""
+msgstr "laddar upp en videoanteckning..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:112
 msgid "are uploading a video note..."
-msgstr ""
+msgstr "laddar upp en videoanteckning..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:119
 msgid "is uploading a voice note..."
-msgstr ""
+msgstr "laddar upp en röstanteckning..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:120
 msgid "are uploading a voice note..."
-msgstr ""
+msgstr "laddar upp en röstanteckning..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:127
 msgid "is choosing a sticker..."
-msgstr ""
+msgstr "väljer ett klistermärke..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:128
 msgid "are choosing a sticker..."
-msgstr ""
+msgstr "väljer ett klistermärke..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:135
 msgid "is recording audio..."
-msgstr ""
+msgstr "spelar in ljud..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:136
 msgid "are recording audio..."
-msgstr ""
+msgstr "spelar in ljud..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:143
 msgid "is uploading audio..."
-msgstr ""
+msgstr "laddar upp ljud..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:144
 msgid "are uploading audio..."
-msgstr ""
+msgstr "laddar upp ljud..."
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF"
-msgstr ""
+msgstr "GIF"
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF,"
-msgstr ""
+msgstr "GIF,"
 
 #: ../libs/qtdlib/messages/content/qtdmessagebasicgroupchatcreate.cpp:24
 #: ../libs/qtdlib/messages/content/qtdmessagesupergroupchatcreate.cpp:23
 msgid "created this group"
-msgstr ""
+msgstr "skapade denna grupp"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:68
 msgid "Call Declined"
-msgstr ""
+msgstr "Samtal avvisades"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:71
 msgid "Call Disconnected"
-msgstr ""
+msgstr "Samtalet bröts"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:74
 msgid "Call Ended"
-msgstr ""
+msgstr "Samtal avslutat"
 
 #. TRANSLATORS: This is a duration in hours:minutes:seconds format - only arrange the order, do not translate!
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:78
 msgid "%1:%2:%3"
-msgstr ""
+msgstr "%1:%2:%3"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:79
 msgid "Outgoing Call (%1)"
-msgstr ""
+msgstr "Utgående samtal (%1)"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:80
 msgid "Incoming Call (%1)"
-msgstr ""
+msgstr "Inkommande samtal (%1)"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:83
 msgid "Cancelled Call"
-msgstr ""
+msgstr "Avbrutet samtal"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:83
 msgid "Missed Call"
-msgstr ""
+msgstr "Missat samtal"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:86
 msgid "Call"
-msgstr ""
+msgstr "Ring"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
 msgid "added one or more members"
-msgstr ""
+msgstr "lagt till en eller flera medlemmar"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
 msgid "joined the group"
-msgstr ""
+msgstr "gick med i gruppen"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatchangephoto.cpp:21
 msgid "changed the chat photo"
-msgstr ""
+msgstr "ändrade chattfoto"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatchangetitle.cpp:19
 msgid "changed the chat title"
-msgstr ""
+msgstr "ändrade chattrubriken"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletemember.cpp:32
 msgid "left the group"
-msgstr ""
+msgstr "lämnade gruppen"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletemember.cpp:32
 msgid "removed a member"
-msgstr ""
+msgstr "tog bort en medlem"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletephoto.cpp:8
 msgid "deleted the chat photo"
-msgstr ""
+msgstr "raderade chattfotot"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatjoinbylink.cpp:8
 msgid "joined the group via the public link"
-msgstr ""
+msgstr "gick med i gruppen via den offentliga länken"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:33
 msgid "Self-destruct timer was set"
-msgstr ""
+msgstr "Självförstöringstimern har ställts in"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatupgradefrom.cpp:30
 #: ../libs/qtdlib/messages/content/qtdmessagechatupgradeto.cpp:30
 msgid "upgraded to supergroup"
-msgstr ""
+msgstr "uppgraderad till supergrupp"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecontact.cpp:19
 msgid "Contact"
-msgstr ""
+msgstr "Kontakt"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecontactregistered.cpp:9
 msgid "has joined Telegram!"
-msgstr ""
+msgstr "har gått med i Telegram!"
 
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:19
 msgid "Today"
-msgstr ""
+msgstr "Idag"
 
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:21
 msgid "Yesterday"
-msgstr ""
+msgstr "Igår"
 
 #. TRANSLATORS: String in date separator label. For messages within a week: full weekday name
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:24
 msgid "dddd"
-msgstr ""
+msgstr "dddd"
 
 #. TRANSLATORS: String in date separator label. For messages of pas years: date number, month name and year
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:27
 msgid "dd MMMM yyyy"
-msgstr ""
+msgstr "dd MMMM åååå"
 
 #. TRANSLATORS: String in date separator label. For messages older that a week but within the current year: date number and month name
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:30
 msgid "dd MMMM"
-msgstr ""
+msgstr "dd MMMM"
 
 #: ../libs/qtdlib/messages/content/qtdmessagelocation.cpp:20
 msgid "Location"
-msgstr ""
+msgstr "Plats"
 
 #: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:28
 msgid "Photo"
-msgstr ""
+msgstr "Foto"
 
 #: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:28
 msgid "Photo,"
-msgstr ""
+msgstr "Foto,"
 
 #: ../libs/qtdlib/messages/content/qtdmessagepinmessage.cpp:20
 msgid "Pinned Message"
-msgstr ""
+msgstr "Fäst meddelande"
 
 #: ../libs/qtdlib/messages/content/qtdmessagesticker.cpp:28
 msgid "Sticker"
-msgstr ""
+msgstr "Klistermärke"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:27
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:27
 msgid "Video,"
-msgstr ""
+msgstr "Video,"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevideonote.cpp:27
 msgid "Video message"
-msgstr ""
+msgstr "Videomeddelande"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:32
 msgid "Voice message"
-msgstr ""
+msgstr "Röstmeddelande"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:32
 msgid "Voice message,"
-msgstr ""
+msgstr "Röstmeddelande,"
 
 #: ../libs/qtdlib/messages/forwardinfo/qtdmessageforwardinfo.cpp:61
 msgid "Unknown origin"
-msgstr ""
+msgstr "Okänt ursprung"
 
 #: ../libs/qtdlib/messages/qtdmessagecontentfactory.cpp:133
 msgid "Unimplemented:"
-msgstr ""
+msgstr "Oimplementerat:"
 
 #: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:249
 msgid "Unread Messages"
-msgstr ""
+msgstr "Olästa meddelanden"
 
 #: ../libs/qtdlib/user/qtduser.cpp:245
 msgid "Bot"
-msgstr ""
+msgstr "Bot"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:28
 msgid "Last seen one month ago"
-msgstr ""
+msgstr "Sågs senast för en månad sedan"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:39
 msgid "Last seen one week ago"
-msgstr ""
+msgstr "Sågs senast för en vecka sedan"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:55
 msgid "Last seen "
-msgstr ""
+msgstr "Sågs senast "
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:55
 msgid "dd.MM.yy hh:mm"
-msgstr ""
+msgstr "dd.MM.åå tt:mm"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:96
 msgid "Seen recently"
-msgstr ""
+msgstr "Sågs nyligen"
 
 #: ../push/pushhelper.cpp:124
 msgid "sent you a message"
-msgstr ""
+msgstr "skickade ett meddelande till dig"
 
 #: ../push/pushhelper.cpp:128
 msgid "sent you a photo"
-msgstr ""
+msgstr "skickade ett foto till dig"
 
 #: ../push/pushhelper.cpp:132
 msgid "sent you a sticker"
-msgstr ""
+msgstr "skickade dig ett klistermärke"
 
 #: ../push/pushhelper.cpp:136
 msgid "sent you a video"
-msgstr ""
+msgstr "skickade en video till dig"
 
 #: ../push/pushhelper.cpp:140
 msgid "sent you a document"
-msgstr ""
+msgstr "skickade ett dokument till dig"
 
 #: ../push/pushhelper.cpp:144
 msgid "sent you an audio message"
-msgstr ""
+msgstr "skickade ett ljudmeddelande till dig"
 
 #: ../push/pushhelper.cpp:148
 msgid "sent you a voice message"
-msgstr ""
+msgstr "skickade ett röstmeddelande till dig"
 
 #: ../push/pushhelper.cpp:152
 msgid "shared a contact with you"
-msgstr ""
+msgstr "delade en kontakt med dig"
 
 #: ../push/pushhelper.cpp:156
 msgid "sent you a map"
-msgstr ""
+msgstr "skickade dig en karta"
 
 #: ../push/pushhelper.cpp:161
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: ../push/pushhelper.cpp:166
 msgid "%1 sent a message to the group"
-msgstr ""
+msgstr "%1 skickade ett meddelande till gruppen"
 
 #: ../push/pushhelper.cpp:171
 msgid "%1 sent a photo to the group"
-msgstr ""
+msgstr "%1 skickade ett foto till gruppen"
 
 #: ../push/pushhelper.cpp:176
 msgid "%1 sent a sticker to the group"
-msgstr ""
+msgstr "%1 skickade ett klistermärke till gruppen"
 
 #: ../push/pushhelper.cpp:181
 msgid "%1 sent a video to the group"
-msgstr ""
+msgstr "%1 skickade en video till gruppen"
 
 #: ../push/pushhelper.cpp:186
 msgid "%1 sent a document to the group"
-msgstr ""
+msgstr "%1 skickade ett dokument till gruppen"
 
 #: ../push/pushhelper.cpp:191
 msgid "%1 sent a voice message to the group"
-msgstr ""
+msgstr "%1 skickade ett röstmeddelande till gruppen"
 
 #: ../push/pushhelper.cpp:196
 msgid "%1 sent a GIF to the group"
-msgstr ""
+msgstr "%1 skickade en GIF till gruppen"
 
 #: ../push/pushhelper.cpp:201
 msgid "%1 sent a contact to the group"
-msgstr ""
+msgstr "%1 skickade en kontakt till gruppen"
 
 #: ../push/pushhelper.cpp:206
 msgid "%1 sent a map to the group"
-msgstr ""
+msgstr "%1 skickade en karta till gruppen"
 
 #: ../push/pushhelper.cpp:211 ../push/pushhelper.cpp:232
 msgid "%1 invited you to the group"
-msgstr ""
+msgstr "%1 bjöd in dig till gruppen"
 
 #: ../push/pushhelper.cpp:216
 msgid "%1 changed group name"
-msgstr ""
+msgstr "%1 ändrade gruppnamnet"
 
 #: ../push/pushhelper.cpp:221
 msgid "%1 changed group photo"
-msgstr ""
+msgstr "%1 ändrade gruppfoto"
 
 #. TRANSLATORS: Notification message saying: person A invited person B (to a group)
 #: ../push/pushhelper.cpp:227
 msgid "%1 invited %2"
-msgstr ""
+msgstr "%1 bjöd in %2"
 
 #: ../push/pushhelper.cpp:243
 msgid "%1 removed you from the group"
-msgstr ""
+msgstr "%1 tog bort dig från gruppen"
 
 #: ../push/pushhelper.cpp:248
 msgid "%1 has left the group"
-msgstr ""
+msgstr "%1 har lämnat gruppen"
 
 #: ../push/pushhelper.cpp:253
 msgid "%1 has returned to the group"
-msgstr ""
+msgstr "%1 har återvänt till gruppen"
 
 #. TRANSLATORS: This format string tells location, like: @ McDonals, New York
 #: ../push/pushhelper.cpp:258
 msgid "@ %1"
-msgstr ""
+msgstr "@ %1"
 
 #. TRANSLATORS: This format string tells who has checked in (in a geographical location).
 #: ../push/pushhelper.cpp:260
 msgid "%1 has checked-in"
-msgstr ""
+msgstr "%1 har checkat in"
 
 #. TRANSLATORS: This format string tells who has just joined Telegram.
 #: ../push/pushhelper.cpp:266
 msgid "%1 joined Telegram!"
-msgstr ""
+msgstr "%1 gick med i Telegram!"
 
 #: ../push/pushhelper.cpp:271 ../push/pushhelper.cpp:277
 msgid "New login from unrecognized device"
-msgstr ""
+msgstr "Ny inloggning från okänd enhet"
 
 #. TRANSLATORS: This format string indicates new login of: (device name) at (location).
 #: ../push/pushhelper.cpp:276
 msgid "%1 @ %2"
-msgstr ""
+msgstr "%1 @ %2"
 
 #: ../push/pushhelper.cpp:281
 msgid "updated profile photo"
-msgstr ""
+msgstr "uppdaterade profilbild"
 
 #: ../push/pushhelper.cpp:286 ../push/pushhelper.cpp:291
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
-msgstr ""
+msgstr "Du har ett nytt meddelande"
