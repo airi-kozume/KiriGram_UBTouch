@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-02 06:48+0000\n"
-"PO-Revision-Date: 2023-02-23 02:31+0000\n"
+"PO-Revision-Date: 2023-03-13 15:40+0000\n"
 "Last-Translator: Dan <denqwerta@gmail.com>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/ubports/"
 "teleports/uk/>\n"
@@ -16,9 +16,9 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
-"%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 4.16-dev\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 4.16.2-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -26,43 +26,46 @@ msgstr "Назад"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:9
 msgid "Do you want to attach this in compressed or uncompressed quality?"
-msgstr ""
+msgstr "Ви хочете прикріпити його в стиснутій або нестиснутій якості?"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:11
 msgid "Compressed picture"
-msgstr ""
+msgstr "Стиснене зображення"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:12
 msgid "Uncompressed picture"
-msgstr ""
+msgstr "Нестиснене зображення"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
 msgid "Choose a country"
-msgstr ""
+msgstr "Виберіть країну"
 
 #: ../app/qml/components/CountryPicker.qml:38
 msgid "Search country name..."
-msgstr ""
+msgstr "Пошук за назвою країни..."
 
 #: ../app/qml/components/DeleteDialog.qml:11
 msgid "Delete Message"
-msgstr ""
+msgstr "Видалити повідомлення"
 
 #: ../app/qml/components/DeleteDialog.qml:13
 msgid "Do you really want to delete it?"
-msgstr ""
+msgstr "Ви дійсно хочете видалити його?"
 
 #: ../app/qml/components/DeleteDialog.qml:13
 msgid ""
 "The message will be deleted for all users in the chat. Do you really want to "
 "delete it?"
 msgstr ""
+"Повідомлення буде видалено для всіх користувачів чату. Ви дійсно хочете його "
+"видалити?"
 
 #: ../app/qml/components/DeleteDialog.qml:14
 msgid ""
 "The message will be deleted only for you. Do you really want to delete it?"
 msgstr ""
+"Повідомлення буде видалено тільки для вас. Ви дійсно хочете його видалити?"
 
 #: ../app/qml/components/DeleteDialog.qml:16
 #: ../app/qml/delegates/MessageBubbleItem.qml:37
@@ -76,30 +79,31 @@ msgstr "Видалити"
 #: ../app/qml/components/DeleteDialog.qml:28
 #: ../app/qml/middleware/ChatMiddleware.qml:108
 msgid "Delete for all users"
-msgstr ""
+msgstr "Видалити для всіх користувачів"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
 #: ../app/qml/pages/MessageListPage.qml:37
 msgid "%1 member"
 msgid_plural "%1 members"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 учасник"
+msgstr[1] "%1 учасники"
+msgstr[2] "%1 учасників"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:37
 msgid "%1 members, among them:"
-msgstr ""
+msgstr "%1 учасників, серед них:"
 
 #: ../app/qml/components/InputInfoBox.qml:91
 msgid "Edit message"
-msgstr ""
+msgstr "Редагувати повідомлення"
 
 #: ../app/qml/components/MessageStatusRow.qml:36
 msgid "Edited"
-msgstr ""
+msgstr "Відредаговано"
 
 #: ../app/qml/components/PopupDialog.qml:14
 msgid "Okay"
-msgstr ""
+msgstr "Ок"
 
 #: ../app/qml/components/PopupDialog.qml:15
 #: ../app/qml/components/PopupWaitCancel.qml:13
@@ -109,82 +113,83 @@ msgstr "Скасувати"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:20
 msgid "Send Message options"
-msgstr ""
+msgstr "Параметри надсилання повідомлення"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:484
 #: ../app/qml/pages/MessageListPage.qml:837
 msgid "Send"
-msgstr ""
+msgstr "Надіслати"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:29
 msgid "Send push notification"
-msgstr ""
+msgstr "Надіслати push-повідомлення"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:34
 msgid "Schedule message:"
-msgstr ""
+msgstr "Заплановане повідомлення:"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:53
 msgid "Send immediately"
-msgstr ""
+msgstr "Надіслати негайно"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:60
 msgid "Wait until specified date and time"
-msgstr ""
+msgstr "Дочекайтеся вказаної дати та часу"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:68
 msgid "Wait until the receiver goes online"
-msgstr ""
+msgstr "Зачекайте, поки приймач увімкнеться"
 
 #: ../app/qml/components/SetTTLDialog.qml:17
 msgid "Self-destruct timer for messages in this chat:"
-msgstr ""
+msgstr "Таймер самознищення для повідомлень у цьому чаті:"
 
 #: ../app/qml/components/SetTTLDialog.qml:67
 #: ../app/qml/components/SetTTLDialog.qml:71
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:24
 msgid "%1 second"
 msgid_plural "%1 seconds"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 секунда"
+msgstr[1] "%1 секунди"
+msgstr[2] "%1 секунд"
 
 #: ../app/qml/components/SetTTLDialog.qml:75
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:16
 msgid "1 minute"
-msgstr ""
+msgstr "1 хвилина"
 
 #: ../app/qml/components/SetTTLDialog.qml:79
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:18
 msgid "1 hour"
-msgstr ""
+msgstr "1 година"
 
 #: ../app/qml/components/SetTTLDialog.qml:83
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:20
 msgid "1 day"
-msgstr ""
+msgstr "1 день"
 
 #: ../app/qml/components/SetTTLDialog.qml:87
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:22
 msgid "1 week"
-msgstr ""
+msgstr "1 тиждень"
 
 #: ../app/qml/components/SetTTLDialog.qml:91
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:14
 msgid "Off"
-msgstr ""
+msgstr "Вимк"
 
 #: ../app/qml/components/UserProfile.qml:74
 msgid "Members: %1"
-msgstr ""
+msgstr "Учасники: %1"
 
 #: ../app/qml/delegates/MessageBasicGroupChatCreate.qml:6
 msgid "Channel called <b>%1</b> created"
-msgstr ""
+msgstr "Створено канал з назвою <b>%1</b>"
 
 #: ../app/qml/delegates/MessageBasicGroupChatCreate.qml:7
 msgid "%1 created a group called <b>%2</b>"
-msgstr ""
+msgstr "%1 створив групу під назвою <b>%2</b>"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:49
 msgid "Copy"
@@ -194,153 +199,154 @@ msgstr "Копіювати"
 #: ../app/qml/pages/ChatInfoPage.qml:34
 #: ../app/qml/pages/ProxyManagementPage.qml:87
 msgid "Edit"
-msgstr ""
+msgstr "Редагувати"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:67
 msgid "Reply"
-msgstr ""
+msgstr "Відповісти"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:73
 msgid "Sticker Pack info"
-msgstr ""
+msgstr "Інформація про пакет наклейок"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:79
 #: ../app/qml/pages/ChatListPage.qml:460
 msgid "Forward"
-msgstr ""
+msgstr "Переслати"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:8
 msgid "%1 joined the group"
-msgstr ""
+msgstr "%1 приєднався до групи"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:9
 msgid "%1 added %2"
-msgstr ""
+msgstr "%1 додав(ла) %2"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:10
 msgid "Unknown joined group"
-msgstr ""
+msgstr "Невідомий приєднався до групи"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:32
 msgid "%1 user(s)"
 msgid_plural ""
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 користувач"
+msgstr[1] "%1 користувачі"
+msgstr[2] "%1 користувачів"
 
 #: ../app/qml/delegates/MessageChatChangePhoto.qml:32
 msgid "Channel photo has been changed:"
-msgstr ""
+msgstr "Фото каналу змінено:"
 
 #: ../app/qml/delegates/MessageChatChangePhoto.qml:33
 msgid "%1 changed the chat photo:"
-msgstr ""
+msgstr "%1 змінив фото чату:"
 
 #: ../app/qml/delegates/MessageChatChangeTitle.qml:6
 msgid "Channel title has been changed to <b>%1</b>"
-msgstr ""
+msgstr "Назву каналу змінено на <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatChangeTitle.qml:7
 msgid "%1 changed the chat title to <b>%2</b>"
-msgstr ""
+msgstr "%1 змінив назву чату на <b>%2</b>"
 
 #: ../app/qml/delegates/MessageChatDeleteMember.qml:6
 msgid "%1 left the group"
-msgstr ""
+msgstr "%1 покинув групу"
 
 #. TRANSLATORS: Notification message saying: person A removed person B (from a group)
 #: ../app/qml/delegates/MessageChatDeleteMember.qml:7
 #: ../push/pushhelper.cpp:238
 msgid "%1 removed %2"
-msgstr ""
+msgstr "%1 видалив(ла) %2"
 
 #: ../app/qml/delegates/MessageChatDeletePhoto.qml:6
 msgid "Channel photo has been removed"
-msgstr ""
+msgstr "Фото каналу видалено"
 
 #: ../app/qml/delegates/MessageChatDeletePhoto.qml:7
 msgid "%1 deleted the chat photo"
-msgstr ""
+msgstr "%1 видалив(ла) фотографію в чаті"
 
 #: ../app/qml/delegates/MessageChatSetTTL.qml:4
 msgid "Self-destruct timer was set to <b>%1</b>"
-msgstr ""
+msgstr "Таймер самознищення було встановлено на <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatUpgradeFrom.qml:4
 #: ../app/qml/delegates/MessageChatUpgradeTo.qml:4
 msgid "Group has been upgraded to Supergroup"
-msgstr ""
+msgstr "Групу підвищено до Супергрупи"
 
 #: ../app/qml/delegates/MessageContactRegistered.qml:5
 msgid "%1 has joined Telegram!"
-msgstr ""
+msgstr "%1 приєднався до Telegram!"
 
 #: ../app/qml/delegates/MessageContentBase.qml:40
 msgid "Forwarded from %1"
-msgstr ""
+msgstr "Переслано з %1"
 
 #. TRANSLATORS: This is the duration of a phone call in hours:minutes:seconds format
 #: ../app/qml/delegates/MessageContentCall.qml:59
 msgid "Duration: %1:%2:%3"
-msgstr ""
+msgstr "Тривалість: %1:%2:%3"
 
 #: ../app/qml/delegates/MessageContentVoiceNote.qml:56
 msgid "Voice note"
-msgstr ""
+msgstr "Голосове повідомлення"
 
 #: ../app/qml/delegates/MessageDateItem.qml:4
 msgid "Some date missing"
-msgstr ""
+msgstr "Відсутня якась дата"
 
 #: ../app/qml/delegates/MessageJoinByLink.qml:5
 msgid "%1 joined by invite link"
-msgstr ""
+msgstr "%1 приєднався за посиланням"
 
 #: ../app/qml/delegates/MessagePinMessage.qml:6
 #: ../app/qml/delegates/MessagePinMessage.qml:7 ../push/pushhelper.cpp:301
 msgid "%1 pinned a message"
-msgstr ""
+msgstr "%1 закріпив(ла) повідомлення"
 
 #: ../app/qml/delegates/MessageScreenshotTaken.qml:4
 msgid "A screenshot has been taken"
-msgstr ""
+msgstr "Зроблено скріншот"
 
 #: ../app/qml/delegates/MessageUnavailable.qml:11
 msgid "Message Unavailable..."
-msgstr ""
+msgstr "Повідомлення недоступне..."
 
 #: ../app/qml/delegates/MessageUnreadLabelItem.qml:4
 msgid "Missing label..."
-msgstr ""
+msgstr "Відсутня етикетка..."
 
 #: ../app/qml/delegates/MessageUnsupported.qml:4
 #: ../libs/qtdlib/messages/content/qtdmessageunsupported.cpp:13
 msgid "Unsupported message"
-msgstr ""
+msgstr "Непідтримуване повідомлення"
 
 #: ../app/qml/delegates/NotImplementedYet.qml:12
 msgid "Unknown message type, see logfile for details..."
-msgstr ""
+msgstr "Невідомий тип повідомлення, див. файл журналу для деталей..."
 
 #: ../app/qml/middleware/ChatMiddleware.qml:106
 msgid "Are you sure you want to clear the history?"
-msgstr ""
+msgstr "Ви впевнені, що хочете очистити історію?"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:107
 #: ../app/qml/pages/ChatListPage.qml:224
 msgid "Clear history"
-msgstr ""
+msgstr "Очистити історію"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:118
 msgid "Are you sure you want to leave this chat?"
-msgstr ""
+msgstr "Ви впевнені, що хочете вийти з чату?"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:119
 msgid "Leave"
-msgstr ""
+msgstr "Покинути"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:135
 msgid "Join group"
-msgstr ""
+msgstr "Приєднатися до групи"
 
 #: ../app/qml/middleware/ErrorsMiddleware.qml:19
 msgid "Close"
@@ -348,7 +354,7 @@ msgstr "Закрити"
 
 #: ../app/qml/middleware/SettingsMiddleware.qml:17
 msgid "Are you sure you want to delete this proxy server?"
-msgstr ""
+msgstr "Ви впевнені, що хочете видалити цей проксі-сервер?"
 
 #: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:161
 msgid "About"
@@ -358,83 +364,84 @@ msgstr "Про застосунок"
 #: ../app/qml/pages/AboutPage.qml:65 ../push/pushhelper.cpp:114
 #: teleports.desktop.in.h:1
 msgid "TELEports"
-msgstr ""
+msgstr "TELEports"
 
 #: ../app/qml/pages/AboutPage.qml:71
 msgid "Version %1"
-msgstr ""
+msgstr "Версія %1"
 
 #: ../app/qml/pages/AboutPage.qml:73
 msgid " (git# %1)"
-msgstr ""
+msgstr " (git# %1)"
 
 #: ../app/qml/pages/AboutPage.qml:92
 msgid "Get the source"
-msgstr ""
+msgstr "Отримати вихідний код"
 
 #: ../app/qml/pages/AboutPage.qml:93
 msgid "Report issues"
-msgstr ""
+msgstr "Повідомити про проблеми"
 
 #: ../app/qml/pages/AboutPage.qml:94
 msgid "Help translate"
-msgstr ""
+msgstr "Допоможіть перекласти"
 
 #: ../app/qml/pages/ChatInfoPage.qml:21
 msgid "Group Details"
-msgstr ""
+msgstr "Інформація про групу"
 
 #: ../app/qml/pages/ChatInfoPage.qml:21
 msgid "Profile"
-msgstr ""
+msgstr "Профіль"
 
 #: ../app/qml/pages/ChatInfoPage.qml:40
 msgid "Send message"
-msgstr ""
+msgstr "Надіслати повідомлення"
 
 #: ../app/qml/pages/ChatInfoPage.qml:60
 msgid "Edit user data and press Save"
-msgstr ""
+msgstr "Відредагуйте дані користувача та натисніть Зберегти"
 
 #: ../app/qml/pages/ChatInfoPage.qml:62
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:45
 msgid "Save"
-msgstr ""
+msgstr "Зберегти"
 
 #: ../app/qml/pages/ChatInfoPage.qml:70
 msgid "Hidden Number"
-msgstr ""
+msgstr "Прихований номер"
 
 #: ../app/qml/pages/ChatInfoPage.qml:80 ../app/qml/pages/UserListPage.qml:75
 msgid "First name"
-msgstr ""
+msgstr "Ім'я"
 
 #: ../app/qml/pages/ChatInfoPage.qml:89 ../app/qml/pages/UserListPage.qml:83
 msgid "Last name"
-msgstr ""
+msgstr "Прізвище"
 
 #: ../app/qml/pages/ChatInfoPage.qml:128
 msgid "Notifications"
-msgstr ""
+msgstr "Сповіщення"
 
 #: ../app/qml/pages/ChatInfoPage.qml:157
 msgid "%1 group in common"
 msgid_plural "%1 groups in common"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 спільна група"
+msgstr[1] "%1 спільні групи"
+msgstr[2] "%1 спільніх груп"
 
 #: ../app/qml/pages/ChatInfoPage.qml:182
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:15
 msgid "Encryption Key"
-msgstr ""
+msgstr "Ключ шифрування"
 
 #: ../app/qml/pages/ChatInfoPage.qml:200
 msgid "Set self-destruct timer"
-msgstr ""
+msgstr "Встановіть таймер самознищення"
 
 #: ../app/qml/pages/ChatListPage.qml:27
 msgid "Select destination or cancel..."
-msgstr ""
+msgstr "Виберіть пункт призначення або скасуйте..."
 
 #: ../app/qml/pages/ChatListPage.qml:46 ../app/qml/pages/ChatListPage.qml:143
 #: ../app/qml/pages/SettingsPage.qml:22
@@ -443,225 +450,234 @@ msgstr "Налаштування"
 
 #: ../app/qml/pages/ChatListPage.qml:69
 msgid "Search"
-msgstr ""
+msgstr "Пошук"
 
 #: ../app/qml/pages/ChatListPage.qml:119
 msgid "All"
-msgstr ""
+msgstr "Все"
 
 #: ../app/qml/pages/ChatListPage.qml:119
 msgid "Archived"
-msgstr ""
+msgstr "Архівовано"
 
 #: ../app/qml/pages/ChatListPage.qml:119
 msgid "Personal"
-msgstr ""
+msgstr "Особисте"
 
 #: ../app/qml/pages/ChatListPage.qml:119
 msgid "Unread"
-msgstr ""
+msgstr "Не прочитано"
 
 #: ../app/qml/pages/ChatListPage.qml:133 ../libs/qtdlib/chat/qtdchat.cpp:80
 msgid "Saved Messages"
-msgstr ""
+msgstr "Збережені повідомлення"
 
 #: ../app/qml/pages/ChatListPage.qml:138 ../app/qml/pages/UserListPage.qml:19
 msgid "Contacts"
-msgstr ""
+msgstr "Контакти"
 
 #: ../app/qml/pages/ChatListPage.qml:149
 msgid "Night mode"
-msgstr ""
+msgstr "Нічний режим"
 
 #: ../app/qml/pages/ChatListPage.qml:219
 msgid "Leave chat"
-msgstr ""
+msgstr "Вийти з чату"
 
 #: ../app/qml/pages/ChatListPage.qml:235 ../app/qml/pages/UserListPage.qml:131
 msgid "Info"
-msgstr ""
+msgstr "Інформація"
 
 #: ../app/qml/pages/ChatListPage.qml:458
 msgid "Do you want to forward the selected messages to %1?"
-msgstr ""
+msgstr "Ви хочете переслати вибрані повідомлення до %1?"
 
 #: ../app/qml/pages/ChatListPage.qml:473 ../app/qml/pages/ChatListPage.qml:498
 msgid "Enter optional message..."
-msgstr ""
+msgstr "Введіть необов'язкове повідомлення..."
 
 #: ../app/qml/pages/ChatListPage.qml:481
 msgid "Do you want to send the imported files to %1?"
-msgstr ""
+msgstr "Ви хочете надіслати імпортовані файли до %1?"
 
 #: ../app/qml/pages/ChatListPage.qml:482
 msgid "Do you want to send the imported text to %1?"
-msgstr ""
+msgstr "Ви хочете надіслати імпортований текст до %1?"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:28
 msgid "Connecting"
-msgstr ""
+msgstr "Підключення"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:26
 msgid "Offline"
-msgstr ""
+msgstr "Офлайн"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:30
 #: ../libs/qtdlib/user/qtduserstatus.cpp:78
 msgid "Online"
-msgstr ""
+msgstr "Онлайн"
 
 #: ../app/qml/pages/ConnectivityPage.qml:27
 msgid "Connecting To Proxy"
-msgstr ""
+msgstr "Підключення до проксі"
 
 #: ../app/qml/pages/ConnectivityPage.qml:29
 msgid "Updating"
-msgstr ""
+msgstr "Оновлення"
 
 #: ../app/qml/pages/ConnectivityPage.qml:35
 msgid "Connectivity"
-msgstr ""
+msgstr "Підключення"
 
 #: ../app/qml/pages/ConnectivityPage.qml:73
 msgid "Telegram connectivity status:"
-msgstr ""
+msgstr "Статус підключення Telegram:"
 
 #: ../app/qml/pages/ConnectivityPage.qml:80
 msgid "Ubuntu Touch connectivity status:"
-msgstr ""
+msgstr "Стан підключення Ubuntu Touch:"
 
 #: ../app/qml/pages/ConnectivityPage.qml:87
 msgid "Ubuntu Touch bandwith limited"
-msgstr ""
+msgstr "Пропускна здатність Ubuntu Touch обмежена"
 
 #: ../app/qml/pages/ConnectivityPage.qml:87
 msgid "Ubuntu Touch bandwith not limited"
-msgstr ""
+msgstr "Пропускна здатність Ubuntu Touch необмежена"
 
 #: ../app/qml/pages/LogoutPage.qml:14
 msgid "Good bye!"
-msgstr ""
+msgstr "До побачення!"
 
 #: ../app/qml/pages/LogoutPage.qml:27
 msgid "Disconnecting..."
-msgstr ""
+msgstr "Відключення..."
 
 #: ../app/qml/pages/LogoutPage.qml:37
 msgid ""
 "The app will close automatically when the logout process ends.\n"
 "Please, don't close it manually!"
 msgstr ""
+"Застосунок закриється автоматично після завершення процесу виходу з системи."
+"\n"
+"Будь ласка, не закривайте його вручну!"
 
 #: ../app/qml/pages/MessageListPage.qml:39
 msgid ", %1 online"
 msgid_plural ", %1 online"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] ", %1 онлайн"
+msgstr[1] ", %1 онлайн"
+msgstr[2] ", %1 онлайн"
 
 #: ../app/qml/pages/MessageListPage.qml:101
 msgid "Telegram"
-msgstr ""
+msgstr "Telegram"
 
 #: ../app/qml/pages/MessageListPage.qml:306
 msgid "You are not allowed to post in this channel"
-msgstr ""
+msgstr "Ви не маєте права публікувати повідомлення на цьому каналі"
 
 #: ../app/qml/pages/MessageListPage.qml:310
 msgid "Waiting for other party to accept the secret chat..."
-msgstr ""
+msgstr "Чекаємо, поки інша сторона прийме секретний чат..."
 
 #: ../app/qml/pages/MessageListPage.qml:312
 msgid "Secret chat has been closed"
-msgstr ""
+msgstr "Секретний чат закрито"
 
 #: ../app/qml/pages/MessageListPage.qml:320
 msgid "You left this group"
-msgstr ""
+msgstr "Ви покинули цю групу"
 
 #: ../app/qml/pages/MessageListPage.qml:323
 msgid "You have been banned"
-msgstr ""
+msgstr "Вас заблоковано"
 
 #: ../app/qml/pages/MessageListPage.qml:326
 msgid "You are not allowed to post in this group"
-msgstr ""
+msgstr "Ви не маєте права публікувати повідомлення в цій групі"
 
 #: ../app/qml/pages/MessageListPage.qml:330
 msgid "You can't write here. Reason unkown"
-msgstr ""
+msgstr "Ви не можете писати тут. Причина невідома"
 
 #: ../app/qml/pages/MessageListPage.qml:353
 msgid "Join"
-msgstr ""
+msgstr "Приєднатися"
 
 #: ../app/qml/pages/MessageListPage.qml:491
 msgid "Type a message..."
-msgstr ""
+msgstr "Введіть повідомлення..."
 
 #: ../app/qml/pages/MessageListPage.qml:725
 msgid "<<< Swipe to cancel"
-msgstr ""
+msgstr "<<< Проведіть пальцем, щоб скасувати"
 
 #: ../app/qml/pages/MessageListPage.qml:835
 msgid "Do you want to share your location with %1?"
-msgstr ""
+msgstr "Хочете поділитися своїм місцезнаходженням з %1?"
 
 #: ../app/qml/pages/MessageListPage.qml:848
 msgid "Requesting location from OS..."
-msgstr ""
+msgstr "Запит місцезнаходження від ОС..."
 
 #: ../app/qml/pages/PickerPage.qml:16
 msgid "Content Picker"
-msgstr ""
+msgstr "Вибір вмісту"
 
 #: ../app/qml/pages/PreviewPage.qml:55
 msgid "Share"
-msgstr ""
+msgstr "Поділитися"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:19
 #: ../app/qml/pages/SettingsPage.qml:101
 msgid "Proxy Management"
-msgstr ""
+msgstr "Керування проксі"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:38
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Add proxy server"
-msgstr ""
+msgstr "Додати проксі-сервер"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:115
 msgid "Port: %1 Type: %2 Ping: %3ms"
-msgstr ""
+msgstr "Порт: %1 Тип: %2 Пінг: %3ms"
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
 "Check the image or the text. If they match with the ones on <b>%1</b>'s "
 "device, end-to-end cryptography is granted."
 msgstr ""
+"Перевірте зображення або текст. Якщо вони збігаються з тими, що є на "
+"пристрої <b>%1</b>, наскрізне шифрування забезпечено."
 
 #: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:156
 msgid "Logout"
-msgstr ""
+msgstr "Вийти"
 
 #: ../app/qml/pages/SettingsPage.qml:85
 msgid "Delete account"
-msgstr ""
+msgstr "Видалити обліковий запис"
 
 #: ../app/qml/pages/SettingsPage.qml:117
 msgid "Connectivity status"
-msgstr ""
+msgstr "Стан з'єднання"
 
 #: ../app/qml/pages/SettingsPage.qml:134
 msgid "Toggle message status indicators"
-msgstr ""
+msgstr "Перемикання індикаторів стану повідомлень"
 
 #: ../app/qml/pages/SettingsPage.qml:154
 msgid ""
 "Warning: Logging out will delete all local data from this device, including "
 "secret chats. Are you still sure you want to log out?"
 msgstr ""
+"Попередження: Вихід з системи призведе до видалення всіх локальних даних з "
+"цього пристрою, включно з секретними чатами. Ви все ще впевнені, що хочете "
+"вийти?"
 
 #: ../app/qml/pages/SettingsPage.qml:164
 msgid ""
@@ -670,363 +686,369 @@ msgid ""
 "telegram cloud. Are you really really sure you want to delete your telegram "
 "account?"
 msgstr ""
+"Попередження: Видалення облікового запису призведе до видалення всіх даних, "
+"які ви коли-небудь отримували або надсилали за допомогою Telegram, за "
+"винятком даних, які ви явно зберегли за межами хмари Telegram. Ви дійсно "
+"впевнені, що хочете видалити свій обліковий запис Telegram?"
 
 #: ../app/qml/pages/UserListPage.qml:38
 msgid "Add Contact"
-msgstr ""
+msgstr "Додати контакт"
 
 #: ../app/qml/pages/UserListPage.qml:43
 msgid "Import Contact"
-msgstr ""
+msgstr "Імпорт контакту"
 
 #: ../app/qml/pages/UserListPage.qml:55
 msgid "The contact will be added. First and last name are optional"
-msgstr ""
+msgstr "Контакт буде додано. Ім'я та прізвище необов'язкові"
 
 #: ../app/qml/pages/UserListPage.qml:57
 msgid "Add"
-msgstr ""
+msgstr "Додати"
 
 #: ../app/qml/pages/UserListPage.qml:67
 msgid "Phone no"
-msgstr ""
+msgstr "Телефону немає"
 
 #: ../app/qml/pages/UserListPage.qml:136
 msgid "Secret Chat"
-msgstr ""
+msgstr "Секретний чат"
 
 #: ../app/qml/pages/UserListPage.qml:213
 msgid "The contact will be deleted. Are you sure?"
-msgstr ""
+msgstr "Контакт буде видалено. Ви впевнені?"
 
 #: ../app/qml/pages/WaitCodePage.qml:17
 msgid "Enter Code"
-msgstr ""
+msgstr "Введіть код"
 
 #: ../app/qml/pages/WaitCodePage.qml:39
 msgid "Code"
-msgstr ""
+msgstr "Код"
 
 #: ../app/qml/pages/WaitCodePage.qml:54
 msgid ""
 "A code was sent via Telegram to your other devices. Please enter it here."
 msgstr ""
+"На інші ваші пристрої було надіслано код у Telegram. Будь ласка, введіть "
+"його тут."
 
 #: ../app/qml/pages/WaitPasswordPage.qml:18
 msgid "Enter Password"
-msgstr ""
+msgstr "Введіть пароль"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:39
 msgid "Password"
-msgstr ""
+msgstr "Пароль"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:57
 msgid "Password hint: %1"
-msgstr ""
+msgstr "Підказка до пароля: %1"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:62
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:98
 #: ../app/qml/pages/WaitRegistrationPage.qml:57
 msgid "Next..."
-msgstr ""
+msgstr "Далі..."
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:17
 msgid "Enter Phone Number"
-msgstr ""
+msgstr "Введіть номер телефону"
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:54
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:64
 msgid "Phone number"
-msgstr ""
+msgstr "Номер телефону"
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:88
 msgid "Please confirm your country code and enter your phone number."
-msgstr ""
+msgstr "Будь ласка, підтвердіть код вашої країни та введіть номер телефону."
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:92
 msgid "Manage Proxy Servers..."
-msgstr ""
+msgstr "Керувати проксі-серверами..."
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:17
 msgid "Enter your Name"
-msgstr ""
+msgstr "Введіть своє ім'я"
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:38
 msgid "First Name"
-msgstr ""
+msgstr "Ім'я"
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:44
 msgid "Last Name"
-msgstr ""
+msgstr "Прізвище"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Edit proxy server"
-msgstr ""
+msgstr "Редагувати проксі-сервер"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:82
 msgid "Server:"
-msgstr ""
+msgstr "Сервер:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:88
 msgid "Port:"
-msgstr ""
+msgstr "Порт:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:93
 msgid "Type:"
-msgstr ""
+msgstr "Тип:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:99
 msgid "Username:"
-msgstr ""
+msgstr "Ім’я користувача:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:105
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:171
 msgid "Password:"
-msgstr ""
+msgstr "Пароль:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:111
 msgid "Secret:"
-msgstr ""
+msgstr "Секрет:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:117
 msgid "HTTP only:"
-msgstr ""
+msgstr "Тільки HTTP:"
 
 #: ../app/qml/stores/AuthStateStore.qml:60
 msgid "Invalid phone number!"
-msgstr ""
+msgstr "Неправильний номер телефону!"
 
 #: ../app/qml/stores/AuthStateStore.qml:67
 msgid "Invalid code!"
-msgstr ""
+msgstr "Неправильний код!"
 
 #: ../app/qml/stores/AuthStateStore.qml:74
 msgid "Invalid password!"
-msgstr ""
+msgstr "Неправильний пароль!"
 
 #: ../app/qml/stores/AuthStateStore.qml:94
 msgid "Auth code not expected right now"
-msgstr ""
+msgstr "Код авторизації зараз не очікується"
 
 #: ../app/qml/stores/AuthStateStore.qml:100
 msgid "Oops! Internal error."
-msgstr ""
+msgstr "Упс! Внутрішня помилка."
 
 #: ../app/qml/stores/AuthStateStore.qml:119
 msgid "Registration not expected right now"
-msgstr ""
+msgstr "Наразі реєстрація не очікується"
 
 #: ../app/qml/stores/ChatStateStore.qml:42
 #: ../app/qml/stores/ChatStateStore.qml:48
 #: ../app/qml/stores/SettingsStore.qml:26
 msgid "Error"
-msgstr ""
+msgstr "Помилка"
 
 #: ../app/qml/stores/ChatStateStore.qml:42
 msgid "No valid location received after 180 seconds!"
-msgstr ""
+msgstr "Через 180 секунд не отримано жодного дійсного місцезнаходження!"
 
 #: ../app/qml/stores/ChatStateStore.qml:48
 msgid "Username <b>@%1</b> not found"
-msgstr ""
+msgstr "Ім'я користувача <b>@%1</b> не знайдено"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:12
 msgid "Push Registration Failed"
-msgstr ""
+msgstr "Не вдалося здійснити push-реєстрацію"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:23
 msgid "No Ubuntu One"
-msgstr ""
+msgstr "Немає Ubuntu One"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:24
 msgid "Please connect to Ubuntu One to receive push notifications."
-msgstr ""
+msgstr "Підключіться до Ubuntu One, щоб отримувати push-сповіщення."
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:84 ../libs/qtdlib/user/qtduser.cpp:202
 msgid "Deleted User"
-msgstr ""
+msgstr "Видалений користувач"
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:331
 msgid "Draft:"
-msgstr ""
+msgstr "Чернетка:"
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:342
 msgid "Me"
-msgstr ""
+msgstr "Я"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:7
 msgid "is doing something..."
-msgstr ""
+msgstr "робить щось..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:8
 msgid "are doing something..."
-msgstr ""
+msgstr "роблять щось..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:31
 msgid "is choosing a contact..."
-msgstr ""
+msgstr "вибирає контакт..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:32
 msgid "are choosing a contact..."
-msgstr ""
+msgstr "вибирають контакт..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:39
 msgid "is recording a video..."
-msgstr ""
+msgstr "записує відео..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:40
 msgid "are recording a video..."
-msgstr ""
+msgstr "записують відео..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
 msgid "is choosing a location..."
-msgstr ""
+msgstr "обирає локацію..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:48
 msgid "are choosing a location..."
-msgstr ""
+msgstr "обирають локацію..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:55
 msgid "is recording a video note..."
-msgstr ""
+msgstr "записує відеоповідомлення..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:56
 msgid "are recording a video note..."
-msgstr ""
+msgstr "записують відеоповідомлення..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:63
 msgid "is recording a voice note..."
-msgstr ""
+msgstr "записує голосове повідомлення..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:64
 msgid "are recording a voice note..."
-msgstr ""
+msgstr "записують голосове повідомлення..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:71
 msgid "is starting a game..."
-msgstr ""
+msgstr "починає гру..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:72
 msgid "are starting a game..."
-msgstr ""
+msgstr "починають гру..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:79
 msgid "is typing..."
-msgstr ""
+msgstr "пише..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:80
 msgid "are typing..."
-msgstr ""
+msgstr "пишуть..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:87
 msgid "is uploading a document..."
-msgstr ""
+msgstr "завантажує документ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:88
 msgid "are uploading a document..."
-msgstr ""
+msgstr "завантажують документ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:95
 msgid "is uploading a photo..."
-msgstr ""
+msgstr "завантажує фото..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:96
 msgid "are uploading a photo..."
-msgstr ""
+msgstr "завантажують фото..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:103
 msgid "is uploading a video..."
-msgstr ""
+msgstr "завантажує відео..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:104
 msgid "are uploading a video..."
-msgstr ""
+msgstr "завантажують відео..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:111
 msgid "is uploading a video note..."
-msgstr ""
+msgstr "завантажує відеоповідомлення..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:112
 msgid "are uploading a video note..."
-msgstr ""
+msgstr "завантажують відеоповідомлення..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:119
 msgid "is uploading a voice note..."
-msgstr ""
+msgstr "завантажує голосове повідомлення..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:120
 msgid "are uploading a voice note..."
-msgstr ""
+msgstr "завантажують голосове повідомлення..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:127
 msgid "is choosing a sticker..."
-msgstr ""
+msgstr "обирає наліпку..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:128
 msgid "are choosing a sticker..."
-msgstr ""
+msgstr "обирають наліпку..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:135
 msgid "is recording audio..."
-msgstr ""
+msgstr "записує аудіо..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:136
 msgid "are recording audio..."
-msgstr ""
+msgstr "записують аудіо..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:143
 msgid "is uploading audio..."
-msgstr ""
+msgstr "завантажує аудіо..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:144
 msgid "are uploading audio..."
-msgstr ""
+msgstr "завантажують аудіо..."
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF"
-msgstr ""
+msgstr "GIF"
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF,"
-msgstr ""
+msgstr "GIF,"
 
 #: ../libs/qtdlib/messages/content/qtdmessagebasicgroupchatcreate.cpp:24
 #: ../libs/qtdlib/messages/content/qtdmessagesupergroupchatcreate.cpp:23
 msgid "created this group"
-msgstr ""
+msgstr "створив(ла) цю групу"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:68
 msgid "Call Declined"
-msgstr ""
+msgstr "Виклик відхилено"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:71
 msgid "Call Disconnected"
-msgstr ""
+msgstr "Виклик перервано"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:74
 msgid "Call Ended"
-msgstr ""
+msgstr "Виклик завершено"
 
 #. TRANSLATORS: This is a duration in hours:minutes:seconds format - only arrange the order, do not translate!
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:78
 msgid "%1:%2:%3"
-msgstr ""
+msgstr "%1:%2:%3"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:79
 msgid "Outgoing Call (%1)"
-msgstr ""
+msgstr "Вихідний дзвінок (%1)"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:80
 msgid "Incoming Call (%1)"
-msgstr ""
+msgstr "Вхідний дзвінок (%1)"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:83
 msgid "Cancelled Call"
-msgstr ""
+msgstr "Скасований виклик"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:83
 msgid "Missed Call"
-msgstr ""
+msgstr "Пропущений виклик"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:86
 msgid "Call"
@@ -1034,286 +1056,286 @@ msgstr "Виклик"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
 msgid "added one or more members"
-msgstr ""
+msgstr "додав(ла) одного або більше учасників"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
 msgid "joined the group"
-msgstr ""
+msgstr "приєднався(лася) до групи"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatchangephoto.cpp:21
 msgid "changed the chat photo"
-msgstr ""
+msgstr "змінив(ла) фото чату"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatchangetitle.cpp:19
 msgid "changed the chat title"
-msgstr ""
+msgstr "змінив(ла) назву чату"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletemember.cpp:32
 msgid "left the group"
-msgstr ""
+msgstr "покинув(ла) групу"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletemember.cpp:32
 msgid "removed a member"
-msgstr ""
+msgstr "видалив(ла) учасника"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletephoto.cpp:8
 msgid "deleted the chat photo"
-msgstr ""
+msgstr "видалив(ла) фото в чаті"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatjoinbylink.cpp:8
 msgid "joined the group via the public link"
-msgstr ""
+msgstr "приєднався(лася) до групи за публічним посиланням"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:33
 msgid "Self-destruct timer was set"
-msgstr ""
+msgstr "Встановлено таймер самознищення"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatupgradefrom.cpp:30
 #: ../libs/qtdlib/messages/content/qtdmessagechatupgradeto.cpp:30
 msgid "upgraded to supergroup"
-msgstr ""
+msgstr "підвищено до супергрупи"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecontact.cpp:19
 msgid "Contact"
-msgstr ""
+msgstr "Контакт"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecontactregistered.cpp:9
 msgid "has joined Telegram!"
-msgstr ""
+msgstr "приєднався(лася) до Telegram!"
 
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:19
 msgid "Today"
-msgstr ""
+msgstr "Сьогодні"
 
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:21
 msgid "Yesterday"
-msgstr ""
+msgstr "Вчора"
 
 #. TRANSLATORS: String in date separator label. For messages within a week: full weekday name
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:24
 msgid "dddd"
-msgstr ""
+msgstr "dddd"
 
 #. TRANSLATORS: String in date separator label. For messages of pas years: date number, month name and year
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:27
 msgid "dd MMMM yyyy"
-msgstr ""
+msgstr "дд ММММ рррр"
 
 #. TRANSLATORS: String in date separator label. For messages older that a week but within the current year: date number and month name
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:30
 msgid "dd MMMM"
-msgstr ""
+msgstr "дд ММММ"
 
 #: ../libs/qtdlib/messages/content/qtdmessagelocation.cpp:20
 msgid "Location"
-msgstr ""
+msgstr "Місцезнаходження"
 
 #: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:28
 msgid "Photo"
-msgstr ""
+msgstr "Фото"
 
 #: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:28
 msgid "Photo,"
-msgstr ""
+msgstr "Фото,"
 
 #: ../libs/qtdlib/messages/content/qtdmessagepinmessage.cpp:20
 msgid "Pinned Message"
-msgstr ""
+msgstr "Закріплене повідомлення"
 
 #: ../libs/qtdlib/messages/content/qtdmessagesticker.cpp:28
 msgid "Sticker"
-msgstr ""
+msgstr "Наліпка"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:27
 msgid "Video"
-msgstr ""
+msgstr "Відео"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:27
 msgid "Video,"
-msgstr ""
+msgstr "Відео,"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevideonote.cpp:27
 msgid "Video message"
-msgstr ""
+msgstr "Відео повідомлення"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:32
 msgid "Voice message"
-msgstr ""
+msgstr "Голосове повідомлення"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:32
 msgid "Voice message,"
-msgstr ""
+msgstr "Голосове повідомлення,"
 
 #: ../libs/qtdlib/messages/forwardinfo/qtdmessageforwardinfo.cpp:61
 msgid "Unknown origin"
-msgstr ""
+msgstr "Невідоме походження"
 
 #: ../libs/qtdlib/messages/qtdmessagecontentfactory.cpp:133
 msgid "Unimplemented:"
-msgstr ""
+msgstr "Нереалізовано:"
 
 #: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:249
 msgid "Unread Messages"
-msgstr ""
+msgstr "Непрочитані повідомлення"
 
 #: ../libs/qtdlib/user/qtduser.cpp:245
 msgid "Bot"
-msgstr ""
+msgstr "Бот"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:28
 msgid "Last seen one month ago"
-msgstr ""
+msgstr "Останній раз бачили місяць тому"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:39
 msgid "Last seen one week ago"
-msgstr ""
+msgstr "Востаннє бачили тиждень тому"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:55
 msgid "Last seen "
-msgstr ""
+msgstr "Останній раз бачили "
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:55
 msgid "dd.MM.yy hh:mm"
-msgstr ""
+msgstr "dd.MM.yy hh:mm"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:96
 msgid "Seen recently"
-msgstr ""
+msgstr "Був(ла) нещодавно"
 
 #: ../push/pushhelper.cpp:124
 msgid "sent you a message"
-msgstr ""
+msgstr "надіслав(ла) вам повідомлення"
 
 #: ../push/pushhelper.cpp:128
 msgid "sent you a photo"
-msgstr ""
+msgstr "надіслав(ла) вам фото"
 
 #: ../push/pushhelper.cpp:132
 msgid "sent you a sticker"
-msgstr ""
+msgstr "надіслав(ла) вам наліпку"
 
 #: ../push/pushhelper.cpp:136
 msgid "sent you a video"
-msgstr ""
+msgstr "надіслав(ла) вам відео"
 
 #: ../push/pushhelper.cpp:140
 msgid "sent you a document"
-msgstr ""
+msgstr "надіслав(ла) вам документ"
 
 #: ../push/pushhelper.cpp:144
 msgid "sent you an audio message"
-msgstr ""
+msgstr "надіслав(ла) вам аудіоповідомлення"
 
 #: ../push/pushhelper.cpp:148
 msgid "sent you a voice message"
-msgstr ""
+msgstr "надіслав(ла) вам голосове повідомлення"
 
 #: ../push/pushhelper.cpp:152
 msgid "shared a contact with you"
-msgstr ""
+msgstr "поділився(лась) з вами контактом"
 
 #: ../push/pushhelper.cpp:156
 msgid "sent you a map"
-msgstr ""
+msgstr "надіслав(ла) вам карту"
 
 #: ../push/pushhelper.cpp:161
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: ../push/pushhelper.cpp:166
 msgid "%1 sent a message to the group"
-msgstr ""
+msgstr "%1 надіслав(ла) повідомлення в групу"
 
 #: ../push/pushhelper.cpp:171
 msgid "%1 sent a photo to the group"
-msgstr ""
+msgstr "%1 надіслав(ла) фото в групу"
 
 #: ../push/pushhelper.cpp:176
 msgid "%1 sent a sticker to the group"
-msgstr ""
+msgstr "%1 відправив(ла) наліпку в групу"
 
 #: ../push/pushhelper.cpp:181
 msgid "%1 sent a video to the group"
-msgstr ""
+msgstr "%1 надіслав(ла) відео в групу"
 
 #: ../push/pushhelper.cpp:186
 msgid "%1 sent a document to the group"
-msgstr ""
+msgstr "%1 надіслав(ла) документ в групу"
 
 #: ../push/pushhelper.cpp:191
 msgid "%1 sent a voice message to the group"
-msgstr ""
+msgstr "%1 надіслав(ла) голосове повідомлення в групу"
 
 #: ../push/pushhelper.cpp:196
 msgid "%1 sent a GIF to the group"
-msgstr ""
+msgstr "%1 надіслав(ла) GIF в групу"
 
 #: ../push/pushhelper.cpp:201
 msgid "%1 sent a contact to the group"
-msgstr ""
+msgstr "%1 надіслав(ла) контакт в групу"
 
 #: ../push/pushhelper.cpp:206
 msgid "%1 sent a map to the group"
-msgstr ""
+msgstr "%1 надіслав(ла) карту в групу"
 
 #: ../push/pushhelper.cpp:211 ../push/pushhelper.cpp:232
 msgid "%1 invited you to the group"
-msgstr ""
+msgstr "%1 запросив(ла) вас в групу"
 
 #: ../push/pushhelper.cpp:216
 msgid "%1 changed group name"
-msgstr ""
+msgstr "%1 змінив(ла) назву групи"
 
 #: ../push/pushhelper.cpp:221
 msgid "%1 changed group photo"
-msgstr ""
+msgstr "%1 змінив(ла) фото групи"
 
 #. TRANSLATORS: Notification message saying: person A invited person B (to a group)
 #: ../push/pushhelper.cpp:227
 msgid "%1 invited %2"
-msgstr ""
+msgstr "%1 запросив(ла) %2"
 
 #: ../push/pushhelper.cpp:243
 msgid "%1 removed you from the group"
-msgstr ""
+msgstr "%1 видалив(ла) вас з групи"
 
 #: ../push/pushhelper.cpp:248
 msgid "%1 has left the group"
-msgstr ""
+msgstr "%1 покинув(ла) групу"
 
 #: ../push/pushhelper.cpp:253
 msgid "%1 has returned to the group"
-msgstr ""
+msgstr "%1 повернувся(лася) до групи"
 
 #. TRANSLATORS: This format string tells location, like: @ McDonals, New York
 #: ../push/pushhelper.cpp:258
 msgid "@ %1"
-msgstr ""
+msgstr "@ %1"
 
 #. TRANSLATORS: This format string tells who has checked in (in a geographical location).
 #: ../push/pushhelper.cpp:260
 msgid "%1 has checked-in"
-msgstr ""
+msgstr "%1 зареєструвався(лася)"
 
 #. TRANSLATORS: This format string tells who has just joined Telegram.
 #: ../push/pushhelper.cpp:266
 msgid "%1 joined Telegram!"
-msgstr ""
+msgstr "%1 приєднався(лася) до Telegram!"
 
 #: ../push/pushhelper.cpp:271 ../push/pushhelper.cpp:277
 msgid "New login from unrecognized device"
-msgstr ""
+msgstr "Новий вхід з невідомого пристрою"
 
 #. TRANSLATORS: This format string indicates new login of: (device name) at (location).
 #: ../push/pushhelper.cpp:276
 msgid "%1 @ %2"
-msgstr ""
+msgstr "%1 @ %2"
 
 #: ../push/pushhelper.cpp:281
 msgid "updated profile photo"
-msgstr ""
+msgstr "оновив(ла) фото профілю"
 
 #: ../push/pushhelper.cpp:286 ../push/pushhelper.cpp:291
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
-msgstr ""
+msgstr "У вас нове повідомлення"
