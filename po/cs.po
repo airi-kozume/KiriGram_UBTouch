@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-02 06:48+0000\n"
-"PO-Revision-Date: 2022-05-24 11:08+0000\n"
-"Last-Translator: Milan Korecký <milan.korecky@gmail.com>\n"
-"Language-Team: Czech <https://translate.ubports.com/projects/ubports/"
-"teleports/cs/>\n"
+"PO-Revision-Date: 2023-04-05 16:51+0000\n"
+"Last-Translator: Jozef Mlich <jmlich83@gmail.com>\n"
+"Language-Team: Czech <https://hosted.weblate.org/projects/ubports/teleports/"
+"cs/>\n"
 "Language: cs\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Weblate 3.11.3\n"
+"X-Generator: Weblate 4.17-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -25,15 +25,15 @@ msgstr "Zpět"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:9
 msgid "Do you want to attach this in compressed or uncompressed quality?"
-msgstr ""
+msgstr "Chcete to přiložit komprimované nebo nekomprimované?"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:11
 msgid "Compressed picture"
-msgstr ""
+msgstr "Komprimovaný obrázek"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:12
 msgid "Uncompressed picture"
-msgstr ""
+msgstr "Nekomprimovaný obrázek"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -45,16 +45,12 @@ msgid "Search country name..."
 msgstr "Hledat název státu…"
 
 #: ../app/qml/components/DeleteDialog.qml:11
-#, fuzzy
-#| msgid "Schedule message:"
 msgid "Delete Message"
-msgstr "Naplánovat zprávu:"
+msgstr "Smazat zprávu"
 
 #: ../app/qml/components/DeleteDialog.qml:13
-#, fuzzy
-#| msgid "Are you sure you want to clear the history?"
 msgid "Do you really want to delete it?"
-msgstr "Skutečně chcete smazat historii?"
+msgstr "Skutečně ji chcete smazat?"
 
 #: ../app/qml/components/DeleteDialog.qml:13
 msgid ""
@@ -80,7 +76,7 @@ msgstr "Smazat"
 #: ../app/qml/components/DeleteDialog.qml:28
 #: ../app/qml/middleware/ChatMiddleware.qml:108
 msgid "Delete for all users"
-msgstr ""
+msgstr "Smazat pro všechny uživatele"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
 #: ../app/qml/pages/MessageListPage.qml:37
@@ -351,10 +347,8 @@ msgid "Close"
 msgstr "Ukončit"
 
 #: ../app/qml/middleware/SettingsMiddleware.qml:17
-#, fuzzy
-#| msgid "Are you sure you want to clear the history?"
 msgid "Are you sure you want to delete this proxy server?"
-msgstr "Skutečně chcete smazat historii?"
+msgstr "Opravdu chcete smazat tento proxy server?"
 
 #: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:161
 msgid "About"
@@ -409,7 +403,7 @@ msgstr "Uložit"
 
 #: ../app/qml/pages/ChatInfoPage.qml:70
 msgid "Hidden Number"
-msgstr ""
+msgstr "Skryté číslo"
 
 #: ../app/qml/pages/ChatInfoPage.qml:80 ../app/qml/pages/UserListPage.qml:75
 msgid "First name"
@@ -632,16 +626,16 @@ msgstr "Sdílet"
 #: ../app/qml/pages/ProxyManagementPage.qml:19
 #: ../app/qml/pages/SettingsPage.qml:101
 msgid "Proxy Management"
-msgstr ""
+msgstr "Správa Proxy"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:38
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Add proxy server"
-msgstr ""
+msgstr "Přidat proxy server"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:115
 msgid "Port: %1 Type: %2 Ping: %3ms"
-msgstr ""
+msgstr "Port: %1 Typ: %2 Ping %3ms"
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -760,7 +754,7 @@ msgstr "Potvrďte kód vašeho státu a zadejte vaše telefonní číslo."
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:92
 msgid "Manage Proxy Servers..."
-msgstr ""
+msgstr "Spravovat proxy servery..."
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:17
 msgid "Enter your Name"
@@ -776,40 +770,36 @@ msgstr "Příjmení"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Edit proxy server"
-msgstr ""
+msgstr "Upravit proxy server"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:82
 msgid "Server:"
-msgstr ""
+msgstr "Server:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:88
 msgid "Port:"
-msgstr ""
+msgstr "Port:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:93
 msgid "Type:"
-msgstr ""
+msgstr "Typ:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:99
 msgid "Username:"
-msgstr ""
+msgstr "Uživatelské jméno:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:105
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:171
-#, fuzzy
-#| msgid "Password"
 msgid "Password:"
-msgstr "Heslo"
+msgstr "Heslo:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:111
-#, fuzzy
-#| msgid "Secret Chat"
 msgid "Secret:"
-msgstr "Tajný chat"
+msgstr "Tajný:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:117
 msgid "HTTP only:"
-msgstr ""
+msgstr "Pouze HTTP:"
 
 #: ../app/qml/stores/AuthStateStore.qml:60
 msgid "Invalid phone number!"
@@ -862,10 +852,8 @@ msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr "Pro příjem oznámení se připojte k Ubuntu One účtu."
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:84 ../libs/qtdlib/user/qtduser.cpp:202
-#, fuzzy
-#| msgid "Delete"
 msgid "Deleted User"
-msgstr "Smazat"
+msgstr "Smazat uživatele"
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:331
 msgid "Draft:"
@@ -1179,7 +1167,7 @@ msgstr "Nepřečtené zprávy"
 
 #: ../libs/qtdlib/user/qtduser.cpp:245
 msgid "Bot"
-msgstr ""
+msgstr "Bot"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:28
 msgid "Last seen one month ago"
