@@ -8,59 +8,65 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-02 06:48+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2023-03-29 11:26+0000\n"
+"Last-Translator: chmcax <alexchimac@protonmail.com>\n"
+"Language-Team: Romanian <https://hosted.weblate.org/projects/ubports/"
+"teleports/ro/>\n"
 "Language: ro\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
 "20)) ? 1 : 2;\n"
+"X-Generator: Weblate 4.17-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
-msgstr ""
+msgstr "Înapoi"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:9
 msgid "Do you want to attach this in compressed or uncompressed quality?"
-msgstr ""
+msgstr "Dorești să-l atașezi în calitate compresată sau necompresată?"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:11
 msgid "Compressed picture"
-msgstr ""
+msgstr "Imagine compresată"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:12
 msgid "Uncompressed picture"
-msgstr ""
+msgstr "Imagine necompresată"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
 msgid "Choose a country"
-msgstr ""
+msgstr "Alege o țară"
 
 #: ../app/qml/components/CountryPicker.qml:38
 msgid "Search country name..."
-msgstr ""
+msgstr "Caută numele țării..."
 
 #: ../app/qml/components/DeleteDialog.qml:11
+#, fuzzy
 msgid "Delete Message"
-msgstr ""
+msgstr "Șterge Mesaj"
 
 #: ../app/qml/components/DeleteDialog.qml:13
 msgid "Do you really want to delete it?"
-msgstr ""
+msgstr "Chiar vrei să îl ștergi?"
 
 #: ../app/qml/components/DeleteDialog.qml:13
+#, fuzzy
 msgid ""
 "The message will be deleted for all users in the chat. Do you really want to "
 "delete it?"
 msgstr ""
+"Mesajul va fi șters pentru toți utilizatorii din chat. Chiar vrei să îl "
+"ștergi?"
 
 #: ../app/qml/components/DeleteDialog.qml:14
 msgid ""
 "The message will be deleted only for you. Do you really want to delete it?"
-msgstr ""
+msgstr "Acest mesaj va fi șters doar pentru tine. Chiar vrei să îl ștergi?"
 
 #: ../app/qml/components/DeleteDialog.qml:16
 #: ../app/qml/delegates/MessageBubbleItem.qml:37
@@ -69,12 +75,12 @@ msgstr ""
 #: ../app/qml/pages/SettingsPage.qml:166 ../app/qml/pages/UserListPage.qml:121
 #: ../app/qml/pages/UserListPage.qml:215
 msgid "Delete"
-msgstr ""
+msgstr "Șterge"
 
 #: ../app/qml/components/DeleteDialog.qml:28
 #: ../app/qml/middleware/ChatMiddleware.qml:108
 msgid "Delete for all users"
-msgstr ""
+msgstr "Șterge pentru toți utilizatorii"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
 #: ../app/qml/pages/MessageListPage.qml:37
@@ -85,15 +91,15 @@ msgstr[1] ""
 
 #: ../app/qml/components/GroupPreviewDialog.qml:37
 msgid "%1 members, among them:"
-msgstr ""
+msgstr "%1 membrii, printre care:"
 
 #: ../app/qml/components/InputInfoBox.qml:91
 msgid "Edit message"
-msgstr ""
+msgstr "Editează mesajul"
 
 #: ../app/qml/components/MessageStatusRow.qml:36
 msgid "Edited"
-msgstr ""
+msgstr "Editat"
 
 #: ../app/qml/components/PopupDialog.qml:14
 msgid "Okay"
@@ -103,7 +109,7 @@ msgstr ""
 #: ../app/qml/components/PopupWaitCancel.qml:13
 #: ../app/qml/pages/ChatListPage.qml:38
 msgid "Cancel"
-msgstr ""
+msgstr "Anulare"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:20
 msgid "Send Message options"
@@ -113,7 +119,7 @@ msgstr ""
 #: ../app/qml/pages/ChatListPage.qml:484
 #: ../app/qml/pages/MessageListPage.qml:837
 msgid "Send"
-msgstr ""
+msgstr "Trimite"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:29
 msgid "Send push notification"
@@ -350,7 +356,7 @@ msgstr ""
 
 #: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:161
 msgid "About"
-msgstr ""
+msgstr "Despre"
 
 #. TRANSLATORS: Application name.
 #: ../app/qml/pages/AboutPage.qml:65 ../push/pushhelper.cpp:114
@@ -437,7 +443,7 @@ msgstr ""
 #: ../app/qml/pages/ChatListPage.qml:46 ../app/qml/pages/ChatListPage.qml:143
 #: ../app/qml/pages/SettingsPage.qml:22
 msgid "Settings"
-msgstr ""
+msgstr "Setări"
 
 #: ../app/qml/pages/ChatListPage.qml:69
 msgid "Search"
