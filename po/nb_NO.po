@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-02 06:48+0000\n"
-"PO-Revision-Date: 2023-02-07 00:24+0000\n"
+"PO-Revision-Date: 2023-04-14 06:23+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/ubports/"
 "teleports/nb_NO/>\n"
@@ -17,23 +17,24 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.16-dev\n"
+"X-Generator: Weblate 4.17-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
 msgstr "Tilbake"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:9
+#, fuzzy
 msgid "Do you want to attach this in compressed or uncompressed quality?"
-msgstr ""
+msgstr "Legg til dette i sammenpakket eller ikke?"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:11
 msgid "Compressed picture"
-msgstr ""
+msgstr "Sammenpakket bilde"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:12
 msgid "Uncompressed picture"
-msgstr ""
+msgstr "Ikke sammenpakket bilde"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -81,7 +82,7 @@ msgstr "Slett"
 #: ../app/qml/components/DeleteDialog.qml:28
 #: ../app/qml/middleware/ChatMiddleware.qml:108
 msgid "Delete for all users"
-msgstr ""
+msgstr "Slett for alle brukere"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
 #: ../app/qml/pages/MessageListPage.qml:37
@@ -412,8 +413,9 @@ msgid "Save"
 msgstr "Lagre"
 
 #: ../app/qml/pages/ChatInfoPage.qml:70
+#, fuzzy
 msgid "Hidden Number"
-msgstr ""
+msgstr "Skjult nummer"
 
 #: ../app/qml/pages/ChatInfoPage.qml:80 ../app/qml/pages/UserListPage.qml:75
 msgid "First name"
@@ -636,16 +638,16 @@ msgstr "Del"
 #: ../app/qml/pages/ProxyManagementPage.qml:19
 #: ../app/qml/pages/SettingsPage.qml:101
 msgid "Proxy Management"
-msgstr ""
+msgstr "Mellomtjenerhåndtering"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:38
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Add proxy server"
-msgstr ""
+msgstr "Legg til mellomtjener"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:115
 msgid "Port: %1 Type: %2 Ping: %3ms"
-msgstr ""
+msgstr "Port: %1 Type: %2 Svartid: %3"
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -765,7 +767,7 @@ msgstr "Vennligst bekreft landskoden og telefonnummeret ditt."
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:92
 msgid "Manage Proxy Servers..."
-msgstr ""
+msgstr "Håndter mellomtjenere …"
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:17
 msgid "Enter your Name"
@@ -781,23 +783,23 @@ msgstr "Etternavvn"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Edit proxy server"
-msgstr ""
+msgstr "Rediger mellomtjener"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:82
 msgid "Server:"
-msgstr ""
+msgstr "Tjener:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:88
 msgid "Port:"
-msgstr ""
+msgstr "Port:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:93
 msgid "Type:"
-msgstr ""
+msgstr "Type:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:99
 msgid "Username:"
-msgstr ""
+msgstr "Brukernavn:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:105
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:171
@@ -814,7 +816,7 @@ msgstr "Lukket chat"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:117
 msgid "HTTP only:"
-msgstr ""
+msgstr "Kun HTTP:"
 
 #: ../app/qml/stores/AuthStateStore.qml:60
 msgid "Invalid phone number!"
@@ -1184,7 +1186,7 @@ msgstr "Uleste meldinger"
 
 #: ../libs/qtdlib/user/qtduser.cpp:245
 msgid "Bot"
-msgstr ""
+msgstr "Bott"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:28
 msgid "Last seen one month ago"
