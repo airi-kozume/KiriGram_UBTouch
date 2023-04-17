@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-02-02 06:48+0000\n"
-"PO-Revision-Date: 2022-02-06 00:18+0000\n"
+"PO-Revision-Date: 2023-04-24 20:52+0000\n"
 "Last-Translator: Lundrin <berenyi.vilmos@tutanota.com>\n"
-"Language-Team: Hungarian <https://translate.ubports.com/projects/ubports/"
+"Language-Team: Hungarian <https://hosted.weblate.org/projects/ubports/"
 "teleports/hu/>\n"
 "Language: hu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 3.11.3\n"
+"X-Generator: Weblate 4.18-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -26,14 +26,15 @@ msgstr "Vissza"
 #: ../app/qml/components/AttachPhotoDialog.qml:9
 msgid "Do you want to attach this in compressed or uncompressed quality?"
 msgstr ""
+"Tömörített, vagy tömörítetlen minőségben szeretné a csatolmányt küldeni?"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:11
 msgid "Compressed picture"
-msgstr ""
+msgstr "Tömörített kép"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:12
 msgid "Uncompressed picture"
-msgstr ""
+msgstr "Tömörítetlen kép"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -45,16 +46,12 @@ msgid "Search country name..."
 msgstr "Ország keresése..."
 
 #: ../app/qml/components/DeleteDialog.qml:11
-#, fuzzy
-#| msgid "Send message"
 msgid "Delete Message"
-msgstr "Üzenet küldése"
+msgstr "Üzenet törlése"
 
 #: ../app/qml/components/DeleteDialog.qml:13
-#, fuzzy
-#| msgid "Are you sure you want to clear the history?"
 msgid "Do you really want to delete it?"
-msgstr "Biztos törölni akarja az előzményeket?"
+msgstr "Biztos törölni szeretné?"
 
 #: ../app/qml/components/DeleteDialog.qml:13
 msgid ""
@@ -80,7 +77,7 @@ msgstr "Törlés"
 #: ../app/qml/components/DeleteDialog.qml:28
 #: ../app/qml/middleware/ChatMiddleware.qml:108
 msgid "Delete for all users"
-msgstr ""
+msgstr "Törlés minden felhasználónak"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
 #: ../app/qml/pages/MessageListPage.qml:37
@@ -112,10 +109,8 @@ msgid "Cancel"
 msgstr "Mégse"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:20
-#, fuzzy
-#| msgid "Saved Messages"
 msgid "Send Message options"
-msgstr "Mentett üzenetek"
+msgstr "Üzenet beállítások"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:484
@@ -124,30 +119,24 @@ msgid "Send"
 msgstr "Küldés"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:29
-#, fuzzy
-#| msgid "Notifications"
 msgid "Send push notification"
-msgstr "Értesítések"
+msgstr "Értesítés küldése"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:34
-#, fuzzy
-#| msgid "Send message"
 msgid "Schedule message:"
-msgstr "Üzenet küldése"
+msgstr "Üzenet időzítése:"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:53
-#, fuzzy
-#| msgid "Send message"
 msgid "Send immediately"
-msgstr "Üzenet küldése"
+msgstr "Küldés azonnal"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:60
 msgid "Wait until specified date and time"
-msgstr ""
+msgstr "Várakozás meghatározott időpontig"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:68
 msgid "Wait until the receiver goes online"
-msgstr ""
+msgstr "Várakozás, míg a címzett elérhető lesz"
 
 #: ../app/qml/components/SetTTLDialog.qml:17
 msgid "Self-destruct timer for messages in this chat:"
@@ -359,10 +348,8 @@ msgid "Close"
 msgstr "Bezárás"
 
 #: ../app/qml/middleware/SettingsMiddleware.qml:17
-#, fuzzy
-#| msgid "Are you sure you want to clear the history?"
 msgid "Are you sure you want to delete this proxy server?"
-msgstr "Biztos törölni akarja az előzményeket?"
+msgstr "Biztos törölni akarja ezt a proxy szervert?"
 
 #: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:161
 msgid "About"
@@ -417,7 +404,7 @@ msgstr "Mentés"
 
 #: ../app/qml/pages/ChatInfoPage.qml:70
 msgid "Hidden Number"
-msgstr ""
+msgstr "Rejtett szám"
 
 #: ../app/qml/pages/ChatInfoPage.qml:80 ../app/qml/pages/UserListPage.qml:75
 msgid "First name"
@@ -635,21 +622,21 @@ msgstr "Tartalom választó"
 
 #: ../app/qml/pages/PreviewPage.qml:55
 msgid "Share"
-msgstr ""
+msgstr "Megosztás"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:19
 #: ../app/qml/pages/SettingsPage.qml:101
 msgid "Proxy Management"
-msgstr ""
+msgstr "Proxy menedzsment"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:38
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Add proxy server"
-msgstr ""
+msgstr "Proxy szerver hozzáadása"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:115
 msgid "Port: %1 Type: %2 Ping: %3ms"
-msgstr ""
+msgstr "Port: %1 Típus: %2 Ping: %3ms"
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -770,7 +757,7 @@ msgstr "Kérem erősítse meg az országkódot és írja be a telefonszámát."
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:92
 msgid "Manage Proxy Servers..."
-msgstr ""
+msgstr "Proxy szerverek kezelése..."
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:17
 msgid "Enter your Name"
@@ -786,40 +773,36 @@ msgstr "Vezetéknév"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Edit proxy server"
-msgstr ""
+msgstr "Proxy szerver szerkesztése"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:82
 msgid "Server:"
-msgstr ""
+msgstr "Szerver:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:88
 msgid "Port:"
-msgstr ""
+msgstr "Port:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:93
 msgid "Type:"
-msgstr ""
+msgstr "Típus:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:99
 msgid "Username:"
-msgstr ""
+msgstr "Felhasználónév:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:105
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:171
-#, fuzzy
-#| msgid "Password"
 msgid "Password:"
-msgstr "Jelszó"
+msgstr "Jelszó:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:111
-#, fuzzy
-#| msgid "Secret Chat"
 msgid "Secret:"
-msgstr "Titkos Chat"
+msgstr "Titkos:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:117
 msgid "HTTP only:"
-msgstr ""
+msgstr "Csak HTTP:"
 
 #: ../app/qml/stores/AuthStateStore.qml:60
 msgid "Invalid phone number!"
@@ -872,10 +855,8 @@ msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr "Kérem csatlakozzon Ubuntu One-hoz a push-értesítések fogadásához."
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:84 ../libs/qtdlib/user/qtduser.cpp:202
-#, fuzzy
-#| msgid "Delete"
 msgid "Deleted User"
-msgstr "Törlés"
+msgstr "Törölt felhasználó"
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:331
 msgid "Draft:"
@@ -1189,7 +1170,7 @@ msgstr "Olvasatlan Üzenetek"
 
 #: ../libs/qtdlib/user/qtduser.cpp:245
 msgid "Bot"
-msgstr ""
+msgstr "Bot"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:28
 msgid "Last seen one month ago"
