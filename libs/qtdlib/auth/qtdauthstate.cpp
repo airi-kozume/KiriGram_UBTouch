@@ -62,6 +62,7 @@ void QTdAuthStateWaitCode::unmarshalJson(const QJsonObject &json)
 {
     QTdAuthState::unmarshalJson(json);
     m_info = new QTdAuthCodeInfo(this);
+    m_info->unmarshalJson(json["code_info"].toObject());
     emit infoChanged();
 }
 

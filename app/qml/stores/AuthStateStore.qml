@@ -45,8 +45,14 @@ Store {
             AppDispatcher.dispatch("replaceOnStack", {view: "qrc:/pages/WaitPasswordPage.qml", properties: {"hint": passwordHint}})
         }
 
-        onWaitingForCode: {
-            AppDispatcher.dispatch("replaceOnStack", {view: "qrc:/pages/WaitCodePage.qml"})
+        onWaitingForCode: function (type, nextType, resendTimeout) {
+            if (type instanceof QTdAuthCodeTelegramMessage || type instanceof QTdAuthCodeSms) {
+                var nextType = 
+                AppDispatcher.dispatch("replaceOnStack", {view: "qrc:/pages/WaitCodePage.qml", properties: {"currentType": type.typeString, "nextType": nextType !== null? nextType.typeString : "", "resendTimeout": resendTimeout}});
+            } else {
+                AppActions.auth.authPhoneNumberError(i18n.tr("Unsupported code verification was requested by the server. Please register your account via an official mobile App (Android or iOS) first and try again."));
+                AppDispatcher.dispatch("replaceOnStack", {view: "qrc:/pages/WaitPhoneNumberPage.qml"})
+            }
         }
         onWaitingForRegistration: {
             AppDispatcher.dispatch("replaceOnStack", {view: "qrc:/pages/WaitRegistrationPage.qml"})
@@ -109,6 +115,13 @@ Store {
             } */
             authState.sendCode(message.code)
             AppActions.auth.authCodeAccepted()
+        }
+    }
+
+    Filter {
+        type: AuthKey.resendCode
+        onDispatched: {
+            authState.resendCode()
         }
     }
 
