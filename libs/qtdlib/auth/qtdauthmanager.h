@@ -39,6 +39,7 @@ public slots:
     void setEncryptionKey(const QString &key);
     void sendPhoneNumber(const QString &number);
     void sendCode(const QString &code);
+    void resendCode();
     void registerUser(const QString &firstname, const QString &lastname = "");
     void sendPassword(const QString &password);
     void shutDown();
@@ -51,7 +52,7 @@ signals:
     void waitingForEncryptionKey();
     void waitingForRegistration();
     void waitingForPhoneNumber();
-    void waitingForCode();
+    void waitingForCode(QTdAuthCode *type, QTdAuthCode *nextType, qint32 resendTimeout);
     void waitingForPassword(QString passwordHint, bool hasRecoveryEmailAddress, QString recoveryEmailAddressPattern);
     void phoneNumberError(QString message);
     void codeError(QString message);

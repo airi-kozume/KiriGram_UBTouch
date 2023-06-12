@@ -7,6 +7,7 @@ KeyTable {
     property string authPhoneNumberError
     property string authPhoneNumberAccepted
     property string setCode
+    property string resendCode
     property string authCodeAccepted
     property string authCodeError
     property string setPassword

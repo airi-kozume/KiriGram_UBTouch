@@ -67,6 +67,7 @@ set(
     auth/requests/qtdauthparametersresponse.cpp
     auth/requests/qtdauthpasswordresponse.cpp
     auth/requests/qtdauthphonenumberresponse.cpp
+    auth/requests/qtdauthresendcoderequest.cpp
     call/qtdcalldiscardreason.cpp
     chat/qtdbasicgroupchat.cpp
     chat/qtdchat.cpp

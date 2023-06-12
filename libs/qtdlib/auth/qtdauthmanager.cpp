@@ -10,6 +10,8 @@
 #include "requests/qtdauthlogoutresponse.h"
 #include "requests/qtdauthpasswordresponse.h"
 #include "requests/qtdauthdeleteaccountresponse.h"
+#include "requests/qtdauthresendcoderequest.h"
+
 #include "utils/await.h"
 
 QTdAuthManager::QTdAuthManager(QObject *parent)
@@ -131,6 +133,21 @@ void QTdAuthManager::sendCode(const QString &code)
     }
 }
 
+void QTdAuthManager::resendCode()
+{
+    if (m_state != WaitCode) {
+        qWarning() << "TDLib isn't waiting for a code";
+        return;
+    }
+    QScopedPointer<QTdAuthResendCodeRequest> authResendCodeReq(new QTdAuthResendCodeRequest);
+    QFuture<QTdResponse> resp = authResendCodeReq->sendAsync();
+    await(resp);
+    if (resp.result().isError()) {
+        emit codeError(resp.result().errorString());
+        return;
+    }
+}
+
 void QTdAuthManager::registerUser(const QString &firstname, const QString &lastname)
 {
     if (m_state != WaitRegistration) {
@@ -191,7 +208,7 @@ void QTdAuthManager::handleAuthStateChanged(QTdAuthState *state)
     }
     case QTdAuthState::Type::AUTHORIZATION_STATE_WAIT_CODE: {
         auto currentState = (QTdAuthStateWaitCode *)state;
-        emit waitingForCode();
+        emit waitingForCode(currentState->info()->type(), currentState->info()->nextType(), currentState->info()->timeout());
         m_state = WaitCode;
         break;
     }

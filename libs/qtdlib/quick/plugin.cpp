@@ -123,6 +123,11 @@ void QTdLib::registerQmlTypes()
     qmlRegisterUncreatableType<QTdAuthStateLoggingOut>(uri, 1, 0, "QTdAuthStateLoggingOut", "c++ class");
     qmlRegisterUncreatableType<QTdAuthStateClosing>(uri, 1, 0, "QTdAuthStateClosing", "c++ class");
     qmlRegisterUncreatableType<QTdAuthStateClosed>(uri, 1, 0, "QTdAuthStateClosed", "c++ class");
+    qmlRegisterUncreatableType<QTdAuthCodeTelegramMessage>(uri, 1, 0, "QTdAuthCodeTelegramMessage", "c++ class");
+    qmlRegisterUncreatableType<QTdAuthCodeSms>(uri, 1, 0, "QTdAuthCodeSms", "c++ class");
+    qmlRegisterUncreatableType<QTdAuthCodeCall>(uri, 1, 0, "QTdAuthCodeCall", "c++ class");
+    qmlRegisterUncreatableType<QTdAuthCodeFlashCall>(uri, 1, 0, "QTdAuthCodeFlashCall", "c++ class");
+
 
     // qtdlib connections
     qmlRegisterUncreatableType<QTdConnectionState>(uri, 1, 0, "QTdConnectionState", "c++ class");
