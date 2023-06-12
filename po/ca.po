@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-02-02 06:48+0000\n"
+"POT-Creation-Date: 2023-06-12 19:22+0000\n"
 "PO-Revision-Date: 2023-01-20 19:54+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/ubports/"
@@ -725,20 +725,51 @@ msgstr "Xat secret"
 msgid "The contact will be deleted. Are you sure?"
 msgstr "S'eliminarà el contacte. N'esteu segur/a?"
 
-#: ../app/qml/pages/WaitCodePage.qml:17
+#: ../app/qml/pages/WaitCodePage.qml:20
 msgid "Enter Code"
 msgstr "Introduïu el codi"
 
-#: ../app/qml/pages/WaitCodePage.qml:39
-msgid "Code"
-msgstr "Codi"
-
-#: ../app/qml/pages/WaitCodePage.qml:54
-msgid ""
-"A code was sent via Telegram to your other devices. Please enter it here."
+#: ../app/qml/pages/WaitCodePage.qml:41
+#, fuzzy
+#| msgid ""
+#| "A code was sent via Telegram to your other devices. Please enter it here."
+msgid "A code was sent via Telegram to your other devices."
 msgstr ""
 "S'ha enviat un codi via Telegram al altre dispositiu vostre. Introduïu-ho "
 "aquí."
+
+#: ../app/qml/pages/WaitCodePage.qml:47
+#, fuzzy
+#| msgid ""
+#| "A code was sent via Telegram to your other devices. Please enter it here."
+msgid "A code was sent via text message to your phone."
+msgstr ""
+"S'ha enviat un codi via Telegram al altre dispositiu vostre. Introduïu-ho "
+"aquí."
+
+#: ../app/qml/pages/WaitCodePage.qml:53
+msgid "Please enter it here:"
+msgstr ""
+
+#: ../app/qml/pages/WaitCodePage.qml:59
+msgid "Code"
+msgstr "Codi"
+
+#: ../app/qml/pages/WaitCodePage.qml:73
+msgid ""
+"If you do not receive any code after %1 seconds press retry to receive the "
+"code via an alternate method"
+msgstr ""
+
+#: ../app/qml/pages/WaitCodePage.qml:78
+msgid "Resend code..."
+msgstr ""
+
+#: ../app/qml/pages/WaitCodePage.qml:88
+msgid ""
+"Note: If this is your first signup to Telegram you must register your "
+"account via an official mobile App (Android or iOS) first."
+msgstr ""
 
 #: ../app/qml/pages/WaitPasswordPage.qml:18
 msgid "Enter Password"
@@ -824,27 +855,33 @@ msgstr "Xat secret"
 msgid "HTTP only:"
 msgstr ""
 
-#: ../app/qml/stores/AuthStateStore.qml:60
+#: ../app/qml/stores/AuthStateStore.qml:53
+msgid ""
+"Unsupported code verification was requested by the server. Please register "
+"your account via an official mobile App (Android or iOS) first and try again."
+msgstr ""
+
+#: ../app/qml/stores/AuthStateStore.qml:66
 msgid "Invalid phone number!"
 msgstr "Número de telèfon invàlid"
 
-#: ../app/qml/stores/AuthStateStore.qml:67
+#: ../app/qml/stores/AuthStateStore.qml:73
 msgid "Invalid code!"
 msgstr "Codi invàlid"
 
-#: ../app/qml/stores/AuthStateStore.qml:74
+#: ../app/qml/stores/AuthStateStore.qml:80
 msgid "Invalid password!"
 msgstr "Contrasenya invàlida"
 
-#: ../app/qml/stores/AuthStateStore.qml:94
+#: ../app/qml/stores/AuthStateStore.qml:100
 msgid "Auth code not expected right now"
 msgstr "Ara no s'espera un codi d'autorització"
 
-#: ../app/qml/stores/AuthStateStore.qml:100
+#: ../app/qml/stores/AuthStateStore.qml:106
 msgid "Oops! Internal error."
 msgstr "Vatua! Un error intern."
 
-#: ../app/qml/stores/AuthStateStore.qml:119
+#: ../app/qml/stores/AuthStateStore.qml:132
 msgid "Registration not expected right now"
 msgstr "Ara no s'espera un registre"
 

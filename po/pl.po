@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-02-02 06:48+0000\n"
+"POT-Creation-Date: 2023-06-12 19:22+0000\n"
 "PO-Revision-Date: 2022-05-25 14:23+0000\n"
 "Last-Translator: Maciej Sopyło <maciek134@gmail.com>\n"
 "Language-Team: Polish <https://translate.ubports.com/projects/ubports/"
@@ -725,19 +725,49 @@ msgstr "Tajny czat"
 msgid "The contact will be deleted. Are you sure?"
 msgstr "Kontakt zostanie usunięty. Jesteś pewny?"
 
-#: ../app/qml/pages/WaitCodePage.qml:17
+#: ../app/qml/pages/WaitCodePage.qml:20
 msgid "Enter Code"
 msgstr "Wprowadź kod"
 
-#: ../app/qml/pages/WaitCodePage.qml:39
+#: ../app/qml/pages/WaitCodePage.qml:41
+#, fuzzy
+#| msgid ""
+#| "A code was sent via Telegram to your other devices. Please enter it here."
+msgid "A code was sent via Telegram to your other devices."
+msgstr ""
+"Kod został wysłany przez Telegram do innych Twoich urządzeń. Wpisz go tutaj."
+
+#: ../app/qml/pages/WaitCodePage.qml:47
+#, fuzzy
+#| msgid ""
+#| "A code was sent via Telegram to your other devices. Please enter it here."
+msgid "A code was sent via text message to your phone."
+msgstr ""
+"Kod został wysłany przez Telegram do innych Twoich urządzeń. Wpisz go tutaj."
+
+#: ../app/qml/pages/WaitCodePage.qml:53
+msgid "Please enter it here:"
+msgstr ""
+
+#: ../app/qml/pages/WaitCodePage.qml:59
 msgid "Code"
 msgstr "Kod"
 
-#: ../app/qml/pages/WaitCodePage.qml:54
+#: ../app/qml/pages/WaitCodePage.qml:73
 msgid ""
-"A code was sent via Telegram to your other devices. Please enter it here."
+"If you do not receive any code after %1 seconds press retry to receive the "
+"code via an alternate method"
 msgstr ""
-"Kod został wysłany przez Telegram do innych Twoich urządzeń. Wpisz go tutaj."
+
+#: ../app/qml/pages/WaitCodePage.qml:78
+msgid "Resend code..."
+msgstr ""
+
+#: ../app/qml/pages/WaitCodePage.qml:88
+msgid ""
+"Note: If this is your first signup to Telegram you must register your "
+"account via an official mobile App (Android or iOS) first."
+msgstr ""
 
 #: ../app/qml/pages/WaitPasswordPage.qml:18
 msgid "Enter Password"
@@ -823,27 +853,33 @@ msgstr "Tajny czat"
 msgid "HTTP only:"
 msgstr ""
 
-#: ../app/qml/stores/AuthStateStore.qml:60
+#: ../app/qml/stores/AuthStateStore.qml:53
+msgid ""
+"Unsupported code verification was requested by the server. Please register "
+"your account via an official mobile App (Android or iOS) first and try again."
+msgstr ""
+
+#: ../app/qml/stores/AuthStateStore.qml:66
 msgid "Invalid phone number!"
 msgstr "Nieprawidłowy numer telefonu!"
 
-#: ../app/qml/stores/AuthStateStore.qml:67
+#: ../app/qml/stores/AuthStateStore.qml:73
 msgid "Invalid code!"
 msgstr "Zły kod!"
 
-#: ../app/qml/stores/AuthStateStore.qml:74
+#: ../app/qml/stores/AuthStateStore.qml:80
 msgid "Invalid password!"
 msgstr "Nieprawidłowe hasło!"
 
-#: ../app/qml/stores/AuthStateStore.qml:94
+#: ../app/qml/stores/AuthStateStore.qml:100
 msgid "Auth code not expected right now"
 msgstr "Kod uwierzytelnienia nie jest już oczekiwany"
 
-#: ../app/qml/stores/AuthStateStore.qml:100
+#: ../app/qml/stores/AuthStateStore.qml:106
 msgid "Oops! Internal error."
 msgstr "Ups! Błąd wewnętrzny."
 
-#: ../app/qml/stores/AuthStateStore.qml:119
+#: ../app/qml/stores/AuthStateStore.qml:132
 msgid "Registration not expected right now"
 msgstr "Rejestracja nie jest teraz oczekiwana"
 

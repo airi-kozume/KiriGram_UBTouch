@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-02-02 06:48+0000\n"
+"POT-Creation-Date: 2023-06-12 19:22+0000\n"
 "PO-Revision-Date: 2023-03-13 15:40+0000\n"
 "Last-Translator: Lnpo <enceka@yeah.net>\n"
 "Language-Team: Chinese (Simplified) <https://hosted.weblate.org/projects/"
@@ -713,18 +713,47 @@ msgstr "私密聊天"
 msgid "The contact will be deleted. Are you sure?"
 msgstr "將會刪除此聯絡人，您確定嗎？"
 
-#: ../app/qml/pages/WaitCodePage.qml:17
+#: ../app/qml/pages/WaitCodePage.qml:20
 msgid "Enter Code"
 msgstr "輸入代碼"
 
-#: ../app/qml/pages/WaitCodePage.qml:39
+#: ../app/qml/pages/WaitCodePage.qml:41
+#, fuzzy
+#| msgid ""
+#| "A code was sent via Telegram to your other devices. Please enter it here."
+msgid "A code was sent via Telegram to your other devices."
+msgstr "已經透過 Telegram 向您其他的裝置發送了驗證碼，請在這裡輸入。"
+
+#: ../app/qml/pages/WaitCodePage.qml:47
+#, fuzzy
+#| msgid ""
+#| "A code was sent via Telegram to your other devices. Please enter it here."
+msgid "A code was sent via text message to your phone."
+msgstr "已經透過 Telegram 向您其他的裝置發送了驗證碼，請在這裡輸入。"
+
+#: ../app/qml/pages/WaitCodePage.qml:53
+msgid "Please enter it here:"
+msgstr ""
+
+#: ../app/qml/pages/WaitCodePage.qml:59
 msgid "Code"
 msgstr "代碼"
 
-#: ../app/qml/pages/WaitCodePage.qml:54
+#: ../app/qml/pages/WaitCodePage.qml:73
 msgid ""
-"A code was sent via Telegram to your other devices. Please enter it here."
-msgstr "已經透過 Telegram 向您其他的裝置發送了驗證碼，請在這裡輸入。"
+"If you do not receive any code after %1 seconds press retry to receive the "
+"code via an alternate method"
+msgstr ""
+
+#: ../app/qml/pages/WaitCodePage.qml:78
+msgid "Resend code..."
+msgstr ""
+
+#: ../app/qml/pages/WaitCodePage.qml:88
+msgid ""
+"Note: If this is your first signup to Telegram you must register your "
+"account via an official mobile App (Android or iOS) first."
+msgstr ""
 
 #: ../app/qml/pages/WaitPasswordPage.qml:18
 msgid "Enter Password"
@@ -810,27 +839,33 @@ msgstr "私密聊天"
 msgid "HTTP only:"
 msgstr ""
 
-#: ../app/qml/stores/AuthStateStore.qml:60
+#: ../app/qml/stores/AuthStateStore.qml:53
+msgid ""
+"Unsupported code verification was requested by the server. Please register "
+"your account via an official mobile App (Android or iOS) first and try again."
+msgstr ""
+
+#: ../app/qml/stores/AuthStateStore.qml:66
 msgid "Invalid phone number!"
 msgstr "無效的電話號碼！"
 
-#: ../app/qml/stores/AuthStateStore.qml:67
+#: ../app/qml/stores/AuthStateStore.qml:73
 msgid "Invalid code!"
 msgstr "無效的驗證碼！"
 
-#: ../app/qml/stores/AuthStateStore.qml:74
+#: ../app/qml/stores/AuthStateStore.qml:80
 msgid "Invalid password!"
 msgstr "無效的密碼！"
 
-#: ../app/qml/stores/AuthStateStore.qml:94
+#: ../app/qml/stores/AuthStateStore.qml:100
 msgid "Auth code not expected right now"
 msgstr "現在不需要驗證碼"
 
-#: ../app/qml/stores/AuthStateStore.qml:100
+#: ../app/qml/stores/AuthStateStore.qml:106
 msgid "Oops! Internal error."
 msgstr "糟糕！內部網路出錯。"
 
-#: ../app/qml/stores/AuthStateStore.qml:119
+#: ../app/qml/stores/AuthStateStore.qml:132
 msgid "Registration not expected right now"
 msgstr "現在不需要註冊"
 

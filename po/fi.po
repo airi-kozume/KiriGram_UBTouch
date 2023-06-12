@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-02-02 06:48+0000\n"
+"POT-Creation-Date: 2023-06-12 19:22+0000\n"
 "PO-Revision-Date: 2022-09-24 13:09+0000\n"
 "Last-Translator: Jiri Grönroos <jiri.gronroos@iki.fi>\n"
 "Language-Team: Finnish <https://translate.ubports.com/projects/ubports/"
@@ -729,21 +729,47 @@ msgstr "Salainen keskustelu"
 msgid "The contact will be deleted. Are you sure?"
 msgstr "Yhteystieto poistetaan. Oletko varma?"
 
-#: ../app/qml/pages/WaitCodePage.qml:17
+#: ../app/qml/pages/WaitCodePage.qml:20
 msgid "Enter Code"
 msgstr "Syötä koodi"
 
-#: ../app/qml/pages/WaitCodePage.qml:39
+#: ../app/qml/pages/WaitCodePage.qml:41
+#, fuzzy
+#| msgid "We've send a code via telegram to your device. Please enter it here."
+msgid "A code was sent via Telegram to your other devices."
+msgstr ""
+"Lähetimme koodin Telegramin kautta laitteeseesi. Ole hyvä ja syötä se tänne."
+
+#: ../app/qml/pages/WaitCodePage.qml:47
+#, fuzzy
+#| msgid "We've send a code via telegram to your device. Please enter it here."
+msgid "A code was sent via text message to your phone."
+msgstr ""
+"Lähetimme koodin Telegramin kautta laitteeseesi. Ole hyvä ja syötä se tänne."
+
+#: ../app/qml/pages/WaitCodePage.qml:53
+msgid "Please enter it here:"
+msgstr ""
+
+#: ../app/qml/pages/WaitCodePage.qml:59
 msgid "Code"
 msgstr "Koodi"
 
-#: ../app/qml/pages/WaitCodePage.qml:54
-#, fuzzy
-#| msgid "We've send a code via telegram to your device. Please enter it here."
+#: ../app/qml/pages/WaitCodePage.qml:73
 msgid ""
-"A code was sent via Telegram to your other devices. Please enter it here."
+"If you do not receive any code after %1 seconds press retry to receive the "
+"code via an alternate method"
 msgstr ""
-"Lähetimme koodin Telegramin kautta laitteeseesi. Ole hyvä ja syötä se tänne."
+
+#: ../app/qml/pages/WaitCodePage.qml:78
+msgid "Resend code..."
+msgstr ""
+
+#: ../app/qml/pages/WaitCodePage.qml:88
+msgid ""
+"Note: If this is your first signup to Telegram you must register your "
+"account via an official mobile App (Android or iOS) first."
+msgstr ""
 
 #: ../app/qml/pages/WaitPasswordPage.qml:18
 msgid "Enter Password"
@@ -829,27 +855,33 @@ msgstr "Salainen keskustelu"
 msgid "HTTP only:"
 msgstr ""
 
-#: ../app/qml/stores/AuthStateStore.qml:60
+#: ../app/qml/stores/AuthStateStore.qml:53
+msgid ""
+"Unsupported code verification was requested by the server. Please register "
+"your account via an official mobile App (Android or iOS) first and try again."
+msgstr ""
+
+#: ../app/qml/stores/AuthStateStore.qml:66
 msgid "Invalid phone number!"
 msgstr "Epäkelpo puhelinnumero!"
 
-#: ../app/qml/stores/AuthStateStore.qml:67
+#: ../app/qml/stores/AuthStateStore.qml:73
 msgid "Invalid code!"
 msgstr "Epäkelpo koodi!"
 
-#: ../app/qml/stores/AuthStateStore.qml:74
+#: ../app/qml/stores/AuthStateStore.qml:80
 msgid "Invalid password!"
 msgstr "Epäkelpo salasana!"
 
-#: ../app/qml/stores/AuthStateStore.qml:94
+#: ../app/qml/stores/AuthStateStore.qml:100
 msgid "Auth code not expected right now"
 msgstr "Varmistuskoodia ei odotettu juuri nyt"
 
-#: ../app/qml/stores/AuthStateStore.qml:100
+#: ../app/qml/stores/AuthStateStore.qml:106
 msgid "Oops! Internal error."
 msgstr "Ups! Sisäinen virhe."
 
-#: ../app/qml/stores/AuthStateStore.qml:119
+#: ../app/qml/stores/AuthStateStore.qml:132
 #, fuzzy
 #| msgid "Auth code not expected right now"
 msgid "Registration not expected right now"
