@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-06-12 19:22+0000\n"
-"PO-Revision-Date: 2023-05-06 11:48+0000\n"
+"PO-Revision-Date: 2023-06-28 19:53+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/ubports/"
 "teleports/nb_NO/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.18-dev\n"
+"X-Generator: Weblate 4.18.1\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -738,7 +738,7 @@ msgstr "En kode har blitt sendt via Telegram til din enhet. Angi den her."
 
 #: ../app/qml/pages/WaitCodePage.qml:53
 msgid "Please enter it here:"
-msgstr ""
+msgstr "Skriv den inn her:"
 
 #: ../app/qml/pages/WaitCodePage.qml:59
 msgid "Code"
@@ -749,16 +749,22 @@ msgid ""
 "If you do not receive any code after %1 seconds press retry to receive the "
 "code via an alternate method"
 msgstr ""
+"Hvis du ikke mottar en kode etter %1 sekunder kan du trykke «Prøv igjen» for "
+"å motta koden på annet vis"
 
 #: ../app/qml/pages/WaitCodePage.qml:78
 msgid "Resend code..."
-msgstr ""
+msgstr "Send kode igjen …"
 
 #: ../app/qml/pages/WaitCodePage.qml:88
+#, fuzzy
 msgid ""
 "Note: If this is your first signup to Telegram you must register your "
 "account via an official mobile App (Android or iOS) first."
 msgstr ""
+"Merk: Hvis dette er første gang du registrerer deg på Telegram må du "
+"registrere kontoen din via et offisielt mobilprogram (Android eller iOS) "
+"først."
 
 #: ../app/qml/pages/WaitPasswordPage.qml:18
 msgid "Enter Password"
@@ -841,10 +847,13 @@ msgid "HTTP only:"
 msgstr "Kun HTTP:"
 
 #: ../app/qml/stores/AuthStateStore.qml:53
+#, fuzzy
 msgid ""
 "Unsupported code verification was requested by the server. Please register "
 "your account via an official mobile App (Android or iOS) first and try again."
 msgstr ""
+"Ustøttet bekreftelse av kode forespurt av tjeneren. Registrer kontoen din "
+"via et offisielt mobilprogram (Android eller iOS) først og prøv igjen."
 
 #: ../app/qml/stores/AuthStateStore.qml:66
 msgid "Invalid phone number!"
