@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-06-12 19:22+0000\n"
+"POT-Creation-Date: 2023-06-13 22:16+0000\n"
 "PO-Revision-Date: 2021-10-24 12:10+0000\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <https://translate.ubports.com/projects/ubports/"
@@ -109,7 +109,7 @@ msgstr "בסדר"
 
 #: ../app/qml/components/PopupDialog.qml:15
 #: ../app/qml/components/PopupWaitCancel.qml:13
-#: ../app/qml/pages/ChatListPage.qml:38
+#: ../app/qml/pages/ChatListPage.qml:34
 msgid "Cancel"
 msgstr "ביטול"
 
@@ -120,7 +120,7 @@ msgid "Send Message options"
 msgstr "הודעות שמורות"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
-#: ../app/qml/pages/ChatListPage.qml:484
+#: ../app/qml/pages/ChatListPage.qml:492
 #: ../app/qml/pages/MessageListPage.qml:837
 msgid "Send"
 msgstr "שלח"
@@ -223,7 +223,7 @@ msgid "Sticker Pack info"
 msgstr "מידע על חבילת סטיקר"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:79
-#: ../app/qml/pages/ChatListPage.qml:460
+#: ../app/qml/pages/ChatListPage.qml:468
 msgid "Forward"
 msgstr "העבר"
 
@@ -346,7 +346,7 @@ msgid "Are you sure you want to clear the history?"
 msgstr "האם אתה בטוח שברצונך לנקות את ההיסטוריה?"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:107
-#: ../app/qml/pages/ChatListPage.qml:224
+#: ../app/qml/pages/ChatListPage.qml:232
 msgid "Clear history"
 msgstr "נקה היסטוריה"
 
@@ -372,7 +372,7 @@ msgstr "סגור"
 msgid "Are you sure you want to delete this proxy server?"
 msgstr "האם אתה בטוח שברצונך לנקות את ההיסטוריה?"
 
-#: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:161
+#: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:156
 msgid "About"
 msgstr "על אודות"
 
@@ -456,68 +456,74 @@ msgstr "מפתח הצפנה"
 msgid "Set self-destruct timer"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:27
-msgid "Select destination or cancel..."
-msgstr "בחר יעד או בטל ..."
-
-#: ../app/qml/pages/ChatListPage.qml:46 ../app/qml/pages/ChatListPage.qml:143
+#: ../app/qml/pages/ChatListPage.qml:42 ../app/qml/pages/ChatListPage.qml:138
 #: ../app/qml/pages/SettingsPage.qml:22
 msgid "Settings"
 msgstr "הגדרות"
 
-#: ../app/qml/pages/ChatListPage.qml:69
+#: ../app/qml/pages/ChatListPage.qml:65
 msgid "Search"
 msgstr "חיפוש"
 
-#: ../app/qml/pages/ChatListPage.qml:119
+#: ../app/qml/pages/ChatListPage.qml:114
 msgid "All"
 msgstr "הכול"
 
-#: ../app/qml/pages/ChatListPage.qml:119
+#: ../app/qml/pages/ChatListPage.qml:114
 msgid "Archived"
 msgstr "הועבר לארכיון"
 
-#: ../app/qml/pages/ChatListPage.qml:119
+#: ../app/qml/pages/ChatListPage.qml:114
 msgid "Personal"
 msgstr "אישי"
 
-#: ../app/qml/pages/ChatListPage.qml:119
+#: ../app/qml/pages/ChatListPage.qml:114
 msgid "Unread"
 msgstr "לא נקרא"
 
-#: ../app/qml/pages/ChatListPage.qml:133 ../libs/qtdlib/chat/qtdchat.cpp:80
+#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:80
 msgid "Saved Messages"
 msgstr "הודעות שמורות"
 
-#: ../app/qml/pages/ChatListPage.qml:138 ../app/qml/pages/UserListPage.qml:19
+#: ../app/qml/pages/ChatListPage.qml:133 ../app/qml/pages/UserListPage.qml:19
 msgid "Contacts"
 msgstr "אנשי קשר"
 
-#: ../app/qml/pages/ChatListPage.qml:149
+#: ../app/qml/pages/ChatListPage.qml:144
 msgid "Night mode"
 msgstr "מצב לילה"
 
-#: ../app/qml/pages/ChatListPage.qml:219
+#: ../app/qml/pages/ChatListPage.qml:181
+#, fuzzy
+#| msgid "Select destination or cancel..."
+msgid "Select destination:"
+msgstr "בחר יעד או בטל ..."
+
+#: ../app/qml/pages/ChatListPage.qml:182
+msgid "or cancel the operation"
+msgstr ""
+
+#: ../app/qml/pages/ChatListPage.qml:227
 msgid "Leave chat"
 msgstr "צא מהצ'אט"
 
-#: ../app/qml/pages/ChatListPage.qml:235 ../app/qml/pages/UserListPage.qml:131
+#: ../app/qml/pages/ChatListPage.qml:243 ../app/qml/pages/UserListPage.qml:131
 msgid "Info"
 msgstr "מידע"
 
-#: ../app/qml/pages/ChatListPage.qml:458
+#: ../app/qml/pages/ChatListPage.qml:466
 msgid "Do you want to forward the selected messages to %1?"
 msgstr "האם ברצונך להעביר את ההודעות שנבחרו אל %1?"
 
-#: ../app/qml/pages/ChatListPage.qml:473 ../app/qml/pages/ChatListPage.qml:498
+#: ../app/qml/pages/ChatListPage.qml:481 ../app/qml/pages/ChatListPage.qml:506
 msgid "Enter optional message..."
 msgstr "הזן הודעה אופציונלית ..."
 
-#: ../app/qml/pages/ChatListPage.qml:481
+#: ../app/qml/pages/ChatListPage.qml:489
 msgid "Do you want to send the imported files to %1?"
 msgstr "האם ברצונך לשלוח את הקבצים המיובאים ל %1?"
 
-#: ../app/qml/pages/ChatListPage.qml:482
+#: ../app/qml/pages/ChatListPage.qml:490
 msgid "Do you want to send the imported text to %1?"
 msgstr "לשלוח את ההודעות המיובאות אל %1?"
 
