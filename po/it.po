@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: com.ubports.teleports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-06-12 19:22+0000\n"
-"PO-Revision-Date: 2023-04-14 06:23+0000\n"
+"PO-Revision-Date: 2023-06-28 19:53+0000\n"
 "Last-Translator: Sylke Vicious <silkevicious@tuta.io>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/ubports/"
 "teleports/it/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.17-dev\n"
+"X-Generator: Weblate 4.18.1\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -717,26 +717,16 @@ msgid "Enter Code"
 msgstr "Inserisci Codice"
 
 #: ../app/qml/pages/WaitCodePage.qml:41
-#, fuzzy
-#| msgid ""
-#| "A code was sent via Telegram to your other devices. Please enter it here."
 msgid "A code was sent via Telegram to your other devices."
-msgstr ""
-"Un codice è stato mandato via Telegram a un altro tuo dispositivo. "
-"Inseriscilo qui per favore."
+msgstr "Un codice è stato mandato via Telegram a un altro tuo dispositivo."
 
 #: ../app/qml/pages/WaitCodePage.qml:47
-#, fuzzy
-#| msgid ""
-#| "A code was sent via Telegram to your other devices. Please enter it here."
 msgid "A code was sent via text message to your phone."
-msgstr ""
-"Un codice è stato mandato via Telegram a un altro tuo dispositivo. "
-"Inseriscilo qui per favore."
+msgstr "Un codice è stato mandato via sms al tuo dispositivo."
 
 #: ../app/qml/pages/WaitCodePage.qml:53
 msgid "Please enter it here:"
-msgstr ""
+msgstr "Inseriscilo qui:"
 
 #: ../app/qml/pages/WaitCodePage.qml:59
 msgid "Code"
@@ -747,16 +737,20 @@ msgid ""
 "If you do not receive any code after %1 seconds press retry to receive the "
 "code via an alternate method"
 msgstr ""
+"Se non ricevi alcun codice dopo %1 secondi, premi Riprova per ricevere il "
+"codice con un metodo alternativo"
 
 #: ../app/qml/pages/WaitCodePage.qml:78
 msgid "Resend code..."
-msgstr ""
+msgstr "Invia di nuovo il codice..."
 
 #: ../app/qml/pages/WaitCodePage.qml:88
 msgid ""
 "Note: If this is your first signup to Telegram you must register your "
 "account via an official mobile App (Android or iOS) first."
 msgstr ""
+"Nota: se questa è la tua prima iscrizione a Telegram, devi prima registrare "
+"il vostro account tramite un'applicazione mobile ufficiale (Android o iOS)."
 
 #: ../app/qml/pages/WaitPasswordPage.qml:18
 msgid "Enter Password"
@@ -844,6 +838,9 @@ msgid ""
 "Unsupported code verification was requested by the server. Please register "
 "your account via an official mobile App (Android or iOS) first and try again."
 msgstr ""
+"Il server ha richiesto una verifica del codice non supportata. Si prega di "
+"registrare il proprio account tramite un'applicazione mobile ufficiale ("
+"Android o iOS) e di riprovare."
 
 #: ../app/qml/stores/AuthStateStore.qml:66
 msgid "Invalid phone number!"
