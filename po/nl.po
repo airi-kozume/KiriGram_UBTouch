@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-06-13 22:16+0000\n"
-"PO-Revision-Date: 2023-06-28 19:53+0000\n"
+"PO-Revision-Date: 2023-07-24 22:07+0000\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/ubports/teleports/"
 "nl/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.18.1\n"
+"X-Generator: Weblate 5.0-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -473,14 +473,12 @@ msgid "Night mode"
 msgstr "Nachtmodus"
 
 #: ../app/qml/pages/ChatListPage.qml:181
-#, fuzzy
-#| msgid "Select destination or cancel..."
 msgid "Select destination:"
-msgstr "Kies een locatie of annuleer…"
+msgstr "Kies een bestemming:"
 
 #: ../app/qml/pages/ChatListPage.qml:182
 msgid "or cancel the operation"
-msgstr ""
+msgstr "of breek de actie af"
 
 #: ../app/qml/pages/ChatListPage.qml:227
 msgid "Leave chat"
