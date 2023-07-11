@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-06-13 22:16+0000\n"
-"PO-Revision-Date: 2023-04-05 16:51+0000\n"
+"PO-Revision-Date: 2023-07-24 22:07+0000\n"
 "Last-Translator: Jozef Mlich <jmlich83@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/ubports/teleports/"
 "cs/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Weblate 4.17-dev\n"
+"X-Generator: Weblate 5.0-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -470,14 +470,12 @@ msgid "Night mode"
 msgstr "Noční režim"
 
 #: ../app/qml/pages/ChatListPage.qml:181
-#, fuzzy
-#| msgid "Select destination or cancel..."
 msgid "Select destination:"
-msgstr "Vyberte cíl anebo zrušte…"
+msgstr "Vyberte cíl:"
 
 #: ../app/qml/pages/ChatListPage.qml:182
 msgid "or cancel the operation"
-msgstr ""
+msgstr "nebo zrušte operaci"
 
 #: ../app/qml/pages/ChatListPage.qml:227
 msgid "Leave chat"
@@ -719,22 +717,16 @@ msgid "Enter Code"
 msgstr "Zadejte kód"
 
 #: ../app/qml/pages/WaitCodePage.qml:41
-#, fuzzy
-#| msgid ""
-#| "A code was sent via Telegram to your other devices. Please enter it here."
 msgid "A code was sent via Telegram to your other devices."
-msgstr "Na Vaše zařízení byl přes telegram odeslán kód. Zadejte ho prosím sem."
+msgstr "Na Vaše zařízení byl přes telegram odeslán kód."
 
 #: ../app/qml/pages/WaitCodePage.qml:47
-#, fuzzy
-#| msgid ""
-#| "A code was sent via Telegram to your other devices. Please enter it here."
 msgid "A code was sent via text message to your phone."
-msgstr "Na Vaše zařízení byl přes telegram odeslán kód. Zadejte ho prosím sem."
+msgstr "Na Vaše zařízení byl přes SMS odeslán kód."
 
 #: ../app/qml/pages/WaitCodePage.qml:53
 msgid "Please enter it here:"
-msgstr ""
+msgstr "Zadejte ho sem prosím:"
 
 #: ../app/qml/pages/WaitCodePage.qml:59
 msgid "Code"
@@ -745,16 +737,20 @@ msgid ""
 "If you do not receive any code after %1 seconds press retry to receive the "
 "code via an alternate method"
 msgstr ""
+"Pokud jste nedostali kód po %1 sekundách zmáčkněte opakovat pro doručení "
+"kódu jinou metodou"
 
 #: ../app/qml/pages/WaitCodePage.qml:78
 msgid "Resend code..."
-msgstr ""
+msgstr "Znovu poslat kód..."
 
 #: ../app/qml/pages/WaitCodePage.qml:88
 msgid ""
 "Note: If this is your first signup to Telegram you must register your "
 "account via an official mobile App (Android or iOS) first."
 msgstr ""
+"Poznámka: Pokud je toto Vaše první přihlášení, tak si musíte nejdříve "
+"zaregistrovat účet přes oficiální mobilní (Android nebo iOS) aplikaci."
 
 #: ../app/qml/pages/WaitPasswordPage.qml:18
 msgid "Enter Password"
@@ -841,6 +837,8 @@ msgid ""
 "Unsupported code verification was requested by the server. Please register "
 "your account via an official mobile App (Android or iOS) first and try again."
 msgstr ""
+"Byl požadován nepodporovaný ověřovací kód. Prosím zaregistrujte si nejdříve "
+"účet pomocí oficiální mobilní aplikace (Android nebo iOS) a zkuste to znovu."
 
 #: ../app/qml/stores/AuthStateStore.qml:66
 msgid "Invalid phone number!"
