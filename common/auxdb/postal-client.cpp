@@ -22,9 +22,9 @@ License along with this program.  If not, see
 #include <QtDBus/QDBusPendingReply>
 #include <QTimer>
 
-#define POSTAL_SERVICE "com.ubuntu.Postal"
-#define POSTAL_PATH "/com/ubuntu/Postal"
-#define POSTAL_IFACE "com.ubuntu.Postal"
+#define POSTAL_SERVICE "com.lomiri.Postal"
+#define POSTAL_PATH "/com/lomiri/Postal"
+#define POSTAL_IFACE "com.lomiri.Postal"
 
 PostalClient::PostalClient(QString appId)
 {
