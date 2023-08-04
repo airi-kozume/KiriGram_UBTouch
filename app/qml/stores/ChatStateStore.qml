@@ -577,6 +577,9 @@ Store {
                         console.warn("Cannot parse chat id to open!");
                     } else {
                         console.info("Opening chat: " + chatId);
+                        if (currentChat && currentChat.isOpen) {
+                            AppActions.view.popFromStack();
+                        }
                         AppActions.chat.setCurrentChatById(chatId)
                     }
                     break;
