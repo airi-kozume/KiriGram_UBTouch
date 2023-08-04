@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-06-13 22:16+0000\n"
+"POT-Creation-Date: 2023-06-29 07:49+0000\n"
 "PO-Revision-Date: 2023-07-24 22:07+0000\n"
 "Last-Translator: Maciej Sopyło <me@klh.io>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/ubports/teleports/"
@@ -86,7 +86,7 @@ msgid "Delete for all users"
 msgstr ""
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
-#: ../app/qml/pages/MessageListPage.qml:37
+#: ../app/qml/pages/MessageListPage.qml:36
 msgid "%1 member"
 msgid_plural "%1 members"
 msgstr[0] "%1 członek"
@@ -577,7 +577,7 @@ msgstr ""
 "Aplikacja zamknie się automatycznie po zakończeniu procesu wylogowania.\n"
 "Nie zamykaj jej ręcznie!"
 
-#: ../app/qml/pages/MessageListPage.qml:39
+#: ../app/qml/pages/MessageListPage.qml:38
 msgid ", %1 online"
 msgid_plural ", %1 online"
 msgstr[0] ", %1 online"

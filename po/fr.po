@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-06-13 22:16+0000\n"
+"POT-Creation-Date: 2023-06-29 07:49+0000\n"
 "PO-Revision-Date: 2023-01-06 22:50+0000\n"
 "Last-Translator: Steve <steve.kueffer.ch@gmail.com>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/ubports/teleports/"
@@ -86,7 +86,7 @@ msgid "Delete for all users"
 msgstr ""
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
-#: ../app/qml/pages/MessageListPage.qml:37
+#: ../app/qml/pages/MessageListPage.qml:36
 msgid "%1 member"
 msgid_plural "%1 members"
 msgstr[0] "%1 membre"
@@ -574,7 +574,7 @@ msgstr ""
 "déconnexion.\n"
 "Veuillez ne pas la fermer manuellement !"
 
-#: ../app/qml/pages/MessageListPage.qml:39
+#: ../app/qml/pages/MessageListPage.qml:38
 msgid ", %1 online"
 msgid_plural ", %1 online"
 msgstr[0] ", %1 connecté(e)"
