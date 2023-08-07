@@ -24,6 +24,7 @@ Page {
     property bool importInProgress: false
     property var importFileStatus: new Map()
     Suru.highlightType: Suru.PositiveHighlight
+    StackView.onRemoved: AppActions.chat.closeCurrentChat()
 
     header: UITK.PageHeader {
         title: Telegram.chats && currentChat ? currentChat.title : ""
@@ -49,7 +50,6 @@ Page {
                 onTriggered: {
                     entry.saveDraft()
                     AppActions.view.popFromStack()
-                    AppActions.chat.closeCurrentChat();
                 }
             }
         ]
