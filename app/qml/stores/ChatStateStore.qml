@@ -95,6 +95,7 @@ Store {
     property alias messageList: messageList.model
     property alias messageListController: messageList 
     property alias chat: chatList.currentChat
+    property var nextChat
     MessageList {
         id: messageList
         chat: chatList.currentChat
@@ -107,7 +108,7 @@ Store {
         onDispatched: {
             if (message.chat) {
                 if (chatList.currentChat && chatList.currentChat.isOpen  && message.chat.id !== chatList.currentChat.id) {
-                    console.log("Wrong chat open...")
+                    nextChat = message.chat
                     return
                 }
                 chatList.currentChat = message.chat
@@ -149,9 +150,6 @@ Store {
         onDispatched: {
             var chatById = chatList.model.get(message.chatId)
             if (chatById) {
-                if (chatList.currentChat && chatList.currentChat.isOpen) {
-                    AppActions.chat.closeCurrentChat()
-                }
                 AppActions.chat.setCurrentChat(chatById)
             } else
                 console.log("Could not find chat by id")
@@ -173,6 +171,10 @@ Store {
                 chatList.currentChat.closeChat()
             } else
                 console.log("No chat open, ignoring close request")
+            if (nextChat !== null) {
+                AppActions.chat.setCurrentChat(nextChat)
+                nextChat = null
+            }
         }
     }
 
@@ -258,7 +260,6 @@ Store {
           messageIds.push(message.id)
           chatList.forwardingMessages = messageIds;
           chatList.listMode = ChatList.ForwardingMessages
-          chatList.currentChat.closeChat()
           AppActions.view.popFromStack()
        }
    }
@@ -299,9 +300,6 @@ Store {
           chatList.listMode = ChatList.ImportingAttachments
           importedFileType = message.contentType
           importedFiles = message.filePaths
-          if (chatList.currentChat && chatList.currentChat.isOpen) {
-              chatList.currentChat.closeChat()
-          }
           AppActions.view.popAllButOneFromStack()
        }
    }
@@ -506,7 +504,6 @@ Store {
     Filter {
         type: ChatKey.joinChat
         onDispatched: {
-            // AppActions.chat.closeCurrentChat()
             chatList.joinChat(chatList.currentChat.id);
         }
     }
@@ -514,7 +511,6 @@ Store {
     Filter {
         type: ChatKey.checkChatInviteLink
         onDispatched: {
-            // AppActions.chat.closeCurrentChat()
             chatList.checkChatInviteLink(message.inviteLink);
         }
     }
@@ -579,9 +575,13 @@ Store {
                     } else {
                         console.info("Opening chat: " + chatId);
                         if (currentChat && currentChat.isOpen) {
-                            AppActions.view.popFromStack();
+                            if (currentChat.rawId !== chatId) {
+                                AppActions.view.popFromStack()
+                                AppActions.chat.setCurrentChatById(chatId)
+                            }
+                        } else {
+                            AppActions.chat.setCurrentChatById(chatId)
                         }
-                        AppActions.chat.setCurrentChatById(chatId)
                     }
                     break;
                 case "launch":
@@ -678,7 +678,6 @@ Store {
                 var value = args[i].split("=")[1]
                 switch(param) {
                 case "domain":
-                    // AppActions.chat.closeCurrentChat()
                     AppActions.chat.setCurrentChatByUsername(value)
                     break;
                 default:
