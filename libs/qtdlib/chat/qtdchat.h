@@ -6,6 +6,7 @@
 #include <QScopedPointer>
 #include "common/qabstractint64id.h"
 #include "qtdchattype.h"
+#include "qtdchatactionbar.h"
 #include "messages/qtdmessage.h"
 #include "files/qtdphoto.h"
 #include "models/QmlObjectListModel.h"
@@ -33,6 +34,7 @@ class QTdChat : public QAbstractInt64Id
 {
     Q_OBJECT
     Q_PROPERTY(QTdChatType *chatType READ chatType NOTIFY chatTypeChanged)
+    Q_PROPERTY(QTdUser *user READ user NOTIFY chatTypeChanged)
     Q_PROPERTY(QString title READ title NOTIFY titleChanged)
     Q_PROPERTY(QTdChatPhoto *chatPhoto READ chatPhoto NOTIFY chatPhotoChanged)
     Q_PROPERTY(QString initials READ initials NOTIFY initialsChanged)
@@ -65,6 +67,9 @@ class QTdChat : public QAbstractInt64Id
     Q_PROPERTY(int currentMessageIndex READ currentMessageIndex NOTIFY currentMessageIndexChanged)
     Q_PROPERTY(QTdDraftMessage *draftMessage READ draftMessage NOTIFY draftMessageChanged)
     Q_PROPERTY(QTdChatPosition *position READ position NOTIFY positionChanged)
+    Q_PROPERTY(bool hasChatActionBar READ hasChatActionBar NOTIFY chatActionBarChanged)
+    Q_PROPERTY(QTdChatActionBar *chatActionBar READ chatActionBar NOTIFY chatActionBarChanged)
+
 
     // TODO:
     // string:client_data
@@ -232,6 +237,8 @@ public:
 
     virtual QString action() const;
 
+    QTdUser *user() const;
+
     /**
      * @brief Message model
      */
@@ -315,8 +322,12 @@ public:
 
     QString smallPhotoPath() const;
 
+    bool hasChatActionBar() const;
+    QTdChatActionBar *chatActionBar() const;
+
 signals:
     void chatTypeChanged(QTdChatType *chatType);
+    void chatActionBarChanged();
     void titleChanged(QString title);
     void lastMessageChanged(QTdMessage *lastMessage);
     void chatPhotoChanged(QTdChatPhoto *chatPhoto);
@@ -366,12 +377,14 @@ public slots:
     void updateChatNotificationSettings(const QJsonObject &json);
     void updateLastMessage(const QJsonObject &json);
     void handleUpdateChatAction(const QJsonObject &json);
+    void handleUpdateChatActionBar(const QJsonObject &json);
     void handleChatPhotoDownloaded();
 
 protected:
     virtual void onChatOpened();
     virtual void onChatClosed();
     virtual void updateChatAction(const QJsonObject &json);
+    virtual void updateChatActionBar(const QJsonObject &json);
     virtual void onChatDeserialized();
 
     QPointer<QQmlObjectListModel<QTdMessage>> m_messages;
@@ -379,6 +392,7 @@ protected:
 private:
     Q_DISABLE_COPY(QTdChat)
     QScopedPointer<QTdChatType> m_chatType;
+    QScopedPointer<QTdChatActionBar> m_chatActionBar;
     QString m_title;
     qint64 m_my_id;
     QScopedPointer<QTdMessage> m_lastMessage;

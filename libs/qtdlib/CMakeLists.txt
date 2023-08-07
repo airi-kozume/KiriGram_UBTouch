@@ -72,6 +72,7 @@ set(
     chat/qtdbasicgroupchat.cpp
     chat/qtdchat.cpp
     chat/qtdchataction.cpp
+    chat/qtdchatactionbar.cpp
     chat/qtdchatactionfactory.cpp
     chat/qtdchatlistmodel.cpp
     chat/qtdchatlistsortfiltermodel.cpp

@@ -64,6 +64,9 @@ ActionCreator {
     signal sendSetTTL(string id, int ttl)
     signal jumpToMessage(string id)
 
+    signal removeChatActionBar()
+    signal reportChat()
+
     function viewGroupInfo(chat) {
         view.pushToStack("qrc:/pages/ChatInfoPage.qml", {
                              chat: chat,

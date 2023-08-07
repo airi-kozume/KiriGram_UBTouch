@@ -126,6 +126,7 @@ signals:
     void updateNewChat(const QJsonObject &chat);
     void updateChatPosition(const QJsonObject &chat);
     void updateChatLastMessage(const QJsonObject &chat);
+    void updateChatActionBar(const QJsonObject &chat);
     void updateMessageSendStatus(const QJsonObject &chat);
     void updateMessageContent(const QJsonObject &chat);
     void updateBasicGroup(const QJsonObject &group);
