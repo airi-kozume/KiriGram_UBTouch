@@ -23,7 +23,8 @@
 
 QTdChat::QTdChat(QObject *parent)
     : QAbstractInt64Id(parent)
-    , m_chatType(0)
+    , m_chatType(Q_NULLPTR)
+    , m_chatActionBar(Q_NULLPTR)
     , m_chatPhoto(new QTdChatPhoto)
     , m_lastMessage(new QTdMessage)
     , m_position(new QTdChatPosition)
@@ -41,6 +42,7 @@ QTdChat::QTdChat(QObject *parent)
     m_my_id = QTdClient::instance()->getOption("my_id").toLongLong();
     m_messages = new QQmlObjectListModel<QTdMessage>(this, "", "id");
     connect(QTdClient::instance(), &QTdClient::updateUserChatAction, this, &QTdChat::handleUpdateChatAction);
+    connect(QTdClient::instance(), &QTdClient::updateChatActionBar, this, &QTdChat::handleUpdateChatActionBar);
     connect(m_lastMessage.data(), &QTdMessage::senderChanged, this, &QTdChat::summaryChanged);
     emit messagesChanged();
 }
@@ -55,6 +57,7 @@ void QTdChat::unmarshalJson(const QJsonObject &json)
     m_chatType.reset(QTdChatFactory::createType(json["type"].toObject(), this));
     emit chatTypeChanged(m_chatType.data());
 
+    updateChatActionBar(json["action_bar"].toObject());
     updateChatPosition(json);
 
     if (isSecret()) {
@@ -79,8 +82,7 @@ QString QTdChat::title() const
     if (isMyself())
         return gettext("Saved Messages");
     else if (isPrivate() || isSecret()) {
-        auto userChatType = qobject_cast<QTdChatTypePrivate *>(m_chatType.data());
-        if (userChatType->user()->isDeleted()) {
+        if (user()->isDeleted()) {
             return gettext("Deleted User");
         }
     }
@@ -322,6 +324,14 @@ QString QTdChat::action() const
     }
     }
     return actionMessage;
+}
+
+QTdUser *QTdChat::user() const {
+    if (isPrivate() || isSecret()) {
+        auto userChatType = qobject_cast<QTdChatTypePrivate *>(m_chatType.data());
+        return userChatType->user();
+    }
+    return Q_NULLPTR;
 }
 
 QVariant QTdChat::summary()
@@ -580,6 +590,15 @@ void QTdChat::handleUpdateChatAction(const QJsonObject &json)
     updateChatAction(json);
 }
 
+void QTdChat::handleUpdateChatActionBar(const QJsonObject &json)
+{
+    const qint64 cid = json["chat_id"].toVariant().toLongLong();
+    if (cid != id()) {
+        return;
+    }
+    updateChatActionBar(json["action_bar"].toObject());
+}
+
 void QTdChat::handleChatPhotoDownloaded()
 {
     QTdClient::instance()->setAvatarMapEntry(id(), m_chatPhoto->small()->local()->path());
@@ -627,6 +646,12 @@ void QTdChat::updateChatAction(const QJsonObject &json)
     emit summaryChanged();
 }
 
+void QTdChat::updateChatActionBar(const QJsonObject &json)
+{
+    m_chatActionBar.reset(QTdChatActionBarFactory::create(json, this));
+    emit chatActionBarChanged();
+}
+
 QTdChatType *QTdChat::chatType() const
 {
     return m_chatType.data();
@@ -668,4 +693,12 @@ QString QTdChat::smallPhotoPath() const
         }
     }
     return m_chatPhoto->smallPhotoPath();
+}
+
+bool QTdChat::hasChatActionBar() const {
+    return !m_chatActionBar.isNull();
+}
+
+QTdChatActionBar *QTdChat::chatActionBar() const {
+    return m_chatActionBar.data();
 }

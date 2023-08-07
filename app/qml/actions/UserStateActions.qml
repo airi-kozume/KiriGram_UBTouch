@@ -4,6 +4,7 @@ import "./"
 
 ActionCreator {
     signal addUser(string userName, string firstName, string lastName)
+    signal addContact(string phoneNumber, string firstName, string lastName, string userId)
     signal deleteUser(int userId)
 
     function showUserInfo(user, chat) {
