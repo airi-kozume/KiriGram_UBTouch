@@ -88,6 +88,19 @@ void QTdUsers::addUser(const QString &userName, const QString &firstName, const 
     getAllContacts();
 }
 
+void QTdUsers::addContact(const QString &phoneNumber, const QString &firstName, const QString &lastName, const qint64 userId) {
+    QScopedPointer<QTdContact> newContact(new QTdContact);
+    newContact->setPhoneNumber(phoneNumber);
+    newContact->setFirstName(firstName);
+    newContact->setLastName(lastName);
+    newContact->setUserId(userId);
+    QJsonObject addContactRequest = QJsonObject {
+        { "@type", "addContact" },
+        { "contact", newContact->marshalJson() }
+    };
+    QTdClient::instance()->send(addContactRequest);
+}
+
 void QTdUsers::deleteUser(const int &userId)
 {
     QList<qint64> deleteUserIds;

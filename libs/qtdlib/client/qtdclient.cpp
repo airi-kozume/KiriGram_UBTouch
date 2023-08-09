@@ -110,8 +110,8 @@ void QTdClient::send(const QJsonObject &json)
 
 QFuture<QTdResponse> QTdClient::sendAsync(QTdRequest *obj, void (QTdClient::*signal)(QJsonObject))
 {
-    QJsonObject data = obj->marshalJson();
     const QString tag = getTag();
+    QJsonObject data = obj->marshalJson();
     data["@extra"] = tag;
     QFuture<QTdResponse> f = QtConcurrent::run([this](void (QTdClient::*s)(QJsonObject), const QJsonObject &data, const QString &tag) -> QTdResponse {
         // TODO: Should we wrap this up in a QRunnable instead of using an event loop

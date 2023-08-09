@@ -537,6 +537,20 @@ Store {
         }
     }
 
+    Filter {
+        type: ChatKey.removeChatActionBar
+        onDispatched: {
+          messageList.removeChatActionBar();
+        }
+    }
+
+    Filter {
+        type: ChatKey.reportChat
+        onDispatched: {
+          messageList.reportChat(message.id, message.reason, message.text);
+        }
+    }
+
     Timer {
         id: enableLoadTimer
         interval: 1000

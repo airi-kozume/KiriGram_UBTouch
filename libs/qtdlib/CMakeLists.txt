@@ -113,6 +113,7 @@ set(
     chat/requests/qtdcheckchatinvitelinkrequest.cpp
     chat/requests/qtdjoinchatbyinvitelinkrequest.cpp
     chat/requests/qtdsetchatmessagettlrequest.cpp
+    chat/requests/qtdchatreportreason.cpp
     client/qtdclient.cpp
     client/qtdhandle.cpp
     client/qtdthread.cpp

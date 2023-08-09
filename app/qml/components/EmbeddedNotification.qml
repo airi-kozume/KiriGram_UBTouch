@@ -1,4 +1,4 @@
-import QtQuick 2.4
+import QtQuick 2.9
 import QtQuick.Controls 2.2
 import QtQuick.Controls.Suru 2.2
 import QtQuick.Layouts 1.3
@@ -7,10 +7,18 @@ import Lomiri.Components 1.3 as Lomiri
 Rectangle {
     id: root
     anchors.margins: units.gu(2)
-    property string displayText
-    property string displaySubText
-    property bool closeable
-    signal toastClosed
+    property string displayText: ""
+    property string displaySubText: ""
+    property string primaryActionText: ""
+    property string secondaryActionText: ""
+    property string tertiaryActionText: ""
+    property bool closeable: false
+    property bool negativeAction: false
+    property alias color: root.color
+    signal dismissed
+    signal primaryActionTriggered
+    signal secondaryActionTriggered
+    signal tertiaryActionTriggered
     color: theme.palette.normal.activity
     implicitHeight: innerRow.implicitHeight + units.gu(3)
     RowLayout {
@@ -37,6 +45,33 @@ Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: implicitHeight
                 wrapMode: Label.WordWrap
+                visible: displaySubText !== ""
+            }
+            RowLayout {
+                id: buttonRow
+                Lomiri.Button {
+                    text: primaryActionText
+                    color: negativeAction ? theme.palette.normal.negative : theme.palette.normal.positive
+                    onClicked: {
+                        root.primaryActionTriggered()
+                    }
+                    visible: primaryActionText !== ""  
+                }
+                Lomiri.Button {
+                    text: secondaryActionText
+                    onClicked: {
+                        root.secondaryActionTriggered()
+                    }                    
+                    visible: secondaryActionText !== ""  
+                }
+                Lomiri.Button {
+                    text: tertiaryActionText
+                    //color: theme.palette.normal.activity
+                    onClicked: {
+                        root.tertiaryActionTriggered()
+                    }
+                    visible: tertiaryActionText !== ""                    
+                }
             }
         }
         Lomiri.Icon {
@@ -49,7 +84,7 @@ Rectangle {
             MouseArea {
                 anchors.fill: parent
                 onClicked: {
-                    root.toastClosed()
+                    root.dismissed()
                 }
             }
         }       
