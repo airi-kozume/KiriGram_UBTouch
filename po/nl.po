@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-08-07 21:08+0000\n"
-"PO-Revision-Date: 2023-07-24 22:07+0000\n"
+"PO-Revision-Date: 2023-08-15 19:24+0000\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/ubports/teleports/"
 "nl/>\n"
@@ -575,36 +575,28 @@ msgid "Telegram"
 msgstr "Telegram"
 
 #: ../app/qml/pages/MessageListPage.qml:228
-#, fuzzy
-#| msgid "Unknown origin"
 msgid "Unknown contact"
-msgstr "Onbekende herkomst"
+msgstr "Onbekende contactpersoon"
 
 #: ../app/qml/pages/MessageListPage.qml:230
 msgid "You were added to an unknown chat"
-msgstr ""
+msgstr "Je bent toegevoegd aan een onbekend gesprek"
 
 #: ../app/qml/pages/MessageListPage.qml:244
-#, fuzzy
-#| msgid "Add Contact"
 msgid "Add to contacts"
-msgstr "Contactpersoon toevoegen"
+msgstr "Toevoegen aan contactpersonen"
 
 #: ../app/qml/pages/MessageListPage.qml:246
 msgid "Report spam and leave"
-msgstr ""
+msgstr "Melden als spam en verlaten"
 
 #: ../app/qml/pages/MessageListPage.qml:280
-#, fuzzy
-#| msgid "%1 pinned a message"
 msgid "3 pinned messages"
-msgstr "%1 heeft een bericht vastgezet"
+msgstr "3 vastgemaakte berichten"
 
 #: ../app/qml/pages/MessageListPage.qml:281
-#, fuzzy
-#| msgid "%1 pinned a message"
 msgid "Open pinned messages list"
-msgstr "%1 heeft een bericht vastgezet"
+msgstr "Vastgemaakte berichten tonen"
 
 #: ../app/qml/pages/MessageListPage.qml:376
 msgid "You are not allowed to post in this channel"
