@@ -10,6 +10,7 @@
 #include "auth/qtdauthstate.h"
 #include "call/qtdcalldiscardreason.h"
 #include "chat/qtdchat.h"
+#include "chat/requests/qtdchatreportreason.h"
 #include "chat/qtdchatlistmodel.h"
 #include "chat/qtdchatlistsortfiltermodel.h"
 #include "connections/qtdconnectionstate.h"
@@ -109,7 +110,8 @@ void QTdLib::registerQmlTypes()
     qmlRegisterUncreatableType<QTdChatTypeSecret>(uri, 1, 0, "QTdChatTypeSecret", "c++ class");
     qmlRegisterUncreatableType<QTdChatTypeSuperGroup>(uri, 1, 0, "QTdChatTypeSuperGroup", "c++ class");
     qmlRegisterUncreatableType<QTdChatPhoto>(uri, 1, 0, "QTdChatPhoto", "c++ class");
-    //    qmlRegisterUncreatableType<QAbstractTdObject>(uri, 1, 0, "QTdObject", "c++ class");
+    qmlRegisterUncreatableType<QTdChatReportReason>(uri, 1, 0, "QTdChatReportReason", "c++ class");
+    qRegisterMetaType<QTdChatReportReason::ChatReportReasonType>("ChatReportReasonType");
 
     // qtdlib auth
     qmlRegisterUncreatableType<QTdAuthState>(uri, 1, 0, "QTdAuthState", "Base TD auth state class");

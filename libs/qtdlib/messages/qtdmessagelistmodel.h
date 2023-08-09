@@ -11,6 +11,8 @@
 #include "requests/qtdinputmessagecontent.h"
 #include "requests/content/imessageattachmentcontent.h"
 #include "requests/content/imessagecaptioncontent.h"
+#include "chat/requests/qtdchatreportreason.h"
+#include "chat/requests/qtdreportchatrequest.h"
 
 #define MESSAGE_LOAD_WINDOW 60
 
@@ -96,7 +98,10 @@ public slots:
     void handleUpdateFileGenerationStart(const QJsonObject &json);
     void handleUpdateFileGenerationStop(const QJsonObject &json);
     void handleUpdateMessageInteractionInfo(const QJsonObject &json);
-
+    
+    void removeChatActionBar();
+    void reportChat(const QString chatId, const QTdChatReportReason::ChatReportReasonType &reason, const QString &text);
+    
 private slots:
     void cleanUp();
     void handleMessages(const QJsonObject &json);
