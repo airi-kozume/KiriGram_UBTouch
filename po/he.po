@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-08-05 10:10+0000\n"
+"POT-Creation-Date: 2023-08-07 21:08+0000\n"
 "PO-Revision-Date: 2021-10-24 12:10+0000\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <https://translate.ubports.com/projects/ubports/"
@@ -121,7 +121,7 @@ msgstr "הודעות שמורות"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:492
-#: ../app/qml/pages/MessageListPage.qml:837
+#: ../app/qml/pages/MessageListPage.qml:907
 msgid "Send"
 msgstr "שלח"
 
@@ -481,7 +481,7 @@ msgstr "אישי"
 msgid "Unread"
 msgstr "לא נקרא"
 
-#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:80
+#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:83
 msgid "Saved Messages"
 msgstr "הודעות שמורות"
 
@@ -599,51 +599,83 @@ msgstr[3] "מחוברים %1"
 msgid "Telegram"
 msgstr "טליגרם"
 
-#: ../app/qml/pages/MessageListPage.qml:306
+#: ../app/qml/pages/MessageListPage.qml:228
+#, fuzzy
+#| msgid "Unknown origin"
+msgid "Unknown contact"
+msgstr "מקור לא ידוע"
+
+#: ../app/qml/pages/MessageListPage.qml:230
+msgid "You were added to an unknown chat"
+msgstr ""
+
+#: ../app/qml/pages/MessageListPage.qml:244
+#, fuzzy
+#| msgid "Add Contact"
+msgid "Add to contacts"
+msgstr "הוספת איש קשר"
+
+#: ../app/qml/pages/MessageListPage.qml:246
+msgid "Report spam and leave"
+msgstr ""
+
+#: ../app/qml/pages/MessageListPage.qml:280
+#, fuzzy
+#| msgid "%1 pinned a message"
+msgid "3 pinned messages"
+msgstr "%1 הצמיד הודעה"
+
+#: ../app/qml/pages/MessageListPage.qml:281
+#, fuzzy
+#| msgid "%1 pinned a message"
+msgid "Open pinned messages list"
+msgstr "%1 הצמיד הודעה"
+
+#: ../app/qml/pages/MessageListPage.qml:376
 msgid "You are not allowed to post in this channel"
 msgstr "אינך רשאי לפרסם בערוץ זה"
 
-#: ../app/qml/pages/MessageListPage.qml:310
+#: ../app/qml/pages/MessageListPage.qml:380
 msgid "Waiting for other party to accept the secret chat..."
 msgstr "מחכה שהצד השני יאשר את הצ'אט הסודי ..."
 
-#: ../app/qml/pages/MessageListPage.qml:312
+#: ../app/qml/pages/MessageListPage.qml:382
 msgid "Secret chat has been closed"
 msgstr "הצ'אט הסודי נסגר"
 
-#: ../app/qml/pages/MessageListPage.qml:320
+#: ../app/qml/pages/MessageListPage.qml:390
 msgid "You left this group"
 msgstr "עזבת את הקבוצה"
 
-#: ../app/qml/pages/MessageListPage.qml:323
+#: ../app/qml/pages/MessageListPage.qml:393
 msgid "You have been banned"
 msgstr "נחסמת"
 
-#: ../app/qml/pages/MessageListPage.qml:326
+#: ../app/qml/pages/MessageListPage.qml:396
 msgid "You are not allowed to post in this group"
 msgstr "אסור לך לפרסם בקבוצה הזאת"
 
-#: ../app/qml/pages/MessageListPage.qml:330
+#: ../app/qml/pages/MessageListPage.qml:400
 msgid "You can't write here. Reason unkown"
 msgstr "אסור לך לכתוב כאן. הסיבה לא ידועה"
 
-#: ../app/qml/pages/MessageListPage.qml:353
+#: ../app/qml/pages/MessageListPage.qml:423
 msgid "Join"
 msgstr "הצטרפות"
 
-#: ../app/qml/pages/MessageListPage.qml:491
+#: ../app/qml/pages/MessageListPage.qml:561
 msgid "Type a message..."
 msgstr "הקלד הודעה..."
 
-#: ../app/qml/pages/MessageListPage.qml:725
+#: ../app/qml/pages/MessageListPage.qml:795
 msgid "<<< Swipe to cancel"
 msgstr "החלקה מבטלת >>>"
 
-#: ../app/qml/pages/MessageListPage.qml:835
+#: ../app/qml/pages/MessageListPage.qml:905
 msgid "Do you want to share your location with %1?"
 msgstr "לשתף את המיקום שלך עם %1?"
 
-#: ../app/qml/pages/MessageListPage.qml:848
+#: ../app/qml/pages/MessageListPage.qml:918
 msgid "Requesting location from OS..."
 msgstr "מתבקש מיקום ממערכת ההפעלה…"
 
@@ -921,17 +953,17 @@ msgstr "אין Ubuntu One"
 msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr "אנא התחבר ל- Ubuntu One כדי לקבל התראות."
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:84 ../libs/qtdlib/user/qtduser.cpp:202
+#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:202
 #, fuzzy
 #| msgid "Delete"
 msgid "Deleted User"
 msgstr "מחיקה"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:331
+#: ../libs/qtdlib/chat/qtdchat.cpp:341
 msgid "Draft:"
 msgstr "טיוטה:"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:342
+#: ../libs/qtdlib/chat/qtdchat.cpp:352
 msgid "Me"
 msgstr "אני"
 
@@ -1283,7 +1315,7 @@ msgstr "מקור לא ידוע"
 msgid "Unimplemented:"
 msgstr "לא מיושם:"
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:249
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:251
 msgid "Unread Messages"
 msgstr "הודעות שלא נקראו"
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-08-05 10:10+0000\n"
+"POT-Creation-Date: 2023-08-07 21:08+0000\n"
 "PO-Revision-Date: 2023-07-24 22:07+0000\n"
 "Last-Translator: Dan <jonweblin2205@protonmail.com>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/ubports/"
@@ -117,7 +117,7 @@ msgstr "Параметри надсилання повідомлення"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:492
-#: ../app/qml/pages/MessageListPage.qml:837
+#: ../app/qml/pages/MessageListPage.qml:907
 msgid "Send"
 msgstr "Надіслати"
 
@@ -464,7 +464,7 @@ msgstr "Особисте"
 msgid "Unread"
 msgstr "Не прочитано"
 
-#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:80
+#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:83
 msgid "Saved Messages"
 msgstr "Збережені повідомлення"
 
@@ -580,51 +580,83 @@ msgstr[2] ", %1 онлайн"
 msgid "Telegram"
 msgstr "Telegram"
 
-#: ../app/qml/pages/MessageListPage.qml:306
+#: ../app/qml/pages/MessageListPage.qml:228
+#, fuzzy
+#| msgid "Unknown origin"
+msgid "Unknown contact"
+msgstr "Невідоме походження"
+
+#: ../app/qml/pages/MessageListPage.qml:230
+msgid "You were added to an unknown chat"
+msgstr ""
+
+#: ../app/qml/pages/MessageListPage.qml:244
+#, fuzzy
+#| msgid "Add Contact"
+msgid "Add to contacts"
+msgstr "Додати контакт"
+
+#: ../app/qml/pages/MessageListPage.qml:246
+msgid "Report spam and leave"
+msgstr ""
+
+#: ../app/qml/pages/MessageListPage.qml:280
+#, fuzzy
+#| msgid "%1 pinned a message"
+msgid "3 pinned messages"
+msgstr "%1 закріпив(ла) повідомлення"
+
+#: ../app/qml/pages/MessageListPage.qml:281
+#, fuzzy
+#| msgid "%1 pinned a message"
+msgid "Open pinned messages list"
+msgstr "%1 закріпив(ла) повідомлення"
+
+#: ../app/qml/pages/MessageListPage.qml:376
 msgid "You are not allowed to post in this channel"
 msgstr "Ви не маєте права публікувати повідомлення на цьому каналі"
 
-#: ../app/qml/pages/MessageListPage.qml:310
+#: ../app/qml/pages/MessageListPage.qml:380
 msgid "Waiting for other party to accept the secret chat..."
 msgstr "Чекаємо, поки інша сторона прийме секретний чат..."
 
-#: ../app/qml/pages/MessageListPage.qml:312
+#: ../app/qml/pages/MessageListPage.qml:382
 msgid "Secret chat has been closed"
 msgstr "Секретний чат закрито"
 
-#: ../app/qml/pages/MessageListPage.qml:320
+#: ../app/qml/pages/MessageListPage.qml:390
 msgid "You left this group"
 msgstr "Ви покинули цю групу"
 
-#: ../app/qml/pages/MessageListPage.qml:323
+#: ../app/qml/pages/MessageListPage.qml:393
 msgid "You have been banned"
 msgstr "Вас заблоковано"
 
-#: ../app/qml/pages/MessageListPage.qml:326
+#: ../app/qml/pages/MessageListPage.qml:396
 msgid "You are not allowed to post in this group"
 msgstr "Ви не маєте права публікувати повідомлення в цій групі"
 
-#: ../app/qml/pages/MessageListPage.qml:330
+#: ../app/qml/pages/MessageListPage.qml:400
 msgid "You can't write here. Reason unkown"
 msgstr "Ви не можете писати тут. Причина невідома"
 
-#: ../app/qml/pages/MessageListPage.qml:353
+#: ../app/qml/pages/MessageListPage.qml:423
 msgid "Join"
 msgstr "Приєднатися"
 
-#: ../app/qml/pages/MessageListPage.qml:491
+#: ../app/qml/pages/MessageListPage.qml:561
 msgid "Type a message..."
 msgstr "Введіть повідомлення..."
 
-#: ../app/qml/pages/MessageListPage.qml:725
+#: ../app/qml/pages/MessageListPage.qml:795
 msgid "<<< Swipe to cancel"
 msgstr "<<< Проведіть пальцем, щоб скасувати"
 
-#: ../app/qml/pages/MessageListPage.qml:835
+#: ../app/qml/pages/MessageListPage.qml:905
 msgid "Do you want to share your location with %1?"
 msgstr "Хочете поділитися своїм місцезнаходженням з %1?"
 
-#: ../app/qml/pages/MessageListPage.qml:848
+#: ../app/qml/pages/MessageListPage.qml:918
 msgid "Requesting location from OS..."
 msgstr "Запит місцезнаходження від ОС..."
 
@@ -903,15 +935,15 @@ msgstr "Немає Ubuntu One"
 msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr "Підключіться до Ubuntu One, щоб отримувати push-сповіщення."
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:84 ../libs/qtdlib/user/qtduser.cpp:202
+#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:202
 msgid "Deleted User"
 msgstr "Видалений користувач"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:331
+#: ../libs/qtdlib/chat/qtdchat.cpp:341
 msgid "Draft:"
 msgstr "Чернетка:"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:342
+#: ../libs/qtdlib/chat/qtdchat.cpp:352
 msgid "Me"
 msgstr "Я"
 
@@ -1213,7 +1245,7 @@ msgstr "Невідоме походження"
 msgid "Unimplemented:"
 msgstr "Нереалізовано:"
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:249
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:251
 msgid "Unread Messages"
 msgstr "Непрочитані повідомлення"
 

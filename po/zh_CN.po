@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-08-05 10:10+0000\n"
+"POT-Creation-Date: 2023-08-07 21:08+0000\n"
 "PO-Revision-Date: 2023-03-13 15:40+0000\n"
 "Last-Translator: Lnpo <enceka@yeah.net>\n"
 "Language-Team: Chinese (Simplified) <https://hosted.weblate.org/projects/"
@@ -117,7 +117,7 @@ msgstr "已儲存的訊息"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:492
-#: ../app/qml/pages/MessageListPage.qml:837
+#: ../app/qml/pages/MessageListPage.qml:907
 msgid "Send"
 msgstr "傳送"
 
@@ -466,7 +466,7 @@ msgstr "個人"
 msgid "Unread"
 msgstr "未讀"
 
-#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:80
+#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:83
 msgid "Saved Messages"
 msgstr "已儲存的訊息"
 
@@ -581,51 +581,83 @@ msgstr[0] ", %1 名上線中"
 msgid "Telegram"
 msgstr "Telegram"
 
-#: ../app/qml/pages/MessageListPage.qml:306
+#: ../app/qml/pages/MessageListPage.qml:228
+#, fuzzy
+#| msgid "Unknown origin"
+msgid "Unknown contact"
+msgstr "不明來源"
+
+#: ../app/qml/pages/MessageListPage.qml:230
+msgid "You were added to an unknown chat"
+msgstr ""
+
+#: ../app/qml/pages/MessageListPage.qml:244
+#, fuzzy
+#| msgid "Add Contact"
+msgid "Add to contacts"
+msgstr "新增聯絡人"
+
+#: ../app/qml/pages/MessageListPage.qml:246
+msgid "Report spam and leave"
+msgstr ""
+
+#: ../app/qml/pages/MessageListPage.qml:280
+#, fuzzy
+#| msgid "%1 pinned a message"
+msgid "3 pinned messages"
+msgstr "%1 釘選了一則訊息"
+
+#: ../app/qml/pages/MessageListPage.qml:281
+#, fuzzy
+#| msgid "%1 pinned a message"
+msgid "Open pinned messages list"
+msgstr "%1 釘選了一則訊息"
+
+#: ../app/qml/pages/MessageListPage.qml:376
 msgid "You are not allowed to post in this channel"
 msgstr "您沒有在此頻道貼文的權限"
 
-#: ../app/qml/pages/MessageListPage.qml:310
+#: ../app/qml/pages/MessageListPage.qml:380
 msgid "Waiting for other party to accept the secret chat..."
 msgstr "正在等待對方接受私密聊天中..."
 
-#: ../app/qml/pages/MessageListPage.qml:312
+#: ../app/qml/pages/MessageListPage.qml:382
 msgid "Secret chat has been closed"
 msgstr "私密聊天已結束"
 
-#: ../app/qml/pages/MessageListPage.qml:320
+#: ../app/qml/pages/MessageListPage.qml:390
 msgid "You left this group"
 msgstr "您已離開了群組"
 
-#: ../app/qml/pages/MessageListPage.qml:323
+#: ../app/qml/pages/MessageListPage.qml:393
 msgid "You have been banned"
 msgstr "您已被禁止"
 
-#: ../app/qml/pages/MessageListPage.qml:326
+#: ../app/qml/pages/MessageListPage.qml:396
 msgid "You are not allowed to post in this group"
 msgstr "您沒有在此群組貼文的權限"
 
-#: ../app/qml/pages/MessageListPage.qml:330
+#: ../app/qml/pages/MessageListPage.qml:400
 msgid "You can't write here. Reason unkown"
 msgstr "您無法在這裡輸入， 原因未知"
 
-#: ../app/qml/pages/MessageListPage.qml:353
+#: ../app/qml/pages/MessageListPage.qml:423
 msgid "Join"
 msgstr "加入"
 
-#: ../app/qml/pages/MessageListPage.qml:491
+#: ../app/qml/pages/MessageListPage.qml:561
 msgid "Type a message..."
 msgstr "輸入訊息…"
 
-#: ../app/qml/pages/MessageListPage.qml:725
+#: ../app/qml/pages/MessageListPage.qml:795
 msgid "<<< Swipe to cancel"
 msgstr "<<< 滑動以取消"
 
-#: ../app/qml/pages/MessageListPage.qml:835
+#: ../app/qml/pages/MessageListPage.qml:905
 msgid "Do you want to share your location with %1?"
 msgstr "您想要與 %1 分享您的位置資訊嗎？"
 
-#: ../app/qml/pages/MessageListPage.qml:848
+#: ../app/qml/pages/MessageListPage.qml:918
 msgid "Requesting location from OS..."
 msgstr "從作業系統要求位置資訊中..."
 
@@ -901,17 +933,17 @@ msgstr "沒有 Ubuntu One"
 msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr "請連接到 Ubuntu One 來接收推送通知。"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:84 ../libs/qtdlib/user/qtduser.cpp:202
+#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:202
 #, fuzzy
 #| msgid "Delete"
 msgid "Deleted User"
 msgstr "刪除"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:331
+#: ../libs/qtdlib/chat/qtdchat.cpp:341
 msgid "Draft:"
 msgstr "草稿："
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:342
+#: ../libs/qtdlib/chat/qtdchat.cpp:352
 msgid "Me"
 msgstr "我"
 
@@ -1251,7 +1283,7 @@ msgstr "不明來源"
 msgid "Unimplemented:"
 msgstr "未執行："
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:249
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:251
 msgid "Unread Messages"
 msgstr "未讀的訊息"
 

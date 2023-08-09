@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-08-05 10:10+0000\n"
+"POT-Creation-Date: 2023-08-07 21:08+0000\n"
 "PO-Revision-Date: 2023-02-23 02:31+0000\n"
 "Last-Translator: Adolfo Jayme Barrientos <fitojb@ubuntu.com>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/ubports/"
@@ -115,7 +115,7 @@ msgstr "Opciones de envío de mensajes"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:492
-#: ../app/qml/pages/MessageListPage.qml:837
+#: ../app/qml/pages/MessageListPage.qml:907
 msgid "Send"
 msgstr "Enviar"
 
@@ -460,7 +460,7 @@ msgstr "Personal"
 msgid "Unread"
 msgstr "No leídos"
 
-#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:80
+#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:83
 msgid "Saved Messages"
 msgstr "Mensajes guardados"
 
@@ -577,51 +577,83 @@ msgstr[1] ", %1 conectados"
 msgid "Telegram"
 msgstr "Telegram"
 
-#: ../app/qml/pages/MessageListPage.qml:306
+#: ../app/qml/pages/MessageListPage.qml:228
+#, fuzzy
+#| msgid "Unknown origin"
+msgid "Unknown contact"
+msgstr "Origen desconocido"
+
+#: ../app/qml/pages/MessageListPage.qml:230
+msgid "You were added to an unknown chat"
+msgstr ""
+
+#: ../app/qml/pages/MessageListPage.qml:244
+#, fuzzy
+#| msgid "Add Contact"
+msgid "Add to contacts"
+msgstr "Añadir contacto"
+
+#: ../app/qml/pages/MessageListPage.qml:246
+msgid "Report spam and leave"
+msgstr ""
+
+#: ../app/qml/pages/MessageListPage.qml:280
+#, fuzzy
+#| msgid "%1 pinned a message"
+msgid "3 pinned messages"
+msgstr "%1 ancló un mensaje"
+
+#: ../app/qml/pages/MessageListPage.qml:281
+#, fuzzy
+#| msgid "%1 pinned a message"
+msgid "Open pinned messages list"
+msgstr "%1 ancló un mensaje"
+
+#: ../app/qml/pages/MessageListPage.qml:376
 msgid "You are not allowed to post in this channel"
 msgstr "No tiene permiso para publicar en este canal"
 
-#: ../app/qml/pages/MessageListPage.qml:310
+#: ../app/qml/pages/MessageListPage.qml:380
 msgid "Waiting for other party to accept the secret chat..."
 msgstr "Esperando a que la otra parte acepte el chat secreto..."
 
-#: ../app/qml/pages/MessageListPage.qml:312
+#: ../app/qml/pages/MessageListPage.qml:382
 msgid "Secret chat has been closed"
 msgstr "El chat secreto se ha cerrado"
 
-#: ../app/qml/pages/MessageListPage.qml:320
+#: ../app/qml/pages/MessageListPage.qml:390
 msgid "You left this group"
 msgstr "Ha dejado este grupo"
 
-#: ../app/qml/pages/MessageListPage.qml:323
+#: ../app/qml/pages/MessageListPage.qml:393
 msgid "You have been banned"
 msgstr "Ha sido expulsado"
 
-#: ../app/qml/pages/MessageListPage.qml:326
+#: ../app/qml/pages/MessageListPage.qml:396
 msgid "You are not allowed to post in this group"
 msgstr "No tiene permiso para publicar en este grupo"
 
-#: ../app/qml/pages/MessageListPage.qml:330
+#: ../app/qml/pages/MessageListPage.qml:400
 msgid "You can't write here. Reason unkown"
 msgstr "No puede escribir aquí por una razón desconocida"
 
-#: ../app/qml/pages/MessageListPage.qml:353
+#: ../app/qml/pages/MessageListPage.qml:423
 msgid "Join"
 msgstr "Unirse"
 
-#: ../app/qml/pages/MessageListPage.qml:491
+#: ../app/qml/pages/MessageListPage.qml:561
 msgid "Type a message..."
 msgstr "Escriba un mensaje..."
 
-#: ../app/qml/pages/MessageListPage.qml:725
+#: ../app/qml/pages/MessageListPage.qml:795
 msgid "<<< Swipe to cancel"
 msgstr "<<< Deslice para cancelar"
 
-#: ../app/qml/pages/MessageListPage.qml:835
+#: ../app/qml/pages/MessageListPage.qml:905
 msgid "Do you want to share your location with %1?"
 msgstr "¿Quiere compartir su ubicación con %1?"
 
-#: ../app/qml/pages/MessageListPage.qml:848
+#: ../app/qml/pages/MessageListPage.qml:918
 msgid "Requesting location from OS..."
 msgstr "Solicitud de ubicación del SO..."
 
@@ -899,15 +931,15 @@ msgstr "No hay cuenta de Ubuntu One"
 msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr "Conéctese a Ubuntu One para recibir notificaciones."
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:84 ../libs/qtdlib/user/qtduser.cpp:202
+#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:202
 msgid "Deleted User"
 msgstr "Usuario eliminado"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:331
+#: ../libs/qtdlib/chat/qtdchat.cpp:341
 msgid "Draft:"
 msgstr "Borrador:"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:342
+#: ../libs/qtdlib/chat/qtdchat.cpp:352
 msgid "Me"
 msgstr "Yo"
 
@@ -1209,7 +1241,7 @@ msgstr "Origen desconocido"
 msgid "Unimplemented:"
 msgstr "No implementado:"
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:249
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:251
 msgid "Unread Messages"
 msgstr "Mensajes no leídos"
 
