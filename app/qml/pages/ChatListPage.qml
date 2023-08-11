@@ -192,6 +192,7 @@ Page {
             Layout.fillWidth: true
             ListView {
                 id:chatList
+                clip: true
                 anchors{
                     fill: parent
                 }
