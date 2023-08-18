@@ -692,7 +692,13 @@ Store {
                 var value = args[i].split("=")[1]
                 switch(param) {
                 case "domain":
-                    AppActions.chat.setCurrentChatByUsername(value)
+                    var chatId = chatList.chatIdByUsername(value)
+                    if (currentChat && currentChat.isOpen && currentChat.rawId !== chatId) {
+                        AppActions.view.popFromStack()
+                        AppActions.chat.setCurrentChatById(chatId)
+                    } else {
+                        AppActions.chat.setCurrentChatById(chatId)
+                    }
                     break;
                 default:
                     console.log("Unhandled argument: " + args[i])

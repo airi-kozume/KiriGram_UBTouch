@@ -40,6 +40,7 @@ public:
     qint32 forwardingMessagesCount() const;
     ListMode listMode() const;
     QStringList forwardingMessages() const;
+    Q_INVOKABLE qint64 chatIdByUsername(const QString &username);
 
 public slots:
     void setCurrentChat(QTdChat *currentChat);
