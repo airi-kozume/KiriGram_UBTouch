@@ -151,6 +151,19 @@ void QTdChatListModel::setCurrentChatByUsername(const QString &username)
     setCurrentChatById(chatId);
 }
 
+qint64 QTdChatListModel::chatIdByUsername(const QString &username)
+{
+    QScopedPointer<QTdSearchPublicChatRequest> req(new QTdSearchPublicChatRequest);
+    req->setChatUsername(username);
+    QFuture<QTdResponse> resp = req->sendAsync();
+    await(resp);
+    if (resp.result().isError()) {
+        qWarning() << "Error during public chat search:" << resp.result().errorString();
+        return -1;
+    }
+    return resp.result().json()["id"].toVariant().toLongLong();
+}
+
 qint32 QTdChatListModel::forwardingMessagesCount() const
 {
     return m_forwardingMessages.length();
