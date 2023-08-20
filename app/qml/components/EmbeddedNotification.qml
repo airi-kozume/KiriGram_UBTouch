@@ -47,7 +47,7 @@ Rectangle {
                 wrapMode: Label.WordWrap
                 visible: displaySubText !== ""
             }
-            RowLayout {
+            Row {
                 id: buttonRow
                 Lomiri.Button {
                     text: primaryActionText
