@@ -1,6 +1,19 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## v0.18
+
+### Added
+- New notification area in chat and message list for various purposes
+- Information text at account login that 1st time users need an official App to receive a code
+
+### Changed
+- Chat filter can be used during forwarding
+
+### Bugfix
+- Incoming notifications for the same chat do not stack anymore
+- Opening a chat from notification works again
+
 ## 0.17.1
 
 ### Bugfix
