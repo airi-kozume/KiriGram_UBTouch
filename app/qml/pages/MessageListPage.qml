@@ -269,17 +269,8 @@ Page {
                 }    
             }
             closeable: true
-            visible: currentChat.hasChatActionBar
+            visible: false //currentChat.hasChatActionBar
             onDismissed: AppActions.chat.removeChatActionBar()
-        }
-
-        EmbeddedNotification {
-            id: pinnedMessagesInformation
-            Layout.preferredHeight: implicitHeight
-            Layout.fillWidth: true
-            displayText: i18n.tr("3 pinned messages")
-            primaryActionText: i18n.tr("Open pinned messages list")
-            visible: false
         }
 
         ScrollView {
