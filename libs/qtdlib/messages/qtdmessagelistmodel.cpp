@@ -4,6 +4,7 @@
 #include <QScopedPointer>
 #include <QtPositioning/QGeoCoordinate>
 #include <QTimer>
+#include <QMutexLocker>
 #include <QAudioRecorder>
 #include "client/qtdclient.h"
 #include "requests/qtdsendmessagerequest.h"
@@ -23,8 +24,8 @@
 #include "requests/content/qtdinputmessagevoicenote.h"
 #include "qtdmessagecontentfactory.h"
 #include "qtdmessagecontent.h"
-#include "messages/requests/qtdviewmessagesrequest.h"
 #include "messages/requests/qtddeletemessagesrequest.h"
+#include "messages/requests/qtdviewmessagesrequest.h"
 #include "utils/i18n.h"
 #include "common/qtdhelpers.h"
 #include "utils/await.h"
@@ -226,21 +227,14 @@ void QTdMessageListModel::QTdOlderMessagesHandler::handle(QTdMessageListModel &m
 
 void QTdMessageListModel::QTdNewerMessagesHandler::handle(QTdMessageListModel &messageListModel, const QJsonArray &messages) const
 {
-    QList<qint64> unreadMessages;
-
     for (int index = messages.count() - 1; index >= 0; index--) {
         auto *message = messageFromJson(messages[index]);
         messageListModel.prependMessage(message);
-        unreadMessages << message->id();
     }
-
-    messageListModel.setMessagesRead(unreadMessages);
 }
 
 void QTdMessageListModel::QTdJumpToWindowMessageHandler::handle(QTdMessageListModel &messageListModel, const QJsonArray &messages) const
 {
-    QList<qint64> unreadMessages;
-
     for (unsigned int index = 0; index < messages.count(); index++) {
         auto *message = messageFromJson(messages[index]);
         if (message->id() == messageListModel.m_chat->lastReadInboxMessageId() &&
@@ -251,12 +245,10 @@ void QTdMessageListModel::QTdJumpToWindowMessageHandler::handle(QTdMessageListMo
         }
 
         messageListModel.appendMessage(message);
-        unreadMessages << message->id();
     }
 
     int jumpToMessageIndex = messageListModel.m_model->indexOf(QString::number(messageListModel.m_jumpToMessageId));
     messageListModel.m_chat->positionMessageListViewAtIndex(jumpToMessageIndex+1);
-    messageListModel.setMessagesRead(unreadMessages);
 }
 
 QTdMessage *QTdMessageListModel::getDateLabelIfNeeded(QTdMessage *firstMessage, QTdMessage *secondMessage)
@@ -619,7 +611,6 @@ void QTdMessageListModel::deleteMessages(const QList<qint64> &messageIds, const 
 
 void QTdMessageListModel::setMessagesRead(QList<qint64> &messages)
 {
-    //TODO: Determine how to detect which messages are in the visible part of the window
     QScopedPointer<QTdViewMessagesRequest> req(new QTdViewMessagesRequest);
     req->setChatId(m_chat->id());
     req->setMessageIds(messages);

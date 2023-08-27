@@ -1,7 +1,10 @@
 #include "utils/i18n.h"
+
 #include "qtdchat.h"
 #include <QDebug>
 #include <QJsonArray>
+#include <QMutexLocker>
+
 #include "qtdchattypefactory.h"
 #include "qtdchatactionfactory.h"
 #include "client/qtdclient.h"
@@ -16,6 +19,7 @@
 #include "chat/requests/qtdleavechatrequest.h"
 #include "chat/requests/qtdclosesecretchatrequest.h"
 #include "chat/requests/qtdsetchatnotificationsettings.h"
+#include "messages/requests/qtdviewmessagesrequest.h"
 #include "user/qtdusers.h"
 #include "common/qtdhelpers.h"
 #include "messages/requests/qtdgetmessagerequest.h"
@@ -43,6 +47,9 @@ QTdChat::QTdChat(QObject *parent)
     connect(QTdClient::instance(), &QTdClient::updateUserChatAction, this, &QTdChat::handleUpdateChatAction);
     connect(m_lastMessage.data(), &QTdMessage::senderChanged, this, &QTdChat::summaryChanged);
     emit messagesChanged();
+    m_readMessageLatch.setInterval(500);
+    m_readMessageLatch.setSingleShot(true);
+    m_readMessageLatch.callOnTimeout(this, &QTdChat::onReadMessageLatched);
 }
 
 void QTdChat::unmarshalJson(const QJsonObject &json)
@@ -197,19 +204,9 @@ qint32 QTdChat::unreadCount() const
     return m_unreadCount.value();
 }
 
-QString QTdChat::qmlLastReadInboxMessageId() const
-{
-    return m_lastReadInboxMsg.toQmlValue();
-}
-
 qint64 QTdChat::lastReadInboxMessageId() const
 {
     return m_lastReadInboxMsg.value();
-}
-
-QString QTdChat::qmlLastReadOutboxMessageId() const
-{
-    return m_lastReadOutboxMsg.toQmlValue();
 }
 
 qint64 QTdChat::lastReadOutboxMessageId() const
@@ -475,6 +472,18 @@ void QTdChat::updateChatReadOutbox(const QJsonObject &json)
     emit lastReadOutboxMessageIdChanged();
 }
 
+void QTdChat::onReadMessageLatched()
+{
+    QMutexLocker readMessageQueueLocker(&m_readMessageQueueLock);
+
+    qWarning() << "Marking messages as read:" << m_readMessageQueue;
+    QScopedPointer<QTdViewMessagesRequest> req(new QTdViewMessagesRequest);
+    req->setChatId(id());
+    req->setMessageIds(m_readMessageQueue);
+    QTdClient::instance()->send(req.data());
+    m_readMessageQueue.clear();
+}
+
 void QTdChat::updateNonFilterChatListPosition(const QJsonObject &new_position)
 {
     auto chatList = new_position["list"].toObject();
@@ -610,6 +619,17 @@ void QTdChat::mute(const qint32 &duration) {
     m_notifySettings->setMuteFor(duration);
     m_notifySettings->setUseDefaultMuteFor(false);
     QTdClient::instance()->send(req.data());
+}
+
+void QTdChat::markMessageRead(const QString messageId)
+{
+    auto msgId = messageId.toLong();
+    if (msgId > m_lastReadInboxMsg.value())
+    {
+        QMutexLocker readMessageQueueLocker(&m_readMessageQueueLock);
+        m_readMessageQueue.append(msgId);
+        m_readMessageLatch.start();
+    }
 }
 
 void QTdChat::updateChatAction(const QJsonObject &json)

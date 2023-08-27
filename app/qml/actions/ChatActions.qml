@@ -48,7 +48,7 @@ ActionCreator {
     signal sendReplyToMessage(string id, string text)
     signal showStickerPack(string stickerId)
     signal setChatDraftMessage(string draftText, string replyToMessageId)
-
+    signal markMessageRead(var chat, string messageId)
     signal muteChat(var chat, int duration)
     signal toggleFilterBar()
     signal setChatListFilter(int chatListFilterIndex)

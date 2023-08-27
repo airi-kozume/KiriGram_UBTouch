@@ -462,6 +462,13 @@ Store {
     }
 
     Filter {
+        type: ChatKey.markMessageRead
+        onDispatched: {
+            message.chat.markMessageRead(message.messageId);
+        }
+    }
+
+    Filter {
         type: ChatKey.muteChat
         onDispatched: {
             message.chat.mute(message.duration)
