@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-08-07 21:08+0000\n"
-"PO-Revision-Date: 2023-06-28 19:53+0000\n"
+"PO-Revision-Date: 2023-09-07 04:43+0000\n"
 "Last-Translator: Daniel Frost <one@frostinfo.de>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/ubports/teleports/"
 "de/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.18.1\n"
+"X-Generator: Weblate 5.0.1-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -480,7 +480,7 @@ msgstr "Ziel eingeben oder abbrechen..."
 
 #: ../app/qml/pages/ChatListPage.qml:182
 msgid "or cancel the operation"
-msgstr ""
+msgstr "oder brich die Aktion ab"
 
 #: ../app/qml/pages/ChatListPage.qml:227
 msgid "Leave chat"
@@ -584,7 +584,7 @@ msgstr "Unbekannte Herkunft"
 
 #: ../app/qml/pages/MessageListPage.qml:230
 msgid "You were added to an unknown chat"
-msgstr ""
+msgstr "Du wurdest zu einem unbekannten Chat hinzugefügt"
 
 #: ../app/qml/pages/MessageListPage.qml:244
 #, fuzzy
@@ -594,7 +594,7 @@ msgstr "Kontakt hinzufügen"
 
 #: ../app/qml/pages/MessageListPage.qml:246
 msgid "Report spam and leave"
-msgstr ""
+msgstr "Spam melden und verlassen"
 
 #: ../app/qml/pages/MessageListPage.qml:280
 #, fuzzy
