@@ -282,6 +282,9 @@ void QTdClient::init()
     m_events.insert(QStringLiteral("updateFileGenerationStart"), [=](const QJsonObject &data) { emit updateFileGenerationStart(data); });
     m_events.insert(QStringLiteral("updateFileGenerationStop"), [=](const QJsonObject &data) { emit updateFileGenerationStop(data); });
 
+    m_events.insert(QStringLiteral("updateSelectedBackground"), [=](const QJsonObject &data) { emit updateSelectedBackground(data); });
+    //m_events.insert(QStringLiteral("backgrounds"), [=](const QJsonObject &data) { emit updateSelectedBackground(data); });
+
     m_events.insert(QStringLiteral("messages"), [=](const QJsonObject &data) { emit messages(data); });
     m_events.insert(QStringLiteral("message"), [=](const QJsonObject &data) { emit message(data); });
 

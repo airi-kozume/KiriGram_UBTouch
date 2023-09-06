@@ -331,6 +331,20 @@ Page {
                         // highlightRangeMode = ListView.NoHighlightRange;
                     }
                 }
+
+                Rectangle {
+                    id: backgroundColor
+                    anchors.fill: parent
+                    color: "blue"
+                    visible: false
+                    z: -100
+                }
+                Image {
+                    id: backgroundImg
+                    anchors.fill: parent
+                    source: "/images/sky.jpg"
+                    z: -100
+                }
             }
         }
     }
