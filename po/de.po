@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-08-07 21:08+0000\n"
-"PO-Revision-Date: 2023-09-07 04:43+0000\n"
+"PO-Revision-Date: 2023-09-07 19:41+0000\n"
 "Last-Translator: Daniel Frost <one@frostinfo.de>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/ubports/teleports/"
 "de/>\n"
@@ -473,10 +473,8 @@ msgid "Night mode"
 msgstr "Nachtmodus"
 
 #: ../app/qml/pages/ChatListPage.qml:181
-#, fuzzy
-#| msgid "Select destination or cancel..."
 msgid "Select destination:"
-msgstr "Ziel eingeben oder abbrechen..."
+msgstr "Ziel eingeben"
 
 #: ../app/qml/pages/ChatListPage.qml:182
 msgid "or cancel the operation"
@@ -577,36 +575,28 @@ msgid "Telegram"
 msgstr "Telegram"
 
 #: ../app/qml/pages/MessageListPage.qml:228
-#, fuzzy
-#| msgid "Unknown origin"
 msgid "Unknown contact"
-msgstr "Unbekannte Herkunft"
+msgstr "Unbekannter Kontakt"
 
 #: ../app/qml/pages/MessageListPage.qml:230
 msgid "You were added to an unknown chat"
 msgstr "Du wurdest zu einem unbekannten Chat hinzugefügt"
 
 #: ../app/qml/pages/MessageListPage.qml:244
-#, fuzzy
-#| msgid "Add Contact"
 msgid "Add to contacts"
-msgstr "Kontakt hinzufügen"
+msgstr "Zu Kontakten hinzufügen"
 
 #: ../app/qml/pages/MessageListPage.qml:246
 msgid "Report spam and leave"
 msgstr "Spam melden und verlassen"
 
 #: ../app/qml/pages/MessageListPage.qml:280
-#, fuzzy
-#| msgid "%1 pinned a message"
 msgid "3 pinned messages"
-msgstr "%1 hat eine Nachricht angeheftet"
+msgstr "3 angeheftete Nachrichten"
 
 #: ../app/qml/pages/MessageListPage.qml:281
-#, fuzzy
-#| msgid "%1 pinned a message"
 msgid "Open pinned messages list"
-msgstr "%1 hat eine Nachricht angeheftet"
+msgstr "Öffne Liste mit angehefteten Nachrichten"
 
 #: ../app/qml/pages/MessageListPage.qml:376
 msgid "You are not allowed to post in this channel"
