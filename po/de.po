@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-08-07 21:08+0000\n"
-"PO-Revision-Date: 2023-09-07 19:41+0000\n"
+"PO-Revision-Date: 2023-09-08 08:25+0000\n"
 "Last-Translator: Daniel Frost <one@frostinfo.de>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/ubports/teleports/"
 "de/>\n"
@@ -474,7 +474,7 @@ msgstr "Nachtmodus"
 
 #: ../app/qml/pages/ChatListPage.qml:181
 msgid "Select destination:"
-msgstr "Ziel eingeben"
+msgstr "Ziel eingeben:"
 
 #: ../app/qml/pages/ChatListPage.qml:182
 msgid "or cancel the operation"
