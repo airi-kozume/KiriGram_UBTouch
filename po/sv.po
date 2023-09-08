@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-08-07 21:08+0000\n"
-"PO-Revision-Date: 2023-09-07 19:41+0000\n"
+"PO-Revision-Date: 2023-09-16 00:03+0000\n"
 "Last-Translator: Kristoffer Grundström <swedishsailfishosuser@tutanota.com>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/ubports/"
 "teleports/sv/>\n"
@@ -225,7 +225,7 @@ msgstr "Okänd gick med i gruppen"
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:32
 msgid "%1 user(s)"
 msgid_plural ""
-msgstr[0] "%1 användare"
+msgstr[0] "%1 användaren"
 msgstr[1] "%1 användare"
 
 #: ../app/qml/delegates/MessageChatChangePhoto.qml:32
@@ -565,8 +565,8 @@ msgstr ""
 #: ../app/qml/pages/MessageListPage.qml:38
 msgid ", %1 online"
 msgid_plural ", %1 online"
-msgstr[0] ", %1 online"
-msgstr[1] ", %1 online"
+msgstr[0] ", %1 direktuppkopplad"
+msgstr[1] ", %1 direktuppkopplade"
 
 #: ../app/qml/pages/MessageListPage.qml:101
 msgid "Telegram"
@@ -978,11 +978,11 @@ msgstr "spelar in en röstanteckning..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:71
 msgid "is starting a game..."
-msgstr "börjar ett spel..."
+msgstr "påbörjar ett spel..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:72
 msgid "are starting a game..."
-msgstr "börjar ett spel..."
+msgstr "startar ett spel..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:79
 msgid "is typing..."
@@ -1232,7 +1232,7 @@ msgstr "Olästa meddelanden"
 
 #: ../libs/qtdlib/user/qtduser.cpp:245
 msgid "Bot"
-msgstr "Bot"
+msgstr "Robot"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:28
 msgid "Last seen one month ago"
