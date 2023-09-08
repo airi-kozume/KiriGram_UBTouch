@@ -27,7 +27,9 @@ PopupDialog {
         }
         UITK.Label {
             text: i18n.tr("Send push notification")
-        }       
+            wrapMode: Text.Wrap
+            Layout.maximumWidth: parent.width - pushNotification.width
+        }
     }
 
     UITK.Label {
@@ -51,6 +53,12 @@ PopupDialog {
         }
         UITK.Label {
             text: i18n.tr("Send immediately")
+            wrapMode: Text.Wrap
+            Layout.maximumWidth: parent.width - deferralNone.width - units.gu(2)
+            MouseArea {
+                anchors.fill: parent
+                onClicked: deferralNone.checked = !deferralNone.checked
+            }
         }
         RadioButton {
             id: deferralDateTime
@@ -58,6 +66,12 @@ PopupDialog {
         }
         UITK.Label {
             text: i18n.tr("Wait until specified date and time")
+            wrapMode: Text.Wrap
+            Layout.maximumWidth: parent.width - deferralDateTime.width - units.gu(2)
+            MouseArea {
+                anchors.fill: parent
+                onClicked: deferralDateTime.checked = !deferralDateTime.checked
+            }
         }
         RadioButton {
             id: deferralRecipient
@@ -66,12 +80,19 @@ PopupDialog {
         }
         UITK.Label {
             text: i18n.tr("Wait until the receiver goes online")
+            wrapMode: Text.Wrap
+            Layout.maximumWidth: parent.width - deferralRecipient.width - units.gu(2)
+            MouseArea {
+                anchors.fill: parent
+                onClicked: deferralRecipient.checked = !deferralRecipient.checked
+            }
+
         }
     }
     AdvancedDateTimePicker {
         id: deferralDateTimeValue
         visible: deferralDateTime.checked
-    }    
+    }
     onConfirmed: {
         if (deferralDateTime.checked) {
             sendDate = Math.round(deferralDateTimeValue.date.getTime() / 1000);
