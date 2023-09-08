@@ -22,7 +22,7 @@ Build tdlib (approx. 45 min per architecture):
     clickable build --libs --arch amd64 #if you want to build teleports on desktop, too
 
 Alternatively one can download the tdlib build from our CI. Open the
-[latest master pipeline](https://gitlab.com/ubports/apps/teleports/-/pipelines?page=1&scope=all&ref=master),
+[latest main pipeline](https://gitlab.com/ubports/development/apps/teleports/-/pipelines?page=1&scope=all&ref=main),
 navigate to the respective job (`tdlib-armhf`, `tdlib-arm64` or `tdlib-amd64`),
 download the Job Artifacts and extract them to your project directory conserving
 the structure (`build/<ARCH_TRIPLET>/tdlib/install`).
