@@ -10,6 +10,7 @@
 #include "auth/qtdauthstate.h"
 #include "call/qtdcalldiscardreason.h"
 #include "chat/qtdchat.h"
+#include "chat/requests/qtdchatreportreason.h"
 #include "chat/qtdchatlistmodel.h"
 #include "chat/qtdchatlistsortfiltermodel.h"
 #include "connections/qtdconnectionstate.h"
@@ -109,7 +110,8 @@ void QTdLib::registerQmlTypes()
     qmlRegisterUncreatableType<QTdChatTypeSecret>(uri, 1, 0, "QTdChatTypeSecret", "c++ class");
     qmlRegisterUncreatableType<QTdChatTypeSuperGroup>(uri, 1, 0, "QTdChatTypeSuperGroup", "c++ class");
     qmlRegisterUncreatableType<QTdChatPhoto>(uri, 1, 0, "QTdChatPhoto", "c++ class");
-    //    qmlRegisterUncreatableType<QAbstractTdObject>(uri, 1, 0, "QTdObject", "c++ class");
+    qmlRegisterUncreatableType<QTdChatReportReason>(uri, 1, 0, "QTdChatReportReason", "c++ class");
+    qRegisterMetaType<QTdChatReportReason::ChatReportReasonType>("ChatReportReasonType");
 
     // qtdlib auth
     qmlRegisterUncreatableType<QTdAuthState>(uri, 1, 0, "QTdAuthState", "Base TD auth state class");
@@ -123,6 +125,11 @@ void QTdLib::registerQmlTypes()
     qmlRegisterUncreatableType<QTdAuthStateLoggingOut>(uri, 1, 0, "QTdAuthStateLoggingOut", "c++ class");
     qmlRegisterUncreatableType<QTdAuthStateClosing>(uri, 1, 0, "QTdAuthStateClosing", "c++ class");
     qmlRegisterUncreatableType<QTdAuthStateClosed>(uri, 1, 0, "QTdAuthStateClosed", "c++ class");
+    qmlRegisterUncreatableType<QTdAuthCodeTelegramMessage>(uri, 1, 0, "QTdAuthCodeTelegramMessage", "c++ class");
+    qmlRegisterUncreatableType<QTdAuthCodeSms>(uri, 1, 0, "QTdAuthCodeSms", "c++ class");
+    qmlRegisterUncreatableType<QTdAuthCodeCall>(uri, 1, 0, "QTdAuthCodeCall", "c++ class");
+    qmlRegisterUncreatableType<QTdAuthCodeFlashCall>(uri, 1, 0, "QTdAuthCodeFlashCall", "c++ class");
+
 
     // qtdlib connections
     qmlRegisterUncreatableType<QTdConnectionState>(uri, 1, 0, "QTdConnectionState", "c++ class");

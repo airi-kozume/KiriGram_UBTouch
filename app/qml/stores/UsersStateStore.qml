@@ -24,10 +24,17 @@ Store {
         }
     }
 
-        Filter {
+    Filter {
         type: UserStateKey.addUser
         onDispatched: {
             usersStore.addUser(message.userName, message.firstName, message.lastName)
+        }
+    }
+
+    Filter {
+        type: UserStateKey.addContact
+        onDispatched: {
+            usersStore.addContact(message.phoneNumber, message.firstName, message.lastName, message.userId)
         }
     }
 }

@@ -49,6 +49,7 @@ ActionCreator {
      * Button { onClicked: sendCode.run() }
      */
     signal setCode(string code)
+    signal resendCode()
     signal authCodeAccepted()
     signal authCodeError(string error, bool isLengthWarning)
 

@@ -205,12 +205,12 @@ Page {
             AppActions.chat.jumpToMessage(Telegram.chats.currentChat.lastMessage.id)
         }
         iconName: "toolkit_chevron-down_3gu"
-        anchors.bottom: infoBox.enabled ? infoBox.top : msgListScrollView.bottom
+        anchors.bottom: infoBox.enabled ? infoBox.top : msgListLayout.bottom
         visibleState: msgList.visibleArea.yPosition < 1.0 - msgList.visibleArea.heightRatio - 0.01 && !attach_panel_object.visible
     }
 
-    ScrollView {
-        id: msgListScrollView
+    ColumnLayout {
+        id: msgListLayout
         anchors {
             left: parent.left
             top: parent.top
@@ -218,54 +218,124 @@ Page {
             bottom: writableChatInfo.visible? writableChatInfo.top : input.top
         }
 
-        ListView {
-            id: msgList
-            clip: true
-            anchors {
-                fill: parent
-                bottomMargin: Suru.units.gu(1)
+        EmbeddedNotification {
+            id: chatActionBar
+            Layout.preferredHeight: implicitHeight
+            Layout.fillWidth: true
+            displayText: {
+                switch(currentChat.chatActionBar.type) {
+                    case QTdObject.CHAT_ACTIONBAR_ADDCONTACT:
+                        return i18n.tr("Unknown contact");
+                    case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
+                        return i18n.tr("You were added to an unknown chat");
+                    default:
+                        return "???";
+                } 
             }
-
-            // WORKAROUND: Fix for wrong grid unit size
-            Component.onCompleted: root.flickable_responsive_scroll_fix(msgList)
-
-            //highlightRangeMode: ListView.StrictlyEnforceRange
-            highlightRangeMode: ListView.ApplyRange
-
-            model: Telegram.chats.messageList
-            verticalLayoutDirection: ListView.BottomToTop
-            delegate: Component {
-                Loader {
-                    id: loader
-                    width: parent.width
-                    height: childrenRect.height
-                    Component.onCompleted: setSource(delegateMap.findComponent(modelData.content.type), {
-                        message: modelData,
-                        chat: Telegram.chats.chat,
-                        indicatorsEnabled: Telegram.settingsStore.indicators
-                    })
-                    asynchronous: false
+        // CHAT_ACTIONBAR_INVITEMEMBERS,
+        // CHAT_ACTIONBAR_JOINREQUEST,
+        // CHAT_ACTIONBAR_REPORTADDBLOCK,
+        // CHAT_ACTIONBAR_REPORTSPAM,
+        // CHAT_ACTIONBAR_REPORTUNRELATEDLOCATION,
+        // CHAT_ACTIONBAR_SHAREPHONENUMBER,
+            primaryActionText: {
+                switch(currentChat.chatActionBar.type) {
+                    case QTdObject.CHAT_ACTIONBAR_ADDCONTACT:
+                        return i18n.tr("Add to contacts");
+                    case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
+                        return i18n.tr("Report spam and leave");
+                    default:
+                        return "???";
                 }
             }
-
-            visibleArea.onYPositionChanged: {
-                if (visibleArea.yPosition < 0.05 && model.count > 10) {
-                    AppActions.chat.loadOlderMessages()
-                }
-
-                if (visibleArea.yPosition > 1 - visibleArea.heightRatio - 0.05 && model.count > 10) {
-                    AppActions.chat.loadNewerMessages()
-                }
+            onPrimaryActionTriggered: {
+                switch(currentChat.chatActionBar.type) {
+                    case QTdObject.CHAT_ACTIONBAR_ADDCONTACT:
+                        AppActions.user.addContact("", currentChat.user.firstName, currentChat.user.lastName, currentChat.user.id)
+                        break;
+                    case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
+                        AppActions.chat.reportChat(currentChat.id, QTdChatReportReason.ChatReportReasonSpam, "")
+                        Appactions.view.popFromStack()
+                        AppActions.chat.leaveChat(currentChat.id)
+                        break;
+                } 
             }
+            negativeAction: {
+                switch(currentChat.chatActionBar.type) {
+                    case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
+                        return true;
+                    default:
+                        return false;
+                }    
+            }
+            closeable: true
+            visible: false //currentChat.hasChatActionBar
+            onDismissed: AppActions.chat.removeChatActionBar()
+        }
 
-            onMovingChanged: {
-                if (moving && highlightRangeMode != ListView.NoHighlightRange) {
-                    // this would smooth scrolling maybe, but must not be set when jumping to messages
-                    // highlightRangeMode = ListView.NoHighlightRange;
+        EmbeddedNotification {
+            id: pinnedMessagesInformation
+            Layout.preferredHeight: implicitHeight
+            Layout.fillWidth: true
+            displayText: i18n.tr("3 pinned messages")
+            primaryActionText: i18n.tr("Open pinned messages list")
+            visible: false
+        }
+
+        ScrollView {
+            Layout.fillHeight: true
+            Layout.fillWidth: true
+            ListView {
+                id: msgList
+                clip: true
+                anchors {
+                    fill: parent
+                    bottomMargin: Suru.units.gu(1)
+                }
+
+                // WORKAROUND: Fix for wrong grid unit size
+                Component.onCompleted: root.flickable_responsive_scroll_fix(msgList)
+
+                //highlightRangeMode: ListView.StrictlyEnforceRange
+                highlightRangeMode: ListView.ApplyRange
+
+                model: Telegram.chats.messageList
+                verticalLayoutDirection: ListView.BottomToTop
+                delegate: Component {
+                    Loader {
+                        id: loader
+                        width: parent.width
+                        height: childrenRect.height
+                        Component.onCompleted: setSource(delegateMap.findComponent(modelData.content.type), {
+                            message: modelData,
+                            chat: Telegram.chats.chat,
+                            indicatorsEnabled: Telegram.settingsStore.indicators
+                        })
+                        asynchronous: false
+                    }
+                }
+
+                visibleArea.onYPositionChanged: {
+                    if (visibleArea.yPosition < 0.05 && model.count > 10) {
+                        AppActions.chat.loadOlderMessages()
+                    }
+
+                    if (visibleArea.yPosition > 1 - visibleArea.heightRatio - 0.05 && model.count > 10) {
+                        AppActions.chat.loadNewerMessages()
+                    }
+                }
+
+                onMovingChanged: {
+                    if (moving && highlightRangeMode != ListView.NoHighlightRange) {
+                        // this would smooth scrolling maybe, but must not be set when jumping to messages
+                        // highlightRangeMode = ListView.NoHighlightRange;
+                    }
                 }
             }
         }
     }
+
+    
 
     InputInfoBox {
         id: infoBox
@@ -543,13 +613,13 @@ Page {
                     Qt.inputMethod.commit()
                     switch (d.chatState) {
                     case ChatState.Default:
-                        if (currentChat.draftMessage.inputMessageText.text != entry.text || draftReplyId != 0) {
+                        if (currentChat && currentChat.draftMessage.inputMessageText.text != entry.text || draftReplyId != 0) {
                             AppActions.chat.setChatDraftMessage(entry.text, 0)
                         }
                         break
                     case ChatState.ReplyingToMessage:
                         var replyId = d.messageOfInterest ? d.messageOfInterest.id : 0
-                        if (currentChat.draftMessage.inputMessageText.text != entry.text || draftReplyId != replyId) {
+                        if (currentChat && currentChat.draftMessage.inputMessageText.text != entry.text || draftReplyId != replyId) {
                             AppActions.chat.setChatDraftMessage(entry.text, replyId)
                         }
                         break

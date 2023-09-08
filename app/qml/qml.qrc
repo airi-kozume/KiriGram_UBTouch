@@ -43,6 +43,7 @@
         <file>components/SetTTLDialog.qml</file>
         <file>components/StickerPanel.qml</file>
         <file>components/StickerSetsBox.qml</file>
+        <file>components/EmbeddedNotification.qml</file>
         <file>components/UserProfile.qml</file>
         <file>components/VCardParser.qml</file>
         <file>components/WaitingBar.qml</file>

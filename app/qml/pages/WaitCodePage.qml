@@ -11,6 +11,9 @@ Page {
     property color hf: Suru.foregroundColor
     property color hb: Suru.backgroundColor
     property color hd: Suru.neutralColor
+    property string currentType: ""
+    property string nextType: ""
+    property int resendTimeout: 0
 
     header: UITK.PageHeader {
         id: header
@@ -32,6 +35,23 @@ Page {
             top: parent.top
             topMargin: Suru.units.gu(2)
         }
+        Label {
+            width: parent.width
+            wrapMode: Text.Wrap
+            text: i18n.tr("A code was sent via Telegram to your other devices.")
+            visible: currentType === "authenticationCodeTypeTelegramMessage"
+        }
+        Label {
+            width: parent.width
+            wrapMode: Text.Wrap
+            text: i18n.tr("A code was sent via text message to your phone.")
+            visible: currentType === "authenticationCodeTypeSms"
+        }
+        Label {
+            width: parent.width
+            wrapMode: Text.Wrap
+            text: i18n.tr("Please enter it here:")
+        }
         UITK.TextField {
             id: codeField
             width: parent.width
@@ -47,11 +67,26 @@ Page {
               }
             }
         }
-
         Label {
             width: parent.width
             wrapMode: Text.Wrap
-            text: i18n.tr("A code was sent via Telegram to your other devices. Please enter it here.")
+            text: i18n.tr("If you do not receive any code after %1 seconds press retry to receive the code via an alternate method").arg(resendTimeout)
+            visible: nextType !== ""
+        }
+        Button {
+            id: resendButton
+            text: i18n.tr("Resend code...")
+            width: parent.width
+            onClicked: AppActions.auth.resendCode()
+            visible: nextType !== ""
+            enabled: false
+        }
+        Label {
+            id: resendInfo
+            width: parent.width
+            wrapMode: Text.Wrap
+            text: i18n.tr("Note: If this is your first signup to Telegram you must register your account via an official mobile App (Android or iOS) first.")
+            color: theme.palette.normal.activity
         }
 
         Label {
@@ -60,7 +95,17 @@ Page {
             horizontalAlignment: Text.AlignHCenter
 
             visible: text != ''
-            color: "red"
+            color: theme.palette.normal.negative
+        }
+    }
+
+    Timer {
+        interval: resendTimeout
+        running: resendTimeout != 0
+        repeat: false
+        onTriggered: {
+            resendButton.enabled = true
+            resendInfo.visible = true
         }
     }
 

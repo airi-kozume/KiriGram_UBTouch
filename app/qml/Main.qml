@@ -1,4 +1,5 @@
 import QtQuick 2.9
+import QtQuick.Window 2.4
 import QtQuick.Controls 2.2
 import QtQuick.Controls.Suru 2.2
 import Ubuntu.Components 1.3 as UITK
@@ -62,9 +63,12 @@ UITK.MainView {
 
     // Placed in MainView for convenience.
     function flickable_responsive_scroll_fix(flickable) {
-        // WORKAROUND: Fix for wrong grid unit size
-        flickable.flickDeceleration = 1500 * units.gridUnit / 8
-        flickable.maximumFlickVelocity = 2500 * units.gridUnit / 8
+        // "Screen.devicePixelRatio === 1" means scaling is managed by the OS, in that case tune scroll velocity, otherwise let Qt do the job
+        if (Screen.devicePixelRatio === 1 ) {
+            var scaleFactor = units.gridUnit / 8;
+            flickable.maximumFlickVelocity = flickable.maximumFlickVelocity * scaleFactor;
+            flickable.flickDeceleration = flickable.flickDeceleration * scaleFactor;
+        }
     }
 
     Connections {

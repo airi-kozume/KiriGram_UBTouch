@@ -30,6 +30,7 @@
 #include "utils/await.h"
 #include "requests/content/imessageattachmentcontent.h"
 #include "requests/content/imessagecaptioncontent.h"
+#include "chat/requests/qtdreportchatrequest.h"
 
 Q_GLOBAL_STATIC(QAudioRecorder, m_voiceNoteRecorder)
 
@@ -714,4 +715,51 @@ void QTdMessageListModel::deleteVoiceNote(const QString &filename)
     {
         qWarning() << "Could not delete temp voice note:" << filename;
     }
+}
+
+void QTdMessageListModel::removeChatActionBar()
+{
+    QJsonObject removeChatActionBarRequest = QJsonObject {
+        { "@type", "removeChatActionBar" },
+        { "chat_id", m_chat->id() }
+    };
+    QTdClient::instance()->send(removeChatActionBarRequest);
+}
+
+void QTdMessageListModel::reportChat(const QString chatId, const QTdChatReportReason::ChatReportReasonType &reason, const QString &text)
+{
+
+    QScopedPointer<QTdReportChatRequest> req(new QTdReportChatRequest);
+    req->setChatId(chatId);
+    //req->setMessageIds(messages);
+    QScopedPointer<QTdChatReportReason> reasonObj;
+    switch(reason) {
+        case QTdChatReportReason::ChatReportReasonChildAbuse:
+            reasonObj.reset(new QTdChatReportReasonChildAbuse());
+            break;
+        case QTdChatReportReason::ChatReportReasonCopyright:
+            reasonObj.reset(new QTdChatReportReasonCopyright());
+            break;
+        case QTdChatReportReason::ChatReportReasonCustom:
+            reasonObj.reset(new QTdChatReportReasonCustom());
+            break;
+        case QTdChatReportReason::ChatReportReasonFake:
+            reasonObj.reset(new QTdChatReportReasonFake());
+            break;
+        case QTdChatReportReason::ChatReportReasonPornography:
+            reasonObj.reset(new QTdChatReportReasonPornograhpy());
+            break;
+        case QTdChatReportReason::ChatReportReasonSpam:
+            reasonObj.reset(new QTdChatReportReasonSpam());
+            break;
+        case QTdChatReportReason::ChatReportReasonUnrelatedLocation:
+            reasonObj.reset(new QTdChatReportReasonUnrelatedLocation());
+            break;
+        case QTdChatReportReason::ChatReportReasonViolence:
+            reasonObj.reset(new QTdChatReportReasonViolence());
+            break;
+    }
+    req->setReason(reasonObj.data());
+    req->setText(text);
+    req->sendAsync();
 }

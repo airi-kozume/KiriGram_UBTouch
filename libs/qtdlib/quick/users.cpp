@@ -28,3 +28,7 @@ void Users::addUser(const QString &userName, const QString &firstName, const QSt
 {
     QTdUsers::instance()->addUser(userName, firstName, lastName);
 }
+
+void Users::addContact(const QString &phoneNumber, const QString &firstName, const QString &lastName, const qint64 userId) {
+    QTdUsers::instance()->addContact(phoneNumber, firstName, lastName, userId);
+}

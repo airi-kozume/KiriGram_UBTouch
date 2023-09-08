@@ -60,4 +60,6 @@ KeyTable {
     property string openMessageContent
     property string setTTL
     property string sendSetTTL
+    property string removeChatActionBar
+    property string reportChat
 }

@@ -110,8 +110,8 @@ void QTdClient::send(const QJsonObject &json)
 
 QFuture<QTdResponse> QTdClient::sendAsync(QTdRequest *obj, void (QTdClient::*signal)(QJsonObject))
 {
-    QJsonObject data = obj->marshalJson();
     const QString tag = getTag();
+    QJsonObject data = obj->marshalJson();
     data["@extra"] = tag;
     QFuture<QTdResponse> f = QtConcurrent::run([this](void (QTdClient::*s)(QJsonObject), const QJsonObject &data, const QString &tag) -> QTdResponse {
         // TODO: Should we wrap this up in a QRunnable instead of using an event loop
@@ -274,6 +274,8 @@ void QTdClient::init()
     m_events.insert(QStringLiteral("updateDeleteMessages"), [=](const QJsonObject &data) { emit updateDeleteMessages(data); });
 
     m_events.insert(QStringLiteral("updateUserChatAction"), [=](const QJsonObject &data) { emit updateUserChatAction(data); });
+    m_events.insert(QStringLiteral("updateChatActionBar"), [=](const QJsonObject &data) { emit updateChatActionBar(data); });
+    
     m_events.insert(QStringLiteral("updateChatNotificationSettings"), [=](const QJsonObject &data) { emit updateChatNotificationSettings(data); });
     m_events.insert(QStringLiteral("updateChatOnlineMemberCount"), [=](const QJsonObject &data) { emit updateChatOnlineMemberCount(data); });
 

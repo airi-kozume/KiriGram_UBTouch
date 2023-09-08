@@ -17,6 +17,8 @@ class QTdObject : public QObject
     Q_OBJECT
     Q_DISABLE_COPY(QTdObject)
     Q_PROPERTY(Type type READ type NOTIFY typeChanged)
+    Q_PROPERTY(QString typeString READ typeString NOTIFY typeChanged)
+    
 public:
     explicit QTdObject(QObject *parent = nullptr);
 
@@ -67,6 +69,13 @@ public:
         CHAT_ACTION_UPLOADING_VOICE_NOTE,
         CHAT_ACTION_CHOOSING_STICKER,
         CHAT_ACTION_UNKNOWN,
+        CHAT_ACTIONBAR_ADDCONTACT,
+        CHAT_ACTIONBAR_INVITEMEMBERS,
+        CHAT_ACTIONBAR_JOINREQUEST,
+        CHAT_ACTIONBAR_REPORTADDBLOCK,
+        CHAT_ACTIONBAR_REPORTSPAM,
+        CHAT_ACTIONBAR_REPORTUNRELATEDLOCATION,
+        CHAT_ACTIONBAR_SHAREPHONENUMBER,
         CHAT_MEMBER,
         CHAT_MEMBER_STATUS_ADMIN,
         CHAT_MEMBER_STATUS_BANNED,

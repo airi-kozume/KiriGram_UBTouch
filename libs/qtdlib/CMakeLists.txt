@@ -60,10 +60,12 @@ set(
     auth/requests/qtdauthparametersresponse.cpp
     auth/requests/qtdauthpasswordresponse.cpp
     auth/requests/qtdauthphonenumberresponse.cpp
+    auth/requests/qtdauthresendcoderequest.cpp
     call/qtdcalldiscardreason.cpp
     chat/qtdbasicgroupchat.cpp
     chat/qtdchat.cpp
     chat/qtdchataction.cpp
+    chat/qtdchatactionbar.cpp
     chat/qtdchatactionfactory.cpp
     chat/qtdchatlistmodel.cpp
     chat/qtdchatlistsortfiltermodel.cpp
@@ -104,6 +106,7 @@ set(
     chat/requests/qtdcheckchatinvitelinkrequest.cpp
     chat/requests/qtdjoinchatbyinvitelinkrequest.cpp
     chat/requests/qtdsetchatmessagettlrequest.cpp
+    chat/requests/qtdchatreportreason.cpp
     client/qtdclient.cpp
     client/qtdhandle.cpp
     client/qtdthread.cpp
