@@ -1,5 +1,14 @@
 #include "qtdchatbackground.h"
 
+
+QTdChatBackground::QTdChatBackground(QObject *parent, qint64 id, QString name, QString url)
+    : QTdRequest(parent)
+    , m_id(id)
+    , m_name(name)
+    , m_url(url)
+{
+}
+
 QString QTdChatBackground::qmlId() const
 {
     return m_id.toQmlValue();
@@ -7,22 +16,12 @@ QString QTdChatBackground::qmlId() const
 
 qint64 QTdChatBackground::id() const
 {
-    return m_id;
+    return m_id.value();
 }
 
-bool QTdChatBackground::isDefault() const
+bool QTdChatBackground::isSelected() const
 {
     return m_isDefault;
-}
-
-bool QTdChatBackground::isDark() const
-{
-    return m_isDark;
-}
-
-bool QTdChatBackground::isBlurred() const
-{
-    return m_isBlurred;
 }
 
 QString QTdChatBackground::name() const
@@ -30,12 +29,7 @@ QString QTdChatBackground::name() const
     return m_name;
 }
 
-ChatBackgroundType QTdChatBackground::type() const
+QString QTdChatBackground::url() const
 {
-    return m_type;
-}
-
-QTdChatBackgroundDocument* QTdChatBackground::document() const
-{
-    return m_document;
+    return m_url;
 }

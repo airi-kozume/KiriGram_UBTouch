@@ -12,6 +12,7 @@
 #include "chat/qtdchat.h"
 #include "chat/requests/qtdchatreportreason.h"
 #include "chat/qtdchatlistmodel.h"
+#include "background/qtdbackgroundlistmodel.h"
 #include "chat/qtdchatlistsortfiltermodel.h"
 #include "connections/qtdconnectionstate.h"
 #include "user/qtduser.h"
@@ -81,6 +82,7 @@ void QTdLib::registerQmlTypes()
     qmlRegisterType<Users>(uri, 1, 0, "Users");
     qmlRegisterType<Contacts>(uri, 1, 0, "Contacts");
     qmlRegisterType<QTdChatListModel>(uri, 1, 0, "ChatList");
+    qmlRegisterType<QTdBackgroundListModel>(uri, 1, 0, "BackgroundList");
     qmlRegisterType<QTdChatListSortFilterModel>(uri, 1, 0, "SortedChatList");
     qmlRegisterType<QTdMessageListModel>(uri, 1, 0, "MessageList");
 

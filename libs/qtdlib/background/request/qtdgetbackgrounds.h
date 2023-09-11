@@ -1,6 +1,11 @@
 #ifndef QTDGETBACKGROUNDS_H
 #define QTDGETBACKGROUNDS_H
 
+#include <QObject>
+#include <QtConcurrent>
+#include "common/qtdrequest.h"
+#include "common/qtdresponse.h"
+
 class QTdGetBackgrounds : public QTdRequest
 {
     Q_OBJECT

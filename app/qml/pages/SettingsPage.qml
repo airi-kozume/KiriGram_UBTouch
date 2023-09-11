@@ -147,7 +147,7 @@ Page {
                 UITK.ListItem {
                     width: parent.width
                     height: chatBackground.height
-                    onClicked: AppActions.view.pushToStack("qrc:/pages/settings/ChatBackgroundPage.qml")
+                    onClicked: AppActions.view.pushToStack("qrc:/pages/settings/ChatBackgroundPage.qml", {})
                     UITK.ListItemLayout {
                         id: chatBackground
                         UITK.Icon {

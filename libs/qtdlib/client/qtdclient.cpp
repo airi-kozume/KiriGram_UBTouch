@@ -283,7 +283,7 @@ void QTdClient::init()
     m_events.insert(QStringLiteral("updateFileGenerationStop"), [=](const QJsonObject &data) { emit updateFileGenerationStop(data); });
 
     m_events.insert(QStringLiteral("updateSelectedBackground"), [=](const QJsonObject &data) { emit updateSelectedBackground(data); });
-    //m_events.insert(QStringLiteral("backgrounds"), [=](const QJsonObject &data) { emit updateSelectedBackground(data); });
+    m_events.insert(QStringLiteral("updateChatBackground"), [=](const QJsonObject &data) { emit updateChatBackground(data); });
 
     m_events.insert(QStringLiteral("messages"), [=](const QJsonObject &data) { emit messages(data); });
     m_events.insert(QStringLiteral("message"), [=](const QJsonObject &data) { emit message(data); });
@@ -296,6 +296,9 @@ void QTdClient::init()
     m_events.insert(QStringLiteral("updateNewMessage"), [=](const QJsonObject &data) { emit updateNewMessage(data); });
     m_events.insert(QStringLiteral("updateMessageInteractionInfo"), [=](const QJsonObject &data) { emit updateMessageInteractionInfo(data); });
     m_events.insert(QStringLiteral("chats"), [=](const QJsonObject &data) { emit chats(data); });
+    m_events.insert(QStringLiteral("backgrounds"), [=](const QJsonObject &data) { emit backgrounds(data); });
+    m_events.insert(QStringLiteral("httpUrl"), [=](const QJsonObject &data) { emit background(data); });
+    //m_events.insert(QStringLiteral("background"), [=](const QJsonObject &data) { emit background(data); });
     m_events.insert(QStringLiteral("chat"), [=](const QJsonObject &data) { emit chat(data); });
     m_events.insert(QStringLiteral("error"), [=](const QJsonObject &data) { emit error(data); });
     m_events.insert(QStringLiteral("ok"), [=](const QJsonObject &data) { emit ok(data); });

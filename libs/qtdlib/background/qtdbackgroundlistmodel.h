@@ -1,7 +1,8 @@
 #ifndef QTDBACKGROUNDLISTMODEL_H
 #define QTDBACKGROUNDLISTMODEL_H
 
-import "qtdchatbackground.h"
+#include "qtdchatbackground.h"
+#include "models/QmlObjectListModel.h"
 
 class QTdBackgroundListModel : public QObject
 {
@@ -11,7 +12,7 @@ public:
     explicit QTdBackgroundListModel(QObject *parent = nullptr);
     QQmlObjectListModel<QTdChatBackground> *model() const;
 
-slots:
+public slots:
     void loadBackgrounds();
 
 signals:
@@ -20,7 +21,11 @@ signals:
 private:
     QPointer<QQmlObjectListModel<QTdChatBackground>> m_model;
 
+private slots:
     void handleUpdateSelectedBackground(const QJsonObject &json);
+    void handleUpdateChatBackground(const QJsonObject &json);
+    void handleBackgrounds(const QJsonObject &data);
+    void handleBackground(const QJsonObject &data);
 };
 
-#endif //QTDBACKGROUNDLISTMODEL_H
+#endif // QTDBACKGROUNDLISTMODEL_H

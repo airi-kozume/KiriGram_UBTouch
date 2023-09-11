@@ -71,6 +71,7 @@ set(
     background/qtdbackgroundlistmodel.cpp
     background/qtdchatbackground.cpp
     background/request/qtdgetbackgrounds.cpp
+    background/request/qtdgetbackgroundurl.cpp
     call/qtdcalldiscardreason.cpp
     chat/qtdbasicgroupchat.cpp
     chat/qtdchat.cpp
