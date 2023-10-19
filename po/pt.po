@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-08-07 21:08+0000\n"
-"PO-Revision-Date: 2023-07-24 22:07+0000\n"
+"PO-Revision-Date: 2023-10-27 09:27+0000\n"
 "Last-Translator: Ivo Xavier <ivofernandes12@gmail.com>\n"
 "Language-Team: Portuguese <https://hosted.weblate.org/projects/ubports/"
 "teleports/pt/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.0-dev\n"
+"X-Generator: Weblate 5.2-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -582,7 +582,7 @@ msgstr "Origem desconhecida"
 
 #: ../app/qml/pages/MessageListPage.qml:230
 msgid "You were added to an unknown chat"
-msgstr ""
+msgstr "Você foi adicionado a uma conversa desconhecida"
 
 #: ../app/qml/pages/MessageListPage.qml:244
 #, fuzzy
@@ -592,7 +592,7 @@ msgstr "Adicionar contacto"
 
 #: ../app/qml/pages/MessageListPage.qml:246
 msgid "Report spam and leave"
-msgstr ""
+msgstr "Reportar spam e sair"
 
 #: ../app/qml/pages/MessageListPage.qml:280
 #, fuzzy
