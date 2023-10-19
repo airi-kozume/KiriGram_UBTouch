@@ -8,17 +8,17 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-08-07 21:08+0000\n"
-"PO-Revision-Date: 2023-07-24 22:07+0000\n"
-"Last-Translator: Dan <jonweblin2205@protonmail.com>\n"
+"PO-Revision-Date: 2023-10-27 09:27+0000\n"
+"Last-Translator: Serhii Horichenko <m@sgg.im>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/ubports/"
 "teleports/uk/>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
-"%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 5.0-dev\n"
+"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 5.2-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -26,15 +26,15 @@ msgstr "Назад"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:9
 msgid "Do you want to attach this in compressed or uncompressed quality?"
-msgstr "Ви хочете прикріпити його в стиснутій або нестиснутій якості?"
+msgstr "Ви хочете прикріпити це в стиснутій чи гарній якості?"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:11
 msgid "Compressed picture"
-msgstr "Стиснене зображення"
+msgstr "Стиснуте зображення"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:12
 msgid "Uncompressed picture"
-msgstr "Нестиснене зображення"
+msgstr "Нестиснуте зображення"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -51,7 +51,7 @@ msgstr "Видалити повідомлення"
 
 #: ../app/qml/components/DeleteDialog.qml:13
 msgid "Do you really want to delete it?"
-msgstr "Ви дійсно хочете видалити його?"
+msgstr "Ви дійсно хочете це видалити?"
 
 #: ../app/qml/components/DeleteDialog.qml:13
 msgid ""
@@ -127,7 +127,7 @@ msgstr "Надіслати push-повідомлення"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:34
 msgid "Schedule message:"
-msgstr "Заплановане повідомлення:"
+msgstr "Запланувати повідомлення:"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:53
 msgid "Send immediately"
@@ -135,11 +135,11 @@ msgstr "Надіслати негайно"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:60
 msgid "Wait until specified date and time"
-msgstr "Дочекайтеся вказаної дати та часу"
+msgstr "Дочекатися вказаної дати та часу"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:68
 msgid "Wait until the receiver goes online"
-msgstr "Зачекайте, поки приймач увімкнеться"
+msgstr "Дочекатися, коли отримувач буде онлайн"
 
 #: ../app/qml/components/SetTTLDialog.qml:17
 msgid "Self-destruct timer for messages in this chat:"
@@ -185,11 +185,11 @@ msgstr "Учасники: %1"
 
 #: ../app/qml/delegates/MessageBasicGroupChatCreate.qml:6
 msgid "Channel called <b>%1</b> created"
-msgstr "Створено канал з назвою <b>%1</b>"
+msgstr "Канал <b>%1</b> створений"
 
 #: ../app/qml/delegates/MessageBasicGroupChatCreate.qml:7
 msgid "%1 created a group called <b>%2</b>"
-msgstr "%1 створив групу під назвою <b>%2</b>"
+msgstr "%1 створив(ла) групу під назвою <b>%2</b>"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:49
 msgid "Copy"
@@ -216,11 +216,11 @@ msgstr "Переслати"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:8
 msgid "%1 joined the group"
-msgstr "%1 приєднався до групи"
+msgstr "%1 долучається до групи"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:9
 msgid "%1 added %2"
-msgstr "%1 додав(ла) %2"
+msgstr "%1 додає %2"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:10
 msgid "Unknown joined group"
@@ -239,7 +239,7 @@ msgstr "Фото каналу змінено:"
 
 #: ../app/qml/delegates/MessageChatChangePhoto.qml:33
 msgid "%1 changed the chat photo:"
-msgstr "%1 змінив фото чату:"
+msgstr "%1 змінює фото чату:"
 
 #: ../app/qml/delegates/MessageChatChangeTitle.qml:6
 msgid "Channel title has been changed to <b>%1</b>"
@@ -247,17 +247,17 @@ msgstr "Назву каналу змінено на <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatChangeTitle.qml:7
 msgid "%1 changed the chat title to <b>%2</b>"
-msgstr "%1 змінив назву чату на <b>%2</b>"
+msgstr "%1 змінює назву чату на <b>%2</b>"
 
 #: ../app/qml/delegates/MessageChatDeleteMember.qml:6
 msgid "%1 left the group"
-msgstr "%1 покинув групу"
+msgstr "%1 залишає групу"
 
 #. TRANSLATORS: Notification message saying: person A removed person B (from a group)
 #: ../app/qml/delegates/MessageChatDeleteMember.qml:7
 #: ../push/pushhelper.cpp:238
 msgid "%1 removed %2"
-msgstr "%1 видалив(ла) %2"
+msgstr "%1 видаляє %2"
 
 #: ../app/qml/delegates/MessageChatDeletePhoto.qml:6
 msgid "Channel photo has been removed"
@@ -265,7 +265,7 @@ msgstr "Фото каналу видалено"
 
 #: ../app/qml/delegates/MessageChatDeletePhoto.qml:7
 msgid "%1 deleted the chat photo"
-msgstr "%1 видалив(ла) фотографію в чаті"
+msgstr "%1 видаляє фото чату"
 
 #: ../app/qml/delegates/MessageChatSetTTL.qml:4
 msgid "Self-destruct timer was set to <b>%1</b>"
@@ -278,11 +278,11 @@ msgstr "Групу підвищено до Супергрупи"
 
 #: ../app/qml/delegates/MessageContactRegistered.qml:5
 msgid "%1 has joined Telegram!"
-msgstr "%1 приєднався до Telegram!"
+msgstr "%1 приєднується до Telegram!"
 
 #: ../app/qml/delegates/MessageContentBase.qml:40
 msgid "Forwarded from %1"
-msgstr "Переслано з %1"
+msgstr "Переслано від %1"
 
 #. TRANSLATORS: This is the duration of a phone call in hours:minutes:seconds format
 #: ../app/qml/delegates/MessageContentCall.qml:59
@@ -295,16 +295,16 @@ msgstr "Голосове повідомлення"
 
 #: ../app/qml/delegates/MessageDateItem.qml:4
 msgid "Some date missing"
-msgstr "Відсутня якась дата"
+msgstr "Відсутня дата"
 
 #: ../app/qml/delegates/MessageJoinByLink.qml:5
 msgid "%1 joined by invite link"
-msgstr "%1 приєднався за посиланням"
+msgstr "%1 приєднується за посиланням"
 
 #: ../app/qml/delegates/MessagePinMessage.qml:6
 #: ../app/qml/delegates/MessagePinMessage.qml:7 ../push/pushhelper.cpp:301
 msgid "%1 pinned a message"
-msgstr "%1 закріпив(ла) повідомлення"
+msgstr "%1 закріплює повідомлення"
 
 #: ../app/qml/delegates/MessageScreenshotTaken.qml:4
 msgid "A screenshot has been taken"
@@ -325,7 +325,7 @@ msgstr "Непідтримуване повідомлення"
 
 #: ../app/qml/delegates/NotImplementedYet.qml:12
 msgid "Unknown message type, see logfile for details..."
-msgstr "Невідомий тип повідомлення, див. файл журналу для деталей..."
+msgstr "Невідомий тип повідомлення, детальніше у файлі журналу..."
 
 #: ../app/qml/middleware/ChatMiddleware.qml:106
 msgid "Are you sure you want to clear the history?"
@@ -342,7 +342,7 @@ msgstr "Ви впевнені, що хочете вийти з чату?"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:119
 msgid "Leave"
-msgstr "Покинути"
+msgstr "Вийти"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:135
 msgid "Join group"
@@ -358,7 +358,7 @@ msgstr "Ви впевнені, що хочете видалити цей про�
 
 #: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:156
 msgid "About"
-msgstr "Про застосунок"
+msgstr "Про програму"
 
 #. TRANSLATORS: Application name.
 #: ../app/qml/pages/AboutPage.qml:65 ../push/pushhelper.cpp:114
@@ -478,11 +478,11 @@ msgstr "Нічний режим"
 
 #: ../app/qml/pages/ChatListPage.qml:181
 msgid "Select destination:"
-msgstr "Вибрати пункт призначення:"
+msgstr "Виберіть призначення:"
 
 #: ../app/qml/pages/ChatListPage.qml:182
 msgid "or cancel the operation"
-msgstr "або скасувати операцію"
+msgstr "або скасуйте операцію"
 
 #: ../app/qml/pages/ChatListPage.qml:227
 msgid "Leave chat"
@@ -565,9 +565,8 @@ msgid ""
 "The app will close automatically when the logout process ends.\n"
 "Please, don't close it manually!"
 msgstr ""
-"Застосунок закриється автоматично після завершення процесу виходу з "
-"системи.\n"
-"Будь ласка, не закривайте його вручну!"
+"Програма закриється автоматично після завершення процесу виходу з системи.\n"
+"Будь ласка, не закривайте її вручну!"
 
 #: ../app/qml/pages/MessageListPage.qml:38
 msgid ", %1 online"
@@ -581,36 +580,28 @@ msgid "Telegram"
 msgstr "Telegram"
 
 #: ../app/qml/pages/MessageListPage.qml:228
-#, fuzzy
-#| msgid "Unknown origin"
 msgid "Unknown contact"
-msgstr "Невідоме походження"
+msgstr "Невідомий контакт"
 
 #: ../app/qml/pages/MessageListPage.qml:230
 msgid "You were added to an unknown chat"
-msgstr ""
+msgstr "Вас додали до невідомого чату"
 
 #: ../app/qml/pages/MessageListPage.qml:244
-#, fuzzy
-#| msgid "Add Contact"
 msgid "Add to contacts"
-msgstr "Додати контакт"
+msgstr "Додати до контактів"
 
 #: ../app/qml/pages/MessageListPage.qml:246
 msgid "Report spam and leave"
-msgstr ""
+msgstr "Повідомити про спам та вийти"
 
 #: ../app/qml/pages/MessageListPage.qml:280
-#, fuzzy
-#| msgid "%1 pinned a message"
 msgid "3 pinned messages"
-msgstr "%1 закріпив(ла) повідомлення"
+msgstr "3 закріплених повідомлення"
 
 #: ../app/qml/pages/MessageListPage.qml:281
-#, fuzzy
-#| msgid "%1 pinned a message"
 msgid "Open pinned messages list"
-msgstr "%1 закріпив(ла) повідомлення"
+msgstr "Відкрити список закріплених повідомлень"
 
 #: ../app/qml/pages/MessageListPage.qml:376
 msgid "You are not allowed to post in this channel"
@@ -723,8 +714,8 @@ msgid ""
 "account?"
 msgstr ""
 "Попередження: Видалення облікового запису призведе до видалення всіх даних, "
-"які ви коли-небудь отримували або надсилали за допомогою Telegram, за "
-"винятком даних, які ви явно зберегли за межами хмари Telegram. Ви дійсно "
+"які Ви коли-небудь отримували або надсилали за допомогою Telegram, за "
+"винятком даних, які Ви явно зберегли за межами хмари Telegram. Ви дійсно "
 "впевнені, що хочете видалити свій обліковий запис Telegram?"
 
 #: ../app/qml/pages/UserListPage.qml:38
@@ -761,11 +752,11 @@ msgstr "Введіть код"
 
 #: ../app/qml/pages/WaitCodePage.qml:41
 msgid "A code was sent via Telegram to your other devices."
-msgstr "На інші ваші пристрої було надіслано код у Telegram."
+msgstr "Код надісланий на інші Ваші пристрої через Telegram."
 
 #: ../app/qml/pages/WaitCodePage.qml:47
 msgid "A code was sent via text message to your phone."
-msgstr "Було надіслано код смс-повідомленням на ваш телефон."
+msgstr "Код надіслано текстовим повідомленням на Ваш телефон."
 
 #: ../app/qml/pages/WaitCodePage.qml:53
 msgid "Please enter it here:"
@@ -780,8 +771,8 @@ msgid ""
 "If you do not receive any code after %1 seconds press retry to receive the "
 "code via an alternate method"
 msgstr ""
-"Якщо ви не отримаєте код через %1 секунду, натисніть повторно, щоб отримати "
-"код іншим способом"
+"Якщо Ви не отримаєте код через %1 секунд, натисніть повторно для отримання "
+"коду в інший спосіб"
 
 #: ../app/qml/pages/WaitCodePage.qml:78
 msgid "Resend code..."
@@ -792,9 +783,9 @@ msgid ""
 "Note: If this is your first signup to Telegram you must register your "
 "account via an official mobile App (Android or iOS) first."
 msgstr ""
-"Примітка: Якщо ви вперше реєструєтесь у Telegram, вам необхідно спочатку "
-"зареєструвати свій обліковий запис через офіційний мобільний застосунок "
-"(Android або iOS)."
+"Примітка: Якщо Ви реєструєтесь у Telegram вперше, Вам необхідно спочатку "
+"зареєструвати свій обліковий запис через офіційну мобільну версію (Android "
+"або iOS)."
 
 #: ../app/qml/pages/WaitPasswordPage.qml:18
 msgid "Enter Password"
@@ -825,7 +816,7 @@ msgstr "Номер телефону"
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:88
 msgid "Please confirm your country code and enter your phone number."
-msgstr "Будь ласка, підтвердіть код вашої країни та введіть номер телефону."
+msgstr "Будь ласка, підтвердіть код своєї країни та введіть номер телефону."
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:92
 msgid "Manage Proxy Servers..."
@@ -881,9 +872,9 @@ msgid ""
 "Unsupported code verification was requested by the server. Please register "
 "your account via an official mobile App (Android or iOS) first and try again."
 msgstr ""
-"Сервер запросив перевірку коду, яка не підтримується. Будь ласка, спочатку "
-"зареєструйте свій обліковий запис через офіційний мобільний застосунок "
-"(Android або iOS) і спробуйте ще раз."
+"Сервер запросив непідтримувану перевірку коду. Будь ласка, зареєструйте свій "
+"обліковий запис через офіційну програму (Android або iOS) та спробуйте ще "
+"раз."
 
 #: ../app/qml/stores/AuthStateStore.qml:66
 msgid "Invalid phone number!"
