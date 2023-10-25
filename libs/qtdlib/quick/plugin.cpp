@@ -13,6 +13,11 @@
 #include "chat/requests/qtdchatreportreason.h"
 #include "chat/qtdchatlistmodel.h"
 #include "background/qtdbackgroundlistmodel.h"
+#include "background/qtdchatbackground.h"
+#include "background/qtdbackgroundtype.h"
+#include "background/qtdbackgroundtypefill.h"
+#include "background/qtdbackgroundtypepattern.h"
+#include "background/qtdbackgroundtypewallpaper.h"
 #include "chat/qtdchatlistsortfiltermodel.h"
 #include "connections/qtdconnectionstate.h"
 #include "user/qtduser.h"
@@ -82,7 +87,6 @@ void QTdLib::registerQmlTypes()
     qmlRegisterType<Users>(uri, 1, 0, "Users");
     qmlRegisterType<Contacts>(uri, 1, 0, "Contacts");
     qmlRegisterType<QTdChatListModel>(uri, 1, 0, "ChatList");
-    qmlRegisterType<QTdBackgroundListModel>(uri, 1, 0, "BackgroundList");
     qmlRegisterType<QTdChatListSortFilterModel>(uri, 1, 0, "SortedChatList");
     qmlRegisterType<QTdMessageListModel>(uri, 1, 0, "MessageList");
 
@@ -103,6 +107,14 @@ void QTdLib::registerQmlTypes()
 
     // qtdlib common
     qmlRegisterUncreatableType<QTdObject>(uri, 1, 0, "QTdObject", "Base TD c++ class");
+
+    // qtdlib background
+    qmlRegisterType<QTdBackgroundListModel>(uri, 1, 0, "BackgroundList");
+    qmlRegisterUncreatableType<QTdChatBackground>(uri, 1, 0, "QTdChatBackground", "c++ class");
+    qRegisterMetaType<QTdBackgroundType*>("QTdBackgroundType*");
+    qmlRegisterUncreatableType<QTdBackgroundTypeFill>(uri, 1, 0, "QTdBackgroundTypeFill", "c++ class");
+    qmlRegisterUncreatableType<QTdBackgroundTypePattern>(uri, 1, 0, "QTdBackgroundTypePattern", "c++ class");
+    qmlRegisterUncreatableType<QTdBackgroundTypeWallpaper>(uri, 1, 0, "QTdBackgroundTypeWallpaper", "c++ class");
 
     // qtdlib chat
     qmlRegisterUncreatableType<QTdChat>(uri, 1, 0, "QTdChat", "c++ class");

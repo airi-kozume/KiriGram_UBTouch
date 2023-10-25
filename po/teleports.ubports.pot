@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-09-10 23:23+0000\n"
+"POT-Creation-Date: 2023-10-25 21:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -684,6 +684,7 @@ msgid "Toggle message status indicators"
 msgstr ""
 
 #: ../app/qml/pages/SettingsPage.qml:160
+#: ../app/qml/pages/settings/ChatBackgroundPage.qml:19
 msgid "Chat Background"
 msgstr ""
 
@@ -843,6 +844,10 @@ msgstr ""
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:117
 msgid "HTTP only:"
+msgstr ""
+
+#: ../app/qml/pages/settings/ChatBackgroundPage.qml:130
+msgid "blur"
 msgstr ""
 
 #: ../app/qml/stores/AuthStateStore.qml:53

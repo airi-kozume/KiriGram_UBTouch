@@ -182,7 +182,6 @@ signals:
     void proxy(QJsonObject);
     void seconds(QJsonObject);
     void backgrounds(QJsonObject);
-    void background(QJsonObject);
 
 private slots:
     void handleRecv(const QJsonObject &data);

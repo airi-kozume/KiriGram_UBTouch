@@ -70,8 +70,16 @@ set(
     auth/requests/qtdauthresendcoderequest.cpp
     background/qtdbackgroundlistmodel.cpp
     background/qtdchatbackground.cpp
+    background/qtdbackgroundtype.cpp
+    background/qtdbackgroundtypefill.cpp
+    background/qtdbackgroundtypepattern.cpp
+    background/qtdbackgroundtypewallpaper.cpp
+    background/qtdbackgroundtypefill.cpp
+    background/qtdbackgroundfill.cpp
+    background/qtdbackgroundfillsolid.cpp
+    background/qtdbackgroundfillfreeformgradient.cpp
+    background/qtdbackgroundfillgradient.cpp
     background/request/qtdgetbackgrounds.cpp
-    background/request/qtdgetbackgroundurl.cpp
     call/qtdcalldiscardreason.cpp
     chat/qtdbasicgroupchat.cpp
     chat/qtdchat.cpp

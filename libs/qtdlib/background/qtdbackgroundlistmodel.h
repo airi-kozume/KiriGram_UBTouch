@@ -1,6 +1,7 @@
 #ifndef QTDBACKGROUNDLISTMODEL_H
 #define QTDBACKGROUNDLISTMODEL_H
 
+#include <QPointer>
 #include "qtdchatbackground.h"
 #include "models/QmlObjectListModel.h"
 
@@ -25,7 +26,6 @@ private slots:
     void handleUpdateSelectedBackground(const QJsonObject &json);
     void handleUpdateChatBackground(const QJsonObject &json);
     void handleBackgrounds(const QJsonObject &data);
-    void handleBackground(const QJsonObject &data);
 };
 
 #endif // QTDBACKGROUNDLISTMODEL_H

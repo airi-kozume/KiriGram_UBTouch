@@ -297,8 +297,6 @@ void QTdClient::init()
     m_events.insert(QStringLiteral("updateMessageInteractionInfo"), [=](const QJsonObject &data) { emit updateMessageInteractionInfo(data); });
     m_events.insert(QStringLiteral("chats"), [=](const QJsonObject &data) { emit chats(data); });
     m_events.insert(QStringLiteral("backgrounds"), [=](const QJsonObject &data) { emit backgrounds(data); });
-    m_events.insert(QStringLiteral("httpUrl"), [=](const QJsonObject &data) { emit background(data); });
-    //m_events.insert(QStringLiteral("background"), [=](const QJsonObject &data) { emit background(data); });
     m_events.insert(QStringLiteral("chat"), [=](const QJsonObject &data) { emit chat(data); });
     m_events.insert(QStringLiteral("error"), [=](const QJsonObject &data) { emit error(data); });
     m_events.insert(QStringLiteral("ok"), [=](const QJsonObject &data) { emit ok(data); });
