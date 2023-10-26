@@ -106,6 +106,11 @@ Page {
         }
     }
 
+    FlyingBackButton {
+        id: closeChatButton
+        onClicked: AppActions.view.popFromStack()
+    }
+
     Component.onCompleted: {
         if (isPhoto) {
             fileName = photoPreviewSource.toString();

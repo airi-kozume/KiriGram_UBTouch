@@ -28,6 +28,11 @@ Page {
         ]
     }
 
+    FlyingBackButton {
+        id: returnButton
+        onClicked: AppActions.view.popFromStack()
+    }
+
     Flickable {
         id: aboutFlickable
         anchors.fill: parent

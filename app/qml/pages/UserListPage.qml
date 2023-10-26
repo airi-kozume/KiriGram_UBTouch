@@ -46,6 +46,12 @@ Page {
         ]
     }
 
+    FlyingBackButton {
+        id: returnButton
+        onClicked: AppActions.view.popFromStack()
+        visible: !fastScroll.showing // userListView.flicking // hide when FastScroll is active
+    }
+
     Component {
         id: addDialog
         PopupDialog {

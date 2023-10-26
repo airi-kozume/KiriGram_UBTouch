@@ -54,6 +54,12 @@ Page {
             property color color: chat && chat.isSecret ? Qt.tint(Suru.backgroundColor, Qt.rgba(Suru.highlightColor.r, Suru.highlightColor.g, Suru.highlightColor.b, 0.4)) : Suru.backgroundColor
         }
     }
+
+    FlyingBackButton {
+        id: returnButton
+        onClicked: AppActions.view.popFromStack()
+    }
+
     Component {
         id: editUserDialog
         PopupDialog {

@@ -29,6 +29,7 @@
         <file>components/FastScroll.js</file>
         <file>components/FastScroll.qml</file>
         <file>components/FlyingButton.qml</file>
+        <file>components/FlyingBackButton.qml</file>
         <file>components/FormattedText.qml</file>
         <file>components/GenericPhoto.qml</file>
         <file>components/GroupPreviewDialog.qml</file>
