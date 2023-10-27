@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-08-07 21:08+0000\n"
-"PO-Revision-Date: 2023-10-27 09:27+0000\n"
+"PO-Revision-Date: 2023-11-11 09:34+0000\n"
 "Last-Translator: Serhii Horichenko <m@sgg.im>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/ubports/"
 "teleports/ru/>\n"
@@ -139,7 +139,7 @@ msgstr "Дождитесь указанной даты и времени"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:68
 msgid "Wait until the receiver goes online"
-msgstr ""
+msgstr "Дождаться выхода получателя в сеть"
 
 #: ../app/qml/components/SetTTLDialog.qml:17
 msgid "Self-destruct timer for messages in this chat:"
@@ -287,7 +287,7 @@ msgstr "Переслано от %1"
 #. TRANSLATORS: This is the duration of a phone call in hours:minutes:seconds format
 #: ../app/qml/delegates/MessageContentCall.qml:59
 msgid "Duration: %1:%2:%3"
-msgstr "Продолжительность разговора: %1:%2:%3"
+msgstr "Продолжительность: %1:%2:%3"
 
 #: ../app/qml/delegates/MessageContentVoiceNote.qml:56
 msgid "Voice note"
@@ -353,10 +353,8 @@ msgid "Close"
 msgstr "Закрыть"
 
 #: ../app/qml/middleware/SettingsMiddleware.qml:17
-#, fuzzy
-#| msgid "Are you sure you want to clear the history?"
 msgid "Are you sure you want to delete this proxy server?"
-msgstr "Вы уверены, что хотите очистить историю?"
+msgstr "Вы уверены, что хотите удалить этот прокси-сервер?"
 
 #: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:156
 msgid "About"
@@ -411,7 +409,7 @@ msgstr "Сохранить"
 
 #: ../app/qml/pages/ChatInfoPage.qml:70
 msgid "Hidden Number"
-msgstr ""
+msgstr "Скрытый номер"
 
 #: ../app/qml/pages/ChatInfoPage.qml:80 ../app/qml/pages/UserListPage.qml:75
 msgid "First name"
@@ -484,11 +482,11 @@ msgstr "Выберите назначение:"
 
 #: ../app/qml/pages/ChatListPage.qml:182
 msgid "or cancel the operation"
-msgstr ""
+msgstr "или отмените выполнение"
 
 #: ../app/qml/pages/ChatListPage.qml:227
 msgid "Leave chat"
-msgstr "Выйти из беседы"
+msgstr "Выйти из чата"
 
 #: ../app/qml/pages/ChatListPage.qml:243 ../app/qml/pages/UserListPage.qml:131
 msgid "Info"
@@ -582,36 +580,28 @@ msgid "Telegram"
 msgstr "Телеграм"
 
 #: ../app/qml/pages/MessageListPage.qml:228
-#, fuzzy
-#| msgid "Unknown origin"
 msgid "Unknown contact"
-msgstr "Неизвестное происхождение"
+msgstr "Неизвестный контакт"
 
 #: ../app/qml/pages/MessageListPage.qml:230
 msgid "You were added to an unknown chat"
-msgstr ""
+msgstr "Вас добавили к неизвестному чату"
 
 #: ../app/qml/pages/MessageListPage.qml:244
-#, fuzzy
-#| msgid "Add Contact"
 msgid "Add to contacts"
-msgstr "Добавить контакт"
+msgstr "Добавить к контактам"
 
 #: ../app/qml/pages/MessageListPage.qml:246
 msgid "Report spam and leave"
-msgstr ""
+msgstr "Сообщить о спаме и выйти"
 
 #: ../app/qml/pages/MessageListPage.qml:280
-#, fuzzy
-#| msgid "%1 pinned a message"
 msgid "3 pinned messages"
-msgstr "%1 прикрепил(а) сообщение"
+msgstr "3 закреплённых сообщения"
 
 #: ../app/qml/pages/MessageListPage.qml:281
-#, fuzzy
-#| msgid "%1 pinned a message"
 msgid "Open pinned messages list"
-msgstr "%1 прикрепил(а) сообщение"
+msgstr "Открыть список закреплённых сообщений"
 
 #: ../app/qml/pages/MessageListPage.qml:376
 msgid "You are not allowed to post in this channel"
@@ -672,16 +662,16 @@ msgstr "Поделиться"
 #: ../app/qml/pages/ProxyManagementPage.qml:19
 #: ../app/qml/pages/SettingsPage.qml:101
 msgid "Proxy Management"
-msgstr ""
+msgstr "Управление прокси"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:38
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Add proxy server"
-msgstr ""
+msgstr "Добавить прокси-сервер"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:115
 msgid "Port: %1 Type: %2 Ping: %3ms"
-msgstr ""
+msgstr "Порт: %1 Тип: %2 Пинг: %3ms"
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -761,26 +751,16 @@ msgid "Enter Code"
 msgstr "Введите код"
 
 #: ../app/qml/pages/WaitCodePage.qml:41
-#, fuzzy
-#| msgid ""
-#| "A code was sent via Telegram to your other devices. Please enter it here."
 msgid "A code was sent via Telegram to your other devices."
-msgstr ""
-"Был отправлен код через Telegram на другие ваши устройства. Пожалуйста, "
-"введите код здесь."
+msgstr "Код был отправлен через Telegram на другие Ваши устройства."
 
 #: ../app/qml/pages/WaitCodePage.qml:47
-#, fuzzy
-#| msgid ""
-#| "A code was sent via Telegram to your other devices. Please enter it here."
 msgid "A code was sent via text message to your phone."
-msgstr ""
-"Был отправлен код через Telegram на другие ваши устройства. Пожалуйста, "
-"введите код здесь."
+msgstr "Код отправлен текстовым сообщением на Ваш телефон."
 
 #: ../app/qml/pages/WaitCodePage.qml:53
 msgid "Please enter it here:"
-msgstr ""
+msgstr "Введите, пожалуйста, его здесь:"
 
 #: ../app/qml/pages/WaitCodePage.qml:59
 msgid "Code"
@@ -791,16 +771,21 @@ msgid ""
 "If you do not receive any code after %1 seconds press retry to receive the "
 "code via an alternate method"
 msgstr ""
+"Если Вы не получите код через %1 секунд, нажмите для повторного получения "
+"кода альтернативным способом"
 
 #: ../app/qml/pages/WaitCodePage.qml:78
 msgid "Resend code..."
-msgstr ""
+msgstr "Переслать код..."
 
 #: ../app/qml/pages/WaitCodePage.qml:88
 msgid ""
 "Note: If this is your first signup to Telegram you must register your "
 "account via an official mobile App (Android or iOS) first."
 msgstr ""
+"Подсказка: если это Ваша первая регистрация в Телеграм, Вам необходимо "
+"сначала зарегистрироваться через официальный мобильный клиент (Android или "
+"iOS)."
 
 #: ../app/qml/pages/WaitPasswordPage.qml:18
 msgid "Enter Password"
@@ -836,7 +821,7 @@ msgstr ""
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:92
 msgid "Manage Proxy Servers..."
-msgstr ""
+msgstr "Управление прокси-серверами..."
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:17
 msgid "Enter your Name"
@@ -852,23 +837,23 @@ msgstr "Фамилия"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Edit proxy server"
-msgstr ""
+msgstr "Редактировать прокси-сервер"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:82
 msgid "Server:"
-msgstr ""
+msgstr "Сервер:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:88
 msgid "Port:"
-msgstr ""
+msgstr "Порт:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:93
 msgid "Type:"
-msgstr ""
+msgstr "Тип:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:99
 msgid "Username:"
-msgstr ""
+msgstr "Имя пользователя:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:105
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:171
@@ -881,13 +866,16 @@ msgstr "Секрет:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:117
 msgid "HTTP only:"
-msgstr ""
+msgstr "Только HTTP:"
 
 #: ../app/qml/stores/AuthStateStore.qml:53
 msgid ""
 "Unsupported code verification was requested by the server. Please register "
 "your account via an official mobile App (Android or iOS) first and try again."
 msgstr ""
+"Сервер запросил неподдерживаемую проверку кода. Пожалуйста, "
+"зарегистрируйтесь через официальный мобильный клиент (Android или iOS) и "
+"попробуйте ещё раз."
 
 #: ../app/qml/stores/AuthStateStore.qml:66
 msgid "Invalid phone number!"
@@ -942,10 +930,8 @@ msgstr ""
 "One."
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:202
-#, fuzzy
-#| msgid "Delete"
 msgid "Deleted User"
-msgstr "Удалить"
+msgstr "Удалённый пользователь"
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:341
 msgid "Draft:"
@@ -1198,12 +1184,12 @@ msgstr "dddd"
 #. TRANSLATORS: String in date separator label. For messages of pas years: date number, month name and year
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:27
 msgid "dd MMMM yyyy"
-msgstr "дд ММММ гггг"
+msgstr "dd MMMM yyyy"
 
 #. TRANSLATORS: String in date separator label. For messages older that a week but within the current year: date number and month name
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:30
 msgid "dd MMMM"
-msgstr "дд ММММ"
+msgstr "dd MMMM"
 
 #: ../libs/qtdlib/messages/content/qtdmessagelocation.cpp:20
 msgid "Location"
@@ -1251,7 +1237,7 @@ msgstr "Неизвестное происхождение"
 
 #: ../libs/qtdlib/messages/qtdmessagecontentfactory.cpp:133
 msgid "Unimplemented:"
-msgstr "Не реализовано:"
+msgstr "Не реализованное:"
 
 #: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:251
 msgid "Unread Messages"
@@ -1259,19 +1245,19 @@ msgstr "Непрочитанные сообщения"
 
 #: ../libs/qtdlib/user/qtduser.cpp:245
 msgid "Bot"
-msgstr ""
+msgstr "Бот"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:28
 msgid "Last seen one month ago"
-msgstr "Был(а) в сети месяц назад"
+msgstr "Последний раз в сети месяц назад"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:39
 msgid "Last seen one week ago"
-msgstr "Был(а) в сети неделю назад"
+msgstr "Последний раз в сети неделю назад"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:55
 msgid "Last seen "
-msgstr "Был(а) в сети "
+msgstr "Последний раз в сети "
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:55
 msgid "dd.MM.yy hh:mm"
@@ -1283,39 +1269,39 @@ msgstr "Был(а) недавно"
 
 #: ../push/pushhelper.cpp:124
 msgid "sent you a message"
-msgstr "отправил(а) Вам сообщение"
+msgstr "отправляет Вам сообщение"
 
 #: ../push/pushhelper.cpp:128
 msgid "sent you a photo"
-msgstr "отправил(а) Вам фото"
+msgstr "отправляет Вам фото"
 
 #: ../push/pushhelper.cpp:132
 msgid "sent you a sticker"
-msgstr "отправил(а) Вам стикер"
+msgstr "отправляет Вам стикер"
 
 #: ../push/pushhelper.cpp:136
 msgid "sent you a video"
-msgstr "отправил(а) Вам видео"
+msgstr "отправляет Вам видео"
 
 #: ../push/pushhelper.cpp:140
 msgid "sent you a document"
-msgstr "отправил(а) Вам документ"
+msgstr "отправляет Вам документ"
 
 #: ../push/pushhelper.cpp:144
 msgid "sent you an audio message"
-msgstr "отправил(а) Вам аудио-сообщение"
+msgstr "отправляет Вам аудиосообщение"
 
 #: ../push/pushhelper.cpp:148
 msgid "sent you a voice message"
-msgstr "отправил(а) Вам голосовое сообщение"
+msgstr "отправляет Вам голосовое сообщение"
 
 #: ../push/pushhelper.cpp:152
 msgid "shared a contact with you"
-msgstr "поделился(лась) с Вами контактом"
+msgstr "делится с Вами контактом"
 
 #: ../push/pushhelper.cpp:156
 msgid "sent you a map"
-msgstr "отправил(а) Вам карту"
+msgstr "отправляет Вам карту"
 
 #: ../push/pushhelper.cpp:161
 msgid "%1: %2"
