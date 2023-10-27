@@ -141,15 +141,39 @@ Page {
         MenuPanelItem {
             id: nightModeMenuItem
             iconName: "night-mode"
-            label: i18n.tr("Night mode")
-            UITK.Switch {
-                id: theme_switch
-                anchors.verticalCenter: parent.verticalCenter
+            RowLayout {
                 anchors.right: parent.right
-                checked: Telegram.settingsStore.theme === Suru.Dark
-                onCheckedChanged: AppActions.settings.setTheme(checked ? Suru.Dark : Suru.Light)
+                anchors.rightMargin: units.gu(2)
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: units.gu(1)
+                Button {
+                    text: i18n.tr("System")
+                    highlighted: Telegram.settingsStore.uitkTheme == ""
+                    Layout.maximumWidth: units.gu(10)
+                    onClicked: {
+                        AppActions.settings.setTheme(Suru.System)
+                        mainMenuPanel.close()
+                    }
+                }
+                Button {
+                    text: i18n.tr("Dark")
+                    highlighted: Telegram.settingsStore.uitkTheme == "Lomiri.Components.Themes.SuruDark"
+                    Layout.maximumWidth: units.gu(10)
+                    onClicked: {
+                        AppActions.settings.setTheme(Suru.Dark)
+                        mainMenuPanel.close()
+                    }
+                }
+                Button {
+                    text: i18n.tr("Light")
+                    highlighted: Telegram.settingsStore.uitkTheme == "Lomiri.Components.Themes.Ambiance"
+                    Layout.maximumWidth: units.gu(10)
+                    onClicked: {
+                        AppActions.settings.setTheme(Suru.Light)
+                        mainMenuPanel.close()
+                    }
+                }
             }
-            onTriggered: AppActions.settings.setTheme(theme_switch.checked ? Suru.Light : Suru.Dark)
         }
         MenuPanelItem {
             iconName: "help"

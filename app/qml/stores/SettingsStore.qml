@@ -43,6 +43,9 @@ Store {
                 case 1:
                     s.uitkTheme = "Lomiri.Components.Themes.SuruDark";
                     break;
+                case 2:
+                    s.uitkTheme = "";
+                    break;
             }
         }
     }
