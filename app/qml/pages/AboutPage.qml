@@ -89,9 +89,9 @@ Page {
                     }
 
                     model: [
-                    { name: i18n.tr("Get the source"), url: "https://gitlab.com/ubports/apps/teleports" },
-                    { name: i18n.tr("Report issues"),  url: "https://gitlab.com/ubports/apps/teleports/issues" },
-                    { name: i18n.tr("Help translate"), url: "https://translate.ubports.com/projects/ubports/telegram-app" }
+                    { name: i18n.tr("Get the source"), url: "https://gitlab.com/ubports/development/apps/teleports" },
+                    { name: i18n.tr("Report issues"),  url: "https://gitlab.com/ubports/development/apps/teleports/-/issues" },
+                    { name: i18n.tr("Help translate"), url: "https://hosted.weblate.org/projects/ubports/teleports/" }
                     ]
 
                     delegate: UITK.ListItem {
