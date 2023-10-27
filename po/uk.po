@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-08-07 21:08+0000\n"
-"PO-Revision-Date: 2023-10-27 09:27+0000\n"
+"PO-Revision-Date: 2023-11-11 09:34+0000\n"
 "Last-Translator: Serhii Horichenko <m@sgg.im>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/ubports/"
 "teleports/uk/>\n"
@@ -65,7 +65,7 @@ msgstr ""
 msgid ""
 "The message will be deleted only for you. Do you really want to delete it?"
 msgstr ""
-"Повідомлення буде видалено тільки для вас. Ви дійсно хочете його видалити?"
+"Повідомлення буде видалено тільки для Вас. Ви дійсно хочете його видалити?"
 
 #: ../app/qml/components/DeleteDialog.qml:16
 #: ../app/qml/delegates/MessageBubbleItem.qml:37
@@ -143,7 +143,7 @@ msgstr "Дочекатися, коли отримувач буде онлайн"
 
 #: ../app/qml/components/SetTTLDialog.qml:17
 msgid "Self-destruct timer for messages in this chat:"
-msgstr "Таймер самознищення для повідомлень у цьому чаті:"
+msgstr "Таймер самознищення повідомлень у цьому чаті:"
 
 #: ../app/qml/components/SetTTLDialog.qml:67
 #: ../app/qml/components/SetTTLDialog.qml:71
@@ -207,7 +207,7 @@ msgstr "Відповісти"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:73
 msgid "Sticker Pack info"
-msgstr "Інформація про пакет наклейок"
+msgstr "Інформація про набір наліпок"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:79
 #: ../app/qml/pages/ChatListPage.qml:468
@@ -308,7 +308,7 @@ msgstr "%1 закріплює повідомлення"
 
 #: ../app/qml/delegates/MessageScreenshotTaken.qml:4
 msgid "A screenshot has been taken"
-msgstr "Зроблено скріншот"
+msgstr "Зроблено скриншот"
 
 #: ../app/qml/delegates/MessageUnavailable.qml:11
 msgid "Message Unavailable..."
@@ -316,7 +316,7 @@ msgstr "Повідомлення недоступне..."
 
 #: ../app/qml/delegates/MessageUnreadLabelItem.qml:4
 msgid "Missing label..."
-msgstr "Відсутня етикетка..."
+msgstr "Відсутній ярлик..."
 
 #: ../app/qml/delegates/MessageUnsupported.qml:4
 #: ../libs/qtdlib/messages/content/qtdmessageunsupported.cpp:13
@@ -380,7 +380,7 @@ msgstr "Отримати вихідний код"
 
 #: ../app/qml/pages/AboutPage.qml:93
 msgid "Report issues"
-msgstr "Повідомити про проблеми"
+msgstr "Повідомити про проблему"
 
 #: ../app/qml/pages/AboutPage.qml:94
 msgid "Help translate"
@@ -428,7 +428,7 @@ msgid "%1 group in common"
 msgid_plural "%1 groups in common"
 msgstr[0] "%1 спільна група"
 msgstr[1] "%1 спільні групи"
-msgstr[2] "%1 спільніх груп"
+msgstr[2] "%1 спільних груп"
 
 #: ../app/qml/pages/ChatInfoPage.qml:182
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:15
@@ -454,7 +454,7 @@ msgstr "Все"
 
 #: ../app/qml/pages/ChatListPage.qml:114
 msgid "Archived"
-msgstr "Архівовано"
+msgstr "Заархівовано"
 
 #: ../app/qml/pages/ChatListPage.qml:114
 msgid "Personal"
@@ -498,7 +498,7 @@ msgstr "Ви хочете переслати вибрані повідомлен
 
 #: ../app/qml/pages/ChatListPage.qml:481 ../app/qml/pages/ChatListPage.qml:506
 msgid "Enter optional message..."
-msgstr "Введіть необов'язкове повідомлення..."
+msgstr "Введіть повідомлення (опціонально)..."
 
 #: ../app/qml/pages/ChatListPage.qml:489
 msgid "Do you want to send the imported files to %1?"
@@ -538,7 +538,7 @@ msgstr "Підключення"
 
 #: ../app/qml/pages/ConnectivityPage.qml:73
 msgid "Telegram connectivity status:"
-msgstr "Статус підключення Telegram:"
+msgstr "Стан підключення Telegram:"
 
 #: ../app/qml/pages/ConnectivityPage.qml:80
 msgid "Ubuntu Touch connectivity status:"
@@ -605,7 +605,7 @@ msgstr "Відкрити список закріплених повідомле�
 
 #: ../app/qml/pages/MessageListPage.qml:376
 msgid "You are not allowed to post in this channel"
-msgstr "Ви не маєте права публікувати повідомлення на цьому каналі"
+msgstr "Ви не маєте права публікувати повідомлення у цьому каналі"
 
 #: ../app/qml/pages/MessageListPage.qml:380
 msgid "Waiting for other party to accept the secret chat..."
@@ -625,7 +625,7 @@ msgstr "Вас заблоковано"
 
 #: ../app/qml/pages/MessageListPage.qml:396
 msgid "You are not allowed to post in this group"
-msgstr "Ви не маєте права публікувати повідомлення в цій групі"
+msgstr "Ви не маєте права публікувати повідомлення у цій групі"
 
 #: ../app/qml/pages/MessageListPage.qml:400
 msgid "You can't write here. Reason unkown"
@@ -633,23 +633,23 @@ msgstr "Ви не можете писати тут. Причина невідо�
 
 #: ../app/qml/pages/MessageListPage.qml:423
 msgid "Join"
-msgstr "Приєднатися"
+msgstr "Долучитися"
 
 #: ../app/qml/pages/MessageListPage.qml:561
 msgid "Type a message..."
-msgstr "Введіть повідомлення..."
+msgstr "Залишіть повідомлення..."
 
 #: ../app/qml/pages/MessageListPage.qml:795
 msgid "<<< Swipe to cancel"
-msgstr "<<< Проведіть пальцем, щоб скасувати"
+msgstr "<<< Проведіть пальцем для скасування"
 
 #: ../app/qml/pages/MessageListPage.qml:905
 msgid "Do you want to share your location with %1?"
-msgstr "Хочете поділитися своїм місцезнаходженням з %1?"
+msgstr "Хочете поділитися своїм місцеперебуванням з %1?"
 
 #: ../app/qml/pages/MessageListPage.qml:918
 msgid "Requesting location from OS..."
-msgstr "Запит місцезнаходження від ОС..."
+msgstr "Запит на місцеперебування від ОС..."
 
 #: ../app/qml/pages/PickerPage.qml:16
 msgid "Content Picker"
@@ -678,8 +678,8 @@ msgid ""
 "Check the image or the text. If they match with the ones on <b>%1</b>'s "
 "device, end-to-end cryptography is granted."
 msgstr ""
-"Перевірте зображення або текст. Якщо вони збігаються з тими, що є на "
-"пристрої <b>%1</b>, наскрізне шифрування забезпечено."
+"Перевірте зображення чи текст. Якщо на пристрої <b>%1</b> вони такі самі, "
+"наскрізне шифрування забезпечено."
 
 #: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:156
 msgid "Logout"
@@ -702,8 +702,8 @@ msgid ""
 "Warning: Logging out will delete all local data from this device, including "
 "secret chats. Are you still sure you want to log out?"
 msgstr ""
-"Попередження: Вихід з системи призведе до видалення всіх локальних даних з "
-"цього пристрою, включно з секретними чатами. Ви все ще впевнені, що хочете "
+"Попередження: Вихід з системи призведе до видалення всіх локальних даних на "
+"цьому пристрої, включно з секретними чатами. Ви досі впевнені, що хочете "
 "вийти?"
 
 #: ../app/qml/pages/SettingsPage.qml:164
@@ -714,9 +714,9 @@ msgid ""
 "account?"
 msgstr ""
 "Попередження: Видалення облікового запису призведе до видалення всіх даних, "
-"які Ви коли-небудь отримували або надсилали за допомогою Telegram, за "
-"винятком даних, які Ви явно зберегли за межами хмари Telegram. Ви дійсно "
-"впевнені, що хочете видалити свій обліковий запис Telegram?"
+"які Ви отримували або надсилали за допомогою Telegram будь-коли, за винятком "
+"даних, які Ви явно зберегли за межами хмари Telegram. Ви дійсно впевнені, що "
+"хочете видалити свій обліковий запис Telegram?"
 
 #: ../app/qml/pages/UserListPage.qml:38
 msgid "Add Contact"
@@ -736,7 +736,7 @@ msgstr "Додати"
 
 #: ../app/qml/pages/UserListPage.qml:67
 msgid "Phone no"
-msgstr "Телефону немає"
+msgstr "Телефон"
 
 #: ../app/qml/pages/UserListPage.qml:136
 msgid "Secret Chat"
@@ -752,7 +752,7 @@ msgstr "Введіть код"
 
 #: ../app/qml/pages/WaitCodePage.qml:41
 msgid "A code was sent via Telegram to your other devices."
-msgstr "Код надісланий на інші Ваші пристрої через Telegram."
+msgstr "Код надісланий через Telegram на інші Ваші пристрої."
 
 #: ../app/qml/pages/WaitCodePage.qml:47
 msgid "A code was sent via text message to your phone."
@@ -771,7 +771,7 @@ msgid ""
 "If you do not receive any code after %1 seconds press retry to receive the "
 "code via an alternate method"
 msgstr ""
-"Якщо Ви не отримаєте код через %1 секунд, натисніть повторно для отримання "
+"Якщо Ви не отримаєте код через %1 секунд, натисніть для повторного отримання "
 "коду в інший спосіб"
 
 #: ../app/qml/pages/WaitCodePage.qml:78
@@ -872,7 +872,7 @@ msgid ""
 "Unsupported code verification was requested by the server. Please register "
 "your account via an official mobile App (Android or iOS) first and try again."
 msgstr ""
-"Сервер запросив непідтримувану перевірку коду. Будь ласка, зареєструйте свій "
+"Сервер запитав непідтримувану перевірку коду. Будь ласка, зареєструйте свій "
 "обліковий запис через офіційну програму (Android або iOS) та спробуйте ще "
 "раз."
 
@@ -894,11 +894,11 @@ msgstr "Код авторизації зараз не очікується"
 
 #: ../app/qml/stores/AuthStateStore.qml:106
 msgid "Oops! Internal error."
-msgstr "Упс! Внутрішня помилка."
+msgstr "Отакої! Внутрішня помилка."
 
 #: ../app/qml/stores/AuthStateStore.qml:132
 msgid "Registration not expected right now"
-msgstr "Наразі реєстрація не очікується"
+msgstr "Реєстрація зараз не очікується"
 
 #: ../app/qml/stores/ChatStateStore.qml:42
 #: ../app/qml/stores/ChatStateStore.qml:48
@@ -908,7 +908,7 @@ msgstr "Помилка"
 
 #: ../app/qml/stores/ChatStateStore.qml:42
 msgid "No valid location received after 180 seconds!"
-msgstr "Через 180 секунд не отримано жодного дійсного місцезнаходження!"
+msgstr "Протягом 180 секунд не отримано жодного дійсного місцеперебування!"
 
 #: ../app/qml/stores/ChatStateStore.qml:48
 msgid "Username <b>@%1</b> not found"
@@ -916,15 +916,15 @@ msgstr "Ім'я користувача <b>@%1</b> не знайдено"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:12
 msgid "Push Registration Failed"
-msgstr "Не вдалося здійснити push-реєстрацію"
+msgstr "Не вдалося зареєструвати push"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:23
 msgid "No Ubuntu One"
-msgstr "Немає Ubuntu One"
+msgstr "Немає облікового запису Ubuntu One"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:24
 msgid "Please connect to Ubuntu One to receive push notifications."
-msgstr "Підключіться до Ubuntu One, щоб отримувати push-сповіщення."
+msgstr "Під'єднайтеся до Ubuntu One, щоб отримувати push-сповіщення."
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:202
 msgid "Deleted User"
@@ -940,11 +940,11 @@ msgstr "Я"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:7
 msgid "is doing something..."
-msgstr "робить щось..."
+msgstr "щось робить..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:8
 msgid "are doing something..."
-msgstr "роблять щось..."
+msgstr "щось роблять..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:31
 msgid "is choosing a contact..."
@@ -952,7 +952,7 @@ msgstr "вибирає контакт..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:32
 msgid "are choosing a contact..."
-msgstr "вибирають контакт..."
+msgstr "обирають контакти..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:39
 msgid "is recording a video..."
@@ -968,7 +968,7 @@ msgstr "обирає локацію..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:48
 msgid "are choosing a location..."
-msgstr "обирають локацію..."
+msgstr "обирають локації..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:55
 msgid "is recording a video note..."
@@ -984,7 +984,7 @@ msgstr "записує голосове повідомлення..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:64
 msgid "are recording a voice note..."
-msgstr "записують голосове повідомлення..."
+msgstr "записують голосові повідомлення..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:71
 msgid "is starting a game..."
@@ -1008,7 +1008,7 @@ msgstr "завантажує документ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:88
 msgid "are uploading a document..."
-msgstr "завантажують документ..."
+msgstr "завантажують документи..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:95
 msgid "is uploading a photo..."
@@ -1040,7 +1040,7 @@ msgstr "завантажує голосове повідомлення..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:120
 msgid "are uploading a voice note..."
-msgstr "завантажують голосове повідомлення..."
+msgstr "завантажують голосові повідомлення..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:127
 msgid "is choosing a sticker..."
@@ -1048,7 +1048,7 @@ msgstr "обирає наліпку..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:128
 msgid "are choosing a sticker..."
-msgstr "обирають наліпку..."
+msgstr "обирають наліпки..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:135
 msgid "is recording audio..."
@@ -1098,11 +1098,11 @@ msgstr "%1:%2:%3"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:79
 msgid "Outgoing Call (%1)"
-msgstr "Вихідний дзвінок (%1)"
+msgstr "Вихідний виклик (%1)"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:80
 msgid "Incoming Call (%1)"
-msgstr "Вхідний дзвінок (%1)"
+msgstr "Вхідний виклик (%1)"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:83
 msgid "Cancelled Call"
@@ -1118,35 +1118,35 @@ msgstr "Виклик"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
 msgid "added one or more members"
-msgstr "додав(ла) одного або більше учасників"
+msgstr "додає одного або декілька учасників"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
 msgid "joined the group"
-msgstr "приєднався(лася) до групи"
+msgstr "приєднується до групи"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatchangephoto.cpp:21
 msgid "changed the chat photo"
-msgstr "змінив(ла) фото чату"
+msgstr "змінює фото чату"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatchangetitle.cpp:19
 msgid "changed the chat title"
-msgstr "змінив(ла) назву чату"
+msgstr "змінює назву чату"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletemember.cpp:32
 msgid "left the group"
-msgstr "покинув(ла) групу"
+msgstr "залишає групу"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletemember.cpp:32
 msgid "removed a member"
-msgstr "видалив(ла) учасника"
+msgstr "видаляє учасника"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletephoto.cpp:8
 msgid "deleted the chat photo"
-msgstr "видалив(ла) фото в чаті"
+msgstr "видаляє фото чату"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatjoinbylink.cpp:8
 msgid "joined the group via the public link"
-msgstr "приєднався(лася) до групи за публічним посиланням"
+msgstr "приєднується до групи за публічним посиланням"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:33
 msgid "Self-destruct timer was set"
@@ -1163,7 +1163,7 @@ msgstr "Контакт"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecontactregistered.cpp:9
 msgid "has joined Telegram!"
-msgstr "приєднався(лася) до Telegram!"
+msgstr "приєднується до Telegram!"
 
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:19
 msgid "Today"
@@ -1181,16 +1181,16 @@ msgstr "dddd"
 #. TRANSLATORS: String in date separator label. For messages of pas years: date number, month name and year
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:27
 msgid "dd MMMM yyyy"
-msgstr "дд ММММ рррр"
+msgstr "dd MMMM yyyy"
 
 #. TRANSLATORS: String in date separator label. For messages older that a week but within the current year: date number and month name
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:30
 msgid "dd MMMM"
-msgstr "дд ММММ"
+msgstr "dd MMMM"
 
 #: ../libs/qtdlib/messages/content/qtdmessagelocation.cpp:20
 msgid "Location"
-msgstr "Місцезнаходження"
+msgstr "Місцеперебування"
 
 #: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:28
 msgid "Photo"
@@ -1218,7 +1218,7 @@ msgstr "Відео,"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevideonote.cpp:27
 msgid "Video message"
-msgstr "Відео повідомлення"
+msgstr "Відеоповідомлення"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:32
 msgid "Voice message"
@@ -1234,7 +1234,7 @@ msgstr "Невідоме походження"
 
 #: ../libs/qtdlib/messages/qtdmessagecontentfactory.cpp:133
 msgid "Unimplemented:"
-msgstr "Нереалізовано:"
+msgstr "Нереалізоване:"
 
 #: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:251
 msgid "Unread Messages"
@@ -1246,15 +1246,15 @@ msgstr "Бот"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:28
 msgid "Last seen one month ago"
-msgstr "Останній раз бачили місяць тому"
+msgstr "Востаннє на зв'язку місяць тому"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:39
 msgid "Last seen one week ago"
-msgstr "Востаннє бачили тиждень тому"
+msgstr "Востаннє на зв'язку тиждень тому"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:55
 msgid "Last seen "
-msgstr "Останній раз бачили "
+msgstr "Востаннє на зв'язку "
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:55
 msgid "dd.MM.yy hh:mm"
@@ -1262,43 +1262,43 @@ msgstr "dd.MM.yy hh:mm"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:96
 msgid "Seen recently"
-msgstr "Був(ла) нещодавно"
+msgstr "Нещодавно онлайн"
 
 #: ../push/pushhelper.cpp:124
 msgid "sent you a message"
-msgstr "надіслав(ла) вам повідомлення"
+msgstr "надсилає Вам повідомлення"
 
 #: ../push/pushhelper.cpp:128
 msgid "sent you a photo"
-msgstr "надіслав(ла) вам фото"
+msgstr "надсилає Вам фото"
 
 #: ../push/pushhelper.cpp:132
 msgid "sent you a sticker"
-msgstr "надіслав(ла) вам наліпку"
+msgstr "надсилає Вам наліпку"
 
 #: ../push/pushhelper.cpp:136
 msgid "sent you a video"
-msgstr "надіслав(ла) вам відео"
+msgstr "надсилає Вам відео"
 
 #: ../push/pushhelper.cpp:140
 msgid "sent you a document"
-msgstr "надіслав(ла) вам документ"
+msgstr "надсилає Вам документ"
 
 #: ../push/pushhelper.cpp:144
 msgid "sent you an audio message"
-msgstr "надіслав(ла) вам аудіоповідомлення"
+msgstr "надсилає Вам аудіоповідомлення"
 
 #: ../push/pushhelper.cpp:148
 msgid "sent you a voice message"
-msgstr "надіслав(ла) вам голосове повідомлення"
+msgstr "надсилає Вам голосове повідомлення"
 
 #: ../push/pushhelper.cpp:152
 msgid "shared a contact with you"
-msgstr "поділився(лась) з вами контактом"
+msgstr "ділиться з Вами контактом"
 
 #: ../push/pushhelper.cpp:156
 msgid "sent you a map"
-msgstr "надіслав(ла) вам карту"
+msgstr "надсилає Вам карту"
 
 #: ../push/pushhelper.cpp:161
 msgid "%1: %2"
@@ -1306,68 +1306,68 @@ msgstr "%1: %2"
 
 #: ../push/pushhelper.cpp:166
 msgid "%1 sent a message to the group"
-msgstr "%1 надіслав(ла) повідомлення в групу"
+msgstr "%1 надсилає повідомлення до групи"
 
 #: ../push/pushhelper.cpp:171
 msgid "%1 sent a photo to the group"
-msgstr "%1 надіслав(ла) фото в групу"
+msgstr "%1 надсилає фото до групи"
 
 #: ../push/pushhelper.cpp:176
 msgid "%1 sent a sticker to the group"
-msgstr "%1 відправив(ла) наліпку в групу"
+msgstr "%1 надсилає наліпку до групи"
 
 #: ../push/pushhelper.cpp:181
 msgid "%1 sent a video to the group"
-msgstr "%1 надіслав(ла) відео в групу"
+msgstr "%1 надсилає відео до групи"
 
 #: ../push/pushhelper.cpp:186
 msgid "%1 sent a document to the group"
-msgstr "%1 надіслав(ла) документ в групу"
+msgstr "%1 надсилає документ до групи"
 
 #: ../push/pushhelper.cpp:191
 msgid "%1 sent a voice message to the group"
-msgstr "%1 надіслав(ла) голосове повідомлення в групу"
+msgstr "%1 надсилає голосове повідомлення до групи"
 
 #: ../push/pushhelper.cpp:196
 msgid "%1 sent a GIF to the group"
-msgstr "%1 надіслав(ла) GIF в групу"
+msgstr "%1 надсилає GIF до групи"
 
 #: ../push/pushhelper.cpp:201
 msgid "%1 sent a contact to the group"
-msgstr "%1 надіслав(ла) контакт в групу"
+msgstr "%1 надсилає контакт до групи"
 
 #: ../push/pushhelper.cpp:206
 msgid "%1 sent a map to the group"
-msgstr "%1 надіслав(ла) карту в групу"
+msgstr "%1 надсилає карту до групи"
 
 #: ../push/pushhelper.cpp:211 ../push/pushhelper.cpp:232
 msgid "%1 invited you to the group"
-msgstr "%1 запросив(ла) вас в групу"
+msgstr "%1 запрошує Вас до групи"
 
 #: ../push/pushhelper.cpp:216
 msgid "%1 changed group name"
-msgstr "%1 змінив(ла) назву групи"
+msgstr "%1 змінює назву групи"
 
 #: ../push/pushhelper.cpp:221
 msgid "%1 changed group photo"
-msgstr "%1 змінив(ла) фото групи"
+msgstr "%1 змінює фото групи"
 
 #. TRANSLATORS: Notification message saying: person A invited person B (to a group)
 #: ../push/pushhelper.cpp:227
 msgid "%1 invited %2"
-msgstr "%1 запросив(ла) %2"
+msgstr "%1 запрошує %2"
 
 #: ../push/pushhelper.cpp:243
 msgid "%1 removed you from the group"
-msgstr "%1 видалив(ла) вас з групи"
+msgstr "%1 вилучає Вас з групи"
 
 #: ../push/pushhelper.cpp:248
 msgid "%1 has left the group"
-msgstr "%1 покинув(ла) групу"
+msgstr "%1 залишає групу"
 
 #: ../push/pushhelper.cpp:253
 msgid "%1 has returned to the group"
-msgstr "%1 повернувся(лася) до групи"
+msgstr "%1 повертається до групи"
 
 #. TRANSLATORS: This format string tells location, like: @ McDonals, New York
 #: ../push/pushhelper.cpp:258
@@ -1377,12 +1377,12 @@ msgstr "@ %1"
 #. TRANSLATORS: This format string tells who has checked in (in a geographical location).
 #: ../push/pushhelper.cpp:260
 msgid "%1 has checked-in"
-msgstr "%1 зареєструвався(лася)"
+msgstr "%1 реєструється"
 
 #. TRANSLATORS: This format string tells who has just joined Telegram.
 #: ../push/pushhelper.cpp:266
 msgid "%1 joined Telegram!"
-msgstr "%1 приєднався(лася) до Telegram!"
+msgstr "%1 приєднується до Telegram!"
 
 #: ../push/pushhelper.cpp:271 ../push/pushhelper.cpp:277
 msgid "New login from unrecognized device"
@@ -1395,9 +1395,9 @@ msgstr "%1 @ %2"
 
 #: ../push/pushhelper.cpp:281
 msgid "updated profile photo"
-msgstr "оновив(ла) фото профілю"
+msgstr "оновлює фото профілю"
 
 #: ../push/pushhelper.cpp:286 ../push/pushhelper.cpp:291
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
-msgstr "У вас нове повідомлення"
+msgstr "У Вас нове повідомлення"
