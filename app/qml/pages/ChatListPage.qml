@@ -144,6 +144,8 @@ Page {
             RowLayout {
                 anchors.right: parent.right
                 anchors.rightMargin: units.gu(2)
+                anchors.left: parent.left
+                anchors.leftMargin: units.gu(5)
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: units.gu(1)
                 Button {
