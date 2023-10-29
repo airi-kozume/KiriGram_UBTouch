@@ -77,14 +77,30 @@ libraries:
     src_dir: libs/vendor/absl
     builder: cmake
 
+  pipewire:
+    src_dir: libs/vendor/pipewire
+    builder: custom
+    build:
+    - cd ${SRC_DIR} && meson setup ${BUILD_DIR}
+    - meson compile -C ${BUILD_DIR}
+    - DESTDIR=${INSTALL_DIR} meson install
+
+    dependencies_ppa:
+    - ppa:ubuntu-support-team/meson
+    dependencies_host:
+    - meson
+    dependencies_target:
+    - libdbus-1-dev
+
   libtgowt:
     src_dir: libs/vendor/libtgowt
     builder: cmake
+    env_vars:
+      PKG_CONFIG_PATH: ${PIPEWIRE_LIB_INSTALL_DIR}/usr/local/lib/${ARCH_TRIPLET}/pkgconfig
 
     dependencies_target:
     - libjpeg-dev
     - libssl-dev
-    - libpipewire-0.2-dev
     - libglib2.0-dev
     - libgbm-dev
     - libdrm-dev

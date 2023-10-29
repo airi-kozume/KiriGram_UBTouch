@@ -22,3 +22,9 @@
 [submodule "libs/vendor/absl"]
 	path = libs/vendor/absl
 	url = https://github.com/abseil/abseil-cpp.git
+[submodule "libs/vendor/pipewire"]
+	path = libs/vendor/pipewire
+	url = https://gitlab.freedesktop.org/pipewire/pipewire.git
+[submodule "libs/vendor/libvpx"]
+	path = libs/vendor/libvpx
+	url = https://github.com/webmproject/libvpx.git
