@@ -9,6 +9,7 @@
 #include "requests/qtdimportcontactsrequest.h"
 #include "utils/await.h"
 #include "requests/qtdgetuserrequest.h"
+#include "requests/qtdblockuserrequest.h"
 
 QTdUsers::QTdUsers(QObject *parent)
     : QObject(parent)
@@ -114,6 +115,12 @@ void QTdUsers::deleteUser(const int &userId)
         return;
     }
     getAllContacts();
+}
+
+void QTdUsers::blockUser(const qint64 userId) {
+    QScopedPointer<QTdBlockUserRequest> req(new QTdBlockUserRequest);
+    req->setUserId(userId);
+    req->sendAsync();
 }
 
 void QTdUsers::handleUpdateUser(const QJsonObject &user)

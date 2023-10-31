@@ -37,4 +37,11 @@ Store {
             usersStore.addContact(message.phoneNumber, message.firstName, message.lastName, message.userId)
         }
     }
+
+    Filter {
+        type: UserStateKey.blockUser
+        onDispatched: {
+            usersStore.blockUser(message.id);
+        }
+    }
 }

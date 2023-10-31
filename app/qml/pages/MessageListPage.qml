@@ -337,53 +337,92 @@ Page {
             Layout.preferredHeight: implicitHeight
             Layout.fillWidth: true
             displayText: {
-                switch (currentChat.chatActionBar.type) {
+                if (!currentChat.chatActionBar || !currentChat.chatActionBar.type) {
+                    return "";
+                }
+                switch(currentChat.chatActionBar.type) {
                     case QTdObject.CHAT_ACTIONBAR_ADDCONTACT:
                         return i18n.tr("Unknown contact");
                     case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
                         return i18n.tr("You were added to an unknown chat");
                     default:
-                        return "???";
+                        return "";
                 }
             }
-            // CHAT_ACTIONBAR_INVITEMEMBERS,
-            // CHAT_ACTIONBAR_JOINREQUEST,
-            // CHAT_ACTIONBAR_REPORTADDBLOCK,
-            // CHAT_ACTIONBAR_REPORTSPAM,
-            // CHAT_ACTIONBAR_REPORTUNRELATEDLOCATION,
-            // CHAT_ACTIONBAR_SHAREPHONENUMBER,
             primaryActionText: {
-                switch (currentChat.chatActionBar.type) {
+                if (!currentChat.chatActionBar || !currentChat.chatActionBar.type) {
+                    return "";
+                }
+                switch(currentChat.chatActionBar.type) {
                     case QTdObject.CHAT_ACTIONBAR_ADDCONTACT:
+                    case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
                         return i18n.tr("Add to contacts");
-                    case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
-                        return i18n.tr("Report spam and leave");
+                    case QTdObject.CHAT_ACTIONBAR_INVITEMEMBERS:
+                        return i18n.tr("Invite members");
+                    case QTdObject.CHAT_ACTIONBAR_JOINREQUEST:
+                        return i18n.tr("Send join request");
+                    case QTdObject.CHAT_ACTIONBAR_SHAREPHONENUMBER:
+                        return i18n.tr("Share phone number");
                     default:
                         return "???";
                 }
             }
             onPrimaryActionTriggered: {
-                switch (currentChat.chatActionBar.type) {
+                if (!currentChat.chatActionBar || !currentChat.chatActionBar.type) {
+                    return;
+                }
+                switch(currentChat.chatActionBar.type) {
                     case QTdObject.CHAT_ACTIONBAR_ADDCONTACT:
+                    case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
                         AppActions.user.addContact("", currentChat.user.firstName, currentChat.user.lastName, currentChat.user.id)
                         break;
-                    case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
-                        AppActions.chat.reportChat(currentChat.id, QTdChatReportReason.ChatReportReasonSpam, "")
-                        Appactions.view.popFromStack()
-                        AppActions.chat.leaveChat(currentChat.id)
+                    case QTdObject.CHAT_ACTIONBAR_INVITEMEMBERS:
+                        //TODO
+                        break;
+                    case QTdObject.CHAT_ACTIONBAR_JOINREQUEST:
+                        //TODO
+                        break;
+                    case QTdObject.CHAT_ACTIONBAR_SHAREPHONENUMBER:
+                        //TODO
+                        //AppActions.chat.importFromContentHub(ContentType.Contacts, )
                         break;
                 }
             }
-            negativeAction: {
-                switch (currentChat.chatActionBar.type) {
+            secondaryActionText: {
+                if (!currentChat.chatActionBar || !currentChat.chatActionBar.type) {
+                    return "";
+                }
+                switch(currentChat.chatActionBar.type) {
+                    case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
+                        return i18n.tr("Report spam and block user");
                     case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
-                        return true;
+                        return i18n.tr("Report spam and leave");
+                    case QTdObject.CHAT_ACTIONBAR_REPORTUNRELATEDLOCATION:
+                        return i18n.tr("Report unrelated location and leave");
                     default:
-                        return false;
+                        return "";
                 }
             }
+            onSecondaryActionTriggered: {
+                if (!currentChat.chatActionBar || !currentChat.chatActionBar.type) {
+                    return;
+                }
+                var reason;
+                switch(currentChat.chatActionBar.type) {
+                    case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
+                        AppActions.user.blockUser(currentChat.user.id)
+                    case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
+                        reason = QTdChatReportReason.ChatReportReasonSpam
+                        break;
+                    case QTdObject.CHAT_ACTIONBAR_REPORTUNRELATEDLOCATION:
+                        reason = QTdChatReportReason.chatReportReasonUnrelatedLocation
+                }
+                AppActions.chat.reportChat(currentChat.id, reason, "")
+                AppActions.view.popFromStack()
+                AppActions.chat.leaveChat(currentChat.id)
+            }
             closeable: true
-            visible: false //currentChat.hasChatActionBar
+            visible: currentChat.hasChatActionBar
             onDismissed: AppActions.chat.removeChatActionBar()
         }
 

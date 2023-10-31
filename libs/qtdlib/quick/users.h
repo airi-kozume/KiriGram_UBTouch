@@ -21,6 +21,7 @@ public slots:
     void deleteUser(const int &userId);
     void addUser(const QString &userName, const QString &firstName, const QString &lastName);
     void addContact(const QString &phoneNumber, const QString &firstName, const QString &lastName, const qint64 userId);
+    void blockUser(const qint64 userId);
 
 signals:
     void modelChanged();
