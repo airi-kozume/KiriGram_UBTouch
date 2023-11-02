@@ -343,8 +343,11 @@ Page {
                 switch(currentChat.chatActionBar.type) {
                     case QTdObject.CHAT_ACTIONBAR_ADDCONTACT:
                         return i18n.tr("Unknown contact");
+                    case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
                     case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
                         return i18n.tr("You were added to an unknown chat");
+                    case QTdObject.CHAT_ACTIONBAR_REPORTUNRELATEDLOCATION:
+                        return i18n.tr("You were added to a location based supergroup");
                     default:
                         return "";
                 }
@@ -355,14 +358,13 @@ Page {
                 }
                 switch(currentChat.chatActionBar.type) {
                     case QTdObject.CHAT_ACTIONBAR_ADDCONTACT:
-                    case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
                         return i18n.tr("Add to contacts");
-                    case QTdObject.CHAT_ACTIONBAR_INVITEMEMBERS:
-                        return i18n.tr("Invite members");
-                    case QTdObject.CHAT_ACTIONBAR_JOINREQUEST:
-                        return i18n.tr("Send join request");
-                    case QTdObject.CHAT_ACTIONBAR_SHAREPHONENUMBER:
-                        return i18n.tr("Share phone number");
+                    case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
+                        return i18n.tr("Report spam and block user");
+                    case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
+                        return i18n.tr("Report spam and leave");
+                    case QTdObject.CHAT_ACTIONBAR_REPORTUNRELATEDLOCATION:
+                        return i18n.tr("Report unrelated location and leave");
                     default:
                         return "???";
                 }
@@ -371,44 +373,11 @@ Page {
                 if (!currentChat.chatActionBar || !currentChat.chatActionBar.type) {
                     return;
                 }
+                let reason;
                 switch(currentChat.chatActionBar.type) {
                     case QTdObject.CHAT_ACTIONBAR_ADDCONTACT:
-                    case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
                         AppActions.user.addContact("", currentChat.user.firstName, currentChat.user.lastName, currentChat.user.id)
-                        break;
-                    case QTdObject.CHAT_ACTIONBAR_INVITEMEMBERS:
-                        //TODO
-                        break;
-                    case QTdObject.CHAT_ACTIONBAR_JOINREQUEST:
-                        //TODO
-                        break;
-                    case QTdObject.CHAT_ACTIONBAR_SHAREPHONENUMBER:
-                        //TODO
-                        //AppActions.chat.importFromContentHub(ContentType.Contacts, )
-                        break;
-                }
-            }
-            secondaryActionText: {
-                if (!currentChat.chatActionBar || !currentChat.chatActionBar.type) {
-                    return "";
-                }
-                switch(currentChat.chatActionBar.type) {
-                    case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
-                        return i18n.tr("Report spam and block user");
-                    case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
-                        return i18n.tr("Report spam and leave");
-                    case QTdObject.CHAT_ACTIONBAR_REPORTUNRELATEDLOCATION:
-                        return i18n.tr("Report unrelated location and leave");
-                    default:
-                        return "";
-                }
-            }
-            onSecondaryActionTriggered: {
-                if (!currentChat.chatActionBar || !currentChat.chatActionBar.type) {
-                    return;
-                }
-                var reason;
-                switch(currentChat.chatActionBar.type) {
+                        return;
                     case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
                         AppActions.user.blockUser(currentChat.user.id)
                     case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
@@ -421,8 +390,41 @@ Page {
                 AppActions.view.popFromStack()
                 AppActions.chat.leaveChat(currentChat.id)
             }
+            negativeAction: {
+                switch(currentChat.chatActionBar.type) {
+                    case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
+                    case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
+                    case QTdObject.CHAT_ACTIONBAR_REPORTUNRELATEDLOCATION:
+                        return true;
+                    default:
+                        return false;
+                }
+            }
+            secondaryActionText: {
+                if (!currentChat.chatActionBar || !currentChat.chatActionBar.type) {
+                    return "";
+                }
+                switch(currentChat.chatActionBar.type) {
+                    case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
+                        return i18n.tr("Add to contacts");
+                    default:
+                        return "";
+                }
+            }
+            onSecondaryActionTriggered: {
+                if (!currentChat.chatActionBar || !currentChat.chatActionBar.type) {
+                    return;
+                }
+                switch(currentChat.chatActionBar.type) {
+                    case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
+                        AppActions.user.addContact("", currentChat.user.firstName, currentChat.user.lastName, currentChat.user.id)
+                }
+            }
             closeable: true
-            visible: currentChat.hasChatActionBar
+            visible: currentChat.hasChatActionBar && currentChat.chatActionBar &&
+                    currentChat.chatActionBar.type != QTdObject.CHAT_ACTIONBAR_INVITEMEMBERS &&
+                    currentChat.chatActionBar.type != QTdObject.CHAT_ACTIONBAR_JOINREQUEST &&
+                    currentChat.chatActionBar.type != QTdObject.CHAT_ACTIONBAR_SHAREPHONENUMBER
             onDismissed: AppActions.chat.removeChatActionBar()
         }
 

@@ -13,6 +13,7 @@ Rectangle {
     property string secondaryActionText: ""
     property string tertiaryActionText: ""
     property bool closeable: false
+    property bool negativeAction: false
     property alias color: root.color
     signal dismissed
     signal primaryActionTriggered
@@ -51,7 +52,7 @@ Rectangle {
                 spacing: units.gu(1)
                 Lomiri.Button {
                     text: primaryActionText
-                    color: theme.palette.normal.positive
+                    color: negativeAction ? theme.palette.normal.negative : theme.palette.normal.positive
                     onClicked: {
                         root.primaryActionTriggered()
                     }
@@ -59,7 +60,7 @@ Rectangle {
                 }
                 Lomiri.Button {
                     text: secondaryActionText
-                    color: theme.palette.normal.negative
+                    color: UITK.LomiriColors.graphite
                     onClicked: {
                         root.secondaryActionTriggered()
                     }                    
