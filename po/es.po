@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-08-07 21:08+0000\n"
-"PO-Revision-Date: 2023-02-23 02:31+0000\n"
-"Last-Translator: Adolfo Jayme Barrientos <fitojb@ubuntu.com>\n"
+"PO-Revision-Date: 2023-11-11 09:34+0000\n"
+"Last-Translator: gallegonovato <fran-carro@hotmail.es>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/ubports/"
 "teleports/es/>\n"
 "Language: es\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.16-dev\n"
+"X-Generator: Weblate 5.2-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -438,7 +438,7 @@ msgstr "Definir temporizador de autodestrucción"
 #: ../app/qml/pages/ChatListPage.qml:42 ../app/qml/pages/ChatListPage.qml:138
 #: ../app/qml/pages/SettingsPage.qml:22
 msgid "Settings"
-msgstr "Configuración"
+msgstr "Ajustes"
 
 #: ../app/qml/pages/ChatListPage.qml:65
 msgid "Search"
@@ -473,14 +473,12 @@ msgid "Night mode"
 msgstr "Modo nocturno"
 
 #: ../app/qml/pages/ChatListPage.qml:181
-#, fuzzy
-#| msgid "Select destination or cancel..."
 msgid "Select destination:"
-msgstr "Seleccionar destino o cancelar..."
+msgstr "Seleccionar un destino:"
 
 #: ../app/qml/pages/ChatListPage.qml:182
 msgid "or cancel the operation"
-msgstr ""
+msgstr "o anular la operación"
 
 #: ../app/qml/pages/ChatListPage.qml:227
 msgid "Leave chat"
@@ -578,36 +576,28 @@ msgid "Telegram"
 msgstr "Telegram"
 
 #: ../app/qml/pages/MessageListPage.qml:228
-#, fuzzy
-#| msgid "Unknown origin"
 msgid "Unknown contact"
-msgstr "Origen desconocido"
+msgstr "Contacto desconocido"
 
 #: ../app/qml/pages/MessageListPage.qml:230
 msgid "You were added to an unknown chat"
-msgstr ""
+msgstr "Has sido añadido a un chat desconocido"
 
 #: ../app/qml/pages/MessageListPage.qml:244
-#, fuzzy
-#| msgid "Add Contact"
 msgid "Add to contacts"
-msgstr "Añadir contacto"
+msgstr "Añadir a los contactos"
 
 #: ../app/qml/pages/MessageListPage.qml:246
 msgid "Report spam and leave"
-msgstr ""
+msgstr "Informar sobre spam y marcharse"
 
 #: ../app/qml/pages/MessageListPage.qml:280
-#, fuzzy
-#| msgid "%1 pinned a message"
 msgid "3 pinned messages"
-msgstr "%1 ancló un mensaje"
+msgstr "3 mensajes fijados"
 
 #: ../app/qml/pages/MessageListPage.qml:281
-#, fuzzy
-#| msgid "%1 pinned a message"
 msgid "Open pinned messages list"
-msgstr "%1 ancló un mensaje"
+msgstr "Abrir la lista de mensajes fijados"
 
 #: ../app/qml/pages/MessageListPage.qml:376
 msgid "You are not allowed to post in this channel"
@@ -756,24 +746,16 @@ msgid "Enter Code"
 msgstr "Introducir código"
 
 #: ../app/qml/pages/WaitCodePage.qml:41
-#, fuzzy
-#| msgid ""
-#| "A code was sent via Telegram to your other devices. Please enter it here."
 msgid "A code was sent via Telegram to your other devices."
-msgstr ""
-"Se envió un código por Telegram a sus otros dispositivos. Introdúzcalo aquí."
+msgstr "Se ha enviado un código a través de Telegram a tus otros dispositivos."
 
 #: ../app/qml/pages/WaitCodePage.qml:47
-#, fuzzy
-#| msgid ""
-#| "A code was sent via Telegram to your other devices. Please enter it here."
 msgid "A code was sent via text message to your phone."
-msgstr ""
-"Se envió un código por Telegram a sus otros dispositivos. Introdúzcalo aquí."
+msgstr "Se ha enviado un código por SMS a tu teléfono."
 
 #: ../app/qml/pages/WaitCodePage.qml:53
 msgid "Please enter it here:"
-msgstr ""
+msgstr "Por favor, introdúzcalo aquí:"
 
 #: ../app/qml/pages/WaitCodePage.qml:59
 msgid "Code"
@@ -784,16 +766,20 @@ msgid ""
 "If you do not receive any code after %1 seconds press retry to receive the "
 "code via an alternate method"
 msgstr ""
+"Si no recibe ningún código después de %1 segundos pulse reintentar para "
+"recibir el código a través de un método alternativo"
 
 #: ../app/qml/pages/WaitCodePage.qml:78
 msgid "Resend code..."
-msgstr ""
+msgstr "Reenviando el código..."
 
 #: ../app/qml/pages/WaitCodePage.qml:88
 msgid ""
 "Note: If this is your first signup to Telegram you must register your "
 "account via an official mobile App (Android or iOS) first."
 msgstr ""
+"Nota: Si es la primera vez que te registras en Telegram, primero debes "
+"registrar tu cuenta a través de una aplicación móvil oficial (Android o iOS)."
 
 #: ../app/qml/pages/WaitPasswordPage.qml:18
 msgid "Enter Password"
@@ -880,6 +866,9 @@ msgid ""
 "Unsupported code verification was requested by the server. Please register "
 "your account via an official mobile App (Android or iOS) first and try again."
 msgstr ""
+"El servidor ha solicitado un código de verificación no compatible. Registre "
+"su cuenta a través de una aplicación móvil oficial (Android o iOS) e "
+"inténtelo de nuevo."
 
 #: ../app/qml/stores/AuthStateStore.qml:66
 msgid "Invalid phone number!"
