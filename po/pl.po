@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-08-07 21:08+0000\n"
-"PO-Revision-Date: 2023-07-24 22:07+0000\n"
-"Last-Translator: Maciej Sopyło <me@klh.io>\n"
+"PO-Revision-Date: 2023-11-11 09:34+0000\n"
+"Last-Translator: marcin mikołajczak <me@mkljczk.pl>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/ubports/teleports/"
 "pl/>\n"
 "Language: pl\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 5.0-dev\n"
+"X-Generator: Weblate 5.2-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -27,14 +27,15 @@ msgstr "Wstecz"
 #: ../app/qml/components/AttachPhotoDialog.qml:9
 msgid "Do you want to attach this in compressed or uncompressed quality?"
 msgstr ""
+"Chcesz wysłać ten załącznik w skompresowanej, czy nieskompresowanej jakości?"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:11
 msgid "Compressed picture"
-msgstr ""
+msgstr "Skompresowany obraz"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:12
 msgid "Uncompressed picture"
-msgstr ""
+msgstr "Nieskompresowany obraz"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -46,16 +47,12 @@ msgid "Search country name..."
 msgstr "Wyszukaj nazwę kraju ..."
 
 #: ../app/qml/components/DeleteDialog.qml:11
-#, fuzzy
-#| msgid "Schedule message:"
 msgid "Delete Message"
-msgstr "Wyślij wiadomość:"
+msgstr "Usuń wiadomość"
 
 #: ../app/qml/components/DeleteDialog.qml:13
-#, fuzzy
-#| msgid "Are you sure you want to clear the history?"
 msgid "Do you really want to delete it?"
-msgstr "Czy na pewno chcesz wyczyścić historię?"
+msgstr "Czy na pewno chcesz to usunąć?"
 
 #: ../app/qml/components/DeleteDialog.qml:13
 msgid ""
@@ -83,7 +80,7 @@ msgstr "Usuń"
 #: ../app/qml/components/DeleteDialog.qml:28
 #: ../app/qml/middleware/ChatMiddleware.qml:108
 msgid "Delete for all users"
-msgstr ""
+msgstr "Usuń dla wszystkich użytkowników"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
 #: ../app/qml/pages/MessageListPage.qml:36
@@ -358,10 +355,8 @@ msgid "Close"
 msgstr "Zamknij"
 
 #: ../app/qml/middleware/SettingsMiddleware.qml:17
-#, fuzzy
-#| msgid "Are you sure you want to clear the history?"
 msgid "Are you sure you want to delete this proxy server?"
-msgstr "Czy na pewno chcesz wyczyścić historię?"
+msgstr "Czy na pewno chcesz usunąć ten serwer proxy?"
 
 #: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:156
 msgid "About"
@@ -416,7 +411,7 @@ msgstr "Zapisz"
 
 #: ../app/qml/pages/ChatInfoPage.qml:70
 msgid "Hidden Number"
-msgstr ""
+msgstr "Ukryty numer"
 
 #: ../app/qml/pages/ChatInfoPage.qml:80 ../app/qml/pages/UserListPage.qml:75
 msgid "First name"
@@ -484,14 +479,12 @@ msgid "Night mode"
 msgstr "Tryb nocny"
 
 #: ../app/qml/pages/ChatListPage.qml:181
-#, fuzzy
-#| msgid "Select destination or cancel..."
 msgid "Select destination:"
-msgstr "Wybierz miejsce docelowe lub anuluj..."
+msgstr "Wybierz miejsce docelowe:"
 
 #: ../app/qml/pages/ChatListPage.qml:182
 msgid "or cancel the operation"
-msgstr ""
+msgstr "lub anuluj działanie"
 
 #: ../app/qml/pages/ChatListPage.qml:227
 msgid "Leave chat"
@@ -589,36 +582,28 @@ msgid "Telegram"
 msgstr "Telegram"
 
 #: ../app/qml/pages/MessageListPage.qml:228
-#, fuzzy
-#| msgid "Unknown origin"
 msgid "Unknown contact"
-msgstr "Nieznane pochodzenie"
+msgstr "Nieznany kontakt"
 
 #: ../app/qml/pages/MessageListPage.qml:230
 msgid "You were added to an unknown chat"
-msgstr ""
+msgstr "Zostałeś(-aś) dodany(-a) do nieznanego czatu"
 
 #: ../app/qml/pages/MessageListPage.qml:244
-#, fuzzy
-#| msgid "Add Contact"
 msgid "Add to contacts"
-msgstr "Dodaj kontakt"
+msgstr "Dodaj do kontaktów"
 
 #: ../app/qml/pages/MessageListPage.qml:246
 msgid "Report spam and leave"
-msgstr ""
+msgstr "Zgłoś jako spam i opuść"
 
 #: ../app/qml/pages/MessageListPage.qml:280
-#, fuzzy
-#| msgid "%1 pinned a message"
 msgid "3 pinned messages"
-msgstr "%1 przypiął wiadomość"
+msgstr "3 przypięte wiadomości"
 
 #: ../app/qml/pages/MessageListPage.qml:281
-#, fuzzy
-#| msgid "%1 pinned a message"
 msgid "Open pinned messages list"
-msgstr "%1 przypiął wiadomość"
+msgstr "Otwórz listę przypiętych wiadomości"
 
 #: ../app/qml/pages/MessageListPage.qml:376
 msgid "You are not allowed to post in this channel"
@@ -679,12 +664,12 @@ msgstr "Udostępnij"
 #: ../app/qml/pages/ProxyManagementPage.qml:19
 #: ../app/qml/pages/SettingsPage.qml:101
 msgid "Proxy Management"
-msgstr ""
+msgstr "Zarządzanie proxy"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:38
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Add proxy server"
-msgstr ""
+msgstr "Dodaj serwer proxy"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:115
 msgid "Port: %1 Type: %2 Ping: %3ms"
@@ -768,24 +753,16 @@ msgid "Enter Code"
 msgstr "Wprowadź kod"
 
 #: ../app/qml/pages/WaitCodePage.qml:41
-#, fuzzy
-#| msgid ""
-#| "A code was sent via Telegram to your other devices. Please enter it here."
 msgid "A code was sent via Telegram to your other devices."
-msgstr ""
-"Kod został wysłany przez Telegram do innych Twoich urządzeń. Wpisz go tutaj."
+msgstr "Kod został wysłany przez Telegram do innych Twoich urządzeń."
 
 #: ../app/qml/pages/WaitCodePage.qml:47
-#, fuzzy
-#| msgid ""
-#| "A code was sent via Telegram to your other devices. Please enter it here."
 msgid "A code was sent via text message to your phone."
-msgstr ""
-"Kod został wysłany przez Telegram do innych Twoich urządzeń. Wpisz go tutaj."
+msgstr "Kod został wysłany wiadomością tekstową na telefon."
 
 #: ../app/qml/pages/WaitCodePage.qml:53
 msgid "Please enter it here:"
-msgstr ""
+msgstr "Wprowadź go tutaj:"
 
 #: ../app/qml/pages/WaitCodePage.qml:59
 msgid "Code"
