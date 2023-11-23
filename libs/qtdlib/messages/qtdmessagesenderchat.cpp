@@ -28,7 +28,6 @@ void QTdMessageSenderChat::updateChat(const qint64 &chatId)
     m_chat = chats->chatById(chatId);
     if (m_chat) {
         emit chatChanged();
-        emit dataChanged();
         if (m_waitingForChat) {
             disconnect(QTdChatListModel::instance(), &QTdChatListModel::chatCreated, this, &QTdMessageSenderChat::updateChat);
             m_waitingForChat = false;

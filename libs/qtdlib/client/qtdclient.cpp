@@ -315,7 +315,7 @@ void QTdClient::init()
     m_events.insert(QStringLiteral("proxy"), [=](const QJsonObject &data) {
         emit proxy(data);
     });
-        m_events.insert(QStringLiteral("seconds"), [=](const QJsonObject &data) {
+    m_events.insert(QStringLiteral("seconds"), [=](const QJsonObject &data) {
         emit seconds(data);
     });
     m_events.insert(QStringLiteral("importedContacts"), [=](const QJsonObject &data) {

@@ -34,6 +34,7 @@
 #include "requests/content/imessagecaptioncontent.h"
 #include "requests/content/qtdinputmessagephoto.h"
 #include "chat/requests/qtdreportchatrequest.h"
+#include "requests/qtdtogglemessagesenderisblockedrequest.h"
 #include "chat/requests/qtdsearchchatmessagesrequest.h"
 
 Q_GLOBAL_STATIC(QAudioRecorder, m_voiceNoteRecorder)
@@ -851,6 +852,20 @@ void QTdMessageListModel::requestMessageLink(const QString chatId, const QString
     QScopedPointer<QTdGetMessageLinkRequest> req(new QTdGetMessageLinkRequest);
     req->setChatId(chatId.toLong());
     req->setMessageId(messageId.toLong());
+    req->sendAsync();
+}
+
+void QTdMessageListModel::toggleMessageSenderIsBlocked(const qint64 userId, const bool isBlocked)
+{
+    QJsonObject messageSenderUser = QJsonObject {
+        { "@type", "messageSenderUser" },
+        { "user_id", userId }
+    };
+    QScopedPointer<QTdMessageSenderUser> sender(new QTdMessageSenderUser);
+    sender->unmarshalJson(messageSenderUser, "user_id");
+    QScopedPointer<QTdToggleMessageSenderIsBlockedRequest> req(new QTdToggleMessageSenderIsBlockedRequest);
+    req->setSenderId(sender.data());
+    req->setIsBlocked(isBlocked);
     req->sendAsync();
 }
 

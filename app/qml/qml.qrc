@@ -21,6 +21,7 @@
         <file>components/AttachPanelItem.qml</file>
         <file>components/AutoCloseNotification.qml</file>
         <file>components/BusyPercentageIndicator.qml</file>
+        <file>components/BlockChatDialog.qml</file>
         <file>components/Citation.qml</file>
         <file>components/CountryCodes.js</file>
         <file>components/CountryPicker.qml</file>      

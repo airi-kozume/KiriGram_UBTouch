@@ -232,6 +232,7 @@ set(
     messages/requests/qtdopenmessagecontentrequest.cpp
     messages/requests/qtdmessagesendoptions.cpp
     messages/requests/qtdsetpollanswerrequest.cpp
+    messages/requests/qtdtogglemessagesenderisblockedrequest.cpp
     messages/requests/qtdsendmessagealbumrequest.cpp
     models/QmlObjectListModel.cpp
     models/QmlVariantListModel.cpp

@@ -180,8 +180,9 @@ signals:
     void proxies(QJsonObject);
     void proxy(QJsonObject);
     void seconds(QJsonObject);
+    void toggleMessageSenderIsBlocked(QJsonObject);
     void foundChatMessages(QJsonObject);
-    
+
 private slots:
     void handleRecv(const QJsonObject &data);
 

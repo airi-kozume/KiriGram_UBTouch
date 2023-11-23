@@ -78,6 +78,8 @@ ActionCreator {
     signal pinChat(string id)
     signal unpinChat(string id)
     signal requestMessageLink(string chatId, string messageId)
+    signal toggleMessageSenderIsBlocked(string userId, bool block)
+    signal reportBlockDeleteChat(string chatId, string userId, bool toBlock, bool toReport, bool toDelete)
     signal searchChatMessages(string chatId, string query, string fromMessageId)
 
     function viewGroupInfo(chat) {

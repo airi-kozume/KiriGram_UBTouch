@@ -376,10 +376,9 @@ Page {
                 let reason;
                 switch(currentChat.chatActionBar.type) {
                     case QTdObject.CHAT_ACTIONBAR_ADDCONTACT:
-                        AppActions.user.addContact("", currentChat.user.firstName, currentChat.user.lastName, currentChat.user.id)
-                        return;
+                        return AppActions.user.addContact("", currentChat.user.firstName, currentChat.user.lastName, currentChat.user.id)
                     case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
-                        AppActions.user.blockUser(currentChat.user.id)
+                        return UITK_Popups.PopupUtils.open("qrc:/components/BlockChatDialog.qml", chatActionBar, {chat: Telegram.chats.chat})
                     case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
                         reason = QTdChatReportReason.ChatReportReasonSpam
                         break;
