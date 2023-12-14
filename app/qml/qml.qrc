@@ -118,6 +118,7 @@
         <file>pages/WaitRegistrationPage.qml</file>
         <file>pages/pageutils.js</file>
         <file>pages/settings/AddOrEditProxyPage.qml</file>
+        <file>pages/settings/ChatBackgroundPage.qml</file>
         <file>stores/AuthStateStore.qml</file>
         <file>stores/ChatStateStore.qml</file>
         <file>stores/ConnectionsStore.qml</file>
@@ -129,5 +130,6 @@
         <file>stores/UsersStateStore.qml</file>
         <file>stores/ViewStore.qml</file>
         <file>stores/qmldir</file>
+        <file>images/sky.jpg</file>
     </qresource>
 </RCC>

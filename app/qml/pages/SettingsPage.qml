@@ -144,6 +144,22 @@ Page {
                         }
                     }
                 }
+                UITK.ListItem {
+                    width: parent.width
+                    height: chatBackground.height
+                    onClicked: AppActions.view.pushToStack("qrc:/pages/settings/ChatBackgroundPage.qml", {})
+                    UITK.ListItemLayout {
+                        id: chatBackground
+                        UITK.Icon {
+                            height: parent.title.font.pixelSize * 2
+                            visible: parent.width > Suru.units.gu(20)
+                            width: height
+                            name: "stock_image"
+                            UITK.SlotsLayout.position: UITK.SlotsLayout.Leading
+                        }
+                        title.text: i18n.tr("Chat Background")
+                    }
+                }
             }
         }
     }
