@@ -108,6 +108,7 @@ Page {
 
     FlyingBackButton {
         id: closeChatButton
+        visible: Telegram.settingsStore.backInMediaPreview
         onClicked: AppActions.view.popFromStack()
     }
 

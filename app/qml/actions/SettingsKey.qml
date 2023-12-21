@@ -6,6 +6,12 @@ KeyTable {
     property string setTheme
     property string toggleIndicators
     property string setCitationStackEnabled
+    property string togglebackInChat
+    property string togglebackInSettings
+    property string togglebackInMediaPreview
+    property string togglebackInContactList
+    property string togglebackInChatInfo
+    property string togglebackInAbout
 
     /**
      * Callback key to dispatch after prompting

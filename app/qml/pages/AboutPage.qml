@@ -30,6 +30,7 @@ Page {
 
     FlyingBackButton {
         id: returnButton
+        visible: Telegram.settingsStore.backInAbout
         onClicked: AppActions.view.popFromStack()
     }
 

@@ -335,6 +335,7 @@ Page {
 
     FlyingBackButton {
         id: closeChatButton
+        visible: Telegram.settingsStore.backInChat
         onClicked: {
             entry.saveDraft()
             AppActions.view.popFromStack()

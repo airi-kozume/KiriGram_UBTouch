@@ -1,5 +1,5 @@
 import QtQuick 2.9
-import QtQuick.Controls 2.2
+import QtQuick.Controls 2.4
 import Lomiri.Components 1.3 as UITK
 import Lomiri.Components.ListItems 1.3 as UITK_ListItem
 import Lomiri.Components.Popups 1.3 as UITK_Popups
@@ -39,6 +39,7 @@ Page {
 
     FlyingBackButton {
         id: returnButton
+        visible: Telegram.settingsStore.backInSettings
         onClicked: AppActions.view.popFromStack()
     }
 
@@ -173,6 +174,98 @@ Page {
                             checked: Telegram.settingsStore.citationStackEnabled
                             UITK.SlotsLayout.position: UITK.SlotsLayout.Trailing
                             onCheckedChanged: AppActions.settings.setCitationStackEnabled(checked)
+                        }
+                    }
+                }
+                UITK.ListItem {
+                    width: parent.width
+                    height: backButtonDelegate.height
+                    // onClicked: switchDelegate.toggle()
+                    UITK.ListItemLayout {
+                        id: backButtonDelegate
+                        // UITK.Icon {
+                        //     height: parent.title.font.pixelSize * 2
+                        //     visible: parent.width > Suru.units.gu(20)
+                        //     width: height
+                        //     name: "back"
+                        //     UITK.SlotsLayout.position: UITK.SlotsLayout.Leading
+                        // }
+                        title {
+                            text: i18n.tr('Enable flying back button')
+                            wrapMode: Text.Wrap
+                            maximumLineCount: 3
+                            elide: Text.ElideRight
+                        }
+                        // UITK.Switch {
+                        //     id: switchBackDelegate
+                        //     checked: Telegram.settingsStore.useBackButton
+                        //     UITK.SlotsLayout.position: UITK.SlotsLayout.Trailing
+                        //     onCheckedChanged: AppActions.settings.toggleBackButton(checked)
+                        // }
+
+                        Column {
+                            id: checkBoxColumn
+                            UITK.SlotsLayout.position: UITK.SlotsLayout.Leading
+
+                            // ButtonGroup {
+                            //     id: childGroup
+                            //     exclusive: false
+                            //     checkState: parentBox.checkState
+                            // }
+                            // property var pagesList: ""
+                            //
+                            // CheckBox {
+                            //     id: parentBox
+                            //     tristate: true
+                            //     text: i18n.tr("Use flying back button")
+                            //     UITK.SlotsLayout.position: UITK.SlotsLayout.Trailing
+                            //     checkState: childGroup.checked ? Qt.Checked : Qt.Unchecked
+                            //     // checkState: allChildrenChecked ? Qt.Checked :
+                            //     //                 anyChildChecked ? Qt.PartiallyChecked : Qt.Unchecked
+                            // }
+
+                            CheckBox {
+                                checked: Telegram.settingsStore.backInChat
+                                text: i18n.tr("in chats")
+                                // leftPadding: indicator.width
+                                // ButtonGroup.group: childGroup
+                                onCheckedChanged: AppActions.settings.toggleBackInChat(checked)
+                            }
+
+                            CheckBox {
+                                text: i18n.tr("in settings page")
+                                // leftPadding: indicator.width
+                                // ButtonGroup.group: childGroup
+                                onCheckedChanged: AppActions.settings.toggleBackInSettings(checked)
+                            }
+
+                            CheckBox {
+                                text: i18n.tr("in media preview")
+                                // leftPadding: indicator.width
+                                // ButtonGroup.group: childGroup
+                                onCheckedChanged: AppActions.settings.toggleBackInMediaPreview(checked)
+                            }
+
+                            CheckBox {
+                                text: i18n.tr("in contact list")
+                                // leftPadding: indicator.width
+                                // ButtonGroup.group: childGroup
+                                onCheckedChanged: AppActions.settings.toggleBackInContactList(checked)
+                            }
+
+                            CheckBox {
+                                text: i18n.tr("in chat info")
+                                // leftPadding: indicator.width
+                                // ButtonGroup.group: childGroup
+                                onCheckedChanged: AppActions.settings.toggleBackInChatInfo(checked)
+                            }
+
+                            CheckBox {
+                                text: i18n.tr("in about")
+                                // leftPadding: indicator.width
+                                // ButtonGroup.group: childGroup
+                                onCheckedChanged: AppActions.settings.toggleBackInAbout(checked)
+                            }
                         }
                     }
                 }
