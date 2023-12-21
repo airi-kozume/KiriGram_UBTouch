@@ -69,7 +69,7 @@ class QTdChat : public QAbstractInt64Id
     Q_PROPERTY(QTdChatPosition *position READ position NOTIFY positionChanged)
     Q_PROPERTY(bool hasChatActionBar READ hasChatActionBar NOTIFY chatActionBarChanged)
     Q_PROPERTY(QTdChatActionBar *chatActionBar READ chatActionBar NOTIFY chatActionBarChanged)
-
+    Q_PROPERTY(bool isPinned READ isPinned NOTIFY isPinnedChanged)
 
     // TODO:
     // string:client_data
@@ -143,6 +143,8 @@ public:
     bool isMyself() const;
 
     bool isOpen() const;
+
+    bool isPinned() const;
 
     bool isBot() const;
     /**
@@ -277,16 +279,6 @@ public:
     Q_INVOKABLE void closeChat();
 
     /**
-     * @brief Pin a chat
-     */
-    Q_INVOKABLE void pinChat();
-
-    /**
-     * @brief Unpin chat
-     */
-    Q_INVOKABLE void unpinChat();
-
-    /**
      * @brief Set chat title
      */
     Q_INVOKABLE void setTitle(const QString &title);
@@ -353,7 +345,7 @@ signals:
     void notificationSettingsChanged();
     void messagesChanged();
     void chatStatusChanged();
-    void pinChatAction(qint64 chatId, bool pinned);
+    void isPinnedChanged();
     void summaryChanged();
     void closed();
     void chatUpdated();

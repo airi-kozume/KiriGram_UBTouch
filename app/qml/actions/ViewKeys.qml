@@ -8,5 +8,6 @@ KeyTable {
     property string popFromStack
     property string popAllButOneFromStack
     property string showError
+    property string showAutoCloseNotification
     property string showChatInviteLinkInfo
 }

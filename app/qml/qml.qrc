@@ -19,6 +19,7 @@
         <file>components/AdvancedDateTimePicker.qml</file>
         <file>components/AttachPanel.qml</file>
         <file>components/AttachPanelItem.qml</file>
+        <file>components/AutoCloseNotification.qml</file>
         <file>components/BusyPercentageIndicator.qml</file>
         <file>components/Citation.qml</file>
         <file>components/CountryCodes.js</file>

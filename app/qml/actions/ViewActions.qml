@@ -19,6 +19,13 @@ ActionCreator {
     signal showError(string title, string description, string callback)
 
     /**
+     * Show error in auto close box
+     *
+     * text: error text
+     */
+    signal showAutoCloseNotification(string text)
+
+    /**
      * Show popup dialog to join a private chat
      *
      * info: QTdChatInviteLinkInfo

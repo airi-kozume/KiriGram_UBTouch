@@ -59,6 +59,9 @@ Store {
             }
             uriHaveBeenProcessed = true
         }
+        onShowNotification: {
+            AppActions.view.showAutoCloseNotification(message)
+        }
     }
 
     /**
@@ -75,7 +78,7 @@ Store {
      * isn't ideal to actually be used right now.
      *
      * Filters can be applied to the model to only return
-     * chat's of a certian type. chatFilters accepts OR'd flags
+     * chat's of a certain type. chatFilters accepts OR'd flags
      *
      * e.g
      *    chatFilters: SortedChatList.PrivateChats | SortedChatList.SecretChats | SortedChatList.SuperGroups
@@ -548,6 +551,20 @@ Store {
         type: ChatKey.reportChat
         onDispatched: {
           messageList.reportChat(message.id, message.reason, message.text);
+        }
+    }
+
+    Filter {
+        type: ChatKey.pinChat
+        onDispatched: {
+            chatList.togglePinChat(message.id, true)
+        }
+    }
+
+    Filter {
+        type: ChatKey.unpinChat
+        onDispatched: {
+            chatList.togglePinChat(message.id, false)
         }
     }
 

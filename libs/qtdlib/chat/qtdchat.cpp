@@ -169,6 +169,11 @@ bool QTdChat::isOpen() const
     return m_chatOpen;
 }
 
+bool QTdChat::isPinned() const
+{
+    return m_position->isPinned();
+}
+
 bool QTdChat::isBot() const {
     if (isPrivate()) {
         auto userChatType = qobject_cast<QTdChatTypePrivate *>(m_chatType.data());
@@ -384,20 +389,6 @@ void QTdChat::closeChat()
     emit isOpenChanged();
 }
 
-void QTdChat::pinChat()
-{
-    // if (!m_isPinned) {
-    //     emit pinChatAction(id(), true);
-    // }
-}
-
-void QTdChat::unpinChat()
-{
-    // if (m_isPinned) {
-    //     emit pinChatAction(id(), false);
-    // }
-}
-
 void QTdChat::setTitle(const QString &title)
 {
     if (m_title != title) {
@@ -491,6 +482,7 @@ void QTdChat::updateNonFilterChatListPosition(const QJsonObject &new_position)
     if (!chatList.isEmpty() && chatList["@type"].toString() != "chatListFilter") {
         m_position->unmarshalJson(new_position);
         emit positionChanged();
+        emit isPinnedChanged();
     }
 }
 
