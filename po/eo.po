@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-08-07 21:08+0000\n"
+"POT-Creation-Date: 2023-11-27 13:29+0000\n"
 "PO-Revision-Date: 2023-02-17 04:45+0000\n"
 "Last-Translator: phlostically <phlostically@mailinator.com>\n"
 "Language-Team: Esperanto <https://hosted.weblate.org/projects/ubports/"
@@ -78,7 +78,7 @@ msgid "Delete for all users"
 msgstr "Forviŝi por ĉiuj uzantoj"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
-#: ../app/qml/pages/MessageListPage.qml:36
+#: ../app/qml/pages/MessageListPage.qml:37
 msgid "%1 member"
 msgid_plural "%1 members"
 msgstr[0] "%1 ano"
@@ -111,8 +111,8 @@ msgid "Send Message options"
 msgstr ""
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
-#: ../app/qml/pages/ChatListPage.qml:492
-#: ../app/qml/pages/MessageListPage.qml:907
+#: ../app/qml/pages/ChatListPage.qml:524
+#: ../app/qml/pages/MessageListPage.qml:898
 msgid "Send"
 msgstr "Sendi"
 
@@ -120,19 +120,19 @@ msgstr "Sendi"
 msgid "Send push notification"
 msgstr ""
 
-#: ../app/qml/components/SendMessageOptionsDialog.qml:34
+#: ../app/qml/components/SendMessageOptionsDialog.qml:36
 msgid "Schedule message:"
 msgstr ""
 
-#: ../app/qml/components/SendMessageOptionsDialog.qml:53
+#: ../app/qml/components/SendMessageOptionsDialog.qml:55
 msgid "Send immediately"
 msgstr "Sendi tuje"
 
-#: ../app/qml/components/SendMessageOptionsDialog.qml:60
+#: ../app/qml/components/SendMessageOptionsDialog.qml:68
 msgid "Wait until specified date and time"
 msgstr ""
 
-#: ../app/qml/components/SendMessageOptionsDialog.qml:68
+#: ../app/qml/components/SendMessageOptionsDialog.qml:82
 msgid "Wait until the receiver goes online"
 msgstr ""
 
@@ -204,7 +204,7 @@ msgid "Sticker Pack info"
 msgstr ""
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:79
-#: ../app/qml/pages/ChatListPage.qml:468
+#: ../app/qml/pages/ChatListPage.qml:500
 msgid "Forward"
 msgstr ""
 
@@ -325,7 +325,7 @@ msgid "Are you sure you want to clear the history?"
 msgstr ""
 
 #: ../app/qml/middleware/ChatMiddleware.qml:107
-#: ../app/qml/pages/ChatListPage.qml:232
+#: ../app/qml/pages/ChatListPage.qml:259
 msgid "Clear history"
 msgstr "Forviŝi historion"
 
@@ -349,7 +349,7 @@ msgstr "Fermi"
 msgid "Are you sure you want to delete this proxy server?"
 msgstr ""
 
-#: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:156
+#: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:182
 msgid "About"
 msgstr "Pri"
 
@@ -464,39 +464,51 @@ msgstr "Konservitaj mesaĝoj"
 msgid "Contacts"
 msgstr "Kontaktoj"
 
-#: ../app/qml/pages/ChatListPage.qml:144
-msgid "Night mode"
-msgstr "Nokta reĝimo"
+#: ../app/qml/pages/ChatListPage.qml:152
+msgid "System"
+msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:181
+#: ../app/qml/pages/ChatListPage.qml:161
+msgid "Dark"
+msgstr ""
+
+#: ../app/qml/pages/ChatListPage.qml:170
+msgid "Light"
+msgstr ""
+
+#: ../app/qml/pages/ChatListPage.qml:207
 msgid "Select destination:"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:182
+#: ../app/qml/pages/ChatListPage.qml:208
 msgid "or cancel the operation"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:227
+#: ../app/qml/pages/ChatListPage.qml:254
 msgid "Leave chat"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:243 ../app/qml/pages/UserListPage.qml:131
+#: ../app/qml/pages/ChatListPage.qml:270 ../app/qml/pages/UserListPage.qml:131
 msgid "Info"
 msgstr "Informoj"
 
-#: ../app/qml/pages/ChatListPage.qml:466
+#: ../app/qml/pages/ChatListPage.qml:275
+msgid "Un/pin"
+msgstr ""
+
+#: ../app/qml/pages/ChatListPage.qml:498
 msgid "Do you want to forward the selected messages to %1?"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:481 ../app/qml/pages/ChatListPage.qml:506
+#: ../app/qml/pages/ChatListPage.qml:513 ../app/qml/pages/ChatListPage.qml:538
 msgid "Enter optional message..."
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:489
+#: ../app/qml/pages/ChatListPage.qml:521
 msgid "Do you want to send the imported files to %1?"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:490
+#: ../app/qml/pages/ChatListPage.qml:522
 msgid "Do you want to send the imported text to %1?"
 msgstr ""
 
@@ -558,7 +570,7 @@ msgid ""
 "Please, don't close it manually!"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:38
+#: ../app/qml/pages/MessageListPage.qml:39
 msgid ", %1 online"
 msgid_plural ", %1 online"
 msgstr[0] ""
@@ -586,63 +598,51 @@ msgstr "Kontaktoj"
 msgid "Report spam and leave"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:280
-#, fuzzy
-#| msgid "%1 pinned a message"
-msgid "3 pinned messages"
-msgstr "%1 alpinglis mesaĝon"
-
-#: ../app/qml/pages/MessageListPage.qml:281
-#, fuzzy
-#| msgid "%1 pinned a message"
-msgid "Open pinned messages list"
-msgstr "%1 alpinglis mesaĝon"
-
-#: ../app/qml/pages/MessageListPage.qml:376
+#: ../app/qml/pages/MessageListPage.qml:367
 msgid "You are not allowed to post in this channel"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:380
+#: ../app/qml/pages/MessageListPage.qml:371
 msgid "Waiting for other party to accept the secret chat..."
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:382
+#: ../app/qml/pages/MessageListPage.qml:373
 msgid "Secret chat has been closed"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:390
+#: ../app/qml/pages/MessageListPage.qml:381
 msgid "You left this group"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:393
+#: ../app/qml/pages/MessageListPage.qml:384
 msgid "You have been banned"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:396
+#: ../app/qml/pages/MessageListPage.qml:387
 msgid "You are not allowed to post in this group"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:400
+#: ../app/qml/pages/MessageListPage.qml:391
 msgid "You can't write here. Reason unkown"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:423
+#: ../app/qml/pages/MessageListPage.qml:414
 msgid "Join"
 msgstr "Aliĝi"
 
-#: ../app/qml/pages/MessageListPage.qml:561
+#: ../app/qml/pages/MessageListPage.qml:552
 msgid "Type a message..."
 msgstr "Tajpu mesaĝon…"
 
-#: ../app/qml/pages/MessageListPage.qml:795
+#: ../app/qml/pages/MessageListPage.qml:786
 msgid "<<< Swipe to cancel"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:905
+#: ../app/qml/pages/MessageListPage.qml:896
 msgid "Do you want to share your location with %1?"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:918
+#: ../app/qml/pages/MessageListPage.qml:909
 msgid "Requesting location from OS..."
 msgstr ""
 
@@ -910,11 +910,11 @@ msgstr ""
 msgid "Deleted User"
 msgstr "Forigi"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:341
+#: ../libs/qtdlib/chat/qtdchat.cpp:346
 msgid "Draft:"
 msgstr "Malneto:"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:352
+#: ../libs/qtdlib/chat/qtdchat.cpp:357
 msgid "Me"
 msgstr "Mi"
 
@@ -1044,6 +1044,10 @@ msgstr ""
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:144
 msgid "are uploading audio..."
+msgstr ""
+
+#: ../libs/qtdlib/chat/qtdchatlistmodel.cpp:443
+msgid "Maximum number of pinned chat exceeded"
 msgstr ""
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
@@ -1216,7 +1220,7 @@ msgstr ""
 msgid "Unimplemented:"
 msgstr ""
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:251
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:250
 msgid "Unread Messages"
 msgstr ""
 
@@ -1381,3 +1385,16 @@ msgstr ""
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "Vi havas novan mesaĝon"
+
+#~ msgid "Night mode"
+#~ msgstr "Nokta reĝimo"
+
+#, fuzzy
+#~| msgid "%1 pinned a message"
+#~ msgid "3 pinned messages"
+#~ msgstr "%1 alpinglis mesaĝon"
+
+#, fuzzy
+#~| msgid "%1 pinned a message"
+#~ msgid "Open pinned messages list"
+#~ msgstr "%1 alpinglis mesaĝon"

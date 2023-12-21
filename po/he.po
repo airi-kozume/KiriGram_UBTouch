@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-08-07 21:08+0000\n"
+"POT-Creation-Date: 2023-11-27 13:29+0000\n"
 "PO-Revision-Date: 2021-10-24 12:10+0000\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <https://translate.ubports.com/projects/ubports/"
@@ -83,7 +83,7 @@ msgid "Delete for all users"
 msgstr ""
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
-#: ../app/qml/pages/MessageListPage.qml:36
+#: ../app/qml/pages/MessageListPage.qml:37
 msgid "%1 member"
 msgid_plural "%1 members"
 msgstr[0] "חבר %1"
@@ -120,8 +120,8 @@ msgid "Send Message options"
 msgstr "הודעות שמורות"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
-#: ../app/qml/pages/ChatListPage.qml:492
-#: ../app/qml/pages/MessageListPage.qml:907
+#: ../app/qml/pages/ChatListPage.qml:524
+#: ../app/qml/pages/MessageListPage.qml:898
 msgid "Send"
 msgstr "שלח"
 
@@ -131,23 +131,23 @@ msgstr "שלח"
 msgid "Send push notification"
 msgstr "התראות"
 
-#: ../app/qml/components/SendMessageOptionsDialog.qml:34
+#: ../app/qml/components/SendMessageOptionsDialog.qml:36
 #, fuzzy
 #| msgid "Send message"
 msgid "Schedule message:"
 msgstr "שלח הודעה"
 
-#: ../app/qml/components/SendMessageOptionsDialog.qml:53
+#: ../app/qml/components/SendMessageOptionsDialog.qml:55
 #, fuzzy
 #| msgid "Send message"
 msgid "Send immediately"
 msgstr "שלח הודעה"
 
-#: ../app/qml/components/SendMessageOptionsDialog.qml:60
+#: ../app/qml/components/SendMessageOptionsDialog.qml:68
 msgid "Wait until specified date and time"
 msgstr ""
 
-#: ../app/qml/components/SendMessageOptionsDialog.qml:68
+#: ../app/qml/components/SendMessageOptionsDialog.qml:82
 msgid "Wait until the receiver goes online"
 msgstr ""
 
@@ -223,7 +223,7 @@ msgid "Sticker Pack info"
 msgstr "מידע על חבילת סטיקר"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:79
-#: ../app/qml/pages/ChatListPage.qml:468
+#: ../app/qml/pages/ChatListPage.qml:500
 msgid "Forward"
 msgstr "העבר"
 
@@ -346,7 +346,7 @@ msgid "Are you sure you want to clear the history?"
 msgstr "האם אתה בטוח שברצונך לנקות את ההיסטוריה?"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:107
-#: ../app/qml/pages/ChatListPage.qml:232
+#: ../app/qml/pages/ChatListPage.qml:259
 msgid "Clear history"
 msgstr "נקה היסטוריה"
 
@@ -372,7 +372,7 @@ msgstr "סגור"
 msgid "Are you sure you want to delete this proxy server?"
 msgstr "האם אתה בטוח שברצונך לנקות את ההיסטוריה?"
 
-#: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:156
+#: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:182
 msgid "About"
 msgstr "על אודות"
 
@@ -489,41 +489,53 @@ msgstr "הודעות שמורות"
 msgid "Contacts"
 msgstr "אנשי קשר"
 
-#: ../app/qml/pages/ChatListPage.qml:144
-msgid "Night mode"
-msgstr "מצב לילה"
+#: ../app/qml/pages/ChatListPage.qml:152
+msgid "System"
+msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:181
+#: ../app/qml/pages/ChatListPage.qml:161
+msgid "Dark"
+msgstr ""
+
+#: ../app/qml/pages/ChatListPage.qml:170
+msgid "Light"
+msgstr ""
+
+#: ../app/qml/pages/ChatListPage.qml:207
 #, fuzzy
 #| msgid "Select destination or cancel..."
 msgid "Select destination:"
 msgstr "בחר יעד או בטל ..."
 
-#: ../app/qml/pages/ChatListPage.qml:182
+#: ../app/qml/pages/ChatListPage.qml:208
 msgid "or cancel the operation"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:227
+#: ../app/qml/pages/ChatListPage.qml:254
 msgid "Leave chat"
 msgstr "צא מהצ'אט"
 
-#: ../app/qml/pages/ChatListPage.qml:243 ../app/qml/pages/UserListPage.qml:131
+#: ../app/qml/pages/ChatListPage.qml:270 ../app/qml/pages/UserListPage.qml:131
 msgid "Info"
 msgstr "מידע"
 
-#: ../app/qml/pages/ChatListPage.qml:466
+#: ../app/qml/pages/ChatListPage.qml:275
+msgid "Un/pin"
+msgstr ""
+
+#: ../app/qml/pages/ChatListPage.qml:498
 msgid "Do you want to forward the selected messages to %1?"
 msgstr "האם ברצונך להעביר את ההודעות שנבחרו אל %1?"
 
-#: ../app/qml/pages/ChatListPage.qml:481 ../app/qml/pages/ChatListPage.qml:506
+#: ../app/qml/pages/ChatListPage.qml:513 ../app/qml/pages/ChatListPage.qml:538
 msgid "Enter optional message..."
 msgstr "הזן הודעה אופציונלית ..."
 
-#: ../app/qml/pages/ChatListPage.qml:489
+#: ../app/qml/pages/ChatListPage.qml:521
 msgid "Do you want to send the imported files to %1?"
 msgstr "האם ברצונך לשלוח את הקבצים המיובאים ל %1?"
 
-#: ../app/qml/pages/ChatListPage.qml:490
+#: ../app/qml/pages/ChatListPage.qml:522
 msgid "Do you want to send the imported text to %1?"
 msgstr "לשלוח את ההודעות המיובאות אל %1?"
 
@@ -587,7 +599,7 @@ msgstr ""
 "היישומון ייסגר אוטומטית עם סיום תהליך היציאה מהמערכת.\n"
 "נא לא לסגור אותו ידנית!"
 
-#: ../app/qml/pages/MessageListPage.qml:38
+#: ../app/qml/pages/MessageListPage.qml:39
 msgid ", %1 online"
 msgid_plural ", %1 online"
 msgstr[0] "מחובר %1"
@@ -619,63 +631,51 @@ msgstr "הוספת איש קשר"
 msgid "Report spam and leave"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:280
-#, fuzzy
-#| msgid "%1 pinned a message"
-msgid "3 pinned messages"
-msgstr "%1 הצמיד הודעה"
-
-#: ../app/qml/pages/MessageListPage.qml:281
-#, fuzzy
-#| msgid "%1 pinned a message"
-msgid "Open pinned messages list"
-msgstr "%1 הצמיד הודעה"
-
-#: ../app/qml/pages/MessageListPage.qml:376
+#: ../app/qml/pages/MessageListPage.qml:367
 msgid "You are not allowed to post in this channel"
 msgstr "אינך רשאי לפרסם בערוץ זה"
 
-#: ../app/qml/pages/MessageListPage.qml:380
+#: ../app/qml/pages/MessageListPage.qml:371
 msgid "Waiting for other party to accept the secret chat..."
 msgstr "מחכה שהצד השני יאשר את הצ'אט הסודי ..."
 
-#: ../app/qml/pages/MessageListPage.qml:382
+#: ../app/qml/pages/MessageListPage.qml:373
 msgid "Secret chat has been closed"
 msgstr "הצ'אט הסודי נסגר"
 
-#: ../app/qml/pages/MessageListPage.qml:390
+#: ../app/qml/pages/MessageListPage.qml:381
 msgid "You left this group"
 msgstr "עזבת את הקבוצה"
 
-#: ../app/qml/pages/MessageListPage.qml:393
+#: ../app/qml/pages/MessageListPage.qml:384
 msgid "You have been banned"
 msgstr "נחסמת"
 
-#: ../app/qml/pages/MessageListPage.qml:396
+#: ../app/qml/pages/MessageListPage.qml:387
 msgid "You are not allowed to post in this group"
 msgstr "אסור לך לפרסם בקבוצה הזאת"
 
-#: ../app/qml/pages/MessageListPage.qml:400
+#: ../app/qml/pages/MessageListPage.qml:391
 msgid "You can't write here. Reason unkown"
 msgstr "אסור לך לכתוב כאן. הסיבה לא ידועה"
 
-#: ../app/qml/pages/MessageListPage.qml:423
+#: ../app/qml/pages/MessageListPage.qml:414
 msgid "Join"
 msgstr "הצטרפות"
 
-#: ../app/qml/pages/MessageListPage.qml:561
+#: ../app/qml/pages/MessageListPage.qml:552
 msgid "Type a message..."
 msgstr "הקלד הודעה..."
 
-#: ../app/qml/pages/MessageListPage.qml:795
+#: ../app/qml/pages/MessageListPage.qml:786
 msgid "<<< Swipe to cancel"
 msgstr "החלקה מבטלת >>>"
 
-#: ../app/qml/pages/MessageListPage.qml:905
+#: ../app/qml/pages/MessageListPage.qml:896
 msgid "Do you want to share your location with %1?"
 msgstr "לשתף את המיקום שלך עם %1?"
 
-#: ../app/qml/pages/MessageListPage.qml:918
+#: ../app/qml/pages/MessageListPage.qml:909
 msgid "Requesting location from OS..."
 msgstr "מתבקש מיקום ממערכת ההפעלה…"
 
@@ -959,11 +959,11 @@ msgstr "אנא התחבר ל- Ubuntu One כדי לקבל התראות."
 msgid "Deleted User"
 msgstr "מחיקה"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:341
+#: ../libs/qtdlib/chat/qtdchat.cpp:346
 msgid "Draft:"
 msgstr "טיוטה:"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:352
+#: ../libs/qtdlib/chat/qtdchat.cpp:357
 msgid "Me"
 msgstr "אני"
 
@@ -1145,6 +1145,10 @@ msgstr "בוחר מיקום ..."
 msgid "are uploading audio..."
 msgstr "בוחרים מיקום ..."
 
+#: ../libs/qtdlib/chat/qtdchatlistmodel.cpp:443
+msgid "Maximum number of pinned chat exceeded"
+msgstr ""
+
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF"
 msgstr "GIF"
@@ -1315,7 +1319,7 @@ msgstr "מקור לא ידוע"
 msgid "Unimplemented:"
 msgstr "לא מיושם:"
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:251
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:250
 msgid "Unread Messages"
 msgstr "הודעות שלא נקראו"
 
@@ -1480,6 +1484,19 @@ msgstr "תמונת פרופיל מעודכנת"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "יש לך הודעה חדשה"
+
+#~ msgid "Night mode"
+#~ msgstr "מצב לילה"
+
+#, fuzzy
+#~| msgid "%1 pinned a message"
+#~ msgid "3 pinned messages"
+#~ msgstr "%1 הצמיד הודעה"
+
+#, fuzzy
+#~| msgid "%1 pinned a message"
+#~ msgid "Open pinned messages list"
+#~ msgstr "%1 הצמיד הודעה"
 
 #~ msgid "File: "
 #~ msgstr "קובץ: "
