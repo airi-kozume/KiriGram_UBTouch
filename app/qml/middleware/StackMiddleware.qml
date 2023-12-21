@@ -27,4 +27,12 @@ Middleware {
     function popAllButOneFromStack(message) {
         stack.pop(null)
     }
+
+    function showAutoCloseNotification(message) {
+        const component = Qt.createComponent("/components/AutoCloseNotification.qml");
+        const sprite = component.createObject(stack.currentItem, {text: message.text})
+        if (sprite == null) {
+            console.log("Error creating AutoCloseNotification")
+        }
+    }
 }

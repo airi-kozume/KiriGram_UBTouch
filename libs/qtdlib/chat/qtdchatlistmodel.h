@@ -10,7 +10,48 @@
 #include "qtdchat.h"
 #include "chat/qtdchatinvitelinkinfo.h"
 
-typedef QList<qint64> PinnedChats;
+class PinnedChat
+{
+private:
+    qint64 m_id;
+    long long m_order;
+
+public:
+    PinnedChat(qint64 id, long long order)
+    {
+        m_id = id;
+        m_order = order;
+    }
+
+    qint64 id() const
+    {
+        return m_id;
+    }
+
+    long long order() const
+    {
+        return m_order;
+    }
+
+    bool operator==(const PinnedChat &other) const
+    {
+        return this->id() == other.id();
+    }
+
+    bool operator<(const PinnedChat &other) const
+    {
+        if (other.order() == this->order()) {
+            return other.id() < this->id();
+        }
+        return other.order() < this->order();
+    }
+
+    operator QString() const {
+        return QString("(id: %1, order: %2)").arg(QString::number(id()), QString::number(order()));
+    }
+};
+
+typedef QList<PinnedChat> PinnedChats;
 
 class QTdChatListModel : public QObject
 {
@@ -70,6 +111,7 @@ public slots:
     void loadMoreChats(const QString &chatList);
 
     void sendSetTTL(const QString &chatId, const int &ttl);
+    void togglePinChat(const qint64 &chatId, const bool &pinned);
 signals:
     void modelChanged(QObject *model);
     void contentsChanged();
@@ -82,6 +124,7 @@ signals:
     void invalidChatUsername(const QString &username);
     void modelPopulatedCompleted();
     void showChatInviteLinkInfo(QTdChatInviteLinkInfo *info, const QString &inviteLink);
+    void showNotification(const QString &message);
 
 private slots:
     void handleChats(const QJsonObject &data);
@@ -102,14 +145,6 @@ private slots:
     void handleForwardingMessagesAction();
     void positionUpdated(const QGeoPositionInfo &info);
     void onPositionInfoTimeout();
-
-    /**
-     * @brief Set the pinned chats for the user
-     *
-     * We maintain an internal list m_pinnedChats which get's updated on
-     * changes via updateChatIsPinned events.
-     */
-    void handlePinChatAction(const qint64 &chatId, const bool &pinned);
 
 private:
     Q_DISABLE_COPY(QTdChatListModel)

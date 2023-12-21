@@ -269,6 +269,11 @@ Page {
                                 iconName: "info"
                                 text: i18n.tr("Info")
                                 onTriggered: chat.isPrivate ? AppActions.user.showUserInfo(chat.chatType.user, chat) : AppActions.chat.viewGroupInfo(chat)
+                            },
+                            UITK.Action {
+                                iconName: chat.isPinned ? "unpinned" : "pinned"
+                                text: i18n.tr("Un/pin")
+                                onTriggered: chat.isPinned ? AppActions.chat.unpinChat(chat.id) : AppActions.chat.pinChat(chat.id)
                             }
                         ]
                     }
@@ -478,7 +483,7 @@ Page {
                                         topMargin: units.gu(0.5)
                                     }
 
-                                    visible: chat.position.isPinned
+                                    visible: chat.isPinned
                                     source: "qrc:/qml/icons/attach.svg"
                                     color: Suru.foregroundColor
                                     Suru.textStyle: Suru.TertiaryText

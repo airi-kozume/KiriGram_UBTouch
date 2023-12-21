@@ -62,4 +62,6 @@ KeyTable {
     property string sendSetTTL
     property string removeChatActionBar
     property string reportChat
+    property string pinChat
+    property string unpinChat
 }
