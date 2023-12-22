@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-11-27 13:29+0000\n"
-"PO-Revision-Date: 2023-08-15 19:24+0000\n"
+"PO-Revision-Date: 2023-12-22 21:26+0000\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/ubports/teleports/"
 "nl/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.0-dev\n"
+"X-Generator: Weblate 5.4-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -288,29 +288,29 @@ msgstr "Duur: %1:%2:%3"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:49
 msgid "Final result"
-msgstr ""
+msgstr "Eindstand"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:51
 msgid "Anonymous Poll"
-msgstr ""
+msgstr "Anonieme peiling"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:142
 msgid "Reset vote"
-msgstr ""
+msgstr "Stem intrekken"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:142
 msgid "Vote!"
-msgstr ""
+msgstr "Stemmen!"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:160
 msgid "%1 vote"
 msgid_plural "%1 votes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 stem"
+msgstr[1] "%1 stemmen"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:169
 msgid "No votes yet"
-msgstr ""
+msgstr "Er is nog niet gestemd"
 
 #: ../app/qml/delegates/MessageContentVoiceNote.qml:56
 msgid "Voice note"
@@ -462,10 +462,8 @@ msgid "Set self-destruct timer"
 msgstr "Zelfvernietingsklok instellen"
 
 #: ../app/qml/pages/ChatListPage.qml:27
-#, fuzzy
-#| msgid "Select destination:"
 msgid "Select destination or cancel..."
-msgstr "Kies een bestemming:"
+msgstr "Kies een bestemming af annuleer…"
 
 #: ../app/qml/pages/ChatListPage.qml:46 ../app/qml/pages/ChatListPage.qml:143
 #: ../app/qml/pages/SettingsPage.qml:22
@@ -502,15 +500,15 @@ msgstr "Contactpersonen"
 
 #: ../app/qml/pages/ChatListPage.qml:152
 msgid "System"
-msgstr ""
+msgstr "Systeemthema"
 
 #: ../app/qml/pages/ChatListPage.qml:161
 msgid "Dark"
-msgstr ""
+msgstr "Donker"
 
 #: ../app/qml/pages/ChatListPage.qml:170
 msgid "Light"
-msgstr ""
+msgstr "Licht"
 
 #: ../app/qml/pages/ChatListPage.qml:207
 msgid "Select destination:"
@@ -530,7 +528,7 @@ msgstr "Informatie"
 
 #: ../app/qml/pages/ChatListPage.qml:275
 msgid "Un/pin"
-msgstr ""
+msgstr "Vast-/Losmaken"
 
 #: ../app/qml/pages/ChatListPage.qml:498
 msgid "Do you want to forward the selected messages to %1?"
@@ -1096,7 +1094,7 @@ msgstr "zijn audio aan het uploaden…"
 
 #: ../libs/qtdlib/chat/qtdchatlistmodel.cpp:443
 msgid "Maximum number of pinned chat exceeded"
-msgstr ""
+msgstr "Het maximumaantal vastgemaakte gesprekken is bereikt"
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF"
