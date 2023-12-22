@@ -186,6 +186,7 @@ set(
     messages/qtdmessagecontent.cpp
     messages/qtdmessagecontentfactory.cpp
     messages/qtdmessageinteractioninfo.cpp
+    messages/qtdmessagelink.cpp
     messages/qtdmessagesender.cpp
     messages/qtdmessagesenderuser.cpp
     messages/qtdmessagesenderchat.cpp
@@ -215,6 +216,7 @@ set(
     messages/requests/qtdeditmessagecaptionrequest.cpp
     messages/requests/qtdeditmessagetextrequest.cpp
     messages/requests/qtdgetmessagerequest.cpp
+    messages/requests/qtdgetmessagelinkrequest.cpp
     messages/requests/qtdinputmessagecontent.cpp
     messages/requests/qtdinputmessagecontentfactory.cpp
     messages/requests/qtdsendmessagerequest.cpp
