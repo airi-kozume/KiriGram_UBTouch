@@ -112,6 +112,9 @@ public slots:
 
     void sendSetTTL(const QString &chatId, const int &ttl);
     void togglePinChat(const qint64 &chatId, const bool &pinned);
+
+    void setPollAnswer(const QString &chatId, const QString &messageId, const QVariantList &optionIds);
+    
 signals:
     void modelChanged(QObject *model);
     void contentsChanged();

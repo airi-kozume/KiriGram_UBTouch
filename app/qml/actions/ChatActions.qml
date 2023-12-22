@@ -63,6 +63,7 @@ ActionCreator {
     signal setTTL(var chat)
     signal sendSetTTL(string id, int ttl)
     signal jumpToMessage(string id)
+    signal setPollAnswer(string chatId, string messageId, var optionIds)
 
     signal removeChatActionBar()
     signal reportChat(string id, var reason, string text)

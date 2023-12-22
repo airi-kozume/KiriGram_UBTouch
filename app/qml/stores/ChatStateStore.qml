@@ -96,7 +96,7 @@ Store {
      *
      */
     property alias messageList: messageList.model
-    property alias messageListController: messageList 
+    property alias messageListController: messageList
     property alias chat: chatList.currentChat
     property var nextChat
     MessageList {
@@ -568,6 +568,13 @@ Store {
         }
     }
 
+    Filter {
+        type: ChatKey.setPollAnswer
+        onDispatched: {
+          chatList.setPollAnswer(message.chatId, message.messageId, message.optionIds);
+        }
+    }
+
     Timer {
         id: enableLoadTimer
         interval: 1000
@@ -580,7 +587,6 @@ Store {
         property bool canLoadMoreMessages: true
     }
 
-
     Connections {
         target: UITK.UriHandler
         onOpened: {
@@ -588,6 +594,7 @@ Store {
             processUri(uris[0]);
         }
     }
+    
     function processUri(uri) {
         if (typeof uri === "undefined") {
             return;
@@ -685,6 +692,7 @@ Store {
         console.log("new uri: "+tgUri)
         return tgUri
     }
+
     /**
      * @brief processTgUri function
      *

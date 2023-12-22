@@ -23,7 +23,7 @@
         <file>components/BusyPercentageIndicator.qml</file>
         <file>components/Citation.qml</file>
         <file>components/CountryCodes.js</file>
-        <file>components/CountryPicker.qml</file>
+        <file>components/CountryPicker.qml</file>      
         <file>components/DeleteDialog.qml</file>
         <file>components/FastScroll.js</file>
         <file>components/FastScroll.qml</file>
@@ -74,6 +74,7 @@
         <file>delegates/MessageContentDocument.qml</file>
         <file>delegates/MessageContentLocation.qml</file>
         <file>delegates/MessageContentPhoto.qml</file>
+        <file>delegates/MessageContentPoll.qml</file>
         <file>delegates/MessageContentSticker.qml</file>
         <file>delegates/MessageContentText.qml</file>
         <file>delegates/MessageContentVideo.qml</file>
@@ -86,6 +87,7 @@
         <file>delegates/MessageJoinByLink.qml</file>
         <file>delegates/MessageLocationItem.qml</file>
         <file>delegates/MessagePhotoItem.qml</file>
+        <file>delegates/MessagePollItem.qml</file>
         <file>delegates/MessagePinMessage.qml</file>
         <file>delegates/MessageScreenshotTaken.qml</file>
         <file>delegates/MessageStickerItem.qml</file>

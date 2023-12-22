@@ -177,7 +177,6 @@ UITK.ListItem {
 
                 width: Math.min(maximumAvailableContentWidth,
                                 Math.max(mainContent.width,
-                                         senderLabel.contentWidth,
                                          message_status_comp.implicitWidth))
                 height: childrenRect.height
 
@@ -189,11 +188,14 @@ UITK.ListItem {
                     RowLayout {
                         id: topBar
                         anchors.fill: parent
-
+                        Layout.maximumWidth: maximumAvailableContentWidth
                         Label {
+                            Layout.fillWidth: true
                             id: senderLabel
                             text: message.sender ? message.sender.fullName : ""
                             font.bold: false
+                            elide: Text.ElideRight
+                            wrapMode: Text.NoWrap
                             color: message.sender ? message.sender.avatarColor : ""
                             Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
                             Layout.leftMargin: mcMargins == 0 ? Suru.units.dp(5) : 0
