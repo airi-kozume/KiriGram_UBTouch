@@ -107,7 +107,7 @@ msgstr "OK"
 
 #: ../app/qml/components/PopupDialog.qml:15
 #: ../app/qml/components/PopupWaitCancel.qml:13
-#: ../app/qml/pages/ChatListPage.qml:34
+#: ../app/qml/pages/ChatListPage.qml:38
 msgid "Cancel"
 msgstr "Prekliči"
 
@@ -291,6 +291,34 @@ msgstr "Posredovano od %1"
 msgid "Duration: %1:%2:%3"
 msgstr "Trajanje: %1:%2:%3"
 
+#: ../app/qml/delegates/MessageContentPoll.qml:49
+msgid "Final result"
+msgstr ""
+
+#: ../app/qml/delegates/MessageContentPoll.qml:51
+msgid "Anonymous Poll"
+msgstr ""
+
+#: ../app/qml/delegates/MessageContentPoll.qml:142
+msgid "Reset vote"
+msgstr ""
+
+#: ../app/qml/delegates/MessageContentPoll.qml:142
+msgid "Vote!"
+msgstr ""
+
+#: ../app/qml/delegates/MessageContentPoll.qml:160
+msgid "%1 vote"
+msgid_plural "%1 votes"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+
+#: ../app/qml/delegates/MessageContentPoll.qml:169
+msgid "No votes yet"
+msgstr ""
+
 #: ../app/qml/delegates/MessageContentVoiceNote.qml:56
 msgid "Voice note"
 msgstr "Glasovno sporočilo"
@@ -442,36 +470,42 @@ msgstr "Šifrirni ključ"
 msgid "Set self-destruct timer"
 msgstr "Set self-destruct timer"
 
-#: ../app/qml/pages/ChatListPage.qml:42 ../app/qml/pages/ChatListPage.qml:138
+#: ../app/qml/pages/ChatListPage.qml:27
+#, fuzzy
+#| msgid "Select destination or cancel..."
+msgid "Select destination or cancel..."
+msgstr "Izberite cilj ali prekličite..."
+
+#: ../app/qml/pages/ChatListPage.qml:46 ../app/qml/pages/ChatListPage.qml:143
 #: ../app/qml/pages/SettingsPage.qml:22
 msgid "Settings"
 msgstr "Nastavitve"
 
-#: ../app/qml/pages/ChatListPage.qml:65
+#: ../app/qml/pages/ChatListPage.qml:69
 msgid "Search"
 msgstr "Išči"
 
-#: ../app/qml/pages/ChatListPage.qml:114
+#: ../app/qml/pages/ChatListPage.qml:119
 msgid "All"
 msgstr "Vse"
 
-#: ../app/qml/pages/ChatListPage.qml:114
+#: ../app/qml/pages/ChatListPage.qml:119
 msgid "Archived"
 msgstr "Arhivirano"
 
-#: ../app/qml/pages/ChatListPage.qml:114
+#: ../app/qml/pages/ChatListPage.qml:119
 msgid "Personal"
 msgstr "Osebno"
 
-#: ../app/qml/pages/ChatListPage.qml:114
+#: ../app/qml/pages/ChatListPage.qml:119
 msgid "Unread"
 msgstr "Neprebrano"
 
-#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:83
+#: ../app/qml/pages/ChatListPage.qml:133 ../libs/qtdlib/chat/qtdchat.cpp:84
 msgid "Saved Messages"
 msgstr "Shranjena sporočila"
 
-#: ../app/qml/pages/ChatListPage.qml:133 ../app/qml/pages/UserListPage.qml:19
+#: ../app/qml/pages/ChatListPage.qml:138 ../app/qml/pages/UserListPage.qml:19
 msgid "Contacts"
 msgstr "Kontakti"
 
@@ -593,7 +627,7 @@ msgstr[1] ", %1 sta na spletu"
 msgstr[2] ", %1 so na spletu"
 msgstr[3] ", %1 jih je na spletu"
 
-#: ../app/qml/pages/MessageListPage.qml:101
+#: ../app/qml/pages/MessageListPage.qml:129
 msgid "Telegram"
 msgstr "Telegram"
 
@@ -1253,7 +1287,7 @@ msgstr "Glasovno sporočilo,"
 msgid "Unknown origin"
 msgstr "Neznan izvor"
 
-#: ../libs/qtdlib/messages/qtdmessagecontentfactory.cpp:133
+#: ../libs/qtdlib/messages/qtdmessagecontentfactory.cpp:136
 msgid "Unimplemented:"
 msgstr "Ni implementirano:"
 

@@ -105,7 +105,7 @@ msgstr "Aceptar"
 
 #: ../app/qml/components/PopupDialog.qml:15
 #: ../app/qml/components/PopupWaitCancel.qml:13
-#: ../app/qml/pages/ChatListPage.qml:34
+#: ../app/qml/pages/ChatListPage.qml:38
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -285,6 +285,32 @@ msgstr "Reenviado desde %1"
 msgid "Duration: %1:%2:%3"
 msgstr "Duración: %1:%2:%3"
 
+#: ../app/qml/delegates/MessageContentPoll.qml:49
+msgid "Final result"
+msgstr ""
+
+#: ../app/qml/delegates/MessageContentPoll.qml:51
+msgid "Anonymous Poll"
+msgstr ""
+
+#: ../app/qml/delegates/MessageContentPoll.qml:142
+msgid "Reset vote"
+msgstr ""
+
+#: ../app/qml/delegates/MessageContentPoll.qml:142
+msgid "Vote!"
+msgstr ""
+
+#: ../app/qml/delegates/MessageContentPoll.qml:160
+msgid "%1 vote"
+msgid_plural "%1 votes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../app/qml/delegates/MessageContentPoll.qml:169
+msgid "No votes yet"
+msgstr ""
+
 #: ../app/qml/delegates/MessageContentVoiceNote.qml:56
 msgid "Voice note"
 msgstr "Nota de voz"
@@ -435,36 +461,42 @@ msgstr "Clave de cifrado"
 msgid "Set self-destruct timer"
 msgstr "Definir temporizador de autodestrucción"
 
-#: ../app/qml/pages/ChatListPage.qml:42 ../app/qml/pages/ChatListPage.qml:138
+#: ../app/qml/pages/ChatListPage.qml:27
+#, fuzzy
+#| msgid "Select destination:"
+msgid "Select destination or cancel..."
+msgstr "Seleccionar un destino:"
+
+#: ../app/qml/pages/ChatListPage.qml:46 ../app/qml/pages/ChatListPage.qml:143
 #: ../app/qml/pages/SettingsPage.qml:22
 msgid "Settings"
 msgstr "Ajustes"
 
-#: ../app/qml/pages/ChatListPage.qml:65
+#: ../app/qml/pages/ChatListPage.qml:69
 msgid "Search"
 msgstr "Buscar"
 
-#: ../app/qml/pages/ChatListPage.qml:114
+#: ../app/qml/pages/ChatListPage.qml:119
 msgid "All"
 msgstr "Todos"
 
-#: ../app/qml/pages/ChatListPage.qml:114
+#: ../app/qml/pages/ChatListPage.qml:119
 msgid "Archived"
 msgstr "Archivado"
 
-#: ../app/qml/pages/ChatListPage.qml:114
+#: ../app/qml/pages/ChatListPage.qml:119
 msgid "Personal"
 msgstr "Personal"
 
-#: ../app/qml/pages/ChatListPage.qml:114
+#: ../app/qml/pages/ChatListPage.qml:119
 msgid "Unread"
 msgstr "No leídos"
 
-#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:83
+#: ../app/qml/pages/ChatListPage.qml:133 ../libs/qtdlib/chat/qtdchat.cpp:84
 msgid "Saved Messages"
 msgstr "Mensajes guardados"
 
-#: ../app/qml/pages/ChatListPage.qml:133 ../app/qml/pages/UserListPage.qml:19
+#: ../app/qml/pages/ChatListPage.qml:138 ../app/qml/pages/UserListPage.qml:19
 msgid "Contacts"
 msgstr "Contactos"
 
@@ -583,7 +615,7 @@ msgid_plural ", %1 online"
 msgstr[0] ", %1 conectado"
 msgstr[1] ", %1 conectados"
 
-#: ../app/qml/pages/MessageListPage.qml:101
+#: ../app/qml/pages/MessageListPage.qml:129
 msgid "Telegram"
 msgstr "Telegram"
 
@@ -1234,7 +1266,7 @@ msgstr "Mensaje de voz,"
 msgid "Unknown origin"
 msgstr "Origen desconocido"
 
-#: ../libs/qtdlib/messages/qtdmessagecontentfactory.cpp:133
+#: ../libs/qtdlib/messages/qtdmessagecontentfactory.cpp:136
 msgid "Unimplemented:"
 msgstr "No implementado:"
 
