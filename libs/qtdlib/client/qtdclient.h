@@ -166,6 +166,7 @@ signals:
     void supergroupFullInfo(QJsonObject group);
     void messages(QJsonObject messages);
     void message(QJsonObject message);
+    void messageLink(QJsonObject messageLink);
     void file(QJsonObject file);
     void user(QJsonObject user);
     void users(QJsonObject users);
