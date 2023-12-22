@@ -27,6 +27,7 @@
 #include "content/qtdmessagecustomserviceaction.h"
 #include "content/qtdmessagecontactregistered.h"
 #include "content/qtdmessagecontact.h"
+#include "content/qtdmessagepoll.h"
 #include "content/qtdmessageunsupported.h"
 #include "utils/i18n.h"
 
@@ -90,6 +91,8 @@ QTdMessageContent *QTdMessageContentFactory::create(const QJsonObject &json, QOb
         return new QTdMessageSuperGroupChatCreate(parent);
     } else if (type == "messagePinMessage") {
         return new QTdMessagePinMessage(parent);
+    } else if (type == "messagePoll") {
+        return new QTdMessagePoll(parent);
     } else if (type == "messageContact") {
         return new QTdMessageContact(parent);
 /*
@@ -97,8 +100,6 @@ QTdMessageContent *QTdMessageContentFactory::create(const QJsonObject &json, QOb
         return new QTdMessageWebsiteConnected(parent);
     } else if (type == "messageVenue") {
         return new QTdMessageVenue(parent);
-    } else if (type == "messagePoll") {
-        return new QTdMessagePoll(parent);
     } else if (type == "messagePassportDataReceived") {
         return new QTdMessagePassportDataReceived(parent);
     } else if (type == "messagePassportDataSent") {

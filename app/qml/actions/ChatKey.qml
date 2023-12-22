@@ -60,8 +60,11 @@ KeyTable {
     property string openMessageContent
     property string setTTL
     property string sendSetTTL
+    property string sendPollFinished
+    property string setPollOption
     property string removeChatActionBar
     property string reportChat
     property string pinChat
     property string unpinChat
+    property string setPollAnswer
 }

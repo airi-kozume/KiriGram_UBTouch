@@ -44,6 +44,7 @@
 #include "messages/content/qtdmessagedocument.h"
 #include "messages/content/qtdmessagelocation.h"
 #include "messages/content/qtdmessagephoto.h"
+#include "messages/content/qtdmessagepoll.h"
 #include "messages/content/qtdmessagesticker.h"
 #include "messages/content/qtdmessagescreenshottaken.h"
 #include "messages/content/qtdmessagetext.h"
@@ -193,6 +194,7 @@ void QTdLib::registerQmlTypes()
     qmlRegisterUncreatableType<QTdMessageLocation>(uri, 1, 0, "QTdMessageLocation", "C++ class");
     qmlRegisterUncreatableType<QTdMessageHidden>(uri, 1, 0, "QTdMessageHidden", "C++ class");
     qmlRegisterUncreatableType<QTdMessagePhoto>(uri, 1, 0, "QTdMessagePhoto", "C++ class");
+    qmlRegisterUncreatableType<QTdMessagePoll>(uri, 1, 0, "QTdMessagePoll", "C++ class");
     qmlRegisterUncreatableType<QTdMessageSticker>(uri, 1, 0, "QTdMessageSticker", "C++ class");
     qmlRegisterUncreatableType<QTdMessageText>(uri, 1, 0, "QTdMessageText", "C++ class");
     qmlRegisterUncreatableType<QTdMessageScreenshotTaken>(uri, 1, 0, "QTdMessageScreenshotTaken", "C++ class");

@@ -1,5 +1,7 @@
 #include "qtdchatlistmodel.h"
 #include <QScopedPointer>
+#include <QList>
+#include <QVariant>
 #include "client/qtdclient.h"
 #include "chat/requests/qtdloadchatsrequest.h"
 #include "chat/requests/qtdcreatenewsecretchatrequest.h"
@@ -16,6 +18,7 @@
 #include "chat/requests/qtdsetchatmessagettlrequest.h"
 #include "messages/requests/qtdsendmessagerequest.h"
 #include "messages/requests/qtdopenmessagecontentrequest.h"
+#include "messages/requests/qtdsetpollanswerrequest.h"
 #include "messages/requests/content/qtdinputmessagetext.h"
 #include "common/qtdhelpers.h"
 
@@ -601,5 +604,20 @@ void QTdChatListModel::sendSetTTL(const QString &chatId, const int &ttl)
     QScopedPointer<QTdSetChatMessageTtlRequest> req(new QTdSetChatMessageTtlRequest);
     req->setChatId(chatId.toLong());
     req->setTTL(ttl);
+    QTdClient::instance()->send(req.data());
+}
+
+/**
+ * @brief Set the answer (chosen option(s)) for a poll 
+ */
+void QTdChatListModel::setPollAnswer(const QString &chatId, const QString &messageId, const QVariantList &optionIds) {
+    QScopedPointer<QTdSetPollAnswerRequest> req(new QTdSetPollAnswerRequest);
+    QList<qint32> targetList;
+    foreach(QVariant v, optionIds) {
+        targetList << v.value<qint32>();
+    }
+    req->setChatId(chatId.toLong());
+    req->setMessageId(messageId.toLong());
+    req->setPollOptions(targetList);
     QTdClient::instance()->send(req.data());
 }
