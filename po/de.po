@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-11-27 13:29+0000\n"
-"PO-Revision-Date: 2023-09-08 08:25+0000\n"
+"PO-Revision-Date: 2023-12-22 21:26+0000\n"
 "Last-Translator: Daniel Frost <one@frostinfo.de>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/ubports/teleports/"
 "de/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.0.1-dev\n"
+"X-Generator: Weblate 5.4-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -288,29 +288,29 @@ msgstr "Dauer: %1:%2:%3"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:49
 msgid "Final result"
-msgstr ""
+msgstr "Endergebnis"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:51
 msgid "Anonymous Poll"
-msgstr ""
+msgstr "Anonyme Umfrage"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:142
 msgid "Reset vote"
-msgstr ""
+msgstr "Auswahl zurücksetzen"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:142
 msgid "Vote!"
-msgstr ""
+msgstr "Abstimmen!"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:160
 msgid "%1 vote"
 msgid_plural "%1 votes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 Stimme"
+msgstr[1] "%1 Stimmen"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:169
 msgid "No votes yet"
-msgstr ""
+msgstr "Bisher keine Stimmen"
 
 #: ../app/qml/delegates/MessageContentVoiceNote.qml:56
 msgid "Voice note"
@@ -462,10 +462,8 @@ msgid "Set self-destruct timer"
 msgstr "Selbstzerstörungs-Timer setzen"
 
 #: ../app/qml/pages/ChatListPage.qml:27
-#, fuzzy
-#| msgid "Select destination:"
 msgid "Select destination or cancel..."
-msgstr "Ziel eingeben:"
+msgstr "Ziel eingeben oder abbrechen..."
 
 #: ../app/qml/pages/ChatListPage.qml:46 ../app/qml/pages/ChatListPage.qml:143
 #: ../app/qml/pages/SettingsPage.qml:22
@@ -502,15 +500,15 @@ msgstr "Kontakte"
 
 #: ../app/qml/pages/ChatListPage.qml:152
 msgid "System"
-msgstr ""
+msgstr "System"
 
 #: ../app/qml/pages/ChatListPage.qml:161
 msgid "Dark"
-msgstr ""
+msgstr "Dunkel"
 
 #: ../app/qml/pages/ChatListPage.qml:170
 msgid "Light"
-msgstr ""
+msgstr "Hell"
 
 #: ../app/qml/pages/ChatListPage.qml:207
 msgid "Select destination:"
@@ -530,7 +528,7 @@ msgstr "Info"
 
 #: ../app/qml/pages/ChatListPage.qml:275
 msgid "Un/pin"
-msgstr ""
+msgstr "Ab-/anheften"
 
 #: ../app/qml/pages/ChatListPage.qml:498
 msgid "Do you want to forward the selected messages to %1?"
@@ -1098,7 +1096,7 @@ msgstr "laden eine Tonspur hoch..."
 
 #: ../libs/qtdlib/chat/qtdchatlistmodel.cpp:443
 msgid "Maximum number of pinned chat exceeded"
-msgstr ""
+msgstr "Höchstzahl an angehefteten Chats überschritten"
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF"
