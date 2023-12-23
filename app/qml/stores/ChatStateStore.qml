@@ -603,7 +603,7 @@ Store {
     Filter {
         type: ChatKey.toggleMessageSenderIsBlocked
         onDispatched: {
-            messageList.toggleMessageSenderIsBlockedUser(message.userId, message.block);
+            messageList.toggleMessageSenderIsBlocked(message.userId, message.block);
         }
     }
 
@@ -640,6 +640,7 @@ Store {
           if (message.toDelete) {
             AppActions.chat.deleteChatHistory(message.chatId, true)
             AppActions.chat.leaveChat(message.chatId)
+            AppActions.view.popFromStack()
           }
         }
     }

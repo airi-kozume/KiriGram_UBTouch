@@ -37,7 +37,9 @@ ActionCreator {
     signal sendChatAction();
 
     signal leaveChat(string chatId);
+    signal leaveChatWithDialog(string chatId);
     signal deleteChatHistory(string chatId);
+    signal deleteChatHistoryWithDialog(string chatId);
 
     signal deleteMessage(string id, bool forAllUsers)
     signal forwardMessage(string id)

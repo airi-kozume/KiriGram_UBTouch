@@ -60,7 +60,6 @@ Rectangle {
                 }
                 Lomiri.Button {
                     text: secondaryActionText
-                    color: UITK.LomiriColors.graphite
                     onClicked: {
                         root.secondaryActionTriggered()
                     }                    
