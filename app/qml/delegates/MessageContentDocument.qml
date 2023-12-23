@@ -87,6 +87,30 @@ MessageContentBase {
                     return 0.0;
                 }
             }
+            MouseArea {
+                anchors.fill: parent
+                onClicked: {
+                    if (localFile.canBeDownloaded && !localFile.isDownloadingCompleted) {
+                        tdFile.downloadFile();
+                    }
+                    if(localFile.isDownloadingCompleted){
+                        messageContentOpening();
+                        if (documentContent.document.mimeType.includes("image")) {
+                            AppActions.view.pushToStack("qrc:///pages/PreviewPage.qml", {
+                                                            "photoPreviewSource": photoFileSource,
+                                                        "title": message.sender.displayName,
+                                                        "subtitle": message.formatDate(message.date)
+                                                        });
+                        } else {
+                            AppActions.view.pushToStack("qrc:///pages/PickerPage.qml", {
+                                                            "contentUrl": localFileSource,
+                                                            "handler": ContentHandler.Destination,
+                                                            "contentType": ContentType.Documents
+                                                        });
+                        }
+                    }
+                }
+            }
         }
         Label {
             id: fileNameLabel
@@ -112,30 +136,5 @@ MessageContentBase {
         formattedText: documentContent.caption
         maximumWidth: maximumAvailableContentWidth
         isPreview: message.isCollapsed
-    }
-
-    MouseArea {
-        anchors.fill: parent
-        onClicked: {
-            if (localFile.canBeDownloaded && !localFile.isDownloadingCompleted) {
-                tdFile.downloadFile();
-            }
-            if(localFile.isDownloadingCompleted){
-                messageContentOpening();
-                if (documentContent.document.mimeType.includes("image")) {
-                    AppActions.view.pushToStack("qrc:///pages/PreviewPage.qml", {
-                                                    "photoPreviewSource": photoFileSource,
-                                                "title": message.sender.displayName,
-                                                "subtitle": message.formatDate(message.date)
-                                                });
-                } else {
-                    AppActions.view.pushToStack("qrc:///pages/PickerPage.qml", {
-                                                    "contentUrl": localFileSource,
-                                                    "handler": ContentHandler.Destination,
-                                                    "contentType": ContentType.Documents
-                                                });
-                }
-            }
-        }
     }
 }
