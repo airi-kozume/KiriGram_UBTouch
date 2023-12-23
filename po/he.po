@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-11-27 13:29+0000\n"
+"POT-Creation-Date: 2023-12-22 15:29+0000\n"
 "PO-Revision-Date: 2021-10-24 12:10+0000\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <https://translate.ubports.com/projects/ubports/"
@@ -109,7 +109,7 @@ msgstr "בסדר"
 
 #: ../app/qml/components/PopupDialog.qml:15
 #: ../app/qml/components/PopupWaitCancel.qml:13
-#: ../app/qml/pages/ChatListPage.qml:38
+#: ../app/qml/pages/ChatListPage.qml:34
 msgid "Cancel"
 msgstr "ביטול"
 
@@ -222,7 +222,13 @@ msgstr "מענה"
 msgid "Sticker Pack info"
 msgstr "מידע על חבילת סטיקר"
 
-#: ../app/qml/delegates/MessageBubbleItem.qml:79
+#: ../app/qml/delegates/MessageBubbleItem.qml:80
+#, fuzzy
+#| msgid "Copy"
+msgid "Copy link"
+msgstr "העתקה"
+
+#: ../app/qml/delegates/MessageBubbleItem.qml:89
 #: ../app/qml/pages/ChatListPage.qml:500
 msgid "Forward"
 msgstr "העבר"
@@ -294,7 +300,7 @@ msgstr "הקבוצה שודרגה לקבוצת על"
 msgid "%1 has joined Telegram!"
 msgstr "%1 הצטרף לטלגרם!"
 
-#: ../app/qml/delegates/MessageContentBase.qml:40
+#: ../app/qml/delegates/MessageContentBase.qml:41
 msgid "Forwarded from %1"
 msgstr "הועבר מ %1"
 
@@ -303,23 +309,23 @@ msgstr "הועבר מ %1"
 msgid "Duration: %1:%2:%3"
 msgstr "במהלך: %1:%2:%3"
 
-#: ../app/qml/delegates/MessageContentPoll.qml:49
+#: ../app/qml/delegates/MessageContentPoll.qml:51
 msgid "Final result"
 msgstr ""
 
-#: ../app/qml/delegates/MessageContentPoll.qml:51
+#: ../app/qml/delegates/MessageContentPoll.qml:53
 msgid "Anonymous Poll"
 msgstr ""
 
-#: ../app/qml/delegates/MessageContentPoll.qml:142
+#: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Reset vote"
 msgstr ""
 
-#: ../app/qml/delegates/MessageContentPoll.qml:142
+#: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Vote!"
 msgstr ""
 
-#: ../app/qml/delegates/MessageContentPoll.qml:160
+#: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "%1 vote"
 msgid_plural "%1 votes"
 msgstr[0] ""
@@ -327,7 +333,7 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: ../app/qml/delegates/MessageContentPoll.qml:169
+#: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "No votes yet"
 msgstr ""
 
@@ -484,42 +490,36 @@ msgstr "מפתח הצפנה"
 msgid "Set self-destruct timer"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:27
-#, fuzzy
-#| msgid "Select destination or cancel..."
-msgid "Select destination or cancel..."
-msgstr "בחר יעד או בטל ..."
-
-#: ../app/qml/pages/ChatListPage.qml:46 ../app/qml/pages/ChatListPage.qml:143
+#: ../app/qml/pages/ChatListPage.qml:42 ../app/qml/pages/ChatListPage.qml:138
 #: ../app/qml/pages/SettingsPage.qml:22
 msgid "Settings"
 msgstr "הגדרות"
 
-#: ../app/qml/pages/ChatListPage.qml:69
+#: ../app/qml/pages/ChatListPage.qml:65
 msgid "Search"
 msgstr "חיפוש"
 
-#: ../app/qml/pages/ChatListPage.qml:119
+#: ../app/qml/pages/ChatListPage.qml:114
 msgid "All"
 msgstr "הכול"
 
-#: ../app/qml/pages/ChatListPage.qml:119
+#: ../app/qml/pages/ChatListPage.qml:114
 msgid "Archived"
 msgstr "הועבר לארכיון"
 
-#: ../app/qml/pages/ChatListPage.qml:119
+#: ../app/qml/pages/ChatListPage.qml:114
 msgid "Personal"
 msgstr "אישי"
 
-#: ../app/qml/pages/ChatListPage.qml:119
+#: ../app/qml/pages/ChatListPage.qml:114
 msgid "Unread"
 msgstr "לא נקרא"
 
-#: ../app/qml/pages/ChatListPage.qml:133 ../libs/qtdlib/chat/qtdchat.cpp:84
+#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:83
 msgid "Saved Messages"
 msgstr "הודעות שמורות"
 
-#: ../app/qml/pages/ChatListPage.qml:138 ../app/qml/pages/UserListPage.qml:19
+#: ../app/qml/pages/ChatListPage.qml:133 ../app/qml/pages/UserListPage.qml:19
 msgid "Contacts"
 msgstr "אנשי קשר"
 
@@ -641,7 +641,7 @@ msgstr[1] "מחוברים %1"
 msgstr[2] "מחוברים %1"
 msgstr[3] "מחוברים %1"
 
-#: ../app/qml/pages/MessageListPage.qml:129
+#: ../app/qml/pages/MessageListPage.qml:101
 msgid "Telegram"
 msgstr "טליגרם"
 
@@ -712,6 +712,10 @@ msgstr "לשתף את המיקום שלך עם %1?"
 #: ../app/qml/pages/MessageListPage.qml:909
 msgid "Requesting location from OS..."
 msgstr "מתבקש מיקום ממערכת ההפעלה…"
+
+#: ../app/qml/pages/MessageListPage.qml:1002
+msgid "Copied message link to clipboard!"
+msgstr ""
 
 #: ../app/qml/pages/PickerPage.qml:16
 msgid "Content Picker"
@@ -1349,11 +1353,11 @@ msgstr "הודעה קולית,"
 msgid "Unknown origin"
 msgstr "מקור לא ידוע"
 
-#: ../libs/qtdlib/messages/qtdmessagecontentfactory.cpp:136
+#: ../libs/qtdlib/messages/qtdmessagecontentfactory.cpp:134
 msgid "Unimplemented:"
 msgstr "לא מיושם:"
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:250
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:252
 msgid "Unread Messages"
 msgstr "הודעות שלא נקראו"
 
@@ -1518,6 +1522,11 @@ msgstr "תמונת פרופיל מעודכנת"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "יש לך הודעה חדשה"
+
+#, fuzzy
+#~| msgid "Select destination or cancel..."
+#~ msgid "Select destination or cancel..."
+#~ msgstr "בחר יעד או בטל ..."
 
 #~ msgid "Night mode"
 #~ msgstr "מצב לילה"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-11-27 13:29+0000\n"
+"POT-Creation-Date: 2023-12-22 15:29+0000\n"
 "PO-Revision-Date: 2023-03-13 15:40+0000\n"
 "Last-Translator: Lnpo <enceka@yeah.net>\n"
 "Language-Team: Chinese (Simplified) <https://hosted.weblate.org/projects/"
@@ -105,7 +105,7 @@ msgstr "好的"
 
 #: ../app/qml/components/PopupDialog.qml:15
 #: ../app/qml/components/PopupWaitCancel.qml:13
-#: ../app/qml/pages/ChatListPage.qml:38
+#: ../app/qml/pages/ChatListPage.qml:34
 msgid "Cancel"
 msgstr "取消"
 
@@ -213,7 +213,13 @@ msgstr "回覆"
 msgid "Sticker Pack info"
 msgstr "貼圖資訊"
 
-#: ../app/qml/delegates/MessageBubbleItem.qml:79
+#: ../app/qml/delegates/MessageBubbleItem.qml:80
+#, fuzzy
+#| msgid "Copy"
+msgid "Copy link"
+msgstr "複製"
+
+#: ../app/qml/delegates/MessageBubbleItem.qml:89
 #: ../app/qml/pages/ChatListPage.qml:500
 msgid "Forward"
 msgstr "轉寄"
@@ -282,7 +288,7 @@ msgstr "群組被升級為超級群組"
 msgid "%1 has joined Telegram!"
 msgstr "%1 已經加入了 Telegram！"
 
-#: ../app/qml/delegates/MessageContentBase.qml:40
+#: ../app/qml/delegates/MessageContentBase.qml:41
 msgid "Forwarded from %1"
 msgstr "轉寄自 %1"
 
@@ -291,28 +297,28 @@ msgstr "轉寄自 %1"
 msgid "Duration: %1:%2:%3"
 msgstr "持續時間：%1:%2:%3"
 
-#: ../app/qml/delegates/MessageContentPoll.qml:49
+#: ../app/qml/delegates/MessageContentPoll.qml:51
 msgid "Final result"
 msgstr ""
 
-#: ../app/qml/delegates/MessageContentPoll.qml:51
+#: ../app/qml/delegates/MessageContentPoll.qml:53
 msgid "Anonymous Poll"
 msgstr ""
 
-#: ../app/qml/delegates/MessageContentPoll.qml:142
+#: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Reset vote"
 msgstr ""
 
-#: ../app/qml/delegates/MessageContentPoll.qml:142
+#: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Vote!"
 msgstr ""
 
-#: ../app/qml/delegates/MessageContentPoll.qml:160
+#: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "%1 vote"
 msgid_plural "%1 votes"
 msgstr[0] ""
 
-#: ../app/qml/delegates/MessageContentPoll.qml:169
+#: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "No votes yet"
 msgstr ""
 
@@ -466,42 +472,36 @@ msgstr "加密金鑰"
 msgid "Set self-destruct timer"
 msgstr "閱後即焚定時器"
 
-#: ../app/qml/pages/ChatListPage.qml:27
-#, fuzzy
-#| msgid "Select destination or cancel..."
-msgid "Select destination or cancel..."
-msgstr "選擇目的地或者取消..."
-
-#: ../app/qml/pages/ChatListPage.qml:46 ../app/qml/pages/ChatListPage.qml:143
+#: ../app/qml/pages/ChatListPage.qml:42 ../app/qml/pages/ChatListPage.qml:138
 #: ../app/qml/pages/SettingsPage.qml:22
 msgid "Settings"
 msgstr "设置"
 
-#: ../app/qml/pages/ChatListPage.qml:69
+#: ../app/qml/pages/ChatListPage.qml:65
 msgid "Search"
 msgstr "搜尋"
 
-#: ../app/qml/pages/ChatListPage.qml:119
+#: ../app/qml/pages/ChatListPage.qml:114
 msgid "All"
 msgstr "全部"
 
-#: ../app/qml/pages/ChatListPage.qml:119
+#: ../app/qml/pages/ChatListPage.qml:114
 msgid "Archived"
 msgstr "已封存"
 
-#: ../app/qml/pages/ChatListPage.qml:119
+#: ../app/qml/pages/ChatListPage.qml:114
 msgid "Personal"
 msgstr "個人"
 
-#: ../app/qml/pages/ChatListPage.qml:119
+#: ../app/qml/pages/ChatListPage.qml:114
 msgid "Unread"
 msgstr "未讀"
 
-#: ../app/qml/pages/ChatListPage.qml:133 ../libs/qtdlib/chat/qtdchat.cpp:84
+#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:83
 msgid "Saved Messages"
 msgstr "已儲存的訊息"
 
-#: ../app/qml/pages/ChatListPage.qml:138 ../app/qml/pages/UserListPage.qml:19
+#: ../app/qml/pages/ChatListPage.qml:133 ../app/qml/pages/UserListPage.qml:19
 msgid "Contacts"
 msgstr "聯絡人"
 
@@ -620,7 +620,7 @@ msgid ", %1 online"
 msgid_plural ", %1 online"
 msgstr[0] ", %1 名上線中"
 
-#: ../app/qml/pages/MessageListPage.qml:129
+#: ../app/qml/pages/MessageListPage.qml:101
 msgid "Telegram"
 msgstr "Telegram"
 
@@ -691,6 +691,10 @@ msgstr "您想要與 %1 分享您的位置資訊嗎？"
 #: ../app/qml/pages/MessageListPage.qml:909
 msgid "Requesting location from OS..."
 msgstr "從作業系統要求位置資訊中..."
+
+#: ../app/qml/pages/MessageListPage.qml:1002
+msgid "Copied message link to clipboard!"
+msgstr ""
 
 #: ../app/qml/pages/PickerPage.qml:16
 msgid "Content Picker"
@@ -1314,11 +1318,11 @@ msgstr "語音訊息，"
 msgid "Unknown origin"
 msgstr "不明來源"
 
-#: ../libs/qtdlib/messages/qtdmessagecontentfactory.cpp:136
+#: ../libs/qtdlib/messages/qtdmessagecontentfactory.cpp:134
 msgid "Unimplemented:"
 msgstr "未執行："
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:250
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:252
 msgid "Unread Messages"
 msgstr "未讀的訊息"
 
@@ -1483,6 +1487,11 @@ msgstr "更新了個人資料圖片"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "您有新的訊息"
+
+#, fuzzy
+#~| msgid "Select destination or cancel..."
+#~ msgid "Select destination or cancel..."
+#~ msgstr "選擇目的地或者取消..."
 
 #~ msgid "Night mode"
 #~ msgstr "夜間模式"

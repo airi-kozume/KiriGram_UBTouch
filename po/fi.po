@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-11-27 13:29+0000\n"
+"POT-Creation-Date: 2023-12-22 15:29+0000\n"
 "PO-Revision-Date: 2022-09-24 13:09+0000\n"
 "Last-Translator: Jiri Grönroos <jiri.gronroos@iki.fi>\n"
 "Language-Team: Finnish <https://translate.ubports.com/projects/ubports/"
@@ -108,7 +108,7 @@ msgstr "OK"
 
 #: ../app/qml/components/PopupDialog.qml:15
 #: ../app/qml/components/PopupWaitCancel.qml:13
-#: ../app/qml/pages/ChatListPage.qml:38
+#: ../app/qml/pages/ChatListPage.qml:34
 msgid "Cancel"
 msgstr "Peru"
 
@@ -215,7 +215,13 @@ msgstr "Vastaa"
 msgid "Sticker Pack info"
 msgstr "Tarrapaketin tietoja"
 
-#: ../app/qml/delegates/MessageBubbleItem.qml:79
+#: ../app/qml/delegates/MessageBubbleItem.qml:80
+#, fuzzy
+#| msgid "Copy"
+msgid "Copy link"
+msgstr "Kopioi"
+
+#: ../app/qml/delegates/MessageBubbleItem.qml:89
 #: ../app/qml/pages/ChatListPage.qml:500
 msgid "Forward"
 msgstr "Edelleenlähetä"
@@ -285,7 +291,7 @@ msgstr "Ryhmä on päivitetty superryhmäksi"
 msgid "%1 has joined Telegram!"
 msgstr "%1 liittyi Telegramiin!"
 
-#: ../app/qml/delegates/MessageContentBase.qml:40
+#: ../app/qml/delegates/MessageContentBase.qml:41
 msgid "Forwarded from %1"
 msgstr "Edelleenlähetetty henkilöltä %1"
 
@@ -294,29 +300,29 @@ msgstr "Edelleenlähetetty henkilöltä %1"
 msgid "Duration: %1:%2:%3"
 msgstr "Kesto: %1:%2:%3"
 
-#: ../app/qml/delegates/MessageContentPoll.qml:49
+#: ../app/qml/delegates/MessageContentPoll.qml:51
 msgid "Final result"
 msgstr ""
 
-#: ../app/qml/delegates/MessageContentPoll.qml:51
+#: ../app/qml/delegates/MessageContentPoll.qml:53
 msgid "Anonymous Poll"
 msgstr ""
 
-#: ../app/qml/delegates/MessageContentPoll.qml:142
+#: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Reset vote"
 msgstr ""
 
-#: ../app/qml/delegates/MessageContentPoll.qml:142
+#: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Vote!"
 msgstr ""
 
-#: ../app/qml/delegates/MessageContentPoll.qml:160
+#: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "%1 vote"
 msgid_plural "%1 votes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../app/qml/delegates/MessageContentPoll.qml:169
+#: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "No votes yet"
 msgstr ""
 
@@ -471,42 +477,36 @@ msgstr "Salausavain"
 msgid "Set self-destruct timer"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:27
-#, fuzzy
-#| msgid "Select destination or cancel..."
-msgid "Select destination or cancel..."
-msgstr "Valitse määränpää tai keskeytä..."
-
-#: ../app/qml/pages/ChatListPage.qml:46 ../app/qml/pages/ChatListPage.qml:143
+#: ../app/qml/pages/ChatListPage.qml:42 ../app/qml/pages/ChatListPage.qml:138
 #: ../app/qml/pages/SettingsPage.qml:22
 msgid "Settings"
 msgstr "Asetukset"
 
-#: ../app/qml/pages/ChatListPage.qml:69
+#: ../app/qml/pages/ChatListPage.qml:65
 msgid "Search"
 msgstr "Etsi"
 
-#: ../app/qml/pages/ChatListPage.qml:119
+#: ../app/qml/pages/ChatListPage.qml:114
 msgid "All"
 msgstr "Kaikki"
 
-#: ../app/qml/pages/ChatListPage.qml:119
+#: ../app/qml/pages/ChatListPage.qml:114
 msgid "Archived"
 msgstr "Arkistoitu"
 
-#: ../app/qml/pages/ChatListPage.qml:119
+#: ../app/qml/pages/ChatListPage.qml:114
 msgid "Personal"
 msgstr "Henkilökohtainen"
 
-#: ../app/qml/pages/ChatListPage.qml:119
+#: ../app/qml/pages/ChatListPage.qml:114
 msgid "Unread"
 msgstr "Lukematon"
 
-#: ../app/qml/pages/ChatListPage.qml:133 ../libs/qtdlib/chat/qtdchat.cpp:84
+#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:83
 msgid "Saved Messages"
 msgstr "Tallennetut viestit"
 
-#: ../app/qml/pages/ChatListPage.qml:138 ../app/qml/pages/UserListPage.qml:19
+#: ../app/qml/pages/ChatListPage.qml:133 ../app/qml/pages/UserListPage.qml:19
 msgid "Contacts"
 msgstr "Yhteystiedot"
 
@@ -626,7 +626,7 @@ msgid_plural ", %1 online"
 msgstr[0] ", %1 paikalla"
 msgstr[1] ", %1 paikalla"
 
-#: ../app/qml/pages/MessageListPage.qml:129
+#: ../app/qml/pages/MessageListPage.qml:101
 msgid "Telegram"
 msgstr "Telegram-viestitin"
 
@@ -697,6 +697,10 @@ msgstr "Haluatko jakaa sijaintisi henkilön %1 kanssa?"
 #: ../app/qml/pages/MessageListPage.qml:909
 msgid "Requesting location from OS..."
 msgstr "Pyydetään sijaintia käyttöjärjestelmältä..."
+
+#: ../app/qml/pages/MessageListPage.qml:1002
+msgid "Copied message link to clipboard!"
+msgstr ""
 
 #: ../app/qml/pages/PickerPage.qml:16
 msgid "Content Picker"
@@ -1350,11 +1354,11 @@ msgstr "Ääniviesti,"
 msgid "Unknown origin"
 msgstr "%1 liittyi ryhmään"
 
-#: ../libs/qtdlib/messages/qtdmessagecontentfactory.cpp:136
+#: ../libs/qtdlib/messages/qtdmessagecontentfactory.cpp:134
 msgid "Unimplemented:"
 msgstr "Istuttamaton:"
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:250
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:252
 msgid "Unread Messages"
 msgstr "Lukemattomat viestit"
 
@@ -1519,6 +1523,11 @@ msgstr "päivitti profiilikuvan"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "Sinulle on uusi viesti"
+
+#, fuzzy
+#~| msgid "Select destination or cancel..."
+#~ msgid "Select destination or cancel..."
+#~ msgstr "Valitse määränpää tai keskeytä..."
 
 #~ msgid "Night mode"
 #~ msgstr "Yötila"

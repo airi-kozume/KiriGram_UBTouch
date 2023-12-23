@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-11-27 13:29+0000\n"
+"POT-Creation-Date: 2023-12-22 15:29+0000\n"
 "PO-Revision-Date: 2023-12-22 21:26+0000\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/ubports/teleports/"
@@ -106,7 +106,7 @@ msgstr "Oké"
 
 #: ../app/qml/components/PopupDialog.qml:15
 #: ../app/qml/components/PopupWaitCancel.qml:13
-#: ../app/qml/pages/ChatListPage.qml:38
+#: ../app/qml/pages/ChatListPage.qml:34
 msgid "Cancel"
 msgstr "Annuleren"
 
@@ -207,7 +207,13 @@ msgstr "Beantwoorden"
 msgid "Sticker Pack info"
 msgstr "Stickerpakketinformatie"
 
-#: ../app/qml/delegates/MessageBubbleItem.qml:79
+#: ../app/qml/delegates/MessageBubbleItem.qml:80
+#, fuzzy
+#| msgid "Copy"
+msgid "Copy link"
+msgstr "Kopiëren"
+
+#: ../app/qml/delegates/MessageBubbleItem.qml:89
 #: ../app/qml/pages/ChatListPage.qml:500
 msgid "Forward"
 msgstr "Doorsturen"
@@ -277,7 +283,7 @@ msgstr "De groep is opgewaardeerd tot supergroep"
 msgid "%1 has joined Telegram!"
 msgstr "%1 heeft nu ook Telegram!"
 
-#: ../app/qml/delegates/MessageContentBase.qml:40
+#: ../app/qml/delegates/MessageContentBase.qml:41
 msgid "Forwarded from %1"
 msgstr "Doorgestuurd door %1"
 
@@ -286,29 +292,29 @@ msgstr "Doorgestuurd door %1"
 msgid "Duration: %1:%2:%3"
 msgstr "Duur: %1:%2:%3"
 
-#: ../app/qml/delegates/MessageContentPoll.qml:49
+#: ../app/qml/delegates/MessageContentPoll.qml:51
 msgid "Final result"
 msgstr "Eindstand"
 
-#: ../app/qml/delegates/MessageContentPoll.qml:51
+#: ../app/qml/delegates/MessageContentPoll.qml:53
 msgid "Anonymous Poll"
 msgstr "Anonieme peiling"
 
-#: ../app/qml/delegates/MessageContentPoll.qml:142
+#: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Reset vote"
 msgstr "Stem intrekken"
 
-#: ../app/qml/delegates/MessageContentPoll.qml:142
+#: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Vote!"
 msgstr "Stemmen!"
 
-#: ../app/qml/delegates/MessageContentPoll.qml:160
+#: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "%1 vote"
 msgid_plural "%1 votes"
 msgstr[0] "%1 stem"
 msgstr[1] "%1 stemmen"
 
-#: ../app/qml/delegates/MessageContentPoll.qml:169
+#: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "No votes yet"
 msgstr "Er is nog niet gestemd"
 
@@ -461,40 +467,36 @@ msgstr "Toegangssleutel"
 msgid "Set self-destruct timer"
 msgstr "Zelfvernietingsklok instellen"
 
-#: ../app/qml/pages/ChatListPage.qml:27
-msgid "Select destination or cancel..."
-msgstr "Kies een bestemming af annuleer…"
-
-#: ../app/qml/pages/ChatListPage.qml:46 ../app/qml/pages/ChatListPage.qml:143
+#: ../app/qml/pages/ChatListPage.qml:42 ../app/qml/pages/ChatListPage.qml:138
 #: ../app/qml/pages/SettingsPage.qml:22
 msgid "Settings"
 msgstr "Instellingen"
 
-#: ../app/qml/pages/ChatListPage.qml:69
+#: ../app/qml/pages/ChatListPage.qml:65
 msgid "Search"
 msgstr "Zoeken"
 
-#: ../app/qml/pages/ChatListPage.qml:119
+#: ../app/qml/pages/ChatListPage.qml:114
 msgid "All"
 msgstr "Alles"
 
-#: ../app/qml/pages/ChatListPage.qml:119
+#: ../app/qml/pages/ChatListPage.qml:114
 msgid "Archived"
 msgstr "Gearchiveerd"
 
-#: ../app/qml/pages/ChatListPage.qml:119
+#: ../app/qml/pages/ChatListPage.qml:114
 msgid "Personal"
 msgstr "Persoonlijk"
 
-#: ../app/qml/pages/ChatListPage.qml:119
+#: ../app/qml/pages/ChatListPage.qml:114
 msgid "Unread"
 msgstr "Ongelezen"
 
-#: ../app/qml/pages/ChatListPage.qml:133 ../libs/qtdlib/chat/qtdchat.cpp:84
+#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:83
 msgid "Saved Messages"
 msgstr "Opgeslagen berichten"
 
-#: ../app/qml/pages/ChatListPage.qml:138 ../app/qml/pages/UserListPage.qml:19
+#: ../app/qml/pages/ChatListPage.qml:133 ../app/qml/pages/UserListPage.qml:19
 msgid "Contacts"
 msgstr "Contactpersonen"
 
@@ -612,7 +614,7 @@ msgid_plural ", %1 online"
 msgstr[0] "- %1 online"
 msgstr[1] "- %1 online"
 
-#: ../app/qml/pages/MessageListPage.qml:129
+#: ../app/qml/pages/MessageListPage.qml:101
 msgid "Telegram"
 msgstr "Telegram"
 
@@ -679,6 +681,10 @@ msgstr "Wil je je locatie delen met %1?"
 #: ../app/qml/pages/MessageListPage.qml:909
 msgid "Requesting location from OS..."
 msgstr "Bezig met opvragen van locatie…"
+
+#: ../app/qml/pages/MessageListPage.qml:1002
+msgid "Copied message link to clipboard!"
+msgstr ""
 
 #: ../app/qml/pages/PickerPage.qml:16
 msgid "Content Picker"
@@ -1262,11 +1268,11 @@ msgstr "Spraakbericht,"
 msgid "Unknown origin"
 msgstr "Onbekende herkomst"
 
-#: ../libs/qtdlib/messages/qtdmessagecontentfactory.cpp:136
+#: ../libs/qtdlib/messages/qtdmessagecontentfactory.cpp:134
 msgid "Unimplemented:"
 msgstr "Niet geïmplementeerd:"
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:250
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:252
 msgid "Unread Messages"
 msgstr "Ongelezen berichten"
 
@@ -1431,6 +1437,9 @@ msgstr "bijgewerkte profielfoto"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "Je hebt een nieuw bericht"
+
+#~ msgid "Select destination or cancel..."
+#~ msgstr "Kies een bestemming af annuleer…"
 
 #~ msgid "Night mode"
 #~ msgstr "Nachtmodus"
