@@ -284,6 +284,7 @@ void QTdClient::init()
 
     m_events.insert(QStringLiteral("messages"), [=](const QJsonObject &data) { emit messages(data); });
     m_events.insert(QStringLiteral("message"), [=](const QJsonObject &data) { emit message(data); });
+    m_events.insert(QStringLiteral("messageLink"), [=](const QJsonObject &data) { emit messageLink(data); });
 
     //Option handling - more or less global constants, still could change during execution
     m_events.insert(QStringLiteral("updateOption"), [=](const QJsonObject &data) { emit updateOption(data); });

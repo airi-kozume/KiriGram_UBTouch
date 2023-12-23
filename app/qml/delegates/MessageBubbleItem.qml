@@ -75,6 +75,15 @@ UITK.ListItem {
                 onTriggered: AppActions.chat.showStickerPack(message.content.sticker.setId)
             },
             UITK.Action {
+                //enabled only for public groups/channels, where everyone has got access
+                iconName: "stock_link"
+                text: i18n.tr("Copy link")
+                visible: message && chat.userName != null && chat.userName != ""
+                onTriggered: {
+                    AppActions.chat.requestMessageLink(chat.id, message.id)
+                }
+            },
+            UITK.Action {
                 iconName: "next"
                 text: i18n.tr("Forward")
                 visible: message.canBeForwarded
