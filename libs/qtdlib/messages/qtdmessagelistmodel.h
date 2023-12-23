@@ -62,6 +62,7 @@ signals:
     void modelChanged();
     void importFileFinished(QString fileName);
     void error(const QString &errorMessage);
+    void messageLinkReceived(const QString messageLink);
 
 public slots:
     void setChat(QTdChat *chat);
@@ -101,6 +102,7 @@ public slots:
     
     void removeChatActionBar();
     void reportChat(const QString chatId, const QTdChatReportReason::ChatReportReasonType &reason, const QString &text);
+    void requestMessageLink(const QString chatId, const QString messageId);
     
 private slots:
     void cleanUp();
@@ -113,6 +115,7 @@ private slots:
     void loadMessages(qint64 fromMsgId,
                       unsigned int amountBefore,
                       unsigned int amountAfter);
+    void handleRequestMessageLinkCompleted(const QJsonObject &json);
 
 private:
     Q_DISABLE_COPY(QTdMessageListModel)

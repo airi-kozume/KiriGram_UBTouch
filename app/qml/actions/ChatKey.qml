@@ -67,4 +67,5 @@ KeyTable {
     property string pinChat
     property string unpinChat
     property string setPollAnswer
+    property string requestMessageLink
 }

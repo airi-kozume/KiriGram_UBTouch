@@ -996,5 +996,10 @@ Page {
                 importInProgress = false;
             }
         }
+        onMessageLinkReceived: (link) => {
+            const messageLink = UITK.Clipboard.newData();
+            UITK.Clipboard.push(link);
+            AppActions.view.showAutoCloseNotification(i18n.tr("Copied message link to clipboard!"));
+        }
     }
 }

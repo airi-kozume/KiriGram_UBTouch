@@ -557,14 +557,14 @@ Store {
     Filter {
         type: ChatKey.pinChat
         onDispatched: {
-            chatList.togglePinChat(message.id, true)
+            chatList.togglePinChat(message.id, true);
         }
     }
 
     Filter {
         type: ChatKey.unpinChat
         onDispatched: {
-            chatList.togglePinChat(message.id, false)
+            chatList.togglePinChat(message.id, false);
         }
     }
 
@@ -572,6 +572,13 @@ Store {
         type: ChatKey.setPollAnswer
         onDispatched: {
           chatList.setPollAnswer(message.chatId, message.messageId, message.optionIds);
+        }
+    }
+
+    Filter {
+        type: ChatKey.requestMessageLink
+        onDispatched: {
+            messageList.requestMessageLink(message.chatId, message.messageId);
         }
     }
 

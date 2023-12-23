@@ -21,6 +21,7 @@
 #include "requests/content/qtdinputmessagelocation.h"
 #include "requests/content/qtdinputmessagesticker.h"
 #include "requests/content/qtdinputmessagevoicenote.h"
+#include "requests/qtdgetmessagelinkrequest.h"
 #include "qtdmessagecontentfactory.h"
 #include "qtdmessagecontent.h"
 #include "messages/requests/qtdviewmessagesrequest.h"
@@ -51,6 +52,7 @@ QTdMessageListModel::QTdMessageListModel(QObject *parent)
     connect(QTdClient::instance(), &QTdClient::updateFileGenerationStart, this, &QTdMessageListModel::handleUpdateFileGenerationStart);
     connect(QTdClient::instance(), &QTdClient::updateFileGenerationStop, this, &QTdMessageListModel::handleUpdateFileGenerationStop);
     connect(QTdClient::instance(), &QTdClient::updateMessageInteractionInfo, this, &QTdMessageListModel::handleUpdateMessageInteractionInfo);
+    connect(QTdClient::instance(), &QTdClient::messageLink, this, &QTdMessageListModel::handleRequestMessageLinkCompleted);
 
     // check if m_voiceNoteRecorder has already been setup
     if (m_voiceNoteRecorder->outputLocation() == QUrl("")) {
@@ -696,6 +698,11 @@ void QTdMessageListModel::handleUpdateMessageInteractionInfo(const QJsonObject &
     message->interactionInfo()->unmarshalJson(interactionInfo);
 }
 
+void QTdMessageListModel::handleRequestMessageLinkCompleted(const QJsonObject &json) {
+    auto link = json["link"].toString();
+    emit messageLinkReceived(link);
+}
+
 void QTdMessageListModel::registerVoiceNote(const QString &filename)
 {
     m_voiceNoteRecorder->setOutputLocation(QUrl(filename));
@@ -761,5 +768,12 @@ void QTdMessageListModel::reportChat(const QString chatId, const QTdChatReportRe
     }
     req->setReason(reasonObj.data());
     req->setText(text);
+    req->sendAsync();
+}
+
+void QTdMessageListModel::requestMessageLink(const QString chatId, const QString messageId) {
+    QScopedPointer<QTdGetMessageLinkRequest> req(new QTdGetMessageLinkRequest);
+    req->setChatId(chatId.toLong());
+    req->setMessageId(messageId.toLong());
     req->sendAsync();
 }
