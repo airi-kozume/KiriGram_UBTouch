@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-11-27 13:29+0000\n"
-"PO-Revision-Date: 2023-09-07 04:43+0000\n"
+"PO-Revision-Date: 2023-12-23 15:10+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/ubports/"
 "teleports/nb_NO/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.0.1-dev\n"
+"X-Generator: Weblate 5.4-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -291,7 +291,7 @@ msgstr "Varighet: %1:%2:%3"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:49
 msgid "Final result"
-msgstr ""
+msgstr "Sluttresultat"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:51
 msgid "Anonymous Poll"
@@ -308,8 +308,8 @@ msgstr ""
 #: ../app/qml/delegates/MessageContentPoll.qml:160
 msgid "%1 vote"
 msgid_plural "%1 votes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 stemme"
+msgstr[1] "%1 stemmer"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:169
 msgid "No votes yet"
@@ -508,15 +508,15 @@ msgstr "Kontakter"
 
 #: ../app/qml/pages/ChatListPage.qml:152
 msgid "System"
-msgstr ""
+msgstr "System"
 
 #: ../app/qml/pages/ChatListPage.qml:161
 msgid "Dark"
-msgstr ""
+msgstr "Mørk"
 
 #: ../app/qml/pages/ChatListPage.qml:170
 msgid "Light"
-msgstr ""
+msgstr "Lys"
 
 #: ../app/qml/pages/ChatListPage.qml:207
 #, fuzzy
