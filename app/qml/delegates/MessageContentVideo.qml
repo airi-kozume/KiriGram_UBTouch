@@ -87,6 +87,24 @@ MessageContentBase
                 thumbnail.downloadFile();
             }
         }
+
+        MouseArea {
+            anchors.fill: parent
+            onClicked: {
+                if (localFile.canBeDownloaded && !localFile.isDownloadingCompleted) {
+                    tdFile.downloadFile();
+                }
+                if(localFile.isDownloadingCompleted){
+                    messageContentOpening()
+                    AppActions.view.pushToStack("qrc:///pages/PreviewPage.qml", {
+                                                    "fileName": videoContent.video.fileName,
+                                                    "videoPreviewSource": localFileSource,
+                                                    "title": message.sender.displayName,
+                                                    "subtitle": message.formatDate(message.date)
+                                                });
+                }
+            }
+        }
     }
 
     FormattedText {
@@ -98,23 +116,5 @@ MessageContentBase
         formattedText: videoContent.caption
         maximumWidth: maximumAvailableContentWidth
         isPreview: message.isCollapsed
-    }
-
-    MouseArea {
-        anchors.fill: parent
-        onClicked: {
-            if (localFile.canBeDownloaded && !localFile.isDownloadingCompleted) {
-                tdFile.downloadFile();
-            }
-            if(localFile.isDownloadingCompleted){
-                messageContentOpening()
-                AppActions.view.pushToStack("qrc:///pages/PreviewPage.qml", {
-                                                "fileName": videoContent.video.fileName,
-                                                "videoPreviewSource": localFileSource,
-                                                "title": message.sender.displayName,
-                                                "subtitle": message.formatDate(message.date)
-                                            });
-            }
-        }
     }
 }
