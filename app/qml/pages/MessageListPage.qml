@@ -360,11 +360,11 @@ Page {
                     case QTdObject.CHAT_ACTIONBAR_ADDCONTACT:
                         return i18n.tr("Add to contacts");
                     case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
-                        return i18n.tr("Report spam and block user");
+                        return i18n.tr("Report/block user");
                     case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
                         return i18n.tr("Report spam and leave");
                     case QTdObject.CHAT_ACTIONBAR_REPORTUNRELATEDLOCATION:
-                        return i18n.tr("Report unrelated location and leave");
+                        return i18n.tr("Report and leave");
                     default:
                         return "???";
                 }
@@ -376,9 +376,10 @@ Page {
                 let reason;
                 switch(currentChat.chatActionBar.type) {
                     case QTdObject.CHAT_ACTIONBAR_ADDCONTACT:
-                        return AppActions.user.addContact("", currentChat.user.firstName, currentChat.user.lastName, currentChat.user.id)
+                        AppActions.user.addContact("", currentChat.user.firstName, currentChat.user.lastName, currentChat.user.id)
+                        return dismissed();
                     case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
-                        return UITK_Popups.PopupUtils.open("qrc:/components/BlockChatDialog.qml", chatActionBar, {chat: Telegram.chats.chat})
+                        return UITK_Popups.PopupUtils.open("qrc:/components/BlockChatDialog.qml", chatActionBar, {chat: Telegram.chats.chat, callback: function() {dismissed();}})
                     case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
                         reason = QTdChatReportReason.ChatReportReasonSpam
                         break;
@@ -417,6 +418,7 @@ Page {
                 switch(currentChat.chatActionBar.type) {
                     case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
                         AppActions.user.addContact("", currentChat.user.firstName, currentChat.user.lastName, currentChat.user.id)
+                        return dismissed();
                 }
             }
             closeable: true
