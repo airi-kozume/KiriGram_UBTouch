@@ -24,8 +24,9 @@ MessageContentBase {
             height: units.gu(7)
             anchors.rightMargin: Suru.units.gu(2)
             UITK.Icon {
+                id: playIcon
                 visible: voiceLocal.isDownloadingCompleted
-                source: "qrc:/qml/icons/play.svg"
+                name: "media-playback-start"
                 anchors.fill: parent
             }
             UITK.Icon {
@@ -41,6 +42,21 @@ MessageContentBase {
             }
         }
 
+        ProgressBar {
+            id: progressBar
+            height: contentHeight
+            width: parent.width - fileIcon.width
+            anchors{
+                left: fileIcon.right
+                right: parent.right
+                top: parent.top
+                topMargin: Suru.units.gu(1)
+                leftMargin: Suru.units.gu(2)
+            }
+            value: Math.max(audioPlayer.position/audioPlayer.duration, 0.0)
+            visible: audioPlayer.isPlaying
+        }
+
         TextEdit {
             id:infoLabel
             height: contentHeight
@@ -49,12 +65,40 @@ MessageContentBase {
             anchors{
                 left: fileIcon.right
                 right: parent.right
-                top: parent.top
+                top: progressBar.bottom
                 topMargin: Suru.units.gu(1)
                 leftMargin: Suru.units.gu(2)
             }
             text: i18n.tr("Voice note") + " " + voiceNote.voiceNote.qmlDuration
             color: Suru.foregroundColor
+        }
+
+        MediaPlayer {
+            id: audioPlayer
+            property bool isPlaying: playbackState === MediaPlayer.PlayingState
+            autoLoad: false
+            autoPlay: false
+            source: localFileSource
+            onStopped: playIcon.name = "media-playback-start"
+        }
+
+        MouseArea {
+            anchors.fill: parent
+            onClicked: {
+                if (voiceLocal.canBeDownloaded && !voiceLocal.isDownloadingCompleted) {
+                    voiceNote.voiceNote.voice.downloadFile();
+                }
+                if(voiceLocal.isDownloadingCompleted){
+                    messageContentOpening()
+                    if (audioPlayer.isPlaying) {
+                        audioPlayer.pause()
+                        playIcon.name = "media-playback-start"
+                    } else {
+                        audioPlayer.play();
+                        playIcon.name = "media-playback-pause"
+                    }
+                }
+            }
         }
     }
 
@@ -68,23 +112,5 @@ MessageContentBase {
         maximumWidth: maximumAvailableContentWidth
         isPreview: message.isCollapsed
         visible: voiceNote.caption
-    }
-
-    MouseArea {
-        anchors.fill: parent
-        onClicked: {
-            if (voiceLocal.canBeDownloaded && !voiceLocal.isDownloadingCompleted) {
-                voiceNote.voiceNote.voice.downloadFile();
-            }
-            if(voiceLocal.isDownloadingCompleted){
-                messageContentOpening()
-                AppActions.view.pushToStack("qrc:///pages/PreviewPage.qml", {
-                                                "fileName": voiceNote.voiceNote.voice.fileName,
-                                                "audioPreviewSource": localFileSource,
-                                                "title": message.sender.displayName,
-                                                "subtitle": message.formatDate(message.date)
-                                            })
-            }
-        }
     }
 }
