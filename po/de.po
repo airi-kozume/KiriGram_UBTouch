@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-12-22 15:29+0000\n"
-"PO-Revision-Date: 2023-12-22 21:26+0000\n"
+"PO-Revision-Date: 2024-01-01 06:51+0000\n"
 "Last-Translator: Daniel Frost <one@frostinfo.de>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/ubports/teleports/"
 "de/>\n"
@@ -208,10 +208,8 @@ msgid "Sticker Pack info"
 msgstr "Symbolpaketinfo"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:80
-#, fuzzy
-#| msgid "Copy"
 msgid "Copy link"
-msgstr "Kopieren"
+msgstr "Kopiere Link"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:89
 #: ../app/qml/pages/ChatListPage.qml:500
@@ -684,7 +682,7 @@ msgstr "Fordere Standort vom OS an..."
 
 #: ../app/qml/pages/MessageListPage.qml:1002
 msgid "Copied message link to clipboard!"
-msgstr ""
+msgstr "Nachrichtenlink in Zwischenablage kopiert!"
 
 #: ../app/qml/pages/PickerPage.qml:16
 msgid "Content Picker"
