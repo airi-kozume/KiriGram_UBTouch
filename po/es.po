@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-12-22 15:29+0000\n"
-"PO-Revision-Date: 2023-12-22 08:07+0000\n"
+"PO-Revision-Date: 2024-01-08 16:06+0000\n"
 "Last-Translator: gallegonovato <fran-carro@hotmail.es>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/ubports/"
 "teleports/es/>\n"
@@ -207,10 +207,8 @@ msgid "Sticker Pack info"
 msgstr "Información del paquete de pegatinas"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:80
-#, fuzzy
-#| msgid "Copy"
 msgid "Copy link"
-msgstr "Copiar"
+msgstr "Copiar el enlace"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:89
 #: ../app/qml/pages/ChatListPage.qml:500
@@ -293,29 +291,29 @@ msgstr "Duración: %1:%2:%3"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:51
 msgid "Final result"
-msgstr ""
+msgstr "Resultado final"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:53
 msgid "Anonymous Poll"
-msgstr ""
+msgstr "Encuesta anónima"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Reset vote"
-msgstr ""
+msgstr "Restablecer el voto"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Vote!"
-msgstr ""
+msgstr "¡Vota!"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "%1 vote"
 msgid_plural "%1 votes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 voto"
+msgstr[1] "%1 votos"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "No votes yet"
-msgstr ""
+msgstr "Aún no hay votos"
 
 #: ../app/qml/delegates/MessageContentVoiceNote.qml:56
 msgid "Voice note"
@@ -685,7 +683,7 @@ msgstr "Solicitud de ubicación del SO..."
 
 #: ../app/qml/pages/MessageListPage.qml:1002
 msgid "Copied message link to clipboard!"
-msgstr ""
+msgstr "¡Enlace del mensaje copiado al portapapeles!"
 
 #: ../app/qml/pages/PickerPage.qml:16
 msgid "Content Picker"
