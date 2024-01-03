@@ -194,6 +194,10 @@ Page {
         }
     }
 
+    AudioPlayer {
+        id: audioPlayer
+    }
+
     WaitingBar {
         id: waitingBar
         connectionState: Telegram.connections.connectionState
@@ -298,7 +302,8 @@ Page {
                         Component.onCompleted: setSource(delegateMap.findComponent(modelData.content.type), {
                             message: modelData,
                             chat: Telegram.chats.chat,
-                            indicatorsEnabled: Telegram.settingsStore.indicators
+                            indicatorsEnabled: Telegram.settingsStore.indicators,
+                            audioPlayer: audioPlayer
                         })
                         asynchronous: false
                     }

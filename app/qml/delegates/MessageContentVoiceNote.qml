@@ -1,9 +1,9 @@
-import QtQuick 2.9
+import QtQuick 2.12
 import QtQuick.Layouts 1.3
 import QtQuick.Controls 2.2
 import QtQuick.Controls.Suru 2.2
 import Lomiri.Components 1.3 as UITK
-import QtMultimedia 5.8
+import QtMultimedia 5.12
 import QTelegram 1.0
 import QuickFlux 1.1
 import "../actions"
@@ -44,7 +44,6 @@ MessageContentBase {
 
         ProgressBar {
             id: progressBar
-            height: contentHeight
             width: parent.width - fileIcon.width
             anchors{
                 left: fileIcon.right
@@ -53,8 +52,9 @@ MessageContentBase {
                 topMargin: Suru.units.gu(1)
                 leftMargin: Suru.units.gu(2)
             }
-            value: Math.max(audioPlayer.position/audioPlayer.duration, 0.0)
-            visible: audioPlayer.isPlaying
+            value: audioPlayer.position / audioPlayer.duration
+            visible: false
+            //waveForm: new TextEncoder().encode(voiceNote.voiceNote.waveform)
         }
 
         TextEdit {
@@ -62,7 +62,7 @@ MessageContentBase {
             height: contentHeight
             width: parent.width - fileIcon.width
             wrapMode: TextEdit.WrapAtWordBoundaryOrAnywhere
-            anchors{
+            anchors {
                 left: fileIcon.right
                 right: parent.right
                 top: progressBar.bottom
@@ -73,30 +73,73 @@ MessageContentBase {
             color: Suru.foregroundColor
         }
 
-        MediaPlayer {
-            id: audioPlayer
-            property bool isPlaying: playbackState === MediaPlayer.PlayingState
-            autoLoad: false
-            autoPlay: false
-            source: localFileSource
-            onStopped: playIcon.name = "media-playback-start"
-        }
-
         MouseArea {
             anchors.fill: parent
             onClicked: {
-                if (voiceLocal.canBeDownloaded && !voiceLocal.isDownloadingCompleted) {
-                    voiceNote.voiceNote.voice.downloadFile();
-                }
-                if(voiceLocal.isDownloadingCompleted){
+                 playTimer.restart()
+            }
+        }
+
+        Timer {
+            id: playTimer
+            interval: 500
+            triggeredOnStart: true
+            onTriggered: {
+                if (voiceLocal.isDownloadingCompleted) {
+                    playTimer.stop()
                     messageContentOpening()
-                    if (audioPlayer.isPlaying) {
-                        audioPlayer.pause()
-                        playIcon.name = "media-playback-start"
-                    } else {
-                        audioPlayer.play();
-                        playIcon.name = "media-playback-pause"
-                    }
+                    audioPlayer.playAudio({
+                        "localFileSource": localFileSource,
+                        "index": message.rawId
+                    })
+                }
+            }
+        }
+
+        Component.onCompleted: {
+            if (voiceLocal.canBeDownloaded && !voiceLocal.isDownloadingCompleted) {
+                voiceNote.voiceNote.voice.downloadFile();
+            } else {
+                audioPlayer.enqueue({
+                    "localFileSource": localFileSource,
+                    "index": message.rawId
+                })
+            }
+        }
+
+        Connections {
+            target: voiceNote.voiceNote.voice
+            onFileChanged: {
+                if (localFileSource == "") {
+                    return;
+                }
+                audioPlayer.enqueue({
+                    "localFileSource": localFileSource,
+                    "index": message.rawId
+                })
+            }
+        }
+
+        Connections {
+            target: audioPlayer
+            onPlayedAudio: {
+                if (audio == message.rawId) {
+                    playIcon.name = "media-playback-pause"
+                    progressBar.visible = true
+                    //progressBar.play()
+                }
+            }
+            onPausedAudio: {
+                if (audio == message.rawId) {
+                    playIcon.name = "media-playback-start"
+                    //progressBar.pause()
+                }
+            }
+            onStoppedAudio: {
+                if (audio == message.rawId) {
+                    playIcon.name = "media-playback-start"
+                    progressBar.visible = false
+                    //progressBar.stop()
                 }
             }
         }

@@ -19,6 +19,7 @@
         <file>components/AdvancedDateTimePicker.qml</file>
         <file>components/AttachPanel.qml</file>
         <file>components/AttachPanelItem.qml</file>
+        <file>components/AudioPlayer.qml</file>
         <file>components/AutoCloseNotification.qml</file>
         <file>components/BusyPercentageIndicator.qml</file>
         <file>components/Citation.qml</file>
@@ -48,6 +49,7 @@
         <file>components/EmbeddedNotification.qml</file>
         <file>components/UserProfile.qml</file>
         <file>components/VCardParser.qml</file>
+        <file>components/WaveForm.qml</file>
         <file>components/WaitingBar.qml</file>
         <file>components/WebPagePreview.qml</file>
         <file>delegates/MessageActionItem.qml</file>
