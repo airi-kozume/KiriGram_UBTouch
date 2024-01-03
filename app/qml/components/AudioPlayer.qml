@@ -17,6 +17,9 @@ MediaPlayer {
     onStopped: stoppedHandlerCode()
 
     function enqueue(audio) {
+        if (queue.some(a => a.index === audio.index)) {
+          return
+        }
         queue.push(audio)
         queue.sort(function(a, b) {
             return a.index - b.index
