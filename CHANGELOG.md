@@ -1,6 +1,17 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 1.19
+### Added
+- A shareable link can be created for public messages by swiping the message left and tapping the link icon
+- Polls can be viewed and votes can be given
+- Chats can be pinned and unpinned by swiping them left and tapping the pin/unpin icon
+
+### Changed
+- System theme is now selectable additionaly to light and dark themes
+### Bugfix
+- Media messages had a too big mouse area, preventing other interactions like opening a link
+
 ## 1.18
 ### Added
 - New notification area in chat and message list for various purposes
