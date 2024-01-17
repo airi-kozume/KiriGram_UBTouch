@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-12-22 15:29+0000\n"
-"PO-Revision-Date: 2023-12-23 15:10+0000\n"
+"PO-Revision-Date: 2024-01-18 03:57+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 <bittin@reimu.nl>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/ubports/"
 "teleports/sv/>\n"
@@ -206,10 +206,8 @@ msgid "Sticker Pack info"
 msgstr "Information om klistermärkespaket"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:80
-#, fuzzy
-#| msgid "Copy"
 msgid "Copy link"
-msgstr "Kopiera"
+msgstr "Kopiera länk"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:89
 #: ../app/qml/pages/ChatListPage.qml:500
@@ -682,7 +680,7 @@ msgstr "Begär plats från OS..."
 
 #: ../app/qml/pages/MessageListPage.qml:1002
 msgid "Copied message link to clipboard!"
-msgstr ""
+msgstr "Kopierade meddelande länk till urklipp!"
 
 #: ../app/qml/pages/PickerPage.qml:16
 msgid "Content Picker"
