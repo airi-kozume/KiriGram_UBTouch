@@ -109,4 +109,12 @@ Store {
             settings.fetchProxyServers()
         }
     }
+
+    // v1.19 had a bug with the initial value. This is here to stay forever I guess, unless we would know that all wrong values
+    // have been fixed, which is next to impossible. So lets make this dumb check for eternity
+    Component.onCompleted: {
+        if (s.uitkTheme === "Lomiri.Components.Themes.System") {
+            s.uitkTheme = "";
+        }
+    }
 }
