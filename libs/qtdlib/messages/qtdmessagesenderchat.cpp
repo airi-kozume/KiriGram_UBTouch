@@ -76,3 +76,10 @@ QString QTdMessageSenderChat::initials() const
 QString QTdMessageSenderChat::smallPhotoPath() const {
     return photo()->smallPhotoPath();
 }
+
+QJsonObject QTdMessageSenderChat::marshalJson() const
+{
+    return QJsonObject {
+        { "chat_id", id() }
+    };
+}

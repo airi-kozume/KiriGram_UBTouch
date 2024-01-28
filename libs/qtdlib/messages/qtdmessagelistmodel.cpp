@@ -861,12 +861,13 @@ void QTdMessageListModel::toggleMessageSenderIsBlocked(const qint64 userId, cons
         { "@type", "messageSenderUser" },
         { "user_id", userId }
     };
-    QScopedPointer<QTdMessageSenderUser> sender(new QTdMessageSenderUser);
+    QTdMessageSenderUser *sender = new QTdMessageSenderUser;
     sender->unmarshalJson(messageSenderUser, "user_id");
     QScopedPointer<QTdToggleMessageSenderIsBlockedRequest> req(new QTdToggleMessageSenderIsBlockedRequest);
-    req->setSenderId(sender.data());
+    req->setSenderId(sender);
     req->setIsBlocked(isBlocked);
     req->sendAsync();
+    delete sender;
 }
 
 void QTdMessageListModel::searchChatMessages(const QString chatId, const QString query, const QString fromMessageId)

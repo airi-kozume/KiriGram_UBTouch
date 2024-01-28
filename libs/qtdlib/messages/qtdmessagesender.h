@@ -28,6 +28,7 @@ public:
     virtual QTdPhoto *photo() const = 0;
     virtual QString avatarColor() const;
     virtual QString initials() const = 0;
+    virtual QJsonObject marshalJson() const = 0;
 
 signals:
     void dataChanged();
@@ -48,6 +49,7 @@ public:
     QString fullName() const;
     QTdPhoto *photo() const;
     QString initials() const;
+    QJsonObject marshalJson() const;
 
 private:
     Q_DISABLE_COPY(QTdMessageSenderUnimplemented)
