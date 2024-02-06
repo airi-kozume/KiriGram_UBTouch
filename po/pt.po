@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-12-22 15:29+0000\n"
-"PO-Revision-Date: 2023-10-27 09:27+0000\n"
-"Last-Translator: Ivo Xavier <ivofernandes12@gmail.com>\n"
+"PO-Revision-Date: 2024-02-07 05:39+0000\n"
+"Last-Translator: Stéphane Martins <stephane.c.martins@gmail.com>\n"
 "Language-Team: Portuguese <https://hosted.weblate.org/projects/ubports/"
 "teleports/pt/>\n"
 "Language: pt\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.2-dev\n"
+"X-Generator: Weblate 5.4-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -292,7 +292,7 @@ msgstr "Duração: %1:%2:%3"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:51
 msgid "Final result"
-msgstr ""
+msgstr "Resultado Final"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:53
 msgid "Anonymous Poll"
@@ -314,7 +314,7 @@ msgstr[1] ""
 
 #: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "No votes yet"
-msgstr ""
+msgstr "Nenhum voto"
 
 #: ../app/qml/delegates/MessageContentVoiceNote.qml:56
 msgid "Voice note"
