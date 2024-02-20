@@ -24,11 +24,12 @@ Middleware {
             property var deleteForAllUsers: checkBox.checked
             property var checkBoxText
             Row {
-                spacing: 8
+                spacing: 24
                 bottomPadding: 24
 
                 UITK.CheckBox {
                     id: checkBox
+                    checked: true
                 }
                 UITK.Label {
                     id: label

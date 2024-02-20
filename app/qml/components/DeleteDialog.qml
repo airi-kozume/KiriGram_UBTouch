@@ -16,12 +16,13 @@ PopupDialog {
     confirmButtonText: i18n.tr("Delete")
 
     Row {
-        spacing: 8
+        spacing: 24
         bottomPadding: 24
         visible: message.canBeDeletedForAllUsers && isNormalChatOrNormalGroup
 
         UITK.CheckBox {
             id: checkBox
+            checked: true
         }
         UITK.Label {
             id: label
