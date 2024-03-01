@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: com.ubports.teleports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-12-22 15:29+0000\n"
-"PO-Revision-Date: 2023-06-28 19:53+0000\n"
-"Last-Translator: Sylke Vicious <silkevicious@tuta.io>\n"
+"PO-Revision-Date: 2024-03-03 07:49+0000\n"
+"Last-Translator: Ermete D'Oro <liberta-combattente@paranoici.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/ubports/"
 "teleports/it/>\n"
 "Language: it\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.18.1\n"
+"X-Generator: Weblate 5.5-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -207,10 +207,8 @@ msgid "Sticker Pack info"
 msgstr "Info pacchetto di sticker"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:80
-#, fuzzy
-#| msgid "Copy"
 msgid "Copy link"
-msgstr "Copia"
+msgstr "Copia collegamento"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:89
 #: ../app/qml/pages/ChatListPage.qml:500
@@ -293,29 +291,29 @@ msgstr "Durata: %1:%2:%3"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:51
 msgid "Final result"
-msgstr ""
+msgstr "Risultato finale"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:53
 msgid "Anonymous Poll"
-msgstr ""
+msgstr "Sondaggio Anonimo"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Reset vote"
-msgstr ""
+msgstr "Reimposta voto"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Vote!"
-msgstr ""
+msgstr "Vota!"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "%1 vote"
 msgid_plural "%1 votes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 voto"
+msgstr[1] "%1 voti"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "No votes yet"
-msgstr ""
+msgstr "Nessun voto ancora"
 
 #: ../app/qml/delegates/MessageContentVoiceNote.qml:56
 msgid "Voice note"
@@ -501,25 +499,23 @@ msgstr "Contatti"
 
 #: ../app/qml/pages/ChatListPage.qml:152
 msgid "System"
-msgstr ""
+msgstr "Sistema"
 
 #: ../app/qml/pages/ChatListPage.qml:161
 msgid "Dark"
-msgstr ""
+msgstr "Scuro"
 
 #: ../app/qml/pages/ChatListPage.qml:170
 msgid "Light"
-msgstr ""
+msgstr "Chiaro"
 
 #: ../app/qml/pages/ChatListPage.qml:207
-#, fuzzy
-#| msgid "Select destination or cancel..."
 msgid "Select destination:"
-msgstr "Seleziona destinazione o annulla..."
+msgstr "Seleziona destinazione:"
 
 #: ../app/qml/pages/ChatListPage.qml:208
 msgid "or cancel the operation"
-msgstr ""
+msgstr "o annullare l'operazione"
 
 #: ../app/qml/pages/ChatListPage.qml:254
 msgid "Leave chat"
@@ -531,7 +527,7 @@ msgstr "Info"
 
 #: ../app/qml/pages/ChatListPage.qml:275
 msgid "Un/pin"
-msgstr ""
+msgstr "Rimuovi/Fissa"
 
 #: ../app/qml/pages/ChatListPage.qml:498
 msgid "Do you want to forward the selected messages to %1?"
@@ -583,7 +579,7 @@ msgstr "Stato di connettività di Telegram:"
 
 #: ../app/qml/pages/ConnectivityPage.qml:80
 msgid "Ubuntu Touch connectivity status:"
-msgstr "stato di connettività di Ubuntu Touch:"
+msgstr "Stato di connettività di Ubuntu Touch:"
 
 #: ../app/qml/pages/ConnectivityPage.qml:87
 msgid "Ubuntu Touch bandwith limited"
@@ -621,24 +617,20 @@ msgid "Telegram"
 msgstr "Telegram"
 
 #: ../app/qml/pages/MessageListPage.qml:228
-#, fuzzy
-#| msgid "Unknown origin"
 msgid "Unknown contact"
-msgstr "Origine sconosciuta"
+msgstr "Contatto sconosciuto"
 
 #: ../app/qml/pages/MessageListPage.qml:230
 msgid "You were added to an unknown chat"
-msgstr ""
+msgstr "Sei stato aggiunto a una chat sconosciuta"
 
 #: ../app/qml/pages/MessageListPage.qml:244
-#, fuzzy
-#| msgid "Add Contact"
 msgid "Add to contacts"
-msgstr "Aggiungi Contatto"
+msgstr "Aggiungi ai Contatti"
 
 #: ../app/qml/pages/MessageListPage.qml:246
 msgid "Report spam and leave"
-msgstr ""
+msgstr "Segnala spam e lascia"
 
 #: ../app/qml/pages/MessageListPage.qml:367
 msgid "You are not allowed to post in this channel"
@@ -690,7 +682,7 @@ msgstr "Richiesta posizione al SO..."
 
 #: ../app/qml/pages/MessageListPage.qml:1002
 msgid "Copied message link to clipboard!"
-msgstr ""
+msgstr "Collegamento del messaggio copiato negli appunti!"
 
 #: ../app/qml/pages/PickerPage.qml:16
 msgid "Content Picker"
@@ -1108,7 +1100,7 @@ msgstr "stanno caricando un audio..."
 
 #: ../libs/qtdlib/chat/qtdchatlistmodel.cpp:443
 msgid "Maximum number of pinned chat exceeded"
-msgstr ""
+msgstr "È stato superato il numero massimo di chat fissate"
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF"
