@@ -3,6 +3,7 @@ import QtQuick.Controls 2.2
 import Lomiri.Components 1.3 as UITK
 import QtQuick.Controls.Suru 2.2
 import "../actions"
+import "../components"
 
 Page {
     id: aboutPage

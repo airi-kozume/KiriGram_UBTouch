@@ -6,12 +6,12 @@ ActionCreator {
     signal setTheme(int theme)
     signal toggleIndicators(bool indicators)
     signal setCitationStackEnabled(bool enabled)
-    signal toggleBackInChat(bool useBackInChat)
-    signal toggleBackInSettings(bool useBackInSettings)
-    signal toggleBackInMediaPreview(bool useBackInMediaPreview)
-    signal toggleBackInContactList(bool useBackInContactList)
-    signal toggleBackInChatInfo(bool useBackInChatInfo)
-    signal toggleBackInAbout(bool useBackInAbout)
+    signal toggleBackInChat(bool backInChat)
+    signal toggleBackInSettings(bool backInSettings)
+    signal toggleBackInMediaPreview(bool backInMediaPreview)
+    signal toggleBackInContactList(bool backInContactList)
+    signal toggleBackInChatInfo(bool backInChatInfo)
+    signal toggleBackInAbout(bool backInAbout)
 
     function viewConnectivity(connectionManager) {
         view.pushToStack("qrc:/pages/ConnectivityPage.qml", {

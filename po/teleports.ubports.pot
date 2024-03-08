@@ -70,8 +70,8 @@ msgstr ""
 #: ../app/qml/delegates/MessageBubbleItem.qml:37
 #: ../app/qml/middleware/SettingsMiddleware.qml:28
 #: ../app/qml/pages/ProxyManagementPage.qml:78
-#: ../app/qml/pages/SettingsPage.qml:193 ../app/qml/pages/UserListPage.qml:121
-#: ../app/qml/pages/UserListPage.qml:215
+#: ../app/qml/pages/SettingsPage.qml:265 ../app/qml/pages/UserListPage.qml:127
+#: ../app/qml/pages/UserListPage.qml:221
 msgid "Delete"
 msgstr ""
 
@@ -424,28 +424,28 @@ msgid "About"
 msgstr ""
 
 #. TRANSLATORS: Application name.
-#: ../app/qml/pages/AboutPage.qml:65 ../push/pushhelper.cpp:114
+#: ../app/qml/pages/AboutPage.qml:72 ../push/pushhelper.cpp:114
 #: teleports.desktop.in.h:1
 msgid "TELEports"
 msgstr ""
 
-#: ../app/qml/pages/AboutPage.qml:71
+#: ../app/qml/pages/AboutPage.qml:78
 msgid "Version %1"
 msgstr ""
 
-#: ../app/qml/pages/AboutPage.qml:73
+#: ../app/qml/pages/AboutPage.qml:80
 msgid " (git# %1)"
 msgstr ""
 
-#: ../app/qml/pages/AboutPage.qml:92
+#: ../app/qml/pages/AboutPage.qml:99
 msgid "Get the source"
 msgstr ""
 
-#: ../app/qml/pages/AboutPage.qml:93
+#: ../app/qml/pages/AboutPage.qml:100
 msgid "Report issues"
 msgstr ""
 
-#: ../app/qml/pages/AboutPage.qml:94
+#: ../app/qml/pages/AboutPage.qml:101
 msgid "Help translate"
 msgstr ""
 
@@ -461,43 +461,43 @@ msgstr ""
 msgid "Send message"
 msgstr ""
 
-#: ../app/qml/pages/ChatInfoPage.qml:60
+#: ../app/qml/pages/ChatInfoPage.qml:67
 msgid "Edit user data and press Save"
 msgstr ""
 
-#: ../app/qml/pages/ChatInfoPage.qml:62
+#: ../app/qml/pages/ChatInfoPage.qml:69
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:45
 msgid "Save"
 msgstr ""
 
-#: ../app/qml/pages/ChatInfoPage.qml:70
+#: ../app/qml/pages/ChatInfoPage.qml:77
 msgid "Hidden Number"
 msgstr ""
 
-#: ../app/qml/pages/ChatInfoPage.qml:80 ../app/qml/pages/UserListPage.qml:75
+#: ../app/qml/pages/ChatInfoPage.qml:87 ../app/qml/pages/UserListPage.qml:81
 msgid "First name"
 msgstr ""
 
-#: ../app/qml/pages/ChatInfoPage.qml:89 ../app/qml/pages/UserListPage.qml:83
+#: ../app/qml/pages/ChatInfoPage.qml:96 ../app/qml/pages/UserListPage.qml:89
 msgid "Last name"
 msgstr ""
 
-#: ../app/qml/pages/ChatInfoPage.qml:128
+#: ../app/qml/pages/ChatInfoPage.qml:135
 msgid "Notifications"
 msgstr ""
 
-#: ../app/qml/pages/ChatInfoPage.qml:157
+#: ../app/qml/pages/ChatInfoPage.qml:164
 msgid "%1 group in common"
 msgid_plural "%1 groups in common"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../app/qml/pages/ChatInfoPage.qml:182
+#: ../app/qml/pages/ChatInfoPage.qml:189
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:15
 msgid "Encryption Key"
 msgstr ""
 
-#: ../app/qml/pages/ChatInfoPage.qml:200
+#: ../app/qml/pages/ChatInfoPage.qml:207
 msgid "Set self-destruct timer"
 msgstr ""
 
@@ -753,7 +753,7 @@ msgid "Share"
 msgstr ""
 
 #: ../app/qml/pages/ProxyManagementPage.qml:19
-#: ../app/qml/pages/SettingsPage.qml:101
+#: ../app/qml/pages/SettingsPage.qml:107
 msgid "Proxy Management"
 msgstr ""
 
@@ -772,33 +772,61 @@ msgid ""
 "device, end-to-end cryptography is granted."
 msgstr ""
 
-#: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:183
+#: ../app/qml/pages/SettingsPage.qml:75 ../app/qml/pages/SettingsPage.qml:255
 msgid "Logout"
 msgstr ""
 
-#: ../app/qml/pages/SettingsPage.qml:85
+#: ../app/qml/pages/SettingsPage.qml:91
 msgid "Delete account"
 msgstr ""
 
-#: ../app/qml/pages/SettingsPage.qml:117
+#: ../app/qml/pages/SettingsPage.qml:123
 msgid "Connectivity status"
 msgstr ""
 
-#: ../app/qml/pages/SettingsPage.qml:134
+#: ../app/qml/pages/SettingsPage.qml:140
 msgid "Toggle message status indicators"
 msgstr ""
 
-#: ../app/qml/pages/SettingsPage.qml:161
-msgid "Navigate through replied messages"
+#: ../app/qml/pages/SettingsPage.qml:176
+msgid "Enable flying back button..."
 msgstr ""
 
-#: ../app/qml/pages/SettingsPage.qml:181
+#: ../app/qml/pages/SettingsPage.qml:191
+msgid "Toggle all checkboxes"
+msgstr ""
+
+#: ../app/qml/pages/SettingsPage.qml:198
+msgid "...in chats"
+msgstr ""
+
+#: ../app/qml/pages/SettingsPage.qml:206
+msgid "...in settings page"
+msgstr ""
+
+#: ../app/qml/pages/SettingsPage.qml:214
+msgid "...in media preview"
+msgstr ""
+
+#: ../app/qml/pages/SettingsPage.qml:222
+msgid "...in contact list"
+msgstr ""
+
+#: ../app/qml/pages/SettingsPage.qml:230
+msgid "...in chat info page"
+msgstr ""
+
+#: ../app/qml/pages/SettingsPage.qml:238
+msgid "...in about page"
+msgstr ""
+
+#: ../app/qml/pages/SettingsPage.qml:253
 msgid ""
 "Warning: Logging out will delete all local data from this device, including "
 "secret chats. Are you still sure you want to log out?"
 msgstr ""
 
-#: ../app/qml/pages/SettingsPage.qml:191
+#: ../app/qml/pages/SettingsPage.qml:263
 msgid ""
 "Warning: Deleting the account will delete all the data you ever received or "
 "sent using telegram except for data you have explicitly saved outside the "
@@ -814,23 +842,23 @@ msgstr ""
 msgid "Import Contact"
 msgstr ""
 
-#: ../app/qml/pages/UserListPage.qml:55
+#: ../app/qml/pages/UserListPage.qml:61
 msgid "The contact will be added. First and last name are optional"
 msgstr ""
 
-#: ../app/qml/pages/UserListPage.qml:57
+#: ../app/qml/pages/UserListPage.qml:63
 msgid "Add"
 msgstr ""
 
-#: ../app/qml/pages/UserListPage.qml:67
+#: ../app/qml/pages/UserListPage.qml:73
 msgid "Phone no"
 msgstr ""
 
-#: ../app/qml/pages/UserListPage.qml:136
+#: ../app/qml/pages/UserListPage.qml:142
 msgid "Secret Chat"
 msgstr ""
 
-#: ../app/qml/pages/UserListPage.qml:213
+#: ../app/qml/pages/UserListPage.qml:219
 msgid "The contact will be deleted. Are you sure?"
 msgstr ""
 
@@ -980,9 +1008,9 @@ msgstr ""
 msgid "Registration not expected right now"
 msgstr ""
 
-#: ../app/qml/stores/ChatStateStore.qml:44
-#: ../app/qml/stores/ChatStateStore.qml:50
-#: ../app/qml/stores/SettingsStore.qml:28
+#: ../app/qml/stores/ChatStateStore.qml:42
+#: ../app/qml/stores/ChatStateStore.qml:48
+#: ../app/qml/stores/SettingsStore.qml:40
 msgid "Error"
 msgstr ""
 

@@ -180,90 +180,91 @@ Page {
                 UITK.ListItem {
                     width: parent.width
                     height: backButtonDelegate.height
-                    // onClicked: switchDelegate.toggle()
-                    UITK.ListItemLayout {
+                    UITK.SlotsLayout {
                         id: backButtonDelegate
-                        // UITK.Icon {
-                        //     height: parent.title.font.pixelSize * 2
-                        //     visible: parent.width > Suru.units.gu(20)
-                        //     width: height
-                        //     name: "back"
-                        //     UITK.SlotsLayout.position: UITK.SlotsLayout.Leading
-                        // }
-                        title {
-                            text: i18n.tr('Enable flying back button')
-                            wrapMode: Text.Wrap
-                            maximumLineCount: 3
-                            elide: Text.ElideRight
-                        }
-                        // UITK.Switch {
-                        //     id: switchBackDelegate
-                        //     checked: Telegram.settingsStore.useBackButton
-                        //     UITK.SlotsLayout.position: UITK.SlotsLayout.Trailing
-                        //     onCheckedChanged: AppActions.settings.toggleBackButton(checked)
-                        // }
 
-                        Column {
-                            id: checkBoxColumn
+                        UITK.Icon {
+                            id: backIcon
+                            height: units.gu(3.5)
+                            visible: parent.width > Suru.units.gu(20)
+                            width: height
+                            name: "back"
                             UITK.SlotsLayout.position: UITK.SlotsLayout.Leading
+                            UITK.SlotsLayout.overrideVerticalPositioning: true
+                            anchors.verticalCenter: checkBoxColumn.verticalCenter
+                        }
 
-                            // ButtonGroup {
-                            //     id: childGroup
-                            //     exclusive: false
-                            //     checkState: parentBox.checkState
-                            // }
-                            // property var pagesList: ""
-                            //
-                            // CheckBox {
-                            //     id: parentBox
-                            //     tristate: true
-                            //     text: i18n.tr("Use flying back button")
-                            //     UITK.SlotsLayout.position: UITK.SlotsLayout.Trailing
-                            //     checkState: childGroup.checked ? Qt.Checked : Qt.Unchecked
-                            //     // checkState: allChildrenChecked ? Qt.Checked :
-                            //     //                 anyChildChecked ? Qt.PartiallyChecked : Qt.Unchecked
-                            // }
+                        mainSlot: Column {
+                            id: checkBoxColumn
+
+                            property var leftCheckboxPadding: units.gu(4.5)
+
+                            UITK.Label {
+                                text: i18n.tr('Enable flying back button...')
+                                wrapMode: Text.Wrap
+                                height: units.gu(4)
+                                elide: Text.ElideRight
+                            }
+
+                            ButtonGroup {
+                                id: childGroup
+                                exclusive: false
+                                checkState: parentBox.checkState
+                            }
+
+                            CheckBox {
+                                id: parentBox
+                                tristate: false
+                                text: i18n.tr("Toggle all checkboxes")
+                                UITK.SlotsLayout.position: UITK.SlotsLayout.Trailing
+                                checked: childGroup.checkState //? Qt.Checked : Qt.Unchecked
+                            }
 
                             CheckBox {
                                 checked: Telegram.settingsStore.backInChat
-                                text: i18n.tr("in chats")
-                                // leftPadding: indicator.width
-                                // ButtonGroup.group: childGroup
+                                text: i18n.tr("...in chats")
+                                leftPadding: checkBoxColumn.leftCheckboxPadding
+                                ButtonGroup.group: childGroup
                                 onCheckedChanged: AppActions.settings.toggleBackInChat(checked)
                             }
 
                             CheckBox {
-                                text: i18n.tr("in settings page")
-                                // leftPadding: indicator.width
-                                // ButtonGroup.group: childGroup
+                                checked: Telegram.settingsStore.backInSettings
+                                text: i18n.tr("...in settings page")
+                                leftPadding: checkBoxColumn.leftCheckboxPadding
+                                ButtonGroup.group: childGroup
                                 onCheckedChanged: AppActions.settings.toggleBackInSettings(checked)
                             }
 
                             CheckBox {
-                                text: i18n.tr("in media preview")
-                                // leftPadding: indicator.width
-                                // ButtonGroup.group: childGroup
+                                checked: Telegram.settingsStore.backInMediaPreview
+                                text: i18n.tr("...in media preview")
+                                leftPadding: checkBoxColumn.leftCheckboxPadding
+                                ButtonGroup.group: childGroup
                                 onCheckedChanged: AppActions.settings.toggleBackInMediaPreview(checked)
                             }
 
                             CheckBox {
-                                text: i18n.tr("in contact list")
-                                // leftPadding: indicator.width
-                                // ButtonGroup.group: childGroup
+                                checked: Telegram.settingsStore.backInContactList
+                                text: i18n.tr("...in contact list")
+                                leftPadding: checkBoxColumn.leftCheckboxPadding
+                                ButtonGroup.group: childGroup
                                 onCheckedChanged: AppActions.settings.toggleBackInContactList(checked)
                             }
 
                             CheckBox {
-                                text: i18n.tr("in chat info")
-                                // leftPadding: indicator.width
-                                // ButtonGroup.group: childGroup
+                                checked: Telegram.settingsStore.backInChatInfo
+                                text: i18n.tr("...in chat info page")
+                                leftPadding: checkBoxColumn.leftCheckboxPadding
+                                ButtonGroup.group: childGroup
                                 onCheckedChanged: AppActions.settings.toggleBackInChatInfo(checked)
                             }
 
                             CheckBox {
-                                text: i18n.tr("in about")
-                                // leftPadding: indicator.width
-                                // ButtonGroup.group: childGroup
+                                checked: Telegram.settingsStore.backInAbout
+                                text: i18n.tr("...in about page")
+                                leftPadding: checkBoxColumn.leftCheckboxPadding
+                                ButtonGroup.group: childGroup
                                 onCheckedChanged: AppActions.settings.toggleBackInAbout(checked)
                             }
                         }
