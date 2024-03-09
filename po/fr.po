@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-12-22 15:29+0000\n"
-"PO-Revision-Date: 2023-12-05 18:05+0000\n"
-"Last-Translator: Brohormr <clement.coquelet@outlook.com>\n"
+"PO-Revision-Date: 2024-03-14 05:20+0000\n"
+"Last-Translator: Gwenaël Guizouarn <gwenael.guizouarn@ensta.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/ubports/teleports/"
 "fr/>\n"
 "Language: fr\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.3-dev\n"
+"X-Generator: Weblate 5.5-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -208,10 +208,8 @@ msgid "Sticker Pack info"
 msgstr "Informations au sujet du pack d'autocollants"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:80
-#, fuzzy
-#| msgid "Copy"
 msgid "Copy link"
-msgstr "Copier"
+msgstr "Copier le lien"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:89
 #: ../app/qml/pages/ChatListPage.qml:500
@@ -294,29 +292,29 @@ msgstr "Durée : %1:%2:%3"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:51
 msgid "Final result"
-msgstr ""
+msgstr "Résultat final"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:53
 msgid "Anonymous Poll"
-msgstr ""
+msgstr "Sondage anonyme"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Reset vote"
-msgstr ""
+msgstr "Réinitialiser le vote"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Vote!"
-msgstr ""
+msgstr "Votez !"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "%1 vote"
 msgid_plural "%1 votes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 vote"
+msgstr[1] "%1 votes"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "No votes yet"
-msgstr ""
+msgstr "Pas encore de votes"
 
 #: ../app/qml/delegates/MessageContentVoiceNote.qml:56
 msgid "Voice note"
@@ -503,15 +501,15 @@ msgstr "Contacts"
 
 #: ../app/qml/pages/ChatListPage.qml:152
 msgid "System"
-msgstr ""
+msgstr "Système"
 
 #: ../app/qml/pages/ChatListPage.qml:161
 msgid "Dark"
-msgstr ""
+msgstr "Sombre"
 
 #: ../app/qml/pages/ChatListPage.qml:170
 msgid "Light"
-msgstr ""
+msgstr "Clair"
 
 #: ../app/qml/pages/ChatListPage.qml:207
 msgid "Select destination:"
@@ -531,7 +529,7 @@ msgstr "Informations"
 
 #: ../app/qml/pages/ChatListPage.qml:275
 msgid "Un/pin"
-msgstr ""
+msgstr "Dés/épingler"
 
 #: ../app/qml/pages/ChatListPage.qml:498
 msgid "Do you want to forward the selected messages to %1?"
@@ -687,7 +685,7 @@ msgstr "Demande de la position au système d'exploitation..."
 
 #: ../app/qml/pages/MessageListPage.qml:1002
 msgid "Copied message link to clipboard!"
-msgstr ""
+msgstr "Lien copié dans le presse-papier !"
 
 #: ../app/qml/pages/PickerPage.qml:16
 msgid "Content Picker"
@@ -1108,7 +1106,7 @@ msgstr "publient un son..."
 
 #: ../libs/qtdlib/chat/qtdchatlistmodel.cpp:443
 msgid "Maximum number of pinned chat exceeded"
-msgstr ""
+msgstr "Nombre maximum de discussions épinglées dépassé"
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF"
