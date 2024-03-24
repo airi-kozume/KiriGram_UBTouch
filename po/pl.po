@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-12-22 15:29+0000\n"
-"PO-Revision-Date: 2023-11-11 09:34+0000\n"
+"PO-Revision-Date: 2024-03-27 06:53+0000\n"
 "Last-Translator: marcin mikołajczak <me@mkljczk.pl>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/ubports/teleports/"
 "pl/>\n"
@@ -16,9 +16,9 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
-"|| n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 5.2-dev\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
+"X-Generator: Weblate 5.5-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -211,10 +211,8 @@ msgid "Sticker Pack info"
 msgstr "Informacje o zestawie naklejek"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:80
-#, fuzzy
-#| msgid "Copy"
 msgid "Copy link"
-msgstr "Kopiuj"
+msgstr "Kopiuj odnośnik"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:89
 #: ../app/qml/pages/ChatListPage.qml:500
@@ -299,11 +297,11 @@ msgstr "Czas trwania: %1:%2:%3"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:51
 msgid "Final result"
-msgstr ""
+msgstr "Wynik końcowy"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:53
 msgid "Anonymous Poll"
-msgstr ""
+msgstr "Anonimowa ankieta"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Reset vote"
