@@ -8,17 +8,17 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-12-22 15:29+0000\n"
-"PO-Revision-Date: 2023-11-11 09:34+0000\n"
-"Last-Translator: Serhii Horichenko <m@sgg.im>\n"
+"PO-Revision-Date: 2024-04-01 02:24+0000\n"
+"Last-Translator: DiL Zayd <dilzayd@gmail.com>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/ubports/"
 "teleports/uk/>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 5.2-dev\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: Weblate 5.5-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -297,30 +297,30 @@ msgstr "Тривалість: %1:%2:%3"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:51
 msgid "Final result"
-msgstr ""
+msgstr "Кінцевий результат"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:53
 msgid "Anonymous Poll"
-msgstr ""
+msgstr "Анонімне опитування"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Reset vote"
-msgstr ""
+msgstr "Скинути голосування"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Vote!"
-msgstr ""
+msgstr "Голосуйте!"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "%1 vote"
 msgid_plural "%1 votes"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%1 голос"
+msgstr[1] "%1 голосів"
+msgstr[2] "%1 голосів"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "No votes yet"
-msgstr ""
+msgstr "Голосів ще немає"
 
 #: ../app/qml/delegates/MessageContentVoiceNote.qml:56
 msgid "Voice note"
@@ -507,15 +507,15 @@ msgstr "Контакти"
 
 #: ../app/qml/pages/ChatListPage.qml:152
 msgid "System"
-msgstr ""
+msgstr "Система"
 
 #: ../app/qml/pages/ChatListPage.qml:161
 msgid "Dark"
-msgstr ""
+msgstr "Темна"
 
 #: ../app/qml/pages/ChatListPage.qml:170
 msgid "Light"
-msgstr ""
+msgstr "Світла"
 
 #: ../app/qml/pages/ChatListPage.qml:207
 msgid "Select destination:"
@@ -690,7 +690,7 @@ msgstr "Запит на місцеперебування від ОС..."
 
 #: ../app/qml/pages/MessageListPage.qml:1002
 msgid "Copied message link to clipboard!"
-msgstr ""
+msgstr "Посилання на повідомлення скопійовано в буфер обміну!"
 
 #: ../app/qml/pages/PickerPage.qml:16
 msgid "Content Picker"
@@ -1109,7 +1109,7 @@ msgstr "завантажують аудіо..."
 
 #: ../libs/qtdlib/chat/qtdchatlistmodel.cpp:443
 msgid "Maximum number of pinned chat exceeded"
-msgstr ""
+msgstr "Перевищено максимальну кількість закріплених чатів"
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF"
