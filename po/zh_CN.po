@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-12-22 15:29+0000\n"
-"PO-Revision-Date: 2024-04-01 02:24+0000\n"
+"PO-Revision-Date: 2024-04-07 04:58+0000\n"
 "Last-Translator: 复予 <clonewith@qq.com>\n"
 "Language-Team: Chinese (Simplified) <https://hosted.weblate.org/projects/"
 "ubports/teleports/zh_Hans/>\n"
@@ -25,7 +25,7 @@ msgstr "返回"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:9
 msgid "Do you want to attach this in compressed or uncompressed quality?"
-msgstr ""
+msgstr "您想以压缩还是未压缩质量附上此文件？"
 
 #: ../app/qml/components/AttachPhotoDialog.qml:11
 msgid "Compressed picture"
@@ -53,17 +53,15 @@ msgid "Do you really want to delete it?"
 msgstr "您真的要删除吗？"
 
 #: ../app/qml/components/DeleteDialog.qml:13
-#, fuzzy
 msgid ""
 "The message will be deleted for all users in the chat. Do you really want to "
 "delete it?"
-msgstr "將會對此聊天中所有使用者刪除這則訊息。您是否真的要刪除它？"
+msgstr "将为此聊天中所有用户删除此消息。您真的要删除吗？"
 
 #: ../app/qml/components/DeleteDialog.qml:14
-#, fuzzy
 msgid ""
 "The message will be deleted only for you. Do you really want to delete it?"
-msgstr "該訊息將僅為您刪除。您是否真的要刪除它？"
+msgstr "将只为您删除此消息。您真的要删除吗？"
 
 #: ../app/qml/components/DeleteDialog.qml:16
 #: ../app/qml/delegates/MessageBubbleItem.qml:37
@@ -71,36 +69,31 @@ msgstr "該訊息將僅為您刪除。您是否真的要刪除它？"
 #: ../app/qml/pages/ProxyManagementPage.qml:78
 #: ../app/qml/pages/SettingsPage.qml:166 ../app/qml/pages/UserListPage.qml:121
 #: ../app/qml/pages/UserListPage.qml:215
-#, fuzzy
 msgid "Delete"
-msgstr "刪除"
+msgstr "删除"
 
 #: ../app/qml/components/DeleteDialog.qml:28
 #: ../app/qml/middleware/ChatMiddleware.qml:108
 msgid "Delete for all users"
-msgstr ""
+msgstr "为所有用户删除"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
 #: ../app/qml/pages/MessageListPage.qml:37
-#, fuzzy
 msgid "%1 member"
 msgid_plural "%1 members"
-msgstr[0] "%1 名成員"
+msgstr[0] "%1 位成员"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:37
-#, fuzzy
 msgid "%1 members, among them:"
-msgstr "%1 成員，他們之中："
+msgstr "%1 位成员，其中："
 
 #: ../app/qml/components/InputInfoBox.qml:91
-#, fuzzy
 msgid "Edit message"
-msgstr "編輯訊息"
+msgstr "编辑消息"
 
 #: ../app/qml/components/MessageStatusRow.qml:36
-#, fuzzy
 msgid "Edited"
-msgstr "已編輯"
+msgstr "已编辑"
 
 #: ../app/qml/components/PopupDialog.qml:14
 msgid "Okay"
@@ -119,9 +112,8 @@ msgstr "发送消息设置"
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:524
 #: ../app/qml/pages/MessageListPage.qml:898
-#, fuzzy
 msgid "Send"
-msgstr "傳送"
+msgstr "发送"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:29
 msgid "Send push notification"
@@ -137,36 +129,32 @@ msgstr "立即发送"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:68
 msgid "Wait until specified date and time"
-msgstr ""
+msgstr "等待到特定日期时间"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:82
 msgid "Wait until the receiver goes online"
-msgstr ""
+msgstr "等待到接收者上线"
 
 #: ../app/qml/components/SetTTLDialog.qml:17
-#, fuzzy
 msgid "Self-destruct timer for messages in this chat:"
-msgstr "此對話中的訊息閱後即焚定時設定："
+msgstr "此聊天中的消息自毁计时："
 
 #: ../app/qml/components/SetTTLDialog.qml:67
 #: ../app/qml/components/SetTTLDialog.qml:71
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:24
-#, fuzzy
 msgid "%1 second"
 msgid_plural "%1 seconds"
-msgstr[0] "%1 秒鐘"
+msgstr[0] "%1 秒"
 
 #: ../app/qml/components/SetTTLDialog.qml:75
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:16
-#, fuzzy
 msgid "1 minute"
-msgstr "1 分鐘"
+msgstr "1 分钟"
 
 #: ../app/qml/components/SetTTLDialog.qml:79
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:18
-#, fuzzy
 msgid "1 hour"
-msgstr "1 小時"
+msgstr "1 小时"
 
 #: ../app/qml/components/SetTTLDialog.qml:83
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:20
@@ -175,79 +163,64 @@ msgstr "1 天"
 
 #: ../app/qml/components/SetTTLDialog.qml:87
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:22
-#, fuzzy
 msgid "1 week"
-msgstr "1 週"
+msgstr "1 周"
 
 #: ../app/qml/components/SetTTLDialog.qml:91
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:14
-#, fuzzy
 msgid "Off"
-msgstr "關閉"
+msgstr "关闭"
 
 #: ../app/qml/components/UserProfile.qml:74
-#, fuzzy
 msgid "Members: %1"
-msgstr "成員: %1"
+msgstr "成员：%1"
 
 #: ../app/qml/delegates/MessageBasicGroupChatCreate.qml:6
-#, fuzzy
 msgid "Channel called <b>%1</b> created"
-msgstr "建立了名為 <b>%1</b> 的頻道"
+msgstr "建立了名为 <b>%1</b> 的频道"
 
 #: ../app/qml/delegates/MessageBasicGroupChatCreate.qml:7
-#, fuzzy
 msgid "%1 created a group called <b>%2</b>"
-msgstr "%1 建立了名為 <b>%2 </b> 的群組"
+msgstr "%1 建立了名为 <b>%2</b> 的群组"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:49
-#, fuzzy
 msgid "Copy"
-msgstr "複製"
+msgstr "复制"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:59
 #: ../app/qml/pages/ChatInfoPage.qml:34
 #: ../app/qml/pages/ProxyManagementPage.qml:87
-#, fuzzy
 msgid "Edit"
-msgstr "編輯"
+msgstr "编辑"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:67
-#, fuzzy
 msgid "Reply"
-msgstr "回覆"
+msgstr "回复"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:73
-#, fuzzy
 msgid "Sticker Pack info"
-msgstr "貼圖資訊"
+msgstr "贴纸包信息"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:80
-#, fuzzy
-#| msgid "Copy"
 msgid "Copy link"
-msgstr "複製"
+msgstr "复制链接"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:89
 #: ../app/qml/pages/ChatListPage.qml:500
-#, fuzzy
 msgid "Forward"
-msgstr "轉寄"
+msgstr "转发"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:8
-#, fuzzy
 msgid "%1 joined the group"
-msgstr "%1 加入了群組"
+msgstr "%1 加入了群组"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:9
-#, fuzzy
 msgid "%1 added %2"
-msgstr "%1 新增了 %2"
+msgstr "%1 添加了 %2"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:10
-#, fuzzy
 msgid "Unknown joined group"
-msgstr "未知人士加入了群組"
+msgstr "未知用户加入了群组"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:32
 msgid "%1 user(s)"
@@ -255,29 +228,24 @@ msgid_plural ""
 msgstr[0] "%1 位用户"
 
 #: ../app/qml/delegates/MessageChatChangePhoto.qml:32
-#, fuzzy
 msgid "Channel photo has been changed:"
-msgstr "頻道的圖片已變更："
+msgstr "频道图片已被更改："
 
 #: ../app/qml/delegates/MessageChatChangePhoto.qml:33
-#, fuzzy
 msgid "%1 changed the chat photo:"
-msgstr "%1 更改了聊天的圖片："
+msgstr "%1 更改了聊天图片："
 
 #: ../app/qml/delegates/MessageChatChangeTitle.qml:6
-#, fuzzy
 msgid "Channel title has been changed to <b>%1</b>"
-msgstr "頻道的標題已變更 <b>%1</b>"
+msgstr "频道标题已改为 <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatChangeTitle.qml:7
-#, fuzzy
 msgid "%1 changed the chat title to <b>%2</b>"
-msgstr "%1 更改了聊天的標題為 <b>%2</b>"
+msgstr "%1 将聊天标题改为 <b>%2</b>"
 
 #: ../app/qml/delegates/MessageChatDeleteMember.qml:6
-#, fuzzy
 msgid "%1 left the group"
-msgstr "%1 離開了群組"
+msgstr "%1 离开了群组"
 
 #. TRANSLATORS: Notification message saying: person A removed person B (from a group)
 #: ../app/qml/delegates/MessageChatDeleteMember.qml:7
@@ -286,150 +254,126 @@ msgid "%1 removed %2"
 msgstr "%1 移除了 %2"
 
 #: ../app/qml/delegates/MessageChatDeletePhoto.qml:6
-#, fuzzy
 msgid "Channel photo has been removed"
-msgstr "頻道的圖片已移除"
+msgstr "频道图片已被移除"
 
 #: ../app/qml/delegates/MessageChatDeletePhoto.qml:7
-#, fuzzy
 msgid "%1 deleted the chat photo"
-msgstr "%1 刪除了聊天的圖片"
+msgstr "%1 移除了聊天图片"
 
 #: ../app/qml/delegates/MessageChatSetTTL.qml:4
-#, fuzzy
 msgid "Self-destruct timer was set to <b>%1</b>"
-msgstr "閱後即焚定時設定為：<b>%1</b>"
+msgstr "自毁计时器已被设置为 <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatUpgradeFrom.qml:4
 #: ../app/qml/delegates/MessageChatUpgradeTo.qml:4
-#, fuzzy
 msgid "Group has been upgraded to Supergroup"
-msgstr "群組被升級為超級群組"
+msgstr "群组已被升级为超级群组"
 
 #: ../app/qml/delegates/MessageContactRegistered.qml:5
-#, fuzzy
 msgid "%1 has joined Telegram!"
-msgstr "%1 已經加入了 Telegram！"
+msgstr "%1 已经加入 Telegram！"
 
 #: ../app/qml/delegates/MessageContentBase.qml:41
-#, fuzzy
 msgid "Forwarded from %1"
-msgstr "轉寄自 %1"
+msgstr "从 %1 转发"
 
 #. TRANSLATORS: This is the duration of a phone call in hours:minutes:seconds format
 #: ../app/qml/delegates/MessageContentCall.qml:59
-#, fuzzy
 msgid "Duration: %1:%2:%3"
-msgstr "持續時間：%1:%2:%3"
+msgstr "时长：%1:%2:%3"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:51
 msgid "Final result"
-msgstr ""
+msgstr "最终结果"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:53
 msgid "Anonymous Poll"
-msgstr ""
+msgstr "匿名投票"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Reset vote"
-msgstr ""
+msgstr "重置投票"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Vote!"
-msgstr ""
+msgstr "投票！"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "%1 vote"
 msgid_plural "%1 votes"
-msgstr[0] ""
+msgstr[0] "%1 票"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "No votes yet"
-msgstr ""
+msgstr "还没有投票"
 
 #: ../app/qml/delegates/MessageContentVoiceNote.qml:56
-#, fuzzy
 msgid "Voice note"
-msgstr "語音訊息"
+msgstr "语音笔记"
 
 #: ../app/qml/delegates/MessageDateItem.qml:4
-#, fuzzy
 msgid "Some date missing"
-msgstr "一些日期缺少"
+msgstr "缺失一些日期"
 
 #: ../app/qml/delegates/MessageJoinByLink.qml:5
-#, fuzzy
 msgid "%1 joined by invite link"
-msgstr "%1 已透過邀請連結加入"
+msgstr "%1 已通过邀请链接加入"
 
 #: ../app/qml/delegates/MessagePinMessage.qml:6
 #: ../app/qml/delegates/MessagePinMessage.qml:7 ../push/pushhelper.cpp:301
-#, fuzzy
 msgid "%1 pinned a message"
-msgstr "%1 釘選了一則訊息"
+msgstr "%1 固定了一条消息"
 
 #: ../app/qml/delegates/MessageScreenshotTaken.qml:4
-#, fuzzy
 msgid "A screenshot has been taken"
-msgstr "已擷取螢幕截圖"
+msgstr "已截图"
 
 #: ../app/qml/delegates/MessageUnavailable.qml:11
-#, fuzzy
 msgid "Message Unavailable..."
-msgstr "訊息不可用⋯"
+msgstr "消息不可用..."
 
 #: ../app/qml/delegates/MessageUnreadLabelItem.qml:4
-#, fuzzy
 msgid "Missing label..."
-msgstr "缺少標籤..."
+msgstr "缺少标签..."
 
 #: ../app/qml/delegates/MessageUnsupported.qml:4
 #: ../libs/qtdlib/messages/content/qtdmessageunsupported.cpp:13
-#, fuzzy
 msgid "Unsupported message"
-msgstr "不支援的訊息"
+msgstr "不支持的消息"
 
 #: ../app/qml/delegates/NotImplementedYet.qml:12
-#, fuzzy
 msgid "Unknown message type, see logfile for details..."
-msgstr "未知訊息類型，請參考日誌文件來了解詳細內容..."
+msgstr "未知消息类型，查看日志文件获取详情..."
 
 #: ../app/qml/middleware/ChatMiddleware.qml:106
-#, fuzzy
 msgid "Are you sure you want to clear the history?"
-msgstr "您確定要清除歷史記錄嗎？"
+msgstr "您确定要清除历史记录吗？"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:107
 #: ../app/qml/pages/ChatListPage.qml:259
-#, fuzzy
 msgid "Clear history"
-msgstr "清除歷史記錄"
+msgstr "清除历史记录"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:118
-#, fuzzy
 msgid "Are you sure you want to leave this chat?"
-msgstr "您確定要離開此聊天嗎？"
+msgstr "您确定要离开此聊天吗？"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:119
-#, fuzzy
 msgid "Leave"
-msgstr "離開"
+msgstr "离开"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:135
-#, fuzzy
 msgid "Join group"
-msgstr "加入群組"
+msgstr "加入群组"
 
 #: ../app/qml/middleware/ErrorsMiddleware.qml:19
-#, fuzzy
 msgid "Close"
-msgstr "關閉"
+msgstr "关闭"
 
 #: ../app/qml/middleware/SettingsMiddleware.qml:17
-#, fuzzy
-#| msgid "Are you sure you want to clear the history?"
 msgid "Are you sure you want to delete this proxy server?"
-msgstr "您確定要清除歷史記錄嗎？"
+msgstr "您确定要删除这个代理服务器吗？"
 
 #: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:182
 msgid "About"
@@ -450,45 +394,37 @@ msgid " (git# %1)"
 msgstr " (git# %1)"
 
 #: ../app/qml/pages/AboutPage.qml:92
-#, fuzzy
 msgid "Get the source"
-msgstr "取得原始碼"
+msgstr "获取源代码"
 
 #: ../app/qml/pages/AboutPage.qml:93
-#, fuzzy
 msgid "Report issues"
-msgstr "報告問題"
+msgstr "报告问题"
 
 #: ../app/qml/pages/AboutPage.qml:94
-#, fuzzy
 msgid "Help translate"
-msgstr "協助翻譯"
+msgstr "帮助翻译"
 
 #: ../app/qml/pages/ChatInfoPage.qml:21
-#, fuzzy
 msgid "Group Details"
-msgstr "群組內容"
+msgstr "群组详情"
 
 #: ../app/qml/pages/ChatInfoPage.qml:21
-#, fuzzy
 msgid "Profile"
-msgstr "配置檔"
+msgstr "个人资料"
 
 #: ../app/qml/pages/ChatInfoPage.qml:40
-#, fuzzy
 msgid "Send message"
-msgstr "傳送訊息"
+msgstr "发送信息"
 
 #: ../app/qml/pages/ChatInfoPage.qml:60
-#, fuzzy
 msgid "Edit user data and press Save"
-msgstr "編輯使用者資料，然後按下保存"
+msgstr "编辑用户资料，然后按下“保存”"
 
 #: ../app/qml/pages/ChatInfoPage.qml:62
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:45
-#, fuzzy
 msgid "Save"
-msgstr "儲存"
+msgstr "保存"
 
 #: ../app/qml/pages/ChatInfoPage.qml:70
 msgid "Hidden Number"
@@ -507,21 +443,18 @@ msgid "Notifications"
 msgstr "通知"
 
 #: ../app/qml/pages/ChatInfoPage.qml:157
-#, fuzzy
 msgid "%1 group in common"
 msgid_plural "%1 groups in common"
-msgstr[0] "%1 個共通群組"
+msgstr[0] "%1 个共有群组"
 
 #: ../app/qml/pages/ChatInfoPage.qml:182
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:15
-#, fuzzy
 msgid "Encryption Key"
-msgstr "加密金鑰"
+msgstr "加密密钥"
 
 #: ../app/qml/pages/ChatInfoPage.qml:200
-#, fuzzy
 msgid "Set self-destruct timer"
-msgstr "閱後即焚定時器"
+msgstr "设置自毁定时器"
 
 #: ../app/qml/pages/ChatListPage.qml:42 ../app/qml/pages/ChatListPage.qml:138
 #: ../app/qml/pages/SettingsPage.qml:22
@@ -529,38 +462,32 @@ msgid "Settings"
 msgstr "设置"
 
 #: ../app/qml/pages/ChatListPage.qml:65
-#, fuzzy
 msgid "Search"
-msgstr "搜尋"
+msgstr "搜索"
 
 #: ../app/qml/pages/ChatListPage.qml:114
 msgid "All"
 msgstr "全部"
 
 #: ../app/qml/pages/ChatListPage.qml:114
-#, fuzzy
 msgid "Archived"
-msgstr "已封存"
+msgstr "已归档"
 
 #: ../app/qml/pages/ChatListPage.qml:114
-#, fuzzy
 msgid "Personal"
-msgstr "個人"
+msgstr "个人"
 
 #: ../app/qml/pages/ChatListPage.qml:114
-#, fuzzy
 msgid "Unread"
-msgstr "未讀"
+msgstr "未读"
 
 #: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:83
-#, fuzzy
 msgid "Saved Messages"
-msgstr "已儲存的訊息"
+msgstr "已保存消息"
 
 #: ../app/qml/pages/ChatListPage.qml:133 ../app/qml/pages/UserListPage.qml:19
-#, fuzzy
 msgid "Contacts"
-msgstr "聯絡人"
+msgstr "通讯录"
 
 #: ../app/qml/pages/ChatListPage.qml:152
 msgid "System"
@@ -583,28 +510,24 @@ msgid "or cancel the operation"
 msgstr "或取消操作"
 
 #: ../app/qml/pages/ChatListPage.qml:254
-#, fuzzy
 msgid "Leave chat"
-msgstr "離開聊天"
+msgstr "离开聊天"
 
 #: ../app/qml/pages/ChatListPage.qml:270 ../app/qml/pages/UserListPage.qml:131
-#, fuzzy
 msgid "Info"
-msgstr "資訊"
+msgstr "信息"
 
 #: ../app/qml/pages/ChatListPage.qml:275
 msgid "Un/pin"
 msgstr "固定/取消固定"
 
 #: ../app/qml/pages/ChatListPage.qml:498
-#, fuzzy
 msgid "Do you want to forward the selected messages to %1?"
-msgstr "是否要將所選的訊息轉寄到 %1？"
+msgstr "要将所选消息转发给 %1 吗？"
 
 #: ../app/qml/pages/ChatListPage.qml:513 ../app/qml/pages/ChatListPage.qml:538
-#, fuzzy
 msgid "Enter optional message..."
-msgstr "輸入可選擇的訊息…"
+msgstr "输入可选消息..."
 
 #: ../app/qml/pages/ChatListPage.qml:521
 #, fuzzy
@@ -618,82 +541,68 @@ msgstr "您是否要將匯入的文字傳給 %1？"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:28
-#, fuzzy
 msgid "Connecting"
-msgstr "連線中"
+msgstr "连接中"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:26
-#, fuzzy
 msgid "Offline"
-msgstr "離線"
+msgstr "离线"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:30
 #: ../libs/qtdlib/user/qtduserstatus.cpp:78
-#, fuzzy
 msgid "Online"
-msgstr "上線"
+msgstr "在线"
 
 #: ../app/qml/pages/ConnectivityPage.qml:27
-#, fuzzy
 msgid "Connecting To Proxy"
-msgstr "連線至代理伺服器中"
+msgstr "正在连接到代理"
 
 #: ../app/qml/pages/ConnectivityPage.qml:29
-#, fuzzy
 msgid "Updating"
-msgstr "更新中"
+msgstr "正在更新"
 
 #: ../app/qml/pages/ConnectivityPage.qml:35
-#, fuzzy
 msgid "Connectivity"
-msgstr "連線"
+msgstr "连接"
 
 #: ../app/qml/pages/ConnectivityPage.qml:73
-#, fuzzy
 msgid "Telegram connectivity status:"
-msgstr "Telegram 連線狀態："
+msgstr "Telegram 连接状态："
 
 #: ../app/qml/pages/ConnectivityPage.qml:80
-#, fuzzy
 msgid "Ubuntu Touch connectivity status:"
-msgstr "Ubuntu Touch 連線狀態："
+msgstr "Ubuntu Touch 连接状态："
 
 #: ../app/qml/pages/ConnectivityPage.qml:87
-#, fuzzy
 msgid "Ubuntu Touch bandwith limited"
-msgstr "Ubuntu Touch 寬頻受限"
+msgstr "Ubuntu Touch 频带受限"
 
 #: ../app/qml/pages/ConnectivityPage.qml:87
-#, fuzzy
 msgid "Ubuntu Touch bandwith not limited"
-msgstr "Ubuntu Touch 寬頻不受限"
+msgstr "Ubuntu Touch 频带不受限"
 
 #: ../app/qml/pages/LogoutPage.qml:14
-#, fuzzy
 msgid "Good bye!"
-msgstr "再見!"
+msgstr "再见！"
 
 #: ../app/qml/pages/LogoutPage.qml:27
-#, fuzzy
 msgid "Disconnecting..."
-msgstr "中斷連線中…"
+msgstr "断开连接中..."
 
 #: ../app/qml/pages/LogoutPage.qml:37
-#, fuzzy
 msgid ""
 "The app will close automatically when the logout process ends.\n"
 "Please, don't close it manually!"
 msgstr ""
-"應用程式將自動關閉。\n"
-"結束退出前，請不要手動關閉它！"
+"当登出进程结束时，应用会自动关闭。\n"
+"请不要手动关闭它！"
 
 #: ../app/qml/pages/MessageListPage.qml:39
-#, fuzzy
 msgid ", %1 online"
 msgid_plural ", %1 online"
-msgstr[0] ", %1 名上線中"
+msgstr[0] "，%1 人在线"
 
 #: ../app/qml/pages/MessageListPage.qml:101
 msgid "Telegram"
@@ -713,7 +622,7 @@ msgstr "添加到联系人"
 
 #: ../app/qml/pages/MessageListPage.qml:246
 msgid "Report spam and leave"
-msgstr ""
+msgstr "举报垃圾消息并离开"
 
 #: ../app/qml/pages/MessageListPage.qml:367
 #, fuzzy
@@ -776,7 +685,7 @@ msgstr "從作業系統要求位置資訊中..."
 
 #: ../app/qml/pages/MessageListPage.qml:1002
 msgid "Copied message link to clipboard!"
-msgstr ""
+msgstr "消息链接已复制到剪贴板！"
 
 #: ../app/qml/pages/PickerPage.qml:16
 #, fuzzy
@@ -785,21 +694,21 @@ msgstr "內容選擇"
 
 #: ../app/qml/pages/PreviewPage.qml:55
 msgid "Share"
-msgstr ""
+msgstr "分享"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:19
 #: ../app/qml/pages/SettingsPage.qml:101
 msgid "Proxy Management"
-msgstr ""
+msgstr "代理管理"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:38
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Add proxy server"
-msgstr ""
+msgstr "添加代理服务器"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:115
 msgid "Port: %1 Type: %2 Ping: %3ms"
-msgstr ""
+msgstr "端口: %1 类型: %2 Ping: %3ms"
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 #, fuzzy
@@ -901,7 +810,7 @@ msgstr "已經透過 Telegram 向您其他的裝置發送了驗證碼，請在�
 
 #: ../app/qml/pages/WaitCodePage.qml:53
 msgid "Please enter it here:"
-msgstr ""
+msgstr "请在此处输入："
 
 #: ../app/qml/pages/WaitCodePage.qml:59
 #, fuzzy
@@ -912,17 +821,18 @@ msgstr "代碼"
 msgid ""
 "If you do not receive any code after %1 seconds press retry to receive the "
 "code via an alternate method"
-msgstr ""
+msgstr "如果您在 %1 秒后还未收到代码，请使用别的方法重新接收代码"
 
 #: ../app/qml/pages/WaitCodePage.qml:78
 msgid "Resend code..."
-msgstr ""
+msgstr "重发代码..."
 
 #: ../app/qml/pages/WaitCodePage.qml:88
 msgid ""
 "Note: If this is your first signup to Telegram you must register your "
 "account via an official mobile App (Android or iOS) first."
-msgstr ""
+msgstr "注意：如果您首次注册 Telegram，您必须先使用官方移动应用（Android 或 "
+"iOS）注册账户。"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:18
 #, fuzzy
@@ -963,7 +873,7 @@ msgstr "請先確認您的國家/地區代碼並輸入您的電話號碼。"
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:92
 msgid "Manage Proxy Servers..."
-msgstr ""
+msgstr "管理代理服务器..."
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:17
 #, fuzzy
@@ -980,83 +890,73 @@ msgstr "姓"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Edit proxy server"
-msgstr ""
+msgstr "编辑代理服务器"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:82
 msgid "Server:"
-msgstr ""
+msgstr "服务器："
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:88
 msgid "Port:"
-msgstr ""
+msgstr "端口："
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:93
 msgid "Type:"
-msgstr ""
+msgstr "类型："
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:99
 msgid "Username:"
-msgstr ""
+msgstr "用户名："
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:105
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:171
-#, fuzzy
-#| msgid "Password"
 msgid "Password:"
-msgstr "密碼"
+msgstr "密码："
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:111
-#, fuzzy
-#| msgid "Secret Chat"
 msgid "Secret:"
-msgstr "私密聊天"
+msgstr "机密："
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:117
 msgid "HTTP only:"
-msgstr ""
+msgstr "仅 HTTP："
 
 #: ../app/qml/stores/AuthStateStore.qml:53
 msgid ""
 "Unsupported code verification was requested by the server. Please register "
 "your account via an official mobile App (Android or iOS) first and try again."
-msgstr ""
+msgstr "服务器请求的代码验证不受支持。请先用官方移动应用（Android 或 "
+"iOS）注册账户，然后再试。"
 
 #: ../app/qml/stores/AuthStateStore.qml:66
-#, fuzzy
 msgid "Invalid phone number!"
-msgstr "無效的電話號碼！"
+msgstr "电话号码无效！"
 
 #: ../app/qml/stores/AuthStateStore.qml:73
-#, fuzzy
 msgid "Invalid code!"
-msgstr "無效的驗證碼！"
+msgstr "验证码无效！"
 
 #: ../app/qml/stores/AuthStateStore.qml:80
-#, fuzzy
 msgid "Invalid password!"
-msgstr "無效的密碼！"
+msgstr "密码无效！"
 
 #: ../app/qml/stores/AuthStateStore.qml:100
-#, fuzzy
 msgid "Auth code not expected right now"
-msgstr "現在不需要驗證碼"
+msgstr "现在无需验证码"
 
 #: ../app/qml/stores/AuthStateStore.qml:106
-#, fuzzy
 msgid "Oops! Internal error."
-msgstr "糟糕！內部網路出錯。"
+msgstr "不好！发生了内部错误。"
 
 #: ../app/qml/stores/AuthStateStore.qml:132
-#, fuzzy
 msgid "Registration not expected right now"
-msgstr "現在不需要註冊"
+msgstr "现在无需注册"
 
 #: ../app/qml/stores/ChatStateStore.qml:42
 #: ../app/qml/stores/ChatStateStore.qml:48
 #: ../app/qml/stores/SettingsStore.qml:26
-#, fuzzy
 msgid "Error"
-msgstr "錯誤"
+msgstr "错误"
 
 #: ../app/qml/stores/ChatStateStore.qml:42
 #, fuzzy
@@ -1074,9 +974,8 @@ msgid "Push Registration Failed"
 msgstr "發送註冊時失敗"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:23
-#, fuzzy
 msgid "No Ubuntu One"
-msgstr "沒有 Ubuntu One"
+msgstr "没有 Ubuntu One"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:24
 #, fuzzy
@@ -1084,10 +983,8 @@ msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr "請連接到 Ubuntu One 來接收推送通知。"
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:202
-#, fuzzy
-#| msgid "Delete"
 msgid "Deleted User"
-msgstr "刪除"
+msgstr "已删除用户"
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:346
 msgid "Draft:"
@@ -1106,58 +1003,44 @@ msgid "are doing something..."
 msgstr "正在做某些事..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:31
-#, fuzzy
 msgid "is choosing a contact..."
-msgstr "正在選擇聯絡人..."
+msgstr "在选择联系人..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:32
-#, fuzzy
 msgid "are choosing a contact..."
-msgstr "正在選擇聯絡人中..."
+msgstr "在选择联系人..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:39
-#, fuzzy
 msgid "is recording a video..."
-msgstr "正在錄製影片中..."
+msgstr "在录制视频..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:40
-#, fuzzy
 msgid "are recording a video..."
-msgstr "正在錄製影片中..."
+msgstr "在录制视频..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
-#, fuzzy
 msgid "is choosing a location..."
-msgstr "正在選擇位置..."
+msgstr "在选择位置..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:48
-#, fuzzy
 msgid "are choosing a location..."
-msgstr "正在選擇位置中..."
+msgstr "在选择位置..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:55
-#, fuzzy
-#| msgid "sent a video note"
 msgid "is recording a video note..."
-msgstr "發送了一段影片"
+msgstr "在录制视频笔记..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:56
-#, fuzzy
-#| msgid "are recording..."
 msgid "are recording a video note..."
-msgstr "正在錄製中..."
+msgstr "在录制视频笔记..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:63
-#, fuzzy
-#| msgid "sent a voice note"
 msgid "is recording a voice note..."
-msgstr "發送了一則語音訊息"
+msgstr "在录制语音笔记..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:64
-#, fuzzy
-#| msgid "are recording..."
 msgid "are recording a voice note..."
-msgstr "正在錄製中..."
+msgstr "在录制语音笔记..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:71
 #, fuzzy
@@ -1218,16 +1101,12 @@ msgid "are uploading a video..."
 msgstr "正在選擇位置中..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:111
-#, fuzzy
-#| msgid "sent a video note"
 msgid "is uploading a video note..."
-msgstr "發送了一段影片"
+msgstr "在上传视频笔记…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:112
-#, fuzzy
-#| msgid "sent a video note"
 msgid "are uploading a video note..."
-msgstr "發送了一段影片"
+msgstr "在上传视频笔记…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:119
 #, fuzzy
@@ -1276,7 +1155,7 @@ msgstr "正在上傳錄音中..."
 
 #: ../libs/qtdlib/chat/qtdchatlistmodel.cpp:443
 msgid "Maximum number of pinned chat exceeded"
-msgstr ""
+msgstr "已固定聊天达到最大值"
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF"
@@ -1486,7 +1365,7 @@ msgstr "未讀的訊息"
 
 #: ../libs/qtdlib/user/qtduser.cpp:245
 msgid "Bot"
-msgstr ""
+msgstr "机器人"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:28
 #, fuzzy
