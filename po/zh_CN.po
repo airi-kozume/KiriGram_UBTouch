@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-12-22 15:29+0000\n"
-"PO-Revision-Date: 2024-04-07 04:58+0000\n"
+"PO-Revision-Date: 2024-04-18 07:09+0000\n"
 "Last-Translator: 复予 <clonewith@qq.com>\n"
 "Language-Team: Chinese (Simplified) <https://hosted.weblate.org/projects/"
 "ubports/teleports/zh_Hans/>\n"
@@ -530,14 +530,12 @@ msgid "Enter optional message..."
 msgstr "输入可选消息..."
 
 #: ../app/qml/pages/ChatListPage.qml:521
-#, fuzzy
 msgid "Do you want to send the imported files to %1?"
-msgstr "您是否要將匯入的檔案傳給 %1？"
+msgstr "您要将导入的文件发送给 %1 吗？"
 
 #: ../app/qml/pages/ChatListPage.qml:522
-#, fuzzy
 msgid "Do you want to send the imported text to %1?"
-msgstr "您是否要將匯入的文字傳給 %1？"
+msgstr "您要将导入的文本发送给 %1 吗？"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:28
@@ -625,72 +623,60 @@ msgid "Report spam and leave"
 msgstr "举报垃圾消息并离开"
 
 #: ../app/qml/pages/MessageListPage.qml:367
-#, fuzzy
 msgid "You are not allowed to post in this channel"
-msgstr "您沒有在此頻道貼文的權限"
+msgstr "您无权在此频道中发帖"
 
 #: ../app/qml/pages/MessageListPage.qml:371
-#, fuzzy
 msgid "Waiting for other party to accept the secret chat..."
-msgstr "正在等待對方接受私密聊天中..."
+msgstr "正在等待对方接受私密聊天..."
 
 #: ../app/qml/pages/MessageListPage.qml:373
-#, fuzzy
 msgid "Secret chat has been closed"
-msgstr "私密聊天已結束"
+msgstr "私密聊天已被关闭"
 
 #: ../app/qml/pages/MessageListPage.qml:381
-#, fuzzy
 msgid "You left this group"
-msgstr "您已離開了群組"
+msgstr "您离开了此群组"
 
 #: ../app/qml/pages/MessageListPage.qml:384
-#, fuzzy
 msgid "You have been banned"
-msgstr "您已被禁止"
+msgstr "您已被封禁"
 
 #: ../app/qml/pages/MessageListPage.qml:387
-#, fuzzy
 msgid "You are not allowed to post in this group"
-msgstr "您沒有在此群組貼文的權限"
+msgstr "您无权在此群组发帖"
 
 #: ../app/qml/pages/MessageListPage.qml:391
-#, fuzzy
 msgid "You can't write here. Reason unkown"
-msgstr "您無法在這裡輸入， 原因未知"
+msgstr "您无法在此处输入。原因未知"
 
 #: ../app/qml/pages/MessageListPage.qml:414
 msgid "Join"
 msgstr "加入"
 
 #: ../app/qml/pages/MessageListPage.qml:552
-#, fuzzy
 msgid "Type a message..."
-msgstr "輸入訊息…"
+msgstr "输入消息..."
 
 #: ../app/qml/pages/MessageListPage.qml:786
-#, fuzzy
 msgid "<<< Swipe to cancel"
-msgstr "<<< 滑動以取消"
+msgstr "<<< 滑动以取消"
 
 #: ../app/qml/pages/MessageListPage.qml:896
-#, fuzzy
 msgid "Do you want to share your location with %1?"
-msgstr "您想要與 %1 分享您的位置資訊嗎？"
+msgstr "您要与 %1 共享您的位置吗？"
 
 #: ../app/qml/pages/MessageListPage.qml:909
-#, fuzzy
 msgid "Requesting location from OS..."
-msgstr "從作業系統要求位置資訊中..."
+msgstr "正在向系统请求位置..."
 
 #: ../app/qml/pages/MessageListPage.qml:1002
 msgid "Copied message link to clipboard!"
 msgstr "消息链接已复制到剪贴板！"
 
 #: ../app/qml/pages/PickerPage.qml:16
-#, fuzzy
 msgid "Content Picker"
-msgstr "內容選擇"
+msgstr "内容选择器"
 
 #: ../app/qml/pages/PreviewPage.qml:55
 msgid "Share"
@@ -711,111 +697,90 @@ msgid "Port: %1 Type: %2 Ping: %3ms"
 msgstr "端口: %1 类型: %2 Ping: %3ms"
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
-#, fuzzy
 msgid ""
 "Check the image or the text. If they match with the ones on <b>%1</b>'s "
 "device, end-to-end cryptography is granted."
-msgstr "檢查圖片或文字。若其與 <b>%1</b> 的裝置上的相符，則點對點加密可用。"
+msgstr "检查图像或文本。如果与 <b>%1</b> 设备上的一致，则端到端加密可用。"
 
 #: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:156
 msgid "Logout"
 msgstr "登出"
 
 #: ../app/qml/pages/SettingsPage.qml:85
-#, fuzzy
 msgid "Delete account"
-msgstr "刪除帳戶"
+msgstr "删除账户"
 
 #: ../app/qml/pages/SettingsPage.qml:117
-#, fuzzy
 msgid "Connectivity status"
-msgstr "連線狀態"
+msgstr "连接状态"
 
 #: ../app/qml/pages/SettingsPage.qml:134
-#, fuzzy
 msgid "Toggle message status indicators"
-msgstr "切換訊息狀態指示器"
+msgstr "切换消息状态指示器"
 
 #: ../app/qml/pages/SettingsPage.qml:154
-#, fuzzy
 msgid ""
 "Warning: Logging out will delete all local data from this device, including "
 "secret chats. Are you still sure you want to log out?"
-msgstr "警告：登出時將會刪除此裝置中的所有個人資料，包括私密聊天。您仍然確定要登出嗎"
-"？"
+msgstr "警告：登出时会从此设备删除所有本地数据，包括私密聊天。您仍然确定要登出吗？"
 
 #: ../app/qml/pages/SettingsPage.qml:164
-#, fuzzy
 msgid ""
 "Warning: Deleting the account will delete all the data you ever received or "
 "sent using telegram except for data you have explicitly saved outside the "
 "telegram cloud. Are you really really sure you want to delete your telegram "
 "account?"
 msgstr ""
-"警告：刪除帳戶將會刪除您曾經使用 Telegram 來接收或發送的所有資料，"
-"但您已明確保存在 Telegram 雲端之外的資料除外。您真的確定要刪除你的 Telegram "
-"帳戶嗎？"
+"警告：删除账户时会删除您使用 Telegram 接收或发送的所有数据，明确保存在 "
+"Telegram 云外部的数据除外。您真的确定要删除您的 Telegram 账户吗？"
 
 #: ../app/qml/pages/UserListPage.qml:38
-#, fuzzy
 msgid "Add Contact"
-msgstr "新增聯絡人"
+msgstr "添加联系人"
 
 #: ../app/qml/pages/UserListPage.qml:43
-#, fuzzy
 msgid "Import Contact"
-msgstr "匯入聯絡人"
+msgstr "导入联系人"
 
 #: ../app/qml/pages/UserListPage.qml:55
-#, fuzzy
 msgid "The contact will be added. First and last name are optional"
-msgstr "將會新增此聯絡人。姓與名為選填"
+msgstr "将添加此联系人。姓氏与名字可选"
 
 #: ../app/qml/pages/UserListPage.qml:57
 msgid "Add"
 msgstr "加入"
 
 #: ../app/qml/pages/UserListPage.qml:67
-#, fuzzy
 msgid "Phone no"
-msgstr "電話號碼"
+msgstr "电话号码"
 
 #: ../app/qml/pages/UserListPage.qml:136
 msgid "Secret Chat"
 msgstr "私密聊天"
 
 #: ../app/qml/pages/UserListPage.qml:213
-#, fuzzy
 msgid "The contact will be deleted. Are you sure?"
-msgstr "將會刪除此聯絡人，您確定嗎？"
+msgstr "此联系人将被删除。您确定吗？"
 
 #: ../app/qml/pages/WaitCodePage.qml:20
-#, fuzzy
 msgid "Enter Code"
-msgstr "輸入代碼"
+msgstr "输入代码"
 
 #: ../app/qml/pages/WaitCodePage.qml:41
-#, fuzzy
-#| msgid ""
-#| "A code was sent via Telegram to your other devices. Please enter it here."
 msgid "A code was sent via Telegram to your other devices."
-msgstr "已經透過 Telegram 向您其他的裝置發送了驗證碼，請在這裡輸入。"
+msgstr "已通过 Telegram 将代码发送到您的其他设备。"
 
 #: ../app/qml/pages/WaitCodePage.qml:47
-#, fuzzy
-#| msgid ""
-#| "A code was sent via Telegram to your other devices. Please enter it here."
 msgid "A code was sent via text message to your phone."
-msgstr "已經透過 Telegram 向您其他的裝置發送了驗證碼，請在這裡輸入。"
+msgstr "已通过短信将代码发送到您的手机。"
 
 #: ../app/qml/pages/WaitCodePage.qml:53
 msgid "Please enter it here:"
 msgstr "请在此处输入："
 
 #: ../app/qml/pages/WaitCodePage.qml:59
-#, fuzzy
 msgid "Code"
-msgstr "代碼"
+msgstr "代码"
 
 #: ../app/qml/pages/WaitCodePage.qml:73
 msgid ""
@@ -835,19 +800,16 @@ msgstr "注意：如果您首次注册 Telegram，您必须先使用官方移动
 "iOS）注册账户。"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:18
-#, fuzzy
 msgid "Enter Password"
-msgstr "輸入密碼"
+msgstr "输入密码"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:39
-#, fuzzy
 msgid "Password"
-msgstr "密碼"
+msgstr "密码"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:57
-#, fuzzy
 msgid "Password hint: %1"
-msgstr "密碼提示：%1"
+msgstr "密码提示：%1"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:62
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:98
@@ -856,29 +818,25 @@ msgid "Next..."
 msgstr "下一步..."
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:17
-#, fuzzy
 msgid "Enter Phone Number"
-msgstr "輸入電話號碼"
+msgstr "输入电话号码"
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:54
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:64
-#, fuzzy
 msgid "Phone number"
-msgstr "電話號碼"
+msgstr "电话号码"
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:88
-#, fuzzy
 msgid "Please confirm your country code and enter your phone number."
-msgstr "請先確認您的國家/地區代碼並輸入您的電話號碼。"
+msgstr "请确认您的国家或地区码，并输入手机号码。"
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:92
 msgid "Manage Proxy Servers..."
 msgstr "管理代理服务器..."
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:17
-#, fuzzy
 msgid "Enter your Name"
-msgstr "輸入您的名字"
+msgstr "输入您的名字"
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:38
 msgid "First Name"
@@ -959,28 +917,24 @@ msgid "Error"
 msgstr "错误"
 
 #: ../app/qml/stores/ChatStateStore.qml:42
-#, fuzzy
 msgid "No valid location received after 180 seconds!"
-msgstr "180秒之後並未收到有效位置！"
+msgstr "180 秒后未接收到有效位置！"
 
 #: ../app/qml/stores/ChatStateStore.qml:48
-#, fuzzy
 msgid "Username <b>@%1</b> not found"
-msgstr "用戶名稱 <b>@%1</b> 找不到"
+msgstr "找不到用户名 <b>@%1</b>"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:12
-#, fuzzy
 msgid "Push Registration Failed"
-msgstr "發送註冊時失敗"
+msgstr "注册信息推送失败"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:23
 msgid "No Ubuntu One"
 msgstr "没有 Ubuntu One"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:24
-#, fuzzy
 msgid "Please connect to Ubuntu One to receive push notifications."
-msgstr "請連接到 Ubuntu One 來接收推送通知。"
+msgstr "请连接到 Ubuntu One 以接收推送通知。"
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:202
 msgid "Deleted User"
@@ -996,11 +950,11 @@ msgstr "我"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:7
 msgid "is doing something..."
-msgstr "正在做某些事..."
+msgstr "正在做些什么..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:8
 msgid "are doing something..."
-msgstr "正在做某些事..."
+msgstr "正在做些什么..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:31
 msgid "is choosing a contact..."
@@ -1043,62 +997,44 @@ msgid "are recording a voice note..."
 msgstr "在录制语音笔记..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:71
-#, fuzzy
-#| msgid "Missing label..."
 msgid "is starting a game..."
-msgstr "缺少標籤..."
+msgstr "在启动游戏..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:72
-#, fuzzy
-#| msgid "are typing..."
 msgid "are starting a game..."
-msgstr "正在輸入中…"
+msgstr "在启动游戏..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:79
-#, fuzzy
 msgid "is typing..."
-msgstr "正在輸入..."
+msgstr "正在输入..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:80
-#, fuzzy
 msgid "are typing..."
-msgstr "正在輸入中…"
+msgstr "正在输入…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:87
-#, fuzzy
-#| msgid "is doing something..."
 msgid "is uploading a document..."
-msgstr "正在做某些事..."
+msgstr "正在上传文档..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:88
-#, fuzzy
-#| msgid "are doing something..."
 msgid "are uploading a document..."
-msgstr "正在做某些事..."
+msgstr "正在上传文档..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:95
-#, fuzzy
-#| msgid "is choosing location..."
 msgid "is uploading a photo..."
-msgstr "正在選擇位置..."
+msgstr "正在上传照片..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:96
-#, fuzzy
-#| msgid "are choosing location..."
 msgid "are uploading a photo..."
-msgstr "正在選擇位置中..."
+msgstr "正在上传照片..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:103
-#, fuzzy
-#| msgid "is choosing location..."
 msgid "is uploading a video..."
-msgstr "正在選擇位置..."
+msgstr "正在上传视频..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:104
-#, fuzzy
-#| msgid "are choosing location..."
 msgid "are uploading a video..."
-msgstr "正在選擇位置中..."
+msgstr "正在上传视频..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:111
 msgid "is uploading a video note..."
@@ -1109,49 +1045,36 @@ msgid "are uploading a video note..."
 msgstr "在上传视频笔记…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:119
-#, fuzzy
 msgid "is uploading a voice note..."
-msgstr "正在上傳一則語音訊息中..."
+msgstr "正在上传语音笔记..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:120
-#, fuzzy
 msgid "are uploading a voice note..."
-msgstr "正在上傳一則語音訊息中..."
+msgstr "正在上传语音笔记..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:127
-#, fuzzy
-#| msgid "is choosing location..."
 msgid "is choosing a sticker..."
-msgstr "正在選擇位置..."
+msgstr "正在选择贴纸..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:128
-#, fuzzy
-#| msgid "are choosing location..."
 msgid "are choosing a sticker..."
-msgstr "正在選擇位置中..."
+msgstr "正在选择贴纸..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:135
-#, fuzzy
-#| msgid "is recording..."
 msgid "is recording audio..."
-msgstr "正在錄製..."
+msgstr "正在录制音频..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:136
-#, fuzzy
-#| msgid "are recording..."
 msgid "are recording audio..."
-msgstr "正在錄製中..."
+msgstr "正在录制音频..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:143
-#, fuzzy
-#| msgid "is choosing location..."
 msgid "is uploading audio..."
-msgstr "正在選擇位置..."
+msgstr "正在上传音频..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:144
-#, fuzzy
 msgid "are uploading audio..."
-msgstr "正在上傳錄音中..."
+msgstr "正在上传音频..."
 
 #: ../libs/qtdlib/chat/qtdchatlistmodel.cpp:443
 msgid "Maximum number of pinned chat exceeded"
@@ -1167,24 +1090,20 @@ msgstr "GIF,"
 
 #: ../libs/qtdlib/messages/content/qtdmessagebasicgroupchatcreate.cpp:24
 #: ../libs/qtdlib/messages/content/qtdmessagesupergroupchatcreate.cpp:23
-#, fuzzy
 msgid "created this group"
-msgstr "建立了此群組"
+msgstr "创建了此群组"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:68
-#, fuzzy
 msgid "Call Declined"
-msgstr "通話已拒絕"
+msgstr "通话已拒绝"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:71
-#, fuzzy
 msgid "Call Disconnected"
-msgstr "通話已斷線"
+msgstr "通话连接断开"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:74
-#, fuzzy
 msgid "Call Ended"
-msgstr "通話結束"
+msgstr "通话结束"
 
 #. TRANSLATORS: This is a duration in hours:minutes:seconds format - only arrange the order, do not translate!
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:78
@@ -1192,85 +1111,69 @@ msgid "%1:%2:%3"
 msgstr "%1:%2:%3"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:79
-#, fuzzy
 msgid "Outgoing Call (%1)"
-msgstr "播出的電話 (%1)"
+msgstr "拨出通话 (%1)"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:80
-#, fuzzy
 msgid "Incoming Call (%1)"
-msgstr "來電 (%1)"
+msgstr "呼入通话 (%1)"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:83
-#, fuzzy
 msgid "Cancelled Call"
-msgstr "取消的通話"
+msgstr "已取消通话"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:83
-#, fuzzy
 msgid "Missed Call"
-msgstr "未接來電"
+msgstr "未接来电"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:86
-#, fuzzy
 msgid "Call"
-msgstr "撥號"
+msgstr "通话"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
-#, fuzzy
 msgid "added one or more members"
-msgstr "新增了一位或多位成員"
+msgstr "添加了若干成员"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
-#, fuzzy
 msgid "joined the group"
-msgstr "加入了群組"
+msgstr "加入了群组"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatchangephoto.cpp:21
-#, fuzzy
 msgid "changed the chat photo"
-msgstr "更改了聊天的圖片"
+msgstr "更改了聊天照片"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatchangetitle.cpp:19
-#, fuzzy
 msgid "changed the chat title"
-msgstr "更改了聊天的標題"
+msgstr "更改了聊天标题"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletemember.cpp:32
-#, fuzzy
 msgid "left the group"
-msgstr "%1 離開了群組"
+msgstr "离开了群组"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletemember.cpp:32
-#, fuzzy
 msgid "removed a member"
-msgstr "移除了一位成員"
+msgstr "移除了成员"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletephoto.cpp:8
-#, fuzzy
 msgid "deleted the chat photo"
-msgstr "刪除了聊天的圖片"
+msgstr "删除了聊天照片"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatjoinbylink.cpp:8
-#, fuzzy
 msgid "joined the group via the public link"
-msgstr "經由公開連結加入了群組"
+msgstr "通过公共链接加入了群组"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:33
-#, fuzzy
 msgid "Self-destruct timer was set"
-msgstr "已設定閱後即焚定時器"
+msgstr "已设置自毁定时器"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatupgradefrom.cpp:30
 #: ../libs/qtdlib/messages/content/qtdmessagechatupgradeto.cpp:30
-#, fuzzy
 msgid "upgraded to supergroup"
-msgstr "升級到超級群組"
+msgstr "升级到了超级群组"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecontact.cpp:19
-#, fuzzy
 msgid "Contact"
-msgstr "聯絡人"
+msgstr "联系人"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecontactregistered.cpp:9
 msgid "has joined Telegram!"
@@ -1304,83 +1207,68 @@ msgid "Location"
 msgstr "位置"
 
 #: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:28
-#, fuzzy
 msgid "Photo"
-msgstr "相片"
+msgstr "照片"
 
 #: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:28
-#, fuzzy
 msgid "Photo,"
-msgstr "相片，"
+msgstr "照片，"
 
 #: ../libs/qtdlib/messages/content/qtdmessagepinmessage.cpp:20
-#, fuzzy
 msgid "Pinned Message"
-msgstr "釘選的訊息"
+msgstr "已固定消息"
 
 #: ../libs/qtdlib/messages/content/qtdmessagesticker.cpp:28
-#, fuzzy
 msgid "Sticker"
-msgstr "貼紙"
+msgstr "贴纸"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:27
-#, fuzzy
 msgid "Video"
-msgstr "影片"
+msgstr "视频"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:27
-#, fuzzy
 msgid "Video,"
-msgstr "影片，"
+msgstr "视频，"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevideonote.cpp:27
-#, fuzzy
 msgid "Video message"
-msgstr "影片訊息"
+msgstr "视频消息"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:32
-#, fuzzy
 msgid "Voice message"
-msgstr "語音訊息"
+msgstr "语音消息"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:32
-#, fuzzy
 msgid "Voice message,"
-msgstr "語音訊息，"
+msgstr "语音消息，"
 
 #: ../libs/qtdlib/messages/forwardinfo/qtdmessageforwardinfo.cpp:61
-#, fuzzy
 msgid "Unknown origin"
-msgstr "不明來源"
+msgstr "未知来源"
 
 #: ../libs/qtdlib/messages/qtdmessagecontentfactory.cpp:134
-#, fuzzy
 msgid "Unimplemented:"
-msgstr "未執行："
+msgstr "未实现："
 
 #: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:252
-#, fuzzy
 msgid "Unread Messages"
-msgstr "未讀的訊息"
+msgstr "未读消息"
 
 #: ../libs/qtdlib/user/qtduser.cpp:245
 msgid "Bot"
 msgstr "机器人"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:28
-#, fuzzy
 msgid "Last seen one month ago"
-msgstr "最後一次看到是在一個月前"
+msgstr "最后在一个月前看到"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:39
-#, fuzzy
 msgid "Last seen one week ago"
-msgstr "最後一次看到是在一個禮拜前"
+msgstr "最后在一周前看到"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:55
-#, fuzzy
 msgid "Last seen "
-msgstr "最後一次看到 "
+msgstr "最后看到于 "
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:55
 msgid "dd.MM.yy hh:mm"
@@ -1391,134 +1279,109 @@ msgid "Seen recently"
 msgstr "最近看到"
 
 #: ../push/pushhelper.cpp:124
-#, fuzzy
 msgid "sent you a message"
-msgstr "向您發送了一封訊息"
+msgstr "给您发送了消息"
 
 #: ../push/pushhelper.cpp:128
-#, fuzzy
 msgid "sent you a photo"
-msgstr "向您發送了一張照片"
+msgstr "给您发送了照片"
 
 #: ../push/pushhelper.cpp:132
-#, fuzzy
 msgid "sent you a sticker"
-msgstr "向您發送了一張貼圖"
+msgstr "给您发送了贴纸"
 
 #: ../push/pushhelper.cpp:136
-#, fuzzy
 msgid "sent you a video"
-msgstr "向您發送了一段影片"
+msgstr "给您发送了视频"
 
 #: ../push/pushhelper.cpp:140
-#, fuzzy
 msgid "sent you a document"
-msgstr "向您發送了一個文件"
+msgstr "给您发送了文档"
 
 #: ../push/pushhelper.cpp:144
-#, fuzzy
 msgid "sent you an audio message"
-msgstr "向您發送了一段音訊"
+msgstr "给您发送了音频消息"
 
 #: ../push/pushhelper.cpp:148
-#, fuzzy
 msgid "sent you a voice message"
-msgstr "向您發送了一則語音訊息"
+msgstr "给您发送了语音消息"
 
 #: ../push/pushhelper.cpp:152
-#, fuzzy
 msgid "shared a contact with you"
-msgstr "與您分享了一位聯絡人"
+msgstr "向您分享了联系人"
 
 #: ../push/pushhelper.cpp:156
-#, fuzzy
 msgid "sent you a map"
-msgstr "向您發送了一張地圖"
+msgstr "给您发送了地图"
 
 #: ../push/pushhelper.cpp:161
 msgid "%1: %2"
 msgstr "%1: %2"
 
 #: ../push/pushhelper.cpp:166
-#, fuzzy
 msgid "%1 sent a message to the group"
-msgstr "%1 向群組發送了一封訊息"
+msgstr "%1 向群组发送了消息"
 
 #: ../push/pushhelper.cpp:171
-#, fuzzy
 msgid "%1 sent a photo to the group"
-msgstr "%1 向群組發送了一張照片"
+msgstr "%1 向群组发送了照片"
 
 #: ../push/pushhelper.cpp:176
-#, fuzzy
 msgid "%1 sent a sticker to the group"
-msgstr "%1 向群組發送了一張貼圖"
+msgstr "%1 向群组发送了贴纸"
 
 #: ../push/pushhelper.cpp:181
-#, fuzzy
 msgid "%1 sent a video to the group"
-msgstr "%1 向群組發送了一段影片"
+msgstr "%1 向群组发送了视频"
 
 #: ../push/pushhelper.cpp:186
-#, fuzzy
 msgid "%1 sent a document to the group"
-msgstr "%1 向群組發送了一個文件"
+msgstr "%1 向群组发送了文档"
 
 #: ../push/pushhelper.cpp:191
-#, fuzzy
 msgid "%1 sent a voice message to the group"
-msgstr "%1 向群組發送了一則語音訊息"
+msgstr "%1 向群组发送了语音消息"
 
 #: ../push/pushhelper.cpp:196
-#, fuzzy
 msgid "%1 sent a GIF to the group"
-msgstr "%1 向群組發送了一張動圖"
+msgstr "%1 向群组发送了 GIF"
 
 #: ../push/pushhelper.cpp:201
-#, fuzzy
 msgid "%1 sent a contact to the group"
-msgstr "%1 向群組發送了聯絡人"
+msgstr "%1 向群组发送了联系人"
 
 #: ../push/pushhelper.cpp:206
-#, fuzzy
 msgid "%1 sent a map to the group"
-msgstr "%1 向群組發送了一張地圖"
+msgstr "%1 向群组发送了地图"
 
 #: ../push/pushhelper.cpp:211 ../push/pushhelper.cpp:232
-#, fuzzy
 msgid "%1 invited you to the group"
-msgstr "%1 邀請您加入群組"
+msgstr "%1 邀请您加入群组"
 
 #: ../push/pushhelper.cpp:216
-#, fuzzy
 msgid "%1 changed group name"
-msgstr "%1 更改了群組的名稱"
+msgstr "%1 更改了群组名称"
 
 #: ../push/pushhelper.cpp:221
-#, fuzzy
 msgid "%1 changed group photo"
-msgstr "%1 更改了群組的圖片"
+msgstr "%1 更改了群组照片"
 
 #. TRANSLATORS: Notification message saying: person A invited person B (to a group)
 #: ../push/pushhelper.cpp:227
-#, fuzzy
 msgid "%1 invited %2"
-msgstr "%1 邀請了 %2"
+msgstr "%1 邀请了 %2"
 
 #: ../push/pushhelper.cpp:243
-#, fuzzy
 msgid "%1 removed you from the group"
-msgstr "%1 將您從群組中移除"
+msgstr "%1 将您移出了群组"
 
 #: ../push/pushhelper.cpp:248
-#, fuzzy
 msgid "%1 has left the group"
-msgstr "%1 已經離開了群組"
+msgstr "%1 已离开群组"
 
 #: ../push/pushhelper.cpp:253
-#, fuzzy
 msgid "%1 has returned to the group"
-msgstr "%1 返回了群組"
+msgstr "%1 回到了群组"
 
 #. TRANSLATORS: This format string tells location, like: @ McDonals, New York
 #: ../push/pushhelper.cpp:258
@@ -1527,9 +1390,8 @@ msgstr "@ %1"
 
 #. TRANSLATORS: This format string tells who has checked in (in a geographical location).
 #: ../push/pushhelper.cpp:260
-#, fuzzy
 msgid "%1 has checked-in"
-msgstr "%1 已簽到了"
+msgstr "%1 签到了"
 
 #. TRANSLATORS: This format string tells who has just joined Telegram.
 #: ../push/pushhelper.cpp:266
@@ -1537,9 +1399,8 @@ msgid "%1 joined Telegram!"
 msgstr "%1 加入了 Telegram！"
 
 #: ../push/pushhelper.cpp:271 ../push/pushhelper.cpp:277
-#, fuzzy
 msgid "New login from unrecognized device"
-msgstr "從無法識別的裝置中有新的登入活動"
+msgstr "未识别设备有新登录活动"
 
 #. TRANSLATORS: This format string indicates new login of: (device name) at (location).
 #: ../push/pushhelper.cpp:276
@@ -1547,15 +1408,13 @@ msgid "%1 @ %2"
 msgstr "%1 @ %2"
 
 #: ../push/pushhelper.cpp:281
-#, fuzzy
 msgid "updated profile photo"
-msgstr "更新了個人資料圖片"
+msgstr "更新了个人资料照片"
 
 #: ../push/pushhelper.cpp:286 ../push/pushhelper.cpp:291
 #: ../push/pushhelper.cpp:296
-#, fuzzy
 msgid "You have a new message"
-msgstr "您有新的訊息"
+msgstr "您有新消息"
 
 #, fuzzy
 #~| msgid "Select destination or cancel..."
