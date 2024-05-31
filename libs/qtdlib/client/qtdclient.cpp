@@ -273,7 +273,7 @@ void QTdClient::init()
     m_events.insert(QStringLiteral("updateMessageEdited"), [=](const QJsonObject &data) { emit updateMessageEdited(data); });
     m_events.insert(QStringLiteral("updateDeleteMessages"), [=](const QJsonObject &data) { emit updateDeleteMessages(data); });
 
-    m_events.insert(QStringLiteral("updateUserChatAction"), [=](const QJsonObject &data) { emit updateUserChatAction(data); });
+    m_events.insert(QStringLiteral("updateChatAction"), [=](const QJsonObject &data) { emit updateChatAction(data); });
     m_events.insert(QStringLiteral("updateChatActionBar"), [=](const QJsonObject &data) { emit updateChatActionBar(data); });
     
     m_events.insert(QStringLiteral("updateChatNotificationSettings"), [=](const QJsonObject &data) { emit updateChatNotificationSettings(data); });

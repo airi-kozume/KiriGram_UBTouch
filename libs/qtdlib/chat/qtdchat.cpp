@@ -41,7 +41,7 @@ QTdChat::QTdChat(QObject *parent)
     setType(CHAT);
     m_my_id = QTdClient::instance()->getOption("my_id").toLongLong();
     m_messages = new QQmlObjectListModel<QTdMessage>(this, "", "id");
-    connect(QTdClient::instance(), &QTdClient::updateUserChatAction, this, &QTdChat::handleUpdateChatAction);
+    connect(QTdClient::instance(), &QTdClient::updateChatAction, this, &QTdChat::handleUpdateChatAction);
     connect(QTdClient::instance(), &QTdClient::updateChatActionBar, this, &QTdChat::handleUpdateChatActionBar);
     connect(m_lastMessage.data(), &QTdMessage::senderChanged, this, &QTdChat::summaryChanged);
     emit messagesChanged();
@@ -305,22 +305,25 @@ QString QTdChat::action() const
     case 0:
         return "";
     case 1: {
-        auto *user =
-                users->getByUid(QString::number(m_chatActions.first().userId.value()));
-        if (user)
-            actionMessage = QString("%1 %2 ").arg(
-                    user->firstName(), m_chatActions.first().singular_description);
+        auto *user = users->getByUid(QString::number(m_chatActions.first().userId.value()));
+
+        if (user) {
+            if (m_chatActions.first().isPersonal)
+                actionMessage = m_chatActions.first().personal_description;
+            else
+                actionMessage = QString("%1 %2 ").arg(user->firstName(), m_chatActions.first().singular_description);
+        }
     } break;
     case 2: {
         auto *user1 = users->getByUid(
                 QString::number(m_chatActions.first().userId.value()));
-        if (user1)
-            actionMessage = QString("%1, ").arg(user1->firstName());
+
         auto *user2 = users->getByUid(
                 QString::number(m_chatActions.last().userId.value()));
-        if (user2)
-            actionMessage += QString("%1 %2").arg(
-                    user2->firstName(), m_chatActions.last().plural_description);
+
+        if (user1 && user2)
+            actionMessage = QString("%1, %2 %3").arg( 
+                    user1->firstName(), user2->firstName(), m_chatActions.last().plural_description);
     } break;
     default: {
         actionMessage = QString("%1 %2").arg(
@@ -625,13 +628,13 @@ void QTdChat::mute(const qint32 &duration) {
 
 void QTdChat::updateChatAction(const QJsonObject &json)
 {
-    const qint64 user_id = json["user_id"].toVariant().toLongLong();
+    const qint64 user_id = json["sender_id"].toObject()["user_id"].toVariant().toLongLong();
     const QJsonObject data = json["action"].toObject();
     QTdChatAction *action = QTdChatActionFactory::create(data, this);
     if (action->type() == QTdChatAction::Type::CHAT_ACTION_CANCEL && m_chatActions.contains(user_id)) {
         m_chatActions.remove(user_id);
     } else if (action->type() != QTdChatAction::Type::CHAT_ACTION_CANCEL && !m_chatActions.contains(user_id)) {
-        m_chatActions.insert(user_id, useraction(user_id, action->singular_description(),
+        m_chatActions.insert(user_id, useraction(user_id, user_id == id(), action->personal_description(), action->singular_description(),
                                                  action->plural_description()));
     }
     action->deleteLater();

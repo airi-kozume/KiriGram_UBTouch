@@ -7,16 +7,19 @@
 class QTdChatAction : public QTdObject
 {
     Q_OBJECT
+    Q_PROPERTY(QString personal_description READ personal_description)
     Q_PROPERTY(QString singular_description READ singular_description)
     Q_PROPERTY(QString plural_description READ plural_description)
     Q_DISABLE_COPY(QTdChatAction)
 public:
     explicit QTdChatAction(QObject *parent = nullptr);
 
+    QString personal_description();
     QString singular_description();
     QString plural_description();
 
 protected:
+    QString m_personal_description;
     QString m_singular_description;
     QString m_plural_description;
 };

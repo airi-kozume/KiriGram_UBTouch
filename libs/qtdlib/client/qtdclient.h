@@ -141,7 +141,7 @@ signals:
     void updateChatDraftMessage(const QJsonObject &chat);
     void updateChatTitle(const QJsonObject &chat);
     void updateChatUnreadMentionCount(const QJsonObject &chat);
-    void updateUserChatAction(const QJsonObject &chat);
+    void updateChatAction(const QJsonObject &chat);
     void updateChatNotificationSettings(const QJsonObject &chat);
     void updateDeleteMessages(const QJsonObject &messages);
     void updateOption(const QJsonObject &option);
