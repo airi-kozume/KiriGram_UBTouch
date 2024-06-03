@@ -58,6 +58,9 @@ Item {
             citationLoader.sourceComponent = null
             citationLoader.sourceComponent = citation
         }
+        onHighlight: {
+            highlight();
+        }
     }
 
     Column {
@@ -71,7 +74,7 @@ Item {
         width: Math.max(citationLoader.width, mainContent.width, forwardLoader.width)
         Loader {
             id: forwardLoader
-            active: message.isForwarded && !message.isReply
+            active: message && message.isForwarded && !message.isReply
             asynchronous: true
             sourceComponent: forward
         }
@@ -79,7 +82,7 @@ Item {
         // Show an icon on the right to expand/collapse the citation?
         Loader {
             id: citationLoader
-            active: message.isReply && !message.isCollapsed
+            active: message && message.isReply && !message.isCollapsed
             asynchronous: true
             sourceComponent: citation
             anchors {

@@ -5,6 +5,7 @@ import "./"
 ActionCreator {
     signal setTheme(int theme)
     signal toggleIndicators(bool indicators)
+    signal setCitationStackEnabled(bool enabled)
 
     function viewConnectivity(connectionManager) {
         view.pushToStack("qrc:/pages/ConnectivityPage.qml", {

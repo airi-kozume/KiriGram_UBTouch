@@ -8,21 +8,21 @@ import "../components"
 MessageContentBase {
     id: item
 
-    property QTdMessageText textContent: message.content
+    property QTdMessageText textContent: message ? message.content : null
 
     ColumnLayout {
         FormattedText {
             id: text
-            isPreview: message.isCollapsed
+            isPreview: message && message.isCollapsed
             maximumWidth: maximumAvailableContentWidth
             Layout.fillWidth: true
-            formattedText: textContent.text
+            formattedText: textContent ? textContent.text : null
         }
         // loading asynchronous with yet undefined height makes jumping
         // to the first unread message unpresice
         Loader {
             id: webpage_loader
-            visible: textContent.webPage && !message.isCollapsed
+            visible: textContent && textContent.webPage && message && !message.isCollapsed
             active: visible
             asynchronous: true
             Layout.preferredHeight: childrenRect.height

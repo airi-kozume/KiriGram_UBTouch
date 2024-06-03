@@ -12,11 +12,11 @@ Item {
     property alias text: label.text
     property real maximumAvailableContentWidth: Math.min(units.gu(55), parent.width * (3/4)) - units.dp(10)
     signal clicked()
-    height: message.isCollapsed ? childrenRect.height : container.height + Suru.units.gu(2)
+    height: message && message.isCollapsed ? childrenRect.height : container.height + Suru.units.gu(2)
     width: childrenRect.width
 
     Label {
-        visible: message.isCollapsed
+        visible: message && message.isCollapsed
         id: label
         anchors {
             top: parent.top
@@ -25,7 +25,7 @@ Item {
     }
 
     Item {
-        visible: !message.isCollapsed
+        visible: message && !message.isCollapsed
         anchors {
             topMargin: Suru.units.gu(1)
             left: parent.left

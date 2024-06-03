@@ -41,6 +41,7 @@ QTdMessageListModel::QTdMessageListModel(QObject *parent)
     , m_chat(Q_NULLPTR)
     , m_messageHandler(Q_NULLPTR)
     , m_jumpToMessageId(0)
+    ,m_highlightJumpedMessage(false)
     , m_isHandleUpdateLastChatMessageConnected(false)
 {
     m_model = new QQmlObjectListModel<QTdMessage>(this, "", "id");
@@ -129,6 +130,7 @@ void QTdMessageListModel::setChat(QTdChat *chat)
     connect(m_chat, &QTdChat::closed, this, &QTdMessageListModel::cleanUp);
     if (m_chat->hasUnreadMessages()) {
         m_jumpToMessageId = m_chat->lastReadInboxMessageId();
+        m_highlightJumpedMessage = false;
         m_messageHandler = &jumpToWindowMessageHandler;
         loadMessages(m_chat->lastReadInboxMessageId(), MESSAGE_LOAD_WINDOW / 2, MESSAGE_LOAD_WINDOW / 2);
     } else {
@@ -144,9 +146,6 @@ void QTdMessageListModel::setChat(QTdChat *chat)
 void QTdMessageListModel::loadNewer()
 {
     if (!m_chat) {
-        return;
-    }
-    if (isUpToDateAndFollowing()) {
         return;
     }
     if (m_messageHandler) {
@@ -260,6 +259,9 @@ void QTdMessageListModel::QTdJumpToWindowMessageHandler::handle(QTdMessageListMo
     int jumpToMessageIndex = messageListModel.m_model->indexOf(QString::number(messageListModel.m_jumpToMessageId));
     messageListModel.m_chat->positionMessageListViewAtIndex(jumpToMessageIndex+1);
     messageListModel.setMessagesRead(unreadMessages);
+    if (messageListModel.m_highlightJumpedMessage) {
+        emit messageListModel.m_model->getByUid(QString::number(messageListModel.m_jumpToMessageId))->highlight();
+    }
 }
 
 QTdMessage *QTdMessageListModel::getDateLabelIfNeeded(QTdMessage *firstMessage, QTdMessage *secondMessage)
@@ -632,14 +634,21 @@ void QTdMessageListModel::setMessagesRead(QList<qint64> &messages)
     }
 }
 
-void QTdMessageListModel::jumpToMessage(const qint64 messageId)
+void QTdMessageListModel::jumpToMessage(const qint64 messageId, const bool isToBeHighlighted)
 {
-    cleanUp();
-    m_chat->positionMessageListViewAtIndex(-1);
-    emit modelChanged();
-    m_jumpToMessageId = messageId;
-    m_messageHandler = &jumpToWindowMessageHandler;
-    loadMessages(messageId, MESSAGE_LOAD_WINDOW / 2, MESSAGE_LOAD_WINDOW / 2);
+    int messageToJumpToIndex = m_model->indexOf(QString::number(messageId));
+    if (messageToJumpToIndex > -1) {
+        m_chat->positionMessageListViewAtIndex(messageToJumpToIndex+1);
+        if (isToBeHighlighted) {
+            emit m_model->getByUid(QString::number(messageId))->highlight();
+        }
+    } else {
+        cleanUp();
+        m_jumpToMessageId = messageId;
+        m_highlightJumpedMessage = isToBeHighlighted;
+        m_messageHandler = &jumpToWindowMessageHandler;
+        loadMessages(messageId, MESSAGE_LOAD_WINDOW / 2, MESSAGE_LOAD_WINDOW / 2);
+    }
 }
 
 void QTdMessageListModel::handleUpdateFileGenerationStart(const QJsonObject &json)

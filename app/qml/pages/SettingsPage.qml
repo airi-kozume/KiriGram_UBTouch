@@ -120,7 +120,7 @@ Page {
                 UITK.ListItem {
                     width: parent.width
                     height: indicatorsDelegate.height
-                    onClicked: switchDelegate.toggle()
+                    onClicked: switchDelegate.checked = !switchDelegate.checked
                     UITK.ListItemLayout {
                         id: indicatorsDelegate
                         UITK.Icon {
@@ -141,6 +141,33 @@ Page {
                             checked: Telegram.settingsStore.indicators
                             UITK.SlotsLayout.position: UITK.SlotsLayout.Trailing
                             onCheckedChanged: AppActions.settings.toggleIndicators(checked)
+                        }
+                    }
+                }
+                UITK.ListItem {
+                    width: parent.width
+                    height: citationStackEnabledItem.height
+                    onClicked: citationStackEnabledSwitch.checked = !citationStackEnabledSwitch.checked
+                    UITK.ListItemLayout {
+                        id: citationStackEnabledItem
+                        UITK.Icon {
+                            height: parent.title.font.pixelSize * 2
+                            visible: parent.width > Suru.units.gu(20)
+                            width: height
+                            name: "mail-reply"
+                            UITK.SlotsLayout.position: UITK.SlotsLayout.Leading
+                        }
+                        title {
+                            text: i18n.tr("Navigate through replied messages")
+                            wrapMode: Text.Wrap
+                            maximumLineCount: 3
+                            elide: Text.ElideRight
+                        }
+                        UITK.Switch {
+                            id: citationStackEnabledSwitch
+                            checked: Telegram.settingsStore.citationStackEnabled
+                            UITK.SlotsLayout.position: UITK.SlotsLayout.Trailing
+                            onCheckedChanged: AppActions.settings.setCitationStackEnabled(checked)
                         }
                     }
                 }

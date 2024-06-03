@@ -170,6 +170,7 @@ signals:
     void previousSenderChanged();
     void nextSenderChanged();
     void messageRepliedToChanged();
+    void highlight();
 
 private slots:
     void updateSendingState(const QJsonObject &json);

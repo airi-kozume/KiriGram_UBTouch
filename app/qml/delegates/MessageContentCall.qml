@@ -8,7 +8,7 @@ import "../components"
 
 MessageContentBase {
     id: item
-    property QTdMessageCall call: message.content
+    property QTdMessageCall call: message ? message.content : null
 
     Column {
         anchors {
@@ -29,6 +29,9 @@ MessageContentBase {
                 Label {
                     id: l1
                     Suru.highlightType: {
+                        if (!call) {
+                            return null
+                        }
                         switch(call.discardReason.type) {
                         case QTdObject.CALL_DISCARD_REASON_DECLINED:
                             return Suru.NegativeHighlight
@@ -44,16 +47,16 @@ MessageContentBase {
                     Suru.textStyle: Suru.SecondaryText
                     color: Suru.highlightColor
 
-                    text: call.typeText.split("(")[0]
+                    text: call ? call.typeText.split("(")[0] : ''
                 }
 
                 Label {
-                    visible: call.duration > 0
-                    readonly property int hours: Math.floor(call.duration / 3600)
+                    visible: call ? call.duration > 0 : false
+                    readonly property int hours: call ? Math.floor(call.duration / 3600) : 0
                     readonly property string hoursString: (hours < 10 ? "0%1" : "%1").arg(hours)
-                    readonly property int minutes: Math.floor(call.duration / 60 - hours * 60)
+                    readonly property int minutes: call ? Math.floor(call.duration / 60 - hours * 60) : 0
                     readonly property string minutesString: (minutes < 10 ? "0%1" : "%1").arg(minutes)
-                    readonly property int seconds: call.duration - hours * 3600 - minutes * 60
+                    readonly property int seconds: call ? (call.duration - hours * 3600 - minutes * 60) : 0
                     readonly property string secondsString: (seconds < 10 ? "0%1" : "%1").arg(seconds)
                     //TRANSLATORS: This is the duration of a phone call in hours:minutes:seconds format
                     text: i18n.tr("Duration: %1:%2:%3").arg(hoursString).arg(minutesString).arg(secondsString)

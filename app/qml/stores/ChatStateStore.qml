@@ -23,6 +23,7 @@ Store {
     property alias forwardChatId: chatList.forwardedFromChat
     property bool uriHaveBeenProcessed: false
     property bool chatFilterBarVisible: false
+    property var citationStack: []
 
     ChatList {
         id: chatList
@@ -171,6 +172,7 @@ Store {
         type: ChatKey.closeCurrentChat
         onDispatched: {
             if (chatList.currentChat && chatList.currentChat.isOpen) {
+                citationStack = []
                 chatList.currentChat.closeChat()
             } else
                 console.log("No chat open, ignoring close request")
@@ -213,10 +215,40 @@ Store {
             }
         }
     }
+
+    Filter {
+        type: ChatKey.clearCitationStack
+        onDispatched: {
+            citationStack = []
+        }
+    }
+
+    Filter {
+        type: ChatKey.pushCitationStack
+        onDispatched: {
+            if (Telegram.settingsStore.citationStackEnabled && (citationStack.length == 0 || citationStack[citationStack.length - 1] !== message.messageId)) {
+                citationStack.push(message.messageId)
+            }
+        }
+    }
+
+    Filter {
+        type: ChatKey.jumpToLastWithCitationStack
+        onDispatched: {
+            let messageToJumpTo = currentChat.lastMessage.id;
+            let highlight = false;
+            if (Telegram.settingsStore.citationStackEnabled && citationStack.length > 0) {
+                messageToJumpTo = citationStack.pop();
+                highlight = true;
+            }
+            AppActions.chat.jumpToMessage(messageToJumpTo, highlight);
+        }
+    }
+
     Filter {
         type: ChatKey.jumpToMessage
         onDispatched: {
-            messageList.jumpToMessage(message.id)
+            messageList.jumpToMessage(message.id, message.isToBeHighlighted);
         }
     }
 

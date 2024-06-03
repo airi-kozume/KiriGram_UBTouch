@@ -19,7 +19,7 @@ Column {
         height: contentHeight
         width: Math.min(maximumWidth, implicitWidth)
         readOnly: true
-        text: isPreview ? elidedTextMetrics.elidedText : formattedText.text
+        text: isPreview ? (elidedTextMetrics ? elidedTextMetrics.elidedText : '') : (formattedText ? formattedText.text : '')
         color: Suru.foregroundColor
         Suru.textStyle: Suru.PrimaryText
         selectedTextColor: Suru.highlightColor
@@ -32,7 +32,7 @@ Column {
 
     TextMetrics {
         id: elidedTextMetrics
-        text: formattedText.text
+        text: formattedText ? formattedText.text : ''
         elide: Text.ElideRight
         elideWidth: Math.max(maximumWidth, textEdit.width) - Suru.units.gu(2)
     }
@@ -41,7 +41,7 @@ Column {
     // entities to be formatted.
     Loader {
         id: formatter
-        active: !isPreview && formattedText.entities.count > 0
+        active: !isPreview && formattedText && formattedText.entities.count > 0
         asynchronous: true
         sourceComponent: Component {
             Item {

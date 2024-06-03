@@ -10,19 +10,19 @@ import "../components"
 import QtGraphicalEffects 1.0
 
 MessageContentBase {
-    property QTdMessagePhoto photoContent: message.content
-    property QTdPhotoSize size: photoContent.photo.sizes.get(photoContent.photo.sizes.size() - 1)
-    property QTdFile photo: size.photo
-    property QTdLocalFile photoLocal: photo.local
+    property QTdMessagePhoto photoContent: message ? message.content : null
+    property QTdPhotoSize size: photoContent ? photoContent.photo.sizes.get(photoContent.photo.sizes.size() - 1) : null
+    property QTdFile photo: size ? size.photo : null
+    property QTdLocalFile photoLocal: photo ? photo.local : null
     property bool contentBeforeImage
-    property QTdRemoteFile photoRemote: photo.remote
+    property QTdRemoteFile photoRemote: photo ? photo.remote : null
 
-    property real maximumMediaHeight: message.isCollapsed ? Suru.units.gu(24/5) : Suru.units.gu(24)
+    property real maximumMediaHeight: message && message.isCollapsed ? Suru.units.gu(24/5) : Suru.units.gu(24)
     property real minimumMediaHeight: 0//message.isCollapsed ? Suru.units.gu(16/5) : Suru.units.gu(16)  //TODO
-    property real maximumMediaWidth: message.isCollapsed ? Suru.units.gu(24/5) : Suru.units.gu(30)
+    property real maximumMediaWidth: message && message.isCollapsed ? Suru.units.gu(24/5) : Suru.units.gu(30)
     property real maximumMediaRatio: maximumMediaWidth / maximumMediaHeight
-    property real mediaWidth:size.width
-    property real mediaHeight:size.height
+    property real mediaWidth: size ? size.width : 0
+    property real mediaHeight: size ? size.height : 0
 
     Item {
         id: imgContainer
@@ -48,8 +48,8 @@ MessageContentBase {
         Image {
             id: media_img
             anchors.fill: parent
-            fillMode: message.isCollapsed ? Image.PreserveAspectCrop : Image.PreserveAspectFit
-            property string localFileSource: photo && photoLocal.path ? "image://photo/" + photoLocal.path : ""
+            fillMode: message && message.isCollapsed ? Image.PreserveAspectCrop : Image.PreserveAspectFit
+            property string localFileSource: photoLocal && photoLocal.path ? "image://photo/" + photoLocal.path : ""
             function reload() {
                 media_img.source = "";
                 media_img.source = localFileSource;
@@ -62,7 +62,7 @@ MessageContentBase {
                 radius: Suru.units.dp(4)
                 width: message_status_comp.width + Suru.units.gu(1)
                 height: message_status_comp.height + Suru.units.gu(1)
-                visible: multimediaLayout && !message.isCollapsed
+                visible: multimediaLayout && message && !message.isCollapsed
                 anchors {
                     right: parent.right
                     bottom: parent.bottom
@@ -92,12 +92,12 @@ MessageContentBase {
             height: units.gu(7)
             id: busyIndicator
             anchors.centerIn: parent
-            visible: photoLocal.isDownloadingActive || photoRemote.isUploadingActive
-            running: !photoLocal.isDownloadingCompleted || !photoRemote.isUploadingCompleted
+            visible: (photoLocal && photoLocal.isDownloadingActive) || (photoRemote && photoRemote.isUploadingActive)
+            running: (photoLocal && !photoLocal.isDownloadingCompleted) || (photoRemote && !photoRemote.isUploadingCompleted)
             percentage: {
-                if (photoLocal.isDownloadingActive) {
+                if (photoLocal && photoLocal.isDownloadingActive) {
                     return parseInt(photoLocal.downloadedSize) / parseInt(photo.size) * 100;
-                } else if (photoRemote.isUploadingActive) {
+                } else if (photoRemote && photoRemote.isUploadingActive) {
                     return parseInt(photoRemote.uploadedSize) / parseInt(photo.size) * 100;
                 }
                 return 0.0;
@@ -112,14 +112,14 @@ MessageContentBase {
             maskSource: Rectangle {
                 width: media_img.width
                 height: media_img.height
-                radius: message.isCollapsed ? Suru.units.dp(3) : Suru.units.dp(4)
+                radius: message && message.isCollapsed ? Suru.units.dp(3) : Suru.units.dp(4)
                 visible: false // this also needs to be invisible or it will cover up the image
                 Rectangle {
                     anchors {
                         left: parent.left
                         right: parent.right
                         top: contentBeforeImage && !message.isCollapsed ? parent.top : parent.verticalCenter
-                        bottom: photoContent.caption.text != "" && !message.isCollapsed ? parent.bottom : parent.verticalCenter
+                        bottom: photoContent && photoContent.caption.text != "" && message && !message.isCollapsed ? parent.bottom : parent.verticalCenter
                     }
                 }
             }
@@ -172,15 +172,15 @@ MessageContentBase {
         id: captionText
         anchors {
             top: imgContainer.bottom
-            topMargin: formattedText.text == "" ? 0 : Suru.units.dp(5)
+            topMargin: formattedText && formattedText.text == "" ? 0 : Suru.units.dp(5)
             leftMargin: Suru.units.dp(5)
             left: parent.left
             rightMargin: Suru.units.dp(5)
             right: parent.right
         }
 
-        formattedText: photoContent.caption
+        formattedText: photoContent ? photoContent.caption : null
         maximumWidth: imgContainer.width - 2 * anchors.leftMargin
-        isPreview: message.isCollapsed
+        isPreview: message ? message.isCollapsed : false
     }
 }
