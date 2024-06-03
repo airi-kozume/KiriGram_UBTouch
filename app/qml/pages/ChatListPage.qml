@@ -243,8 +243,13 @@ Page {
                         } else if (Telegram.chats.listMode == ChatList.ImportingAttachments) {
                             userSelectedChat = chat;
                             UITK_Popups.PopupUtils.open(importConfirmationDialog);
-                        } else
+                        } else {
+                            if (searchText.text !== "") {
+                                searchTimer.stop();
+                                searchText.text = "";
+                            }
                             AppActions.chat.setCurrentChat(chat);
+                        }
                     }
 
                     leadingActions: UITK.ListItemActions {
