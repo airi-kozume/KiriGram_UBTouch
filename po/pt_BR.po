@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-01-15 23:33+0000\n"
+"POT-Creation-Date: 2024-06-03 20:45+0000\n"
 "PO-Revision-Date: 2023-04-05 16:51+0000\n"
 "Last-Translator: Lucas Bernardes da Silva <ilucasbernardes@me.com>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
@@ -22,18 +22,6 @@ msgstr ""
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
 msgstr "Voltar"
-
-#: ../app/qml/components/AttachPhotoDialog.qml:9
-msgid "Do you want to attach this in compressed or uncompressed quality?"
-msgstr "Deseja anexar em qualidade compactada ou não compactada?"
-
-#: ../app/qml/components/AttachPhotoDialog.qml:11
-msgid "Compressed picture"
-msgstr "Imagem compactada"
-
-#: ../app/qml/components/AttachPhotoDialog.qml:12
-msgid "Uncompressed picture"
-msgstr "Imagem descompactada"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -73,8 +61,8 @@ msgstr "A mensagem será apagada apenas para você. Deseja mesmo apagar?"
 msgid "Delete"
 msgstr "Apagar"
 
-#: ../app/qml/components/DeleteDialog.qml:28
-#: ../app/qml/middleware/ChatMiddleware.qml:108
+#: ../app/qml/components/DeleteDialog.qml:29
+#: ../app/qml/middleware/ChatMiddleware.qml:109
 msgid "Delete for all users"
 msgstr "Apagar para todos os membros"
 
@@ -107,15 +95,37 @@ msgstr "Ok"
 msgid "Cancel"
 msgstr "Cancelar"
 
+#: ../app/qml/components/SendMediaDialog.qml:17
+msgid "Would you like to send text?"
+msgstr ""
+
+#: ../app/qml/components/SendMediaDialog.qml:18
+msgid "Would you like to send file?"
+msgid_plural "Would you like to send files?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../app/qml/components/SendMediaDialog.qml:20
+#: ../app/qml/components/SendMessageOptionsDialog.qml:21
+#: ../app/qml/pages/ChatListPage.qml:529
+#: ../app/qml/pages/MessageListPage.qml:878
+msgid "Send"
+msgstr "Enviar"
+
+#: ../app/qml/components/SendMediaDialog.qml:83
+#, fuzzy
+#| msgid "Send message"
+msgid "Send uncompressed"
+msgstr "Enviar mensagem"
+
+#: ../app/qml/components/SendMediaDialog.qml:119
+#: ../app/qml/pages/ChatListPage.qml:519 ../app/qml/pages/ChatListPage.qml:543
+msgid "Enter optional message..."
+msgstr "Escreva uma mensagem opcional..."
+
 #: ../app/qml/components/SendMessageOptionsDialog.qml:20
 msgid "Send Message options"
 msgstr "Opções de mensagens enviadas"
-
-#: ../app/qml/components/SendMessageOptionsDialog.qml:21
-#: ../app/qml/pages/ChatListPage.qml:524
-#: ../app/qml/pages/MessageListPage.qml:894
-msgid "Send"
-msgstr "Enviar"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:29
 msgid "Send push notification"
@@ -211,7 +221,7 @@ msgid "Copy link"
 msgstr "Copiar"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:88
-#: ../app/qml/pages/ChatListPage.qml:500
+#: ../app/qml/pages/ChatListPage.qml:506
 msgid "Forward"
 msgstr "Reencaminhar"
 
@@ -355,24 +365,24 @@ msgstr ""
 "Tipo de mensagem desconhecida, verifique o arquivo de log para mais "
 "detalhes..."
 
-#: ../app/qml/middleware/ChatMiddleware.qml:106
+#: ../app/qml/middleware/ChatMiddleware.qml:107
 msgid "Are you sure you want to clear the history?"
 msgstr "Tem certeza que deseja limpar o histórico?"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:107
-#: ../app/qml/pages/ChatListPage.qml:259
+#: ../app/qml/middleware/ChatMiddleware.qml:108
+#: ../app/qml/pages/ChatListPage.qml:265
 msgid "Clear history"
 msgstr "Limpar histórico"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:118
+#: ../app/qml/middleware/ChatMiddleware.qml:119
 msgid "Are you sure you want to leave this chat?"
 msgstr "Tem certeza que deseja sair deste grupo?"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:119
+#: ../app/qml/middleware/ChatMiddleware.qml:120
 msgid "Leave"
 msgstr "Sair"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:135
+#: ../app/qml/middleware/ChatMiddleware.qml:136
 msgid "Join group"
 msgstr "Entrar no grupo"
 
@@ -521,31 +531,23 @@ msgstr "Escolha o destinarário ou cancele..."
 msgid "or cancel the operation"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:254
+#: ../app/qml/pages/ChatListPage.qml:260
 msgid "Leave chat"
 msgstr "Sair da conversa"
 
-#: ../app/qml/pages/ChatListPage.qml:270 ../app/qml/pages/UserListPage.qml:131
+#: ../app/qml/pages/ChatListPage.qml:276 ../app/qml/pages/UserListPage.qml:131
 msgid "Info"
 msgstr "Info"
 
-#: ../app/qml/pages/ChatListPage.qml:275
+#: ../app/qml/pages/ChatListPage.qml:281
 msgid "Un/pin"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:498
+#: ../app/qml/pages/ChatListPage.qml:504
 msgid "Do you want to forward the selected messages to %1?"
 msgstr "Deseja reencaminhar as mensagens selecionadas para %1?"
 
-#: ../app/qml/pages/ChatListPage.qml:513 ../app/qml/pages/ChatListPage.qml:538
-msgid "Enter optional message..."
-msgstr "Escreva uma mensagem opcional..."
-
-#: ../app/qml/pages/ChatListPage.qml:521
-msgid "Do you want to send the imported files to %1?"
-msgstr "Deseja enviar os arquivos importados para %1?"
-
-#: ../app/qml/pages/ChatListPage.qml:522
+#: ../app/qml/pages/ChatListPage.qml:527
 msgid "Do you want to send the imported text to %1?"
 msgstr "Deseja enviar o texto importado para %1?"
 
@@ -639,55 +641,55 @@ msgstr "Adicionar contato"
 msgid "Report spam and leave"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:363
+#: ../app/qml/pages/MessageListPage.qml:360
 msgid "You are not allowed to post in this channel"
 msgstr "Você não tem permissão para conversar neste grupo"
 
-#: ../app/qml/pages/MessageListPage.qml:367
+#: ../app/qml/pages/MessageListPage.qml:364
 msgid "Waiting for other party to accept the secret chat..."
 msgstr "Esperando a outra pessoa aceitar o chat secreto..."
 
-#: ../app/qml/pages/MessageListPage.qml:369
+#: ../app/qml/pages/MessageListPage.qml:366
 msgid "Secret chat has been closed"
 msgstr "Chat secreto foi fechado"
 
-#: ../app/qml/pages/MessageListPage.qml:377
+#: ../app/qml/pages/MessageListPage.qml:374
 msgid "You left this group"
 msgstr "Você saiu do grupo"
 
-#: ../app/qml/pages/MessageListPage.qml:380
+#: ../app/qml/pages/MessageListPage.qml:377
 msgid "You have been banned"
 msgstr "Você foi banido"
 
-#: ../app/qml/pages/MessageListPage.qml:383
+#: ../app/qml/pages/MessageListPage.qml:380
 msgid "You are not allowed to post in this group"
 msgstr "Você não tem permissão para postar neste grupo"
 
-#: ../app/qml/pages/MessageListPage.qml:387
+#: ../app/qml/pages/MessageListPage.qml:384
 msgid "You can't write here. Reason unkown"
 msgstr "Você não pode escrever aqui. Motivo desconhecido"
 
-#: ../app/qml/pages/MessageListPage.qml:410
+#: ../app/qml/pages/MessageListPage.qml:407
 msgid "Join"
 msgstr "Entrar"
 
-#: ../app/qml/pages/MessageListPage.qml:548
+#: ../app/qml/pages/MessageListPage.qml:532
 msgid "Type a message..."
 msgstr "Mensagem..."
 
-#: ../app/qml/pages/MessageListPage.qml:782
+#: ../app/qml/pages/MessageListPage.qml:766
 msgid "<<< Swipe to cancel"
 msgstr "<<< Deslize para cancelar"
 
-#: ../app/qml/pages/MessageListPage.qml:892
+#: ../app/qml/pages/MessageListPage.qml:876
 msgid "Do you want to share your location with %1?"
 msgstr "Deseja compartilhar a sua localização com %1?"
 
-#: ../app/qml/pages/MessageListPage.qml:905
+#: ../app/qml/pages/MessageListPage.qml:889
 msgid "Requesting location from OS..."
 msgstr "Requisitando localização do SO..."
 
-#: ../app/qml/pages/MessageListPage.qml:999
+#: ../app/qml/pages/MessageListPage.qml:983
 msgid "Copied message link to clipboard!"
 msgstr ""
 
@@ -945,17 +947,17 @@ msgstr "Oops! Erro interno."
 msgid "Registration not expected right now"
 msgstr "Código de registo não esperado"
 
-#: ../app/qml/stores/ChatStateStore.qml:43
-#: ../app/qml/stores/ChatStateStore.qml:49
+#: ../app/qml/stores/ChatStateStore.qml:44
+#: ../app/qml/stores/ChatStateStore.qml:50
 #: ../app/qml/stores/SettingsStore.qml:28
 msgid "Error"
 msgstr "Erro"
 
-#: ../app/qml/stores/ChatStateStore.qml:43
+#: ../app/qml/stores/ChatStateStore.qml:44
 msgid "No valid location received after 180 seconds!"
 msgstr "Sem localização válida recebida após 180 segundos!"
 
-#: ../app/qml/stores/ChatStateStore.qml:49
+#: ../app/qml/stores/ChatStateStore.qml:50
 msgid "Username <b>@%1</b> not found"
 msgstr "Nome de usuário <b>@%1</b> não encontrado"
 
@@ -975,139 +977,235 @@ msgstr "Por favor, conecte-se ao Ubuntu One para receber notificações."
 msgid "Deleted User"
 msgstr "Conta excluída"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:346
+#: ../libs/qtdlib/chat/qtdchat.cpp:349
 msgid "Draft:"
 msgstr "Rascunho:"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:357
+#: ../libs/qtdlib/chat/qtdchat.cpp:360
 msgid "Me"
 msgstr "Eu"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:7
-msgid "is doing something..."
+#, fuzzy
+#| msgid "is doing something..."
+msgid "Doing something..."
 msgstr "está fazendo alguma coisa..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:8
+msgid "is doing something..."
+msgstr "está fazendo alguma coisa..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:9
 msgid "are doing something..."
 msgstr "estão fazendo alguma coisa..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:31
+#: ../libs/qtdlib/chat/qtdchataction.cpp:37
+#, fuzzy
+#| msgid "is choosing a contact..."
+msgid "Choosing a contact..."
+msgstr "está escolhendo um contato..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:38
 msgid "is choosing a contact..."
 msgstr "está escolhendo um contato..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:32
+#: ../libs/qtdlib/chat/qtdchataction.cpp:39
 msgid "are choosing a contact..."
 msgstr "estão escolhendo um contato..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:39
+#: ../libs/qtdlib/chat/qtdchataction.cpp:46
+#, fuzzy
+#| msgid "is recording a video..."
+msgid "Recording a video"
+msgstr "está gravando um vídeo..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:47
 msgid "is recording a video..."
 msgstr "está gravando um vídeo..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:40
+#: ../libs/qtdlib/chat/qtdchataction.cpp:48
 msgid "are recording a video..."
 msgstr "estão gravando um vídeo..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:47
+#: ../libs/qtdlib/chat/qtdchataction.cpp:55
+#, fuzzy
+#| msgid "is choosing a location..."
+msgid "Choosing a location..."
+msgstr "está escolhendo a localização..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:56
 msgid "is choosing a location..."
 msgstr "está escolhendo a localização..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:48
+#: ../libs/qtdlib/chat/qtdchataction.cpp:57
 msgid "are choosing a location..."
 msgstr "estão escolhendo a localização..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:55
+#: ../libs/qtdlib/chat/qtdchataction.cpp:64
+#, fuzzy
+#| msgid "is recording a video note..."
+msgid "Recording a video note..."
+msgstr "está gravando uma nota em vídeo..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:65
 msgid "is recording a video note..."
 msgstr "está gravando uma nota em vídeo..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:56
+#: ../libs/qtdlib/chat/qtdchataction.cpp:66
 msgid "are recording a video note..."
 msgstr "estão gravando uma nota em vídeo..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:63
+#: ../libs/qtdlib/chat/qtdchataction.cpp:73
+#, fuzzy
+#| msgid "is recording a voice note..."
+msgid "Recording a voice note..."
+msgstr "está gravando um áudio..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:74
 msgid "is recording a voice note..."
 msgstr "está gravando um áudio..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:64
+#: ../libs/qtdlib/chat/qtdchataction.cpp:75
 msgid "are recording a voice note..."
 msgstr "estão gravando um áudio..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:71
+#: ../libs/qtdlib/chat/qtdchataction.cpp:82
+#, fuzzy
+#| msgid "is starting a game..."
+msgid "Starting a game..."
+msgstr "está começando um jogo..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:83
 msgid "is starting a game..."
 msgstr "está começando um jogo..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:72
+#: ../libs/qtdlib/chat/qtdchataction.cpp:84
 msgid "are starting a game..."
 msgstr "estão começando um jogo..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:79
+#: ../libs/qtdlib/chat/qtdchataction.cpp:91
+#, fuzzy
+#| msgid "is typing..."
+msgid "Typing..."
+msgstr "está digitando..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:92
 msgid "is typing..."
 msgstr "está digitando..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:80
+#: ../libs/qtdlib/chat/qtdchataction.cpp:93
 msgid "are typing..."
 msgstr "estão digitando..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:87
+#: ../libs/qtdlib/chat/qtdchataction.cpp:100
+#, fuzzy
+#| msgid "is uploading a document..."
+msgid "Uploading a document..."
+msgstr "está enviando um documento..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:101
 msgid "is uploading a document..."
 msgstr "está enviando um documento..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:88
+#: ../libs/qtdlib/chat/qtdchataction.cpp:102
 msgid "are uploading a document..."
 msgstr "estão enviando um documento..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:95
+#: ../libs/qtdlib/chat/qtdchataction.cpp:109
+#, fuzzy
+#| msgid "is uploading a photo..."
+msgid "Uploading a photo..."
+msgstr "está enviando uma imagem..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:110
 msgid "is uploading a photo..."
 msgstr "está enviando uma imagem..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:96
+#: ../libs/qtdlib/chat/qtdchataction.cpp:111
 msgid "are uploading a photo..."
 msgstr "estão enviando uma imagem..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:103
+#: ../libs/qtdlib/chat/qtdchataction.cpp:118
+#, fuzzy
+#| msgid "is uploading a video..."
+msgid "Uploading a video..."
+msgstr "está enviando um vídeo..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:119
 msgid "is uploading a video..."
 msgstr "está enviando um vídeo..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:104
+#: ../libs/qtdlib/chat/qtdchataction.cpp:120
 msgid "are uploading a video..."
 msgstr "estão enviando um vídeo..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:111
+#: ../libs/qtdlib/chat/qtdchataction.cpp:127
+#, fuzzy
+#| msgid "is uploading a video note..."
+msgid "Uploading a video note..."
+msgstr "estão enviando uma nota em vídeo..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:128
 msgid "is uploading a video note..."
 msgstr "estão enviando uma nota em vídeo..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:112
+#: ../libs/qtdlib/chat/qtdchataction.cpp:129
 msgid "are uploading a video note..."
 msgstr "estão enviando uma nota em vídeo..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:119
+#: ../libs/qtdlib/chat/qtdchataction.cpp:136
+#, fuzzy
+#| msgid "is uploading a voice note..."
+msgid "Uploading a voice note..."
+msgstr "está enviando um áudio..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:137
 msgid "is uploading a voice note..."
 msgstr "está enviando um áudio..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:120
+#: ../libs/qtdlib/chat/qtdchataction.cpp:138
 msgid "are uploading a voice note..."
 msgstr "estão enviando um áudio..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:127
+#: ../libs/qtdlib/chat/qtdchataction.cpp:145
+#, fuzzy
+#| msgid "is choosing a sticker..."
+msgid "Choosing a sticker..."
+msgstr "está escolhendo uma figurinha..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:146
 msgid "is choosing a sticker..."
 msgstr "está escolhendo uma figurinha..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:128
+#: ../libs/qtdlib/chat/qtdchataction.cpp:147
 msgid "are choosing a sticker..."
 msgstr "estão escolhendo uma figurinha..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:135
+#: ../libs/qtdlib/chat/qtdchataction.cpp:154
+#, fuzzy
+#| msgid "is recording audio..."
+msgid "Recording audio..."
+msgstr "está gravando áudio..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:155
 msgid "is recording audio..."
 msgstr "está gravando áudio..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:136
+#: ../libs/qtdlib/chat/qtdchataction.cpp:156
 msgid "are recording audio..."
 msgstr "estão gravando áudio..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:143
+#: ../libs/qtdlib/chat/qtdchataction.cpp:163
+#, fuzzy
+#| msgid "is uploading audio..."
+msgid "Uploading audio..."
+msgstr "está enviando áudio..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:164
 msgid "is uploading audio..."
 msgstr "está enviando áudio..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:144
+#: ../libs/qtdlib/chat/qtdchataction.cpp:165
 msgid "are uploading audio..."
 msgstr "estão enviando áudio..."
 
@@ -1285,7 +1383,7 @@ msgstr "Origem desconhecida"
 msgid "Unimplemented:"
 msgstr "Não implementado:"
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:251
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:252
 msgid "Unread Messages"
 msgstr "Mensagens não lidas"
 
@@ -1450,6 +1548,18 @@ msgstr "atualizou a foto de perfil"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "Você tem uma nova mensagem"
+
+#~ msgid "Do you want to attach this in compressed or uncompressed quality?"
+#~ msgstr "Deseja anexar em qualidade compactada ou não compactada?"
+
+#~ msgid "Compressed picture"
+#~ msgstr "Imagem compactada"
+
+#~ msgid "Uncompressed picture"
+#~ msgstr "Imagem descompactada"
+
+#~ msgid "Do you want to send the imported files to %1?"
+#~ msgstr "Deseja enviar os arquivos importados para %1?"
 
 #, fuzzy
 #~| msgid "Select destination or cancel..."

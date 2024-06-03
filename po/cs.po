@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-01-15 23:33+0000\n"
+"POT-Creation-Date: 2024-06-03 20:45+0000\n"
 "PO-Revision-Date: 2024-04-30 22:01+0000\n"
 "Last-Translator: Jozef Mlich <jmlich83@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/ubports/teleports/"
@@ -22,18 +22,6 @@ msgstr ""
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
 msgstr "Zpět"
-
-#: ../app/qml/components/AttachPhotoDialog.qml:9
-msgid "Do you want to attach this in compressed or uncompressed quality?"
-msgstr "Chcete to přiložit komprimované nebo nekomprimované?"
-
-#: ../app/qml/components/AttachPhotoDialog.qml:11
-msgid "Compressed picture"
-msgstr "Komprimovaný obrázek"
-
-#: ../app/qml/components/AttachPhotoDialog.qml:12
-msgid "Uncompressed picture"
-msgstr "Nekomprimovaný obrázek"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -73,8 +61,8 @@ msgstr "Zpráva bude smazána pouze pro vás. Opravdu chcete zprávu smazat?"
 msgid "Delete"
 msgstr "Smazat"
 
-#: ../app/qml/components/DeleteDialog.qml:28
-#: ../app/qml/middleware/ChatMiddleware.qml:108
+#: ../app/qml/components/DeleteDialog.qml:29
+#: ../app/qml/middleware/ChatMiddleware.qml:109
 msgid "Delete for all users"
 msgstr "Smazat pro všechny uživatele"
 
@@ -107,15 +95,37 @@ msgstr "Přijmout"
 msgid "Cancel"
 msgstr "Zrušit"
 
+#: ../app/qml/components/SendMediaDialog.qml:17
+msgid "Would you like to send text?"
+msgstr ""
+
+#: ../app/qml/components/SendMediaDialog.qml:18
+msgid "Would you like to send file?"
+msgid_plural "Would you like to send files?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../app/qml/components/SendMediaDialog.qml:20
+#: ../app/qml/components/SendMessageOptionsDialog.qml:21
+#: ../app/qml/pages/ChatListPage.qml:529
+#: ../app/qml/pages/MessageListPage.qml:878
+msgid "Send"
+msgstr "Odeslat"
+
+#: ../app/qml/components/SendMediaDialog.qml:83
+#, fuzzy
+#| msgid "Send message"
+msgid "Send uncompressed"
+msgstr "Poslat zprávu"
+
+#: ../app/qml/components/SendMediaDialog.qml:119
+#: ../app/qml/pages/ChatListPage.qml:519 ../app/qml/pages/ChatListPage.qml:543
+msgid "Enter optional message..."
+msgstr "Napište volitelnou zprávu…"
+
 #: ../app/qml/components/SendMessageOptionsDialog.qml:20
 msgid "Send Message options"
 msgstr "Možnosti Odeslat zprávu"
-
-#: ../app/qml/components/SendMessageOptionsDialog.qml:21
-#: ../app/qml/pages/ChatListPage.qml:524
-#: ../app/qml/pages/MessageListPage.qml:894
-msgid "Send"
-msgstr "Odeslat"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:29
 msgid "Send push notification"
@@ -209,7 +219,7 @@ msgid "Copy link"
 msgstr "Kopírovat odkaz"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:88
-#: ../app/qml/pages/ChatListPage.qml:500
+#: ../app/qml/pages/ChatListPage.qml:506
 msgid "Forward"
 msgstr "Přeposlat"
 
@@ -351,24 +361,24 @@ msgstr "Nepodporovaná zpráva"
 msgid "Unknown message type, see logfile for details..."
 msgstr "Neznámý typ zprávy, podrobnosti viz soubor se záznamem událostí…"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:106
+#: ../app/qml/middleware/ChatMiddleware.qml:107
 msgid "Are you sure you want to clear the history?"
 msgstr "Skutečně chcete smazat historii?"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:107
-#: ../app/qml/pages/ChatListPage.qml:259
+#: ../app/qml/middleware/ChatMiddleware.qml:108
+#: ../app/qml/pages/ChatListPage.qml:265
 msgid "Clear history"
 msgstr "Vymazat historii"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:118
+#: ../app/qml/middleware/ChatMiddleware.qml:119
 msgid "Are you sure you want to leave this chat?"
 msgstr "Skutečně chcete opustit tento chat?"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:119
+#: ../app/qml/middleware/ChatMiddleware.qml:120
 msgid "Leave"
 msgstr "Opustit"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:135
+#: ../app/qml/middleware/ChatMiddleware.qml:136
 msgid "Join group"
 msgstr "Přidat se ke skupině"
 
@@ -515,31 +525,23 @@ msgstr "Vyberte cíl:"
 msgid "or cancel the operation"
 msgstr "nebo zrušte operaci"
 
-#: ../app/qml/pages/ChatListPage.qml:254
+#: ../app/qml/pages/ChatListPage.qml:260
 msgid "Leave chat"
 msgstr "Opustit chat"
 
-#: ../app/qml/pages/ChatListPage.qml:270 ../app/qml/pages/UserListPage.qml:131
+#: ../app/qml/pages/ChatListPage.qml:276 ../app/qml/pages/UserListPage.qml:131
 msgid "Info"
 msgstr "Informace"
 
-#: ../app/qml/pages/ChatListPage.qml:275
+#: ../app/qml/pages/ChatListPage.qml:281
 msgid "Un/pin"
 msgstr "Odepnout/Připnout"
 
-#: ../app/qml/pages/ChatListPage.qml:498
+#: ../app/qml/pages/ChatListPage.qml:504
 msgid "Do you want to forward the selected messages to %1?"
 msgstr "Přejete si vybrané zprávy přeposlat %1?"
 
-#: ../app/qml/pages/ChatListPage.qml:513 ../app/qml/pages/ChatListPage.qml:538
-msgid "Enter optional message..."
-msgstr "Napište volitelnou zprávu…"
-
-#: ../app/qml/pages/ChatListPage.qml:521
-msgid "Do you want to send the imported files to %1?"
-msgstr "Přejete si stažené soubory odeslat %1?"
-
-#: ../app/qml/pages/ChatListPage.qml:522
+#: ../app/qml/pages/ChatListPage.qml:527
 msgid "Do you want to send the imported text to %1?"
 msgstr "Chcete odeslat importovaný text na %1?"
 
@@ -629,55 +631,55 @@ msgstr "Přidat ke kontaktům"
 msgid "Report spam and leave"
 msgstr "Nahlaste spam a odejděte"
 
-#: ../app/qml/pages/MessageListPage.qml:363
+#: ../app/qml/pages/MessageListPage.qml:360
 msgid "You are not allowed to post in this channel"
 msgstr "Nemáte oprávněni k zasílání zpráv na tomto kanále"
 
-#: ../app/qml/pages/MessageListPage.qml:367
+#: ../app/qml/pages/MessageListPage.qml:364
 msgid "Waiting for other party to accept the secret chat..."
 msgstr "Čeká se na přijetí skrytého chatování příjemcem…"
 
-#: ../app/qml/pages/MessageListPage.qml:369
+#: ../app/qml/pages/MessageListPage.qml:366
 msgid "Secret chat has been closed"
 msgstr "Skrytý chat byl ukončen"
 
-#: ../app/qml/pages/MessageListPage.qml:377
+#: ../app/qml/pages/MessageListPage.qml:374
 msgid "You left this group"
 msgstr "Tuto skupinu jste opustili"
 
-#: ../app/qml/pages/MessageListPage.qml:380
+#: ../app/qml/pages/MessageListPage.qml:377
 msgid "You have been banned"
 msgstr "Byl jste zablokován"
 
-#: ../app/qml/pages/MessageListPage.qml:383
+#: ../app/qml/pages/MessageListPage.qml:380
 msgid "You are not allowed to post in this group"
 msgstr "Nemáte oprávněni k zasílání zpráv v této skupině"
 
-#: ../app/qml/pages/MessageListPage.qml:387
+#: ../app/qml/pages/MessageListPage.qml:384
 msgid "You can't write here. Reason unkown"
 msgstr "Nemáte oprávnění sem psát. Důvod neznámý"
 
-#: ../app/qml/pages/MessageListPage.qml:410
+#: ../app/qml/pages/MessageListPage.qml:407
 msgid "Join"
 msgstr "Připojit se"
 
-#: ../app/qml/pages/MessageListPage.qml:548
+#: ../app/qml/pages/MessageListPage.qml:532
 msgid "Type a message..."
 msgstr "Napište zprávu…"
 
-#: ../app/qml/pages/MessageListPage.qml:782
+#: ../app/qml/pages/MessageListPage.qml:766
 msgid "<<< Swipe to cancel"
 msgstr "<<< Pro zrušení přetáhněte"
 
-#: ../app/qml/pages/MessageListPage.qml:892
+#: ../app/qml/pages/MessageListPage.qml:876
 msgid "Do you want to share your location with %1?"
 msgstr "Přejete si sdílet vaši polohu s %1?"
 
-#: ../app/qml/pages/MessageListPage.qml:905
+#: ../app/qml/pages/MessageListPage.qml:889
 msgid "Requesting location from OS..."
 msgstr "Vyžadována poloha od operačního systému…"
 
-#: ../app/qml/pages/MessageListPage.qml:999
+#: ../app/qml/pages/MessageListPage.qml:983
 msgid "Copied message link to clipboard!"
 msgstr "Odkaz na zprávu byl zkopírovaný do schránky!"
 
@@ -930,17 +932,17 @@ msgstr "Uff! Zaznamenána vnitřní chyba."
 msgid "Registration not expected right now"
 msgstr "Registrace se neočekává hned teď"
 
-#: ../app/qml/stores/ChatStateStore.qml:43
-#: ../app/qml/stores/ChatStateStore.qml:49
+#: ../app/qml/stores/ChatStateStore.qml:44
+#: ../app/qml/stores/ChatStateStore.qml:50
 #: ../app/qml/stores/SettingsStore.qml:28
 msgid "Error"
 msgstr "Chyba"
 
-#: ../app/qml/stores/ChatStateStore.qml:43
+#: ../app/qml/stores/ChatStateStore.qml:44
 msgid "No valid location received after 180 seconds!"
 msgstr "V časovém intervalu 180 sekund nebyla přijata žádná platná lokace!"
 
-#: ../app/qml/stores/ChatStateStore.qml:49
+#: ../app/qml/stores/ChatStateStore.qml:50
 msgid "Username <b>@%1</b> not found"
 msgstr "Uživatelské jméno <b>@%1</b> nebylo nalezeno"
 
@@ -960,139 +962,235 @@ msgstr "Pro příjem oznámení se připojte k Ubuntu One účtu."
 msgid "Deleted User"
 msgstr "Smazat uživatele"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:346
+#: ../libs/qtdlib/chat/qtdchat.cpp:349
 msgid "Draft:"
 msgstr "Koncept:"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:357
+#: ../libs/qtdlib/chat/qtdchat.cpp:360
 msgid "Me"
 msgstr "Já"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:7
-msgid "is doing something..."
+#, fuzzy
+#| msgid "is doing something..."
+msgid "Doing something..."
 msgstr "něco dělá..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:8
+msgid "is doing something..."
+msgstr "něco dělá..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:9
 msgid "are doing something..."
 msgstr "něco dělají..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:31
+#: ../libs/qtdlib/chat/qtdchataction.cpp:37
+#, fuzzy
+#| msgid "is choosing a contact..."
+msgid "Choosing a contact..."
+msgstr "vybírá kontakt..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:38
 msgid "is choosing a contact..."
 msgstr "vybírá kontakt..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:32
+#: ../libs/qtdlib/chat/qtdchataction.cpp:39
 msgid "are choosing a contact..."
 msgstr "vybírají kontakt…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:39
+#: ../libs/qtdlib/chat/qtdchataction.cpp:46
+#, fuzzy
+#| msgid "is recording a video..."
+msgid "Recording a video"
+msgstr "nahrává video…"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:47
 msgid "is recording a video..."
 msgstr "nahrává video…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:40
+#: ../libs/qtdlib/chat/qtdchataction.cpp:48
 msgid "are recording a video..."
 msgstr "nahrávají video…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:47
+#: ../libs/qtdlib/chat/qtdchataction.cpp:55
+#, fuzzy
+#| msgid "is choosing a location..."
+msgid "Choosing a location..."
+msgstr "vybírá polohu…"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:56
 msgid "is choosing a location..."
 msgstr "vybírá polohu…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:48
+#: ../libs/qtdlib/chat/qtdchataction.cpp:57
 msgid "are choosing a location..."
 msgstr "vybírají polohu…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:55
+#: ../libs/qtdlib/chat/qtdchataction.cpp:64
+#, fuzzy
+#| msgid "is recording a video note..."
+msgid "Recording a video note..."
+msgstr "nahrává video..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:65
 msgid "is recording a video note..."
 msgstr "nahrává video..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:56
+#: ../libs/qtdlib/chat/qtdchataction.cpp:66
 msgid "are recording a video note..."
 msgstr "nahrává video poznámku..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:63
+#: ../libs/qtdlib/chat/qtdchataction.cpp:73
+#, fuzzy
+#| msgid "is recording a voice note..."
+msgid "Recording a voice note..."
+msgstr "nahrává hlasovou zprávu..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:74
 msgid "is recording a voice note..."
 msgstr "nahrává hlasovou zprávu..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:64
+#: ../libs/qtdlib/chat/qtdchataction.cpp:75
 msgid "are recording a voice note..."
 msgstr "nahrávají hlasovou poznámku..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:71
+#: ../libs/qtdlib/chat/qtdchataction.cpp:82
+#, fuzzy
+#| msgid "is starting a game..."
+msgid "Starting a game..."
+msgstr "začíná hru..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:83
 msgid "is starting a game..."
 msgstr "začíná hru..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:72
+#: ../libs/qtdlib/chat/qtdchataction.cpp:84
 msgid "are starting a game..."
 msgstr "začínají hru..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:79
+#: ../libs/qtdlib/chat/qtdchataction.cpp:91
+#, fuzzy
+#| msgid "is typing..."
+msgid "Typing..."
+msgstr "píše…"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:92
 msgid "is typing..."
 msgstr "píše…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:80
+#: ../libs/qtdlib/chat/qtdchataction.cpp:93
 msgid "are typing..."
 msgstr "píší…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:87
+#: ../libs/qtdlib/chat/qtdchataction.cpp:100
+#, fuzzy
+#| msgid "is uploading a document..."
+msgid "Uploading a document..."
+msgstr "nahrává dokument..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:101
 msgid "is uploading a document..."
 msgstr "nahrává dokument..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:88
+#: ../libs/qtdlib/chat/qtdchataction.cpp:102
 msgid "are uploading a document..."
 msgstr "nahrávají dokument..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:95
+#: ../libs/qtdlib/chat/qtdchataction.cpp:109
+#, fuzzy
+#| msgid "is uploading a photo..."
+msgid "Uploading a photo..."
+msgstr "nahrává fotku..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:110
 msgid "is uploading a photo..."
 msgstr "nahrává fotku..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:96
+#: ../libs/qtdlib/chat/qtdchataction.cpp:111
 msgid "are uploading a photo..."
 msgstr "nahrávají fotku..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:103
+#: ../libs/qtdlib/chat/qtdchataction.cpp:118
+#, fuzzy
+#| msgid "is uploading a video..."
+msgid "Uploading a video..."
+msgstr "nahrává video..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:119
 msgid "is uploading a video..."
 msgstr "nahrává video..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:104
+#: ../libs/qtdlib/chat/qtdchataction.cpp:120
 msgid "are uploading a video..."
 msgstr "nahrávají video..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:111
+#: ../libs/qtdlib/chat/qtdchataction.cpp:127
+#, fuzzy
+#| msgid "is uploading a video note..."
+msgid "Uploading a video note..."
+msgstr "posílá video..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:128
 msgid "is uploading a video note..."
 msgstr "posílá video..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:112
+#: ../libs/qtdlib/chat/qtdchataction.cpp:129
 msgid "are uploading a video note..."
 msgstr "posílají video..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:119
+#: ../libs/qtdlib/chat/qtdchataction.cpp:136
+#, fuzzy
+#| msgid "is uploading a voice note..."
+msgid "Uploading a voice note..."
+msgstr "posílá hlasovou zprávu..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:137
 msgid "is uploading a voice note..."
 msgstr "posílá hlasovou zprávu..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:120
+#: ../libs/qtdlib/chat/qtdchataction.cpp:138
 msgid "are uploading a voice note..."
 msgstr "posílají hlasovou zprávu..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:127
+#: ../libs/qtdlib/chat/qtdchataction.cpp:145
+#, fuzzy
+#| msgid "is choosing a sticker..."
+msgid "Choosing a sticker..."
+msgstr "vybírá nálepku..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:146
 msgid "is choosing a sticker..."
 msgstr "vybírá nálepku..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:128
+#: ../libs/qtdlib/chat/qtdchataction.cpp:147
 msgid "are choosing a sticker..."
 msgstr "vybírají nálepku..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:135
+#: ../libs/qtdlib/chat/qtdchataction.cpp:154
+#, fuzzy
+#| msgid "is recording audio..."
+msgid "Recording audio..."
+msgstr "nahrává audio…"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:155
 msgid "is recording audio..."
 msgstr "nahrává audio…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:136
+#: ../libs/qtdlib/chat/qtdchataction.cpp:156
 msgid "are recording audio..."
 msgstr "nahrávají audio…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:143
+#: ../libs/qtdlib/chat/qtdchataction.cpp:163
+#, fuzzy
+#| msgid "is uploading audio..."
+msgid "Uploading audio..."
+msgstr "nahrává audio..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:164
 msgid "is uploading audio..."
 msgstr "nahrává audio..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:144
+#: ../libs/qtdlib/chat/qtdchataction.cpp:165
 msgid "are uploading audio..."
 msgstr "nahrávají audio..."
 
@@ -1270,7 +1368,7 @@ msgstr "Neznámý původ"
 msgid "Unimplemented:"
 msgstr "Neimplementováno:"
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:251
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:252
 msgid "Unread Messages"
 msgstr "Nepřečtené zprávy"
 
@@ -1435,6 +1533,18 @@ msgstr "profilová fotka aktualizována"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "Máte novou zprávu"
+
+#~ msgid "Do you want to attach this in compressed or uncompressed quality?"
+#~ msgstr "Chcete to přiložit komprimované nebo nekomprimované?"
+
+#~ msgid "Compressed picture"
+#~ msgstr "Komprimovaný obrázek"
+
+#~ msgid "Uncompressed picture"
+#~ msgstr "Nekomprimovaný obrázek"
+
+#~ msgid "Do you want to send the imported files to %1?"
+#~ msgstr "Přejete si stažené soubory odeslat %1?"
 
 #, fuzzy
 #~| msgid "Select destination:"

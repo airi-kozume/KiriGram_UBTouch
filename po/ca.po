@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-01-15 23:33+0000\n"
+"POT-Creation-Date: 2024-06-03 20:45+0000\n"
 "PO-Revision-Date: 2023-01-20 19:54+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/ubports/"
@@ -22,18 +22,6 @@ msgstr ""
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
 msgstr "Enrere"
-
-#: ../app/qml/components/AttachPhotoDialog.qml:9
-msgid "Do you want to attach this in compressed or uncompressed quality?"
-msgstr ""
-
-#: ../app/qml/components/AttachPhotoDialog.qml:11
-msgid "Compressed picture"
-msgstr ""
-
-#: ../app/qml/components/AttachPhotoDialog.qml:12
-msgid "Uncompressed picture"
-msgstr ""
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -79,8 +67,8 @@ msgstr ""
 msgid "Delete"
 msgstr "Elimina"
 
-#: ../app/qml/components/DeleteDialog.qml:28
-#: ../app/qml/middleware/ChatMiddleware.qml:108
+#: ../app/qml/components/DeleteDialog.qml:29
+#: ../app/qml/middleware/ChatMiddleware.qml:109
 msgid "Delete for all users"
 msgstr ""
 
@@ -113,17 +101,39 @@ msgstr "D'acord"
 msgid "Cancel"
 msgstr "Cancel·la"
 
+#: ../app/qml/components/SendMediaDialog.qml:17
+msgid "Would you like to send text?"
+msgstr ""
+
+#: ../app/qml/components/SendMediaDialog.qml:18
+msgid "Would you like to send file?"
+msgid_plural "Would you like to send files?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../app/qml/components/SendMediaDialog.qml:20
+#: ../app/qml/components/SendMessageOptionsDialog.qml:21
+#: ../app/qml/pages/ChatListPage.qml:529
+#: ../app/qml/pages/MessageListPage.qml:878
+msgid "Send"
+msgstr "Envia"
+
+#: ../app/qml/components/SendMediaDialog.qml:83
+#, fuzzy
+#| msgid "Send message"
+msgid "Send uncompressed"
+msgstr "Envia el missatge"
+
+#: ../app/qml/components/SendMediaDialog.qml:119
+#: ../app/qml/pages/ChatListPage.qml:519 ../app/qml/pages/ChatListPage.qml:543
+msgid "Enter optional message..."
+msgstr "Entreu un missatge opcional..."
+
 #: ../app/qml/components/SendMessageOptionsDialog.qml:20
 #, fuzzy
 #| msgid "Saved Messages"
 msgid "Send Message options"
 msgstr "Missatges desats"
-
-#: ../app/qml/components/SendMessageOptionsDialog.qml:21
-#: ../app/qml/pages/ChatListPage.qml:524
-#: ../app/qml/pages/MessageListPage.qml:894
-msgid "Send"
-msgstr "Envia"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:29
 #, fuzzy
@@ -225,7 +235,7 @@ msgid "Copy link"
 msgstr "Copia"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:88
-#: ../app/qml/pages/ChatListPage.qml:500
+#: ../app/qml/pages/ChatListPage.qml:506
 msgid "Forward"
 msgstr "Reenvia"
 
@@ -367,24 +377,24 @@ msgstr "Missatge no suportat"
 msgid "Unknown message type, see logfile for details..."
 msgstr "Missatge de tipus desconegut. Mireu el registre per més detalls..."
 
-#: ../app/qml/middleware/ChatMiddleware.qml:106
+#: ../app/qml/middleware/ChatMiddleware.qml:107
 msgid "Are you sure you want to clear the history?"
 msgstr "Segur que voleu esborrar l'historial?"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:107
-#: ../app/qml/pages/ChatListPage.qml:259
+#: ../app/qml/middleware/ChatMiddleware.qml:108
+#: ../app/qml/pages/ChatListPage.qml:265
 msgid "Clear history"
 msgstr "Neteja historial"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:118
+#: ../app/qml/middleware/ChatMiddleware.qml:119
 msgid "Are you sure you want to leave this chat?"
 msgstr "Segur que voleu abandonar aquest xat?"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:119
+#: ../app/qml/middleware/ChatMiddleware.qml:120
 msgid "Leave"
 msgstr "Abandona'l"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:135
+#: ../app/qml/middleware/ChatMiddleware.qml:136
 msgid "Join group"
 msgstr "Uneix-me al grup"
 
@@ -535,31 +545,23 @@ msgstr "Selecciona una destinació o cancel·la..."
 msgid "or cancel the operation"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:254
+#: ../app/qml/pages/ChatListPage.qml:260
 msgid "Leave chat"
 msgstr "Abandona el xat"
 
-#: ../app/qml/pages/ChatListPage.qml:270 ../app/qml/pages/UserListPage.qml:131
+#: ../app/qml/pages/ChatListPage.qml:276 ../app/qml/pages/UserListPage.qml:131
 msgid "Info"
 msgstr "Informació"
 
-#: ../app/qml/pages/ChatListPage.qml:275
+#: ../app/qml/pages/ChatListPage.qml:281
 msgid "Un/pin"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:498
+#: ../app/qml/pages/ChatListPage.qml:504
 msgid "Do you want to forward the selected messages to %1?"
 msgstr "Voleu reenviar els missatges seleccionats a %1?"
 
-#: ../app/qml/pages/ChatListPage.qml:513 ../app/qml/pages/ChatListPage.qml:538
-msgid "Enter optional message..."
-msgstr "Entreu un missatge opcional..."
-
-#: ../app/qml/pages/ChatListPage.qml:521
-msgid "Do you want to send the imported files to %1?"
-msgstr "Voleu enviar els fitxers importats a %1?"
-
-#: ../app/qml/pages/ChatListPage.qml:522
+#: ../app/qml/pages/ChatListPage.qml:527
 msgid "Do you want to send the imported text to %1?"
 msgstr "Voleu enviar el text importat a %1?"
 
@@ -653,55 +655,55 @@ msgstr "Afegeix contacte"
 msgid "Report spam and leave"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:363
+#: ../app/qml/pages/MessageListPage.qml:360
 msgid "You are not allowed to post in this channel"
 msgstr "No podeu publicar a aquest canal"
 
-#: ../app/qml/pages/MessageListPage.qml:367
+#: ../app/qml/pages/MessageListPage.qml:364
 msgid "Waiting for other party to accept the secret chat..."
 msgstr "S'està esperant que l'altra part accepti el xat secret…"
 
-#: ../app/qml/pages/MessageListPage.qml:369
+#: ../app/qml/pages/MessageListPage.qml:366
 msgid "Secret chat has been closed"
 msgstr "S'ha tancat el xat secret"
 
-#: ../app/qml/pages/MessageListPage.qml:377
+#: ../app/qml/pages/MessageListPage.qml:374
 msgid "You left this group"
 msgstr "Heu marxat d'aquest grup"
 
-#: ../app/qml/pages/MessageListPage.qml:380
+#: ../app/qml/pages/MessageListPage.qml:377
 msgid "You have been banned"
 msgstr "Heu estat bloquejat"
 
-#: ../app/qml/pages/MessageListPage.qml:383
+#: ../app/qml/pages/MessageListPage.qml:380
 msgid "You are not allowed to post in this group"
 msgstr "No podeu publicar a aquest grup"
 
-#: ../app/qml/pages/MessageListPage.qml:387
+#: ../app/qml/pages/MessageListPage.qml:384
 msgid "You can't write here. Reason unkown"
 msgstr "No podeu escriure aquí. Per una raó desconeguda"
 
-#: ../app/qml/pages/MessageListPage.qml:410
+#: ../app/qml/pages/MessageListPage.qml:407
 msgid "Join"
 msgstr "Uneix-me"
 
-#: ../app/qml/pages/MessageListPage.qml:548
+#: ../app/qml/pages/MessageListPage.qml:532
 msgid "Type a message..."
 msgstr "Escriviu un missatge…"
 
-#: ../app/qml/pages/MessageListPage.qml:782
+#: ../app/qml/pages/MessageListPage.qml:766
 msgid "<<< Swipe to cancel"
 msgstr "<<< Llisqueu per cancel·lar"
 
-#: ../app/qml/pages/MessageListPage.qml:892
+#: ../app/qml/pages/MessageListPage.qml:876
 msgid "Do you want to share your location with %1?"
 msgstr "Voleu compartir la vostra posició amb %1?"
 
-#: ../app/qml/pages/MessageListPage.qml:905
+#: ../app/qml/pages/MessageListPage.qml:889
 msgid "Requesting location from OS..."
 msgstr "S'està demanant la vostra posició al SO..."
 
-#: ../app/qml/pages/MessageListPage.qml:999
+#: ../app/qml/pages/MessageListPage.qml:983
 msgid "Copied message link to clipboard!"
 msgstr ""
 
@@ -963,17 +965,17 @@ msgstr "Vatua! Un error intern."
 msgid "Registration not expected right now"
 msgstr "Ara no s'espera un registre"
 
-#: ../app/qml/stores/ChatStateStore.qml:43
-#: ../app/qml/stores/ChatStateStore.qml:49
+#: ../app/qml/stores/ChatStateStore.qml:44
+#: ../app/qml/stores/ChatStateStore.qml:50
 #: ../app/qml/stores/SettingsStore.qml:28
 msgid "Error"
 msgstr "Error"
 
-#: ../app/qml/stores/ChatStateStore.qml:43
+#: ../app/qml/stores/ChatStateStore.qml:44
 msgid "No valid location received after 180 seconds!"
 msgstr "Després de 180 segons no s'ha rebut cap posició vàlida"
 
-#: ../app/qml/stores/ChatStateStore.qml:49
+#: ../app/qml/stores/ChatStateStore.qml:50
 msgid "Username <b>@%1</b> not found"
 msgstr "No s'ha trobat el nom d'usuari <b>@%1</b>"
 
@@ -995,139 +997,235 @@ msgstr "Connecteu amb l'Ubuntu One per rebre notificacions «push»."
 msgid "Deleted User"
 msgstr "Elimina"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:346
+#: ../libs/qtdlib/chat/qtdchat.cpp:349
 msgid "Draft:"
 msgstr "Esborrany:"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:357
+#: ../libs/qtdlib/chat/qtdchat.cpp:360
 msgid "Me"
 msgstr "Jo"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:7
-msgid "is doing something..."
+#, fuzzy
+#| msgid "is doing something..."
+msgid "Doing something..."
 msgstr "està fent qualque cosa…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:8
+msgid "is doing something..."
+msgstr "està fent qualque cosa…"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:9
 msgid "are doing something..."
 msgstr "estan fent qualque cosa…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:31
+#: ../libs/qtdlib/chat/qtdchataction.cpp:37
+#, fuzzy
+#| msgid "is choosing a contact..."
+msgid "Choosing a contact..."
+msgstr "està triant un contacte…"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:38
 msgid "is choosing a contact..."
 msgstr "està triant un contacte…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:32
+#: ../libs/qtdlib/chat/qtdchataction.cpp:39
 msgid "are choosing a contact..."
 msgstr "estan triant un contacte…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:39
+#: ../libs/qtdlib/chat/qtdchataction.cpp:46
+#, fuzzy
+#| msgid "is recording a video..."
+msgid "Recording a video"
+msgstr "està gravant un vídeo…"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:47
 msgid "is recording a video..."
 msgstr "està gravant un vídeo…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:40
+#: ../libs/qtdlib/chat/qtdchataction.cpp:48
 msgid "are recording a video..."
 msgstr "estan gravant un vídeo…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:47
+#: ../libs/qtdlib/chat/qtdchataction.cpp:55
+#, fuzzy
+#| msgid "is choosing a location..."
+msgid "Choosing a location..."
+msgstr "està triant una posició…"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:56
 msgid "is choosing a location..."
 msgstr "està triant una posició…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:48
+#: ../libs/qtdlib/chat/qtdchataction.cpp:57
 msgid "are choosing a location..."
 msgstr "estan triant una posició..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:55
+#: ../libs/qtdlib/chat/qtdchataction.cpp:64
+#, fuzzy
+#| msgid "is recording a video note..."
+msgid "Recording a video note..."
+msgstr "està gravant una nota de vídeo…"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:65
 msgid "is recording a video note..."
 msgstr "està gravant una nota de vídeo…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:56
+#: ../libs/qtdlib/chat/qtdchataction.cpp:66
 msgid "are recording a video note..."
 msgstr "estan gravant una nota de vídeo…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:63
+#: ../libs/qtdlib/chat/qtdchataction.cpp:73
+#, fuzzy
+#| msgid "is recording a voice note..."
+msgid "Recording a voice note..."
+msgstr "està gravant una nota de veu…"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:74
 msgid "is recording a voice note..."
 msgstr "està gravant una nota de veu…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:64
+#: ../libs/qtdlib/chat/qtdchataction.cpp:75
 msgid "are recording a voice note..."
 msgstr "estan gravant una nota de veu…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:71
+#: ../libs/qtdlib/chat/qtdchataction.cpp:82
+#, fuzzy
+#| msgid "is starting a game..."
+msgid "Starting a game..."
+msgstr "està iniciant un joc…"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:83
 msgid "is starting a game..."
 msgstr "està iniciant un joc…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:72
+#: ../libs/qtdlib/chat/qtdchataction.cpp:84
 msgid "are starting a game..."
 msgstr "estan iniciant un joc…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:79
+#: ../libs/qtdlib/chat/qtdchataction.cpp:91
+#, fuzzy
+#| msgid "is typing..."
+msgid "Typing..."
+msgstr "està teclejant…"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:92
 msgid "is typing..."
 msgstr "està teclejant…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:80
+#: ../libs/qtdlib/chat/qtdchataction.cpp:93
 msgid "are typing..."
 msgstr "estan teclejant…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:87
+#: ../libs/qtdlib/chat/qtdchataction.cpp:100
+#, fuzzy
+#| msgid "is uploading a document..."
+msgid "Uploading a document..."
+msgstr "està pujant un document…"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:101
 msgid "is uploading a document..."
 msgstr "està pujant un document…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:88
+#: ../libs/qtdlib/chat/qtdchataction.cpp:102
 msgid "are uploading a document..."
 msgstr "estan pujant un document…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:95
+#: ../libs/qtdlib/chat/qtdchataction.cpp:109
+#, fuzzy
+#| msgid "is uploading a photo..."
+msgid "Uploading a photo..."
+msgstr "està pujant una foto…"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:110
 msgid "is uploading a photo..."
 msgstr "està pujant una foto…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:96
+#: ../libs/qtdlib/chat/qtdchataction.cpp:111
 msgid "are uploading a photo..."
 msgstr "estan pujant una foto…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:103
+#: ../libs/qtdlib/chat/qtdchataction.cpp:118
+#, fuzzy
+#| msgid "is uploading a video..."
+msgid "Uploading a video..."
+msgstr "està pujant un vídeo…"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:119
 msgid "is uploading a video..."
 msgstr "està pujant un vídeo…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:104
+#: ../libs/qtdlib/chat/qtdchataction.cpp:120
 msgid "are uploading a video..."
 msgstr "estan pujant un vídeo…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:111
+#: ../libs/qtdlib/chat/qtdchataction.cpp:127
+#, fuzzy
+#| msgid "is uploading a video note..."
+msgid "Uploading a video note..."
+msgstr "està pujant una nota de vídeo…"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:128
 msgid "is uploading a video note..."
 msgstr "està pujant una nota de vídeo…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:112
+#: ../libs/qtdlib/chat/qtdchataction.cpp:129
 msgid "are uploading a video note..."
 msgstr "estan pujant una nota de vídeo…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:119
+#: ../libs/qtdlib/chat/qtdchataction.cpp:136
+#, fuzzy
+#| msgid "is uploading a voice note..."
+msgid "Uploading a voice note..."
+msgstr "està pujant una nota de veu…"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:137
 msgid "is uploading a voice note..."
 msgstr "està pujant una nota de veu…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:120
+#: ../libs/qtdlib/chat/qtdchataction.cpp:138
 msgid "are uploading a voice note..."
 msgstr "estan pujant una nota de veu…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:127
+#: ../libs/qtdlib/chat/qtdchataction.cpp:145
+#, fuzzy
+#| msgid "is choosing a sticker..."
+msgid "Choosing a sticker..."
+msgstr "està triant un adhesiu…"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:146
 msgid "is choosing a sticker..."
 msgstr "està triant un adhesiu…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:128
+#: ../libs/qtdlib/chat/qtdchataction.cpp:147
 msgid "are choosing a sticker..."
 msgstr "estan triant un adhesiu…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:135
+#: ../libs/qtdlib/chat/qtdchataction.cpp:154
+#, fuzzy
+#| msgid "is recording audio..."
+msgid "Recording audio..."
+msgstr "està gravant àudio…"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:155
 msgid "is recording audio..."
 msgstr "està gravant àudio…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:136
+#: ../libs/qtdlib/chat/qtdchataction.cpp:156
 msgid "are recording audio..."
 msgstr "estan gravant àudio…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:143
+#: ../libs/qtdlib/chat/qtdchataction.cpp:163
+#, fuzzy
+#| msgid "is uploading audio..."
+msgid "Uploading audio..."
+msgstr "està pujant un àudio…"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:164
 msgid "is uploading audio..."
 msgstr "està pujant un àudio…"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:144
+#: ../libs/qtdlib/chat/qtdchataction.cpp:165
 msgid "are uploading audio..."
 msgstr "estan pujant un àudio…"
 
@@ -1305,7 +1403,7 @@ msgstr "Origen desconegut"
 msgid "Unimplemented:"
 msgstr "Sense implementació:"
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:251
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:252
 msgid "Unread Messages"
 msgstr "Missatges sense llegir"
 
@@ -1470,6 +1568,9 @@ msgstr "ha actualitzat la seva imatge de perfil"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "Teniu un missatge nou"
+
+#~ msgid "Do you want to send the imported files to %1?"
+#~ msgstr "Voleu enviar els fitxers importats a %1?"
 
 #, fuzzy
 #~| msgid "Select destination or cancel..."

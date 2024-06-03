@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-01-15 23:33+0000\n"
+"POT-Creation-Date: 2024-06-03 20:45+0000\n"
 "PO-Revision-Date: 2021-10-24 12:10+0000\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <https://translate.ubports.com/projects/ubports/"
@@ -23,18 +23,6 @@ msgstr ""
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
 msgstr "חזרה"
-
-#: ../app/qml/components/AttachPhotoDialog.qml:9
-msgid "Do you want to attach this in compressed or uncompressed quality?"
-msgstr ""
-
-#: ../app/qml/components/AttachPhotoDialog.qml:11
-msgid "Compressed picture"
-msgstr ""
-
-#: ../app/qml/components/AttachPhotoDialog.qml:12
-msgid "Uncompressed picture"
-msgstr ""
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -77,8 +65,8 @@ msgstr "ההודעה תימחק רק עבורך. האם אתה באמת רוצה
 msgid "Delete"
 msgstr "מחיקה"
 
-#: ../app/qml/components/DeleteDialog.qml:28
-#: ../app/qml/middleware/ChatMiddleware.qml:108
+#: ../app/qml/components/DeleteDialog.qml:29
+#: ../app/qml/middleware/ChatMiddleware.qml:109
 msgid "Delete for all users"
 msgstr ""
 
@@ -113,17 +101,41 @@ msgstr "בסדר"
 msgid "Cancel"
 msgstr "ביטול"
 
+#: ../app/qml/components/SendMediaDialog.qml:17
+msgid "Would you like to send text?"
+msgstr ""
+
+#: ../app/qml/components/SendMediaDialog.qml:18
+msgid "Would you like to send file?"
+msgid_plural "Would you like to send files?"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+
+#: ../app/qml/components/SendMediaDialog.qml:20
+#: ../app/qml/components/SendMessageOptionsDialog.qml:21
+#: ../app/qml/pages/ChatListPage.qml:529
+#: ../app/qml/pages/MessageListPage.qml:878
+msgid "Send"
+msgstr "שלח"
+
+#: ../app/qml/components/SendMediaDialog.qml:83
+#, fuzzy
+#| msgid "Send message"
+msgid "Send uncompressed"
+msgstr "שלח הודעה"
+
+#: ../app/qml/components/SendMediaDialog.qml:119
+#: ../app/qml/pages/ChatListPage.qml:519 ../app/qml/pages/ChatListPage.qml:543
+msgid "Enter optional message..."
+msgstr "הזן הודעה אופציונלית ..."
+
 #: ../app/qml/components/SendMessageOptionsDialog.qml:20
 #, fuzzy
 #| msgid "Saved Messages"
 msgid "Send Message options"
 msgstr "הודעות שמורות"
-
-#: ../app/qml/components/SendMessageOptionsDialog.qml:21
-#: ../app/qml/pages/ChatListPage.qml:524
-#: ../app/qml/pages/MessageListPage.qml:894
-msgid "Send"
-msgstr "שלח"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:29
 #, fuzzy
@@ -229,7 +241,7 @@ msgid "Copy link"
 msgstr "העתקה"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:88
-#: ../app/qml/pages/ChatListPage.qml:500
+#: ../app/qml/pages/ChatListPage.qml:506
 msgid "Forward"
 msgstr "העבר"
 
@@ -375,24 +387,24 @@ msgstr "הודעה לא נתמכת"
 msgid "Unknown message type, see logfile for details..."
 msgstr "סוג הודעה לא ידוע, ראה קובץ לוג לפרטים ..."
 
-#: ../app/qml/middleware/ChatMiddleware.qml:106
+#: ../app/qml/middleware/ChatMiddleware.qml:107
 msgid "Are you sure you want to clear the history?"
 msgstr "האם אתה בטוח שברצונך לנקות את ההיסטוריה?"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:107
-#: ../app/qml/pages/ChatListPage.qml:259
+#: ../app/qml/middleware/ChatMiddleware.qml:108
+#: ../app/qml/pages/ChatListPage.qml:265
 msgid "Clear history"
 msgstr "נקה היסטוריה"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:118
+#: ../app/qml/middleware/ChatMiddleware.qml:119
 msgid "Are you sure you want to leave this chat?"
 msgstr "האם אתה בטוח שברצונך לעזוב את הצ'אט הזה?"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:119
+#: ../app/qml/middleware/ChatMiddleware.qml:120
 msgid "Leave"
 msgstr "לצאת"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:135
+#: ../app/qml/middleware/ChatMiddleware.qml:136
 msgid "Join group"
 msgstr "הצטרפות לקבוצה"
 
@@ -545,31 +557,23 @@ msgstr "בחר יעד או בטל ..."
 msgid "or cancel the operation"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:254
+#: ../app/qml/pages/ChatListPage.qml:260
 msgid "Leave chat"
 msgstr "צא מהצ'אט"
 
-#: ../app/qml/pages/ChatListPage.qml:270 ../app/qml/pages/UserListPage.qml:131
+#: ../app/qml/pages/ChatListPage.qml:276 ../app/qml/pages/UserListPage.qml:131
 msgid "Info"
 msgstr "מידע"
 
-#: ../app/qml/pages/ChatListPage.qml:275
+#: ../app/qml/pages/ChatListPage.qml:281
 msgid "Un/pin"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:498
+#: ../app/qml/pages/ChatListPage.qml:504
 msgid "Do you want to forward the selected messages to %1?"
 msgstr "האם ברצונך להעביר את ההודעות שנבחרו אל %1?"
 
-#: ../app/qml/pages/ChatListPage.qml:513 ../app/qml/pages/ChatListPage.qml:538
-msgid "Enter optional message..."
-msgstr "הזן הודעה אופציונלית ..."
-
-#: ../app/qml/pages/ChatListPage.qml:521
-msgid "Do you want to send the imported files to %1?"
-msgstr "האם ברצונך לשלוח את הקבצים המיובאים ל %1?"
-
-#: ../app/qml/pages/ChatListPage.qml:522
+#: ../app/qml/pages/ChatListPage.qml:527
 msgid "Do you want to send the imported text to %1?"
 msgstr "לשלוח את ההודעות המיובאות אל %1?"
 
@@ -665,55 +669,55 @@ msgstr "הוספת איש קשר"
 msgid "Report spam and leave"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:363
+#: ../app/qml/pages/MessageListPage.qml:360
 msgid "You are not allowed to post in this channel"
 msgstr "אינך רשאי לפרסם בערוץ זה"
 
-#: ../app/qml/pages/MessageListPage.qml:367
+#: ../app/qml/pages/MessageListPage.qml:364
 msgid "Waiting for other party to accept the secret chat..."
 msgstr "מחכה שהצד השני יאשר את הצ'אט הסודי ..."
 
-#: ../app/qml/pages/MessageListPage.qml:369
+#: ../app/qml/pages/MessageListPage.qml:366
 msgid "Secret chat has been closed"
 msgstr "הצ'אט הסודי נסגר"
 
-#: ../app/qml/pages/MessageListPage.qml:377
+#: ../app/qml/pages/MessageListPage.qml:374
 msgid "You left this group"
 msgstr "עזבת את הקבוצה"
 
-#: ../app/qml/pages/MessageListPage.qml:380
+#: ../app/qml/pages/MessageListPage.qml:377
 msgid "You have been banned"
 msgstr "נחסמת"
 
-#: ../app/qml/pages/MessageListPage.qml:383
+#: ../app/qml/pages/MessageListPage.qml:380
 msgid "You are not allowed to post in this group"
 msgstr "אסור לך לפרסם בקבוצה הזאת"
 
-#: ../app/qml/pages/MessageListPage.qml:387
+#: ../app/qml/pages/MessageListPage.qml:384
 msgid "You can't write here. Reason unkown"
 msgstr "אסור לך לכתוב כאן. הסיבה לא ידועה"
 
-#: ../app/qml/pages/MessageListPage.qml:410
+#: ../app/qml/pages/MessageListPage.qml:407
 msgid "Join"
 msgstr "הצטרפות"
 
-#: ../app/qml/pages/MessageListPage.qml:548
+#: ../app/qml/pages/MessageListPage.qml:532
 msgid "Type a message..."
 msgstr "הקלד הודעה..."
 
-#: ../app/qml/pages/MessageListPage.qml:782
+#: ../app/qml/pages/MessageListPage.qml:766
 msgid "<<< Swipe to cancel"
 msgstr "החלקה מבטלת >>>"
 
-#: ../app/qml/pages/MessageListPage.qml:892
+#: ../app/qml/pages/MessageListPage.qml:876
 msgid "Do you want to share your location with %1?"
 msgstr "לשתף את המיקום שלך עם %1?"
 
-#: ../app/qml/pages/MessageListPage.qml:905
+#: ../app/qml/pages/MessageListPage.qml:889
 msgid "Requesting location from OS..."
 msgstr "מתבקש מיקום ממערכת ההפעלה…"
 
-#: ../app/qml/pages/MessageListPage.qml:999
+#: ../app/qml/pages/MessageListPage.qml:983
 msgid "Copied message link to clipboard!"
 msgstr ""
 
@@ -969,17 +973,17 @@ msgstr "אופס! שגיאה פנימית."
 msgid "Registration not expected right now"
 msgstr "ההרשמה לא צפויה כעת"
 
-#: ../app/qml/stores/ChatStateStore.qml:43
-#: ../app/qml/stores/ChatStateStore.qml:49
+#: ../app/qml/stores/ChatStateStore.qml:44
+#: ../app/qml/stores/ChatStateStore.qml:50
 #: ../app/qml/stores/SettingsStore.qml:28
 msgid "Error"
 msgstr "שגיאה"
 
-#: ../app/qml/stores/ChatStateStore.qml:43
+#: ../app/qml/stores/ChatStateStore.qml:44
 msgid "No valid location received after 180 seconds!"
 msgstr "לא התקבל מיקום תקין לאחר 180 שניות!"
 
-#: ../app/qml/stores/ChatStateStore.qml:49
+#: ../app/qml/stores/ChatStateStore.qml:50
 msgid "Username <b>@%1</b> not found"
 msgstr "שם המשתמש <b>‎@%1‎</b> לא נמצא"
 
@@ -1001,187 +1005,283 @@ msgstr "אנא התחבר ל- Ubuntu One כדי לקבל התראות."
 msgid "Deleted User"
 msgstr "מחיקה"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:346
+#: ../libs/qtdlib/chat/qtdchat.cpp:349
 msgid "Draft:"
 msgstr "טיוטה:"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:357
+#: ../libs/qtdlib/chat/qtdchat.cpp:360
 msgid "Me"
 msgstr "אני"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:7
-msgid "is doing something..."
+#, fuzzy
+#| msgid "is doing something..."
+msgid "Doing something..."
 msgstr "עושה משהו ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:8
+msgid "is doing something..."
+msgstr "עושה משהו ..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:9
 msgid "are doing something..."
 msgstr "עושים משהו ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:31
+#: ../libs/qtdlib/chat/qtdchataction.cpp:37
+#, fuzzy
+#| msgid "is choosing contact..."
+msgid "Choosing a contact..."
+msgstr "בוחר איש קשר ..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:38
 #, fuzzy
 #| msgid "is choosing contact..."
 msgid "is choosing a contact..."
 msgstr "בוחר איש קשר ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:32
+#: ../libs/qtdlib/chat/qtdchataction.cpp:39
 #, fuzzy
 #| msgid "are choosing contact..."
 msgid "are choosing a contact..."
 msgstr "בוחרים איש קשר ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:39
+#: ../libs/qtdlib/chat/qtdchataction.cpp:46
+#, fuzzy
+#| msgid "is recording..."
+msgid "Recording a video"
+msgstr "מקליט ..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:47
 #, fuzzy
 #| msgid "is recording..."
 msgid "is recording a video..."
 msgstr "מקליט ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:40
+#: ../libs/qtdlib/chat/qtdchataction.cpp:48
 #, fuzzy
 #| msgid "are recording..."
 msgid "are recording a video..."
 msgstr "מקליטים ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:47
+#: ../libs/qtdlib/chat/qtdchataction.cpp:55
+#, fuzzy
+#| msgid "is choosing location..."
+msgid "Choosing a location..."
+msgstr "בוחר מיקום ..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:56
 #, fuzzy
 #| msgid "is choosing location..."
 msgid "is choosing a location..."
 msgstr "בוחר מיקום ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:48
+#: ../libs/qtdlib/chat/qtdchataction.cpp:57
 #, fuzzy
 #| msgid "are choosing location..."
 msgid "are choosing a location..."
 msgstr "בוחרים מיקום ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:55
+#: ../libs/qtdlib/chat/qtdchataction.cpp:64
+#, fuzzy
+#| msgid "is recording..."
+msgid "Recording a video note..."
+msgstr "מקליט ..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:65
 #, fuzzy
 #| msgid "is recording..."
 msgid "is recording a video note..."
 msgstr "מקליט ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:56
+#: ../libs/qtdlib/chat/qtdchataction.cpp:66
 #, fuzzy
 #| msgid "are recording..."
 msgid "are recording a video note..."
 msgstr "מקליטים ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:63
+#: ../libs/qtdlib/chat/qtdchataction.cpp:73
+#, fuzzy
+#| msgid "is recording..."
+msgid "Recording a voice note..."
+msgstr "מקליט ..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:74
 #, fuzzy
 #| msgid "is recording..."
 msgid "is recording a voice note..."
 msgstr "מקליט ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:64
+#: ../libs/qtdlib/chat/qtdchataction.cpp:75
 #, fuzzy
 #| msgid "are recording..."
 msgid "are recording a voice note..."
 msgstr "מקליטים ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:71
+#: ../libs/qtdlib/chat/qtdchataction.cpp:82
+#, fuzzy
+#| msgid "Missing label..."
+msgid "Starting a game..."
+msgstr "חסר תווית ..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:83
 #, fuzzy
 #| msgid "Missing label..."
 msgid "is starting a game..."
 msgstr "חסר תווית ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:72
+#: ../libs/qtdlib/chat/qtdchataction.cpp:84
 #, fuzzy
 #| msgid "are typing..."
 msgid "are starting a game..."
 msgstr "מקלידים ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:79
+#: ../libs/qtdlib/chat/qtdchataction.cpp:91
+#, fuzzy
+#| msgid "is typing..."
+msgid "Typing..."
+msgstr "מקליד..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:92
 msgid "is typing..."
 msgstr "מקליד..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:80
+#: ../libs/qtdlib/chat/qtdchataction.cpp:93
 msgid "are typing..."
 msgstr "מקלידים ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:87
+#: ../libs/qtdlib/chat/qtdchataction.cpp:100
+#, fuzzy
+#| msgid "is doing something..."
+msgid "Uploading a document..."
+msgstr "עושה משהו ..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:101
 #, fuzzy
 #| msgid "is doing something..."
 msgid "is uploading a document..."
 msgstr "עושה משהו ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:88
+#: ../libs/qtdlib/chat/qtdchataction.cpp:102
 #, fuzzy
 #| msgid "are doing something..."
 msgid "are uploading a document..."
 msgstr "עושים משהו ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:95
+#: ../libs/qtdlib/chat/qtdchataction.cpp:109
+#, fuzzy
+#| msgid "is choosing location..."
+msgid "Uploading a photo..."
+msgstr "בוחר מיקום ..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:110
 #, fuzzy
 #| msgid "is choosing location..."
 msgid "is uploading a photo..."
 msgstr "בוחר מיקום ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:96
+#: ../libs/qtdlib/chat/qtdchataction.cpp:111
 #, fuzzy
 #| msgid "are choosing location..."
 msgid "are uploading a photo..."
 msgstr "בוחרים מיקום ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:103
+#: ../libs/qtdlib/chat/qtdchataction.cpp:118
+#, fuzzy
+#| msgid "is choosing location..."
+msgid "Uploading a video..."
+msgstr "בוחר מיקום ..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:119
 #, fuzzy
 #| msgid "is choosing location..."
 msgid "is uploading a video..."
 msgstr "בוחר מיקום ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:104
+#: ../libs/qtdlib/chat/qtdchataction.cpp:120
 #, fuzzy
 #| msgid "are choosing location..."
 msgid "are uploading a video..."
 msgstr "בוחרים מיקום ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:111
+#: ../libs/qtdlib/chat/qtdchataction.cpp:127
+#, fuzzy
+#| msgid "are choosing location..."
+msgid "Uploading a video note..."
+msgstr "בוחרים מיקום ..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:128
 msgid "is uploading a video note..."
 msgstr ""
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:112
+#: ../libs/qtdlib/chat/qtdchataction.cpp:129
 #, fuzzy
 #| msgid "are choosing location..."
 msgid "are uploading a video note..."
 msgstr "בוחרים מיקום ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:119
+#: ../libs/qtdlib/chat/qtdchataction.cpp:136
+#, fuzzy
+#| msgid "are choosing location..."
+msgid "Uploading a voice note..."
+msgstr "בוחרים מיקום ..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:137
 msgid "is uploading a voice note..."
 msgstr ""
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:120
+#: ../libs/qtdlib/chat/qtdchataction.cpp:138
 msgid "are uploading a voice note..."
 msgstr ""
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:127
+#: ../libs/qtdlib/chat/qtdchataction.cpp:145
+#, fuzzy
+#| msgid "is choosing location..."
+msgid "Choosing a sticker..."
+msgstr "בוחר מיקום ..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:146
 #, fuzzy
 #| msgid "is choosing location..."
 msgid "is choosing a sticker..."
 msgstr "בוחר מיקום ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:128
+#: ../libs/qtdlib/chat/qtdchataction.cpp:147
 #, fuzzy
 #| msgid "are choosing location..."
 msgid "are choosing a sticker..."
 msgstr "בוחרים מיקום ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:135
+#: ../libs/qtdlib/chat/qtdchataction.cpp:154
+#, fuzzy
+#| msgid "is recording..."
+msgid "Recording audio..."
+msgstr "מקליט ..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:155
 #, fuzzy
 #| msgid "is recording..."
 msgid "is recording audio..."
 msgstr "מקליט ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:136
+#: ../libs/qtdlib/chat/qtdchataction.cpp:156
 #, fuzzy
 #| msgid "are recording..."
 msgid "are recording audio..."
 msgstr "מקליטים ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:143
+#: ../libs/qtdlib/chat/qtdchataction.cpp:163
+#, fuzzy
+#| msgid "is choosing location..."
+msgid "Uploading audio..."
+msgstr "בוחר מיקום ..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:164
 #, fuzzy
 #| msgid "is choosing location..."
 msgid "is uploading audio..."
 msgstr "בוחר מיקום ..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:144
+#: ../libs/qtdlib/chat/qtdchataction.cpp:165
 #, fuzzy
 #| msgid "are choosing location..."
 msgid "are uploading audio..."
@@ -1361,7 +1461,7 @@ msgstr "מקור לא ידוע"
 msgid "Unimplemented:"
 msgstr "לא מיושם:"
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:251
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:252
 msgid "Unread Messages"
 msgstr "הודעות שלא נקראו"
 
@@ -1526,6 +1626,9 @@ msgstr "תמונת פרופיל מעודכנת"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "יש לך הודעה חדשה"
+
+#~ msgid "Do you want to send the imported files to %1?"
+#~ msgstr "האם ברצונך לשלוח את הקבצים המיובאים ל %1?"
 
 #, fuzzy
 #~| msgid "Select destination or cancel..."

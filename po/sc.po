@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-01-15 23:33+0000\n"
+"POT-Creation-Date: 2024-06-03 20:45+0000\n"
 "PO-Revision-Date: 2021-11-21 15:09+0000\n"
 "Last-Translator: Adria <adriamartinmor@gmail.com>\n"
 "Language-Team: Sardinian <https://translate.ubports.com/projects/ubports/"
@@ -22,18 +22,6 @@ msgstr ""
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
 msgstr "In segus"
-
-#: ../app/qml/components/AttachPhotoDialog.qml:9
-msgid "Do you want to attach this in compressed or uncompressed quality?"
-msgstr ""
-
-#: ../app/qml/components/AttachPhotoDialog.qml:11
-msgid "Compressed picture"
-msgstr ""
-
-#: ../app/qml/components/AttachPhotoDialog.qml:12
-msgid "Uncompressed picture"
-msgstr ""
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -80,8 +68,8 @@ msgstr ""
 msgid "Delete"
 msgstr "Cantzella"
 
-#: ../app/qml/components/DeleteDialog.qml:28
-#: ../app/qml/middleware/ChatMiddleware.qml:108
+#: ../app/qml/components/DeleteDialog.qml:29
+#: ../app/qml/middleware/ChatMiddleware.qml:109
 msgid "Delete for all users"
 msgstr ""
 
@@ -114,17 +102,39 @@ msgstr "AB"
 msgid "Cancel"
 msgstr "Annulla"
 
+#: ../app/qml/components/SendMediaDialog.qml:17
+msgid "Would you like to send text?"
+msgstr ""
+
+#: ../app/qml/components/SendMediaDialog.qml:18
+msgid "Would you like to send file?"
+msgid_plural "Would you like to send files?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../app/qml/components/SendMediaDialog.qml:20
+#: ../app/qml/components/SendMessageOptionsDialog.qml:21
+#: ../app/qml/pages/ChatListPage.qml:529
+#: ../app/qml/pages/MessageListPage.qml:878
+msgid "Send"
+msgstr "Imbia"
+
+#: ../app/qml/components/SendMediaDialog.qml:83
+#, fuzzy
+#| msgid "Send message"
+msgid "Send uncompressed"
+msgstr "Imbia su messàgiu"
+
+#: ../app/qml/components/SendMediaDialog.qml:119
+#: ../app/qml/pages/ChatListPage.qml:519 ../app/qml/pages/ChatListPage.qml:543
+msgid "Enter optional message..."
+msgstr "Iscrie unu messàgiu optzionale..."
+
 #: ../app/qml/components/SendMessageOptionsDialog.qml:20
 #, fuzzy
 #| msgid "Saved Messages"
 msgid "Send Message options"
 msgstr "Messàgios sarvados"
-
-#: ../app/qml/components/SendMessageOptionsDialog.qml:21
-#: ../app/qml/pages/ChatListPage.qml:524
-#: ../app/qml/pages/MessageListPage.qml:894
-msgid "Send"
-msgstr "Imbia"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:29
 #, fuzzy
@@ -228,7 +238,7 @@ msgid "Copy link"
 msgstr "Còpia"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:88
-#: ../app/qml/pages/ChatListPage.qml:500
+#: ../app/qml/pages/ChatListPage.qml:506
 msgid "Forward"
 msgstr "Torra a imbiare"
 
@@ -370,24 +380,24 @@ msgstr "Messàgiu no suportadu"
 msgid "Unknown message type, see logfile for details..."
 msgstr "Genia de messàgiu disconnota. Leghe is detàllios in su registru..."
 
-#: ../app/qml/middleware/ChatMiddleware.qml:106
+#: ../app/qml/middleware/ChatMiddleware.qml:107
 msgid "Are you sure you want to clear the history?"
 msgstr "Seguru chi boles isboidare sa cronologia?"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:107
-#: ../app/qml/pages/ChatListPage.qml:259
+#: ../app/qml/middleware/ChatMiddleware.qml:108
+#: ../app/qml/pages/ChatListPage.qml:265
 msgid "Clear history"
 msgstr "Isbòida sa cronologia"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:118
+#: ../app/qml/middleware/ChatMiddleware.qml:119
 msgid "Are you sure you want to leave this chat?"
 msgstr "Seguru chi boles essire dae custa tzarrada?"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:119
+#: ../app/qml/middleware/ChatMiddleware.qml:120
 msgid "Leave"
 msgstr "Essi·nche"
 
-#: ../app/qml/middleware/ChatMiddleware.qml:135
+#: ../app/qml/middleware/ChatMiddleware.qml:136
 msgid "Join group"
 msgstr "Aderi a su grupu"
 
@@ -538,31 +548,23 @@ msgstr "Sèbera una destinatzione o annulla..."
 msgid "or cancel the operation"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:254
+#: ../app/qml/pages/ChatListPage.qml:260
 msgid "Leave chat"
 msgstr "Essi·nche dae sa tzarrada"
 
-#: ../app/qml/pages/ChatListPage.qml:270 ../app/qml/pages/UserListPage.qml:131
+#: ../app/qml/pages/ChatListPage.qml:276 ../app/qml/pages/UserListPage.qml:131
 msgid "Info"
 msgstr "Informatziones"
 
-#: ../app/qml/pages/ChatListPage.qml:275
+#: ../app/qml/pages/ChatListPage.qml:281
 msgid "Un/pin"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:498
+#: ../app/qml/pages/ChatListPage.qml:504
 msgid "Do you want to forward the selected messages to %1?"
 msgstr "Boles torrare a imbiare is messàgios seletzionados a %1?"
 
-#: ../app/qml/pages/ChatListPage.qml:513 ../app/qml/pages/ChatListPage.qml:538
-msgid "Enter optional message..."
-msgstr "Iscrie unu messàgiu optzionale..."
-
-#: ../app/qml/pages/ChatListPage.qml:521
-msgid "Do you want to send the imported files to %1?"
-msgstr "Boles imbiare is archìvios importados a %1?"
-
-#: ../app/qml/pages/ChatListPage.qml:522
+#: ../app/qml/pages/ChatListPage.qml:527
 msgid "Do you want to send the imported text to %1?"
 msgstr "Boles imbiare su testu importadu a %1?"
 
@@ -657,55 +659,55 @@ msgstr "Agiunghe cuntatu"
 msgid "Report spam and leave"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:363
+#: ../app/qml/pages/MessageListPage.qml:360
 msgid "You are not allowed to post in this channel"
 msgstr "Non podes publicare in custu canale"
 
-#: ../app/qml/pages/MessageListPage.qml:367
+#: ../app/qml/pages/MessageListPage.qml:364
 msgid "Waiting for other party to accept the secret chat..."
 msgstr "Isetende chi s'àtera parte atzetet sa tzarrada segreta..."
 
-#: ../app/qml/pages/MessageListPage.qml:369
+#: ../app/qml/pages/MessageListPage.qml:366
 msgid "Secret chat has been closed"
 msgstr "Tzarrada segreta serrada"
 
-#: ../app/qml/pages/MessageListPage.qml:377
+#: ../app/qml/pages/MessageListPage.qml:374
 msgid "You left this group"
 msgstr "As lassadu custu grupu"
 
-#: ../app/qml/pages/MessageListPage.qml:380
+#: ../app/qml/pages/MessageListPage.qml:377
 msgid "You have been banned"
 msgstr "T'ant bandidu"
 
-#: ../app/qml/pages/MessageListPage.qml:383
+#: ../app/qml/pages/MessageListPage.qml:380
 msgid "You are not allowed to post in this group"
 msgstr "Non podes publicare in custu grupu"
 
-#: ../app/qml/pages/MessageListPage.qml:387
+#: ../app/qml/pages/MessageListPage.qml:384
 msgid "You can't write here. Reason unkown"
 msgstr "Non podes iscrìere inoghe. Resone disconnota"
 
-#: ../app/qml/pages/MessageListPage.qml:410
+#: ../app/qml/pages/MessageListPage.qml:407
 msgid "Join"
 msgstr "Aderi"
 
-#: ../app/qml/pages/MessageListPage.qml:548
+#: ../app/qml/pages/MessageListPage.qml:532
 msgid "Type a message..."
 msgstr "Iscrie unu messàgiu..."
 
-#: ../app/qml/pages/MessageListPage.qml:782
+#: ../app/qml/pages/MessageListPage.qml:766
 msgid "<<< Swipe to cancel"
 msgstr "<<< Iscurre pro annullare"
 
-#: ../app/qml/pages/MessageListPage.qml:892
+#: ../app/qml/pages/MessageListPage.qml:876
 msgid "Do you want to share your location with %1?"
 msgstr "Boles cumpartzire sa positzione tua cun %1?"
 
-#: ../app/qml/pages/MessageListPage.qml:905
+#: ../app/qml/pages/MessageListPage.qml:889
 msgid "Requesting location from OS..."
 msgstr "Rechedende sa positzione a su SO..."
 
-#: ../app/qml/pages/MessageListPage.qml:999
+#: ../app/qml/pages/MessageListPage.qml:983
 msgid "Copied message link to clipboard!"
 msgstr ""
 
@@ -969,17 +971,17 @@ msgstr "Cess! Faddina interna."
 msgid "Registration not expected right now"
 msgstr "Registratzione no isetada immoe"
 
-#: ../app/qml/stores/ChatStateStore.qml:43
-#: ../app/qml/stores/ChatStateStore.qml:49
+#: ../app/qml/stores/ChatStateStore.qml:44
+#: ../app/qml/stores/ChatStateStore.qml:50
 #: ../app/qml/stores/SettingsStore.qml:28
 msgid "Error"
 msgstr "Faddina"
 
-#: ../app/qml/stores/ChatStateStore.qml:43
+#: ../app/qml/stores/ChatStateStore.qml:44
 msgid "No valid location received after 180 seconds!"
 msgstr "Nissuna positzione vàlida retzida a pustis de 180 segundos"
 
-#: ../app/qml/stores/ChatStateStore.qml:49
+#: ../app/qml/stores/ChatStateStore.qml:50
 msgid "Username <b>@%1</b> not found"
 msgstr "Nòmine utente <b>@%1</b> no agatadu"
 
@@ -1001,193 +1003,289 @@ msgstr "Connete·ti a Ubuntu One pro retzire notìficas Push."
 msgid "Deleted User"
 msgstr "Cantzella"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:346
+#: ../libs/qtdlib/chat/qtdchat.cpp:349
 msgid "Draft:"
 msgstr "Abbotzu:"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:357
+#: ../libs/qtdlib/chat/qtdchat.cpp:360
 msgid "Me"
 msgstr "Deo"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:7
-msgid "is doing something..."
+#, fuzzy
+#| msgid "is doing something..."
+msgid "Doing something..."
 msgstr "est faghende carchi cosa..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:8
+msgid "is doing something..."
+msgstr "est faghende carchi cosa..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:9
 msgid "are doing something..."
 msgstr "sunt faghende carchi cosa..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:31
+#: ../libs/qtdlib/chat/qtdchataction.cpp:37
+#, fuzzy
+#| msgid "is choosing contact..."
+msgid "Choosing a contact..."
+msgstr "est seberende unu cuntatu..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:38
 #, fuzzy
 #| msgid "is choosing contact..."
 msgid "is choosing a contact..."
 msgstr "est seberende unu cuntatu..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:32
+#: ../libs/qtdlib/chat/qtdchataction.cpp:39
 #, fuzzy
 #| msgid "are choosing contact..."
 msgid "are choosing a contact..."
 msgstr "sunt seberende unu cuntatu..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:39
+#: ../libs/qtdlib/chat/qtdchataction.cpp:46
+#, fuzzy
+#| msgid "is recording..."
+msgid "Recording a video"
+msgstr "est registrende..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:47
 #, fuzzy
 #| msgid "is recording..."
 msgid "is recording a video..."
 msgstr "est registrende..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:40
+#: ../libs/qtdlib/chat/qtdchataction.cpp:48
 #, fuzzy
 #| msgid "are recording..."
 msgid "are recording a video..."
 msgstr "sunt registrende..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:47
+#: ../libs/qtdlib/chat/qtdchataction.cpp:55
+#, fuzzy
+#| msgid "is choosing location..."
+msgid "Choosing a location..."
+msgstr "est seberende una positzione..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:56
 #, fuzzy
 #| msgid "is choosing location..."
 msgid "is choosing a location..."
 msgstr "est seberende una positzione..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:48
+#: ../libs/qtdlib/chat/qtdchataction.cpp:57
 #, fuzzy
 #| msgid "are choosing location..."
 msgid "are choosing a location..."
 msgstr "sunt seberende una positzione..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:55
+#: ../libs/qtdlib/chat/qtdchataction.cpp:64
+#, fuzzy
+#| msgid "sent a video note"
+msgid "Recording a video note..."
+msgstr "at imbiadu una nota de vìdeu"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:65
 #, fuzzy
 #| msgid "sent a video note"
 msgid "is recording a video note..."
 msgstr "at imbiadu una nota de vìdeu"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:56
+#: ../libs/qtdlib/chat/qtdchataction.cpp:66
 #, fuzzy
 #| msgid "are recording..."
 msgid "are recording a video note..."
 msgstr "sunt registrende..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:63
+#: ../libs/qtdlib/chat/qtdchataction.cpp:73
+#, fuzzy
+#| msgid "sent a voice note"
+msgid "Recording a voice note..."
+msgstr "at imbiadu unu messàgiu vocale"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:74
 #, fuzzy
 #| msgid "sent a voice note"
 msgid "is recording a voice note..."
 msgstr "at imbiadu unu messàgiu vocale"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:64
+#: ../libs/qtdlib/chat/qtdchataction.cpp:75
 #, fuzzy
 #| msgid "are recording..."
 msgid "are recording a voice note..."
 msgstr "sunt registrende..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:71
+#: ../libs/qtdlib/chat/qtdchataction.cpp:82
+#, fuzzy
+#| msgid "Missing label..."
+msgid "Starting a game..."
+msgstr "Ammancat s'eticheta..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:83
 #, fuzzy
 #| msgid "Missing label..."
 msgid "is starting a game..."
 msgstr "Ammancat s'eticheta..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:72
+#: ../libs/qtdlib/chat/qtdchataction.cpp:84
 #, fuzzy
 #| msgid "are typing..."
 msgid "are starting a game..."
 msgstr "sunt iscriende..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:79
+#: ../libs/qtdlib/chat/qtdchataction.cpp:91
+#, fuzzy
+#| msgid "is typing..."
+msgid "Typing..."
+msgstr "est iscriende..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:92
 msgid "is typing..."
 msgstr "est iscriende..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:80
+#: ../libs/qtdlib/chat/qtdchataction.cpp:93
 msgid "are typing..."
 msgstr "sunt iscriende..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:87
+#: ../libs/qtdlib/chat/qtdchataction.cpp:100
+#, fuzzy
+#| msgid "is doing something..."
+msgid "Uploading a document..."
+msgstr "est faghende carchi cosa..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:101
 #, fuzzy
 #| msgid "is doing something..."
 msgid "is uploading a document..."
 msgstr "est faghende carchi cosa..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:88
+#: ../libs/qtdlib/chat/qtdchataction.cpp:102
 #, fuzzy
 #| msgid "are doing something..."
 msgid "are uploading a document..."
 msgstr "sunt faghende carchi cosa..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:95
+#: ../libs/qtdlib/chat/qtdchataction.cpp:109
+#, fuzzy
+#| msgid "is choosing location..."
+msgid "Uploading a photo..."
+msgstr "est seberende una positzione..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:110
 #, fuzzy
 #| msgid "is choosing location..."
 msgid "is uploading a photo..."
 msgstr "est seberende una positzione..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:96
+#: ../libs/qtdlib/chat/qtdchataction.cpp:111
 #, fuzzy
 #| msgid "are choosing location..."
 msgid "are uploading a photo..."
 msgstr "sunt seberende una positzione..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:103
+#: ../libs/qtdlib/chat/qtdchataction.cpp:118
+#, fuzzy
+#| msgid "is choosing location..."
+msgid "Uploading a video..."
+msgstr "est seberende una positzione..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:119
 #, fuzzy
 #| msgid "is choosing location..."
 msgid "is uploading a video..."
 msgstr "est seberende una positzione..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:104
+#: ../libs/qtdlib/chat/qtdchataction.cpp:120
 #, fuzzy
 #| msgid "are choosing location..."
 msgid "are uploading a video..."
 msgstr "sunt seberende una positzione..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:111
+#: ../libs/qtdlib/chat/qtdchataction.cpp:127
+#, fuzzy
+#| msgid "sent a video note"
+msgid "Uploading a video note..."
+msgstr "at imbiadu una nota de vìdeu"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:128
 #, fuzzy
 #| msgid "sent a video note"
 msgid "is uploading a video note..."
 msgstr "at imbiadu una nota de vìdeu"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:112
+#: ../libs/qtdlib/chat/qtdchataction.cpp:129
 #, fuzzy
 #| msgid "sent a video note"
 msgid "are uploading a video note..."
 msgstr "at imbiadu una nota de vìdeu"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:119
+#: ../libs/qtdlib/chat/qtdchataction.cpp:136
+#, fuzzy
+#| msgid "sent a voice note"
+msgid "Uploading a voice note..."
+msgstr "at imbiadu unu messàgiu vocale"
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:137
 #, fuzzy
 #| msgid "sent a voice note"
 msgid "is uploading a voice note..."
 msgstr "at imbiadu unu messàgiu vocale"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:120
+#: ../libs/qtdlib/chat/qtdchataction.cpp:138
 #, fuzzy
 #| msgid "sent a voice note"
 msgid "are uploading a voice note..."
 msgstr "at imbiadu unu messàgiu vocale"
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:127
+#: ../libs/qtdlib/chat/qtdchataction.cpp:145
+#, fuzzy
+#| msgid "is choosing location..."
+msgid "Choosing a sticker..."
+msgstr "est seberende una positzione..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:146
 #, fuzzy
 #| msgid "is choosing location..."
 msgid "is choosing a sticker..."
 msgstr "est seberende una positzione..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:128
+#: ../libs/qtdlib/chat/qtdchataction.cpp:147
 #, fuzzy
 #| msgid "are choosing location..."
 msgid "are choosing a sticker..."
 msgstr "sunt seberende una positzione..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:135
+#: ../libs/qtdlib/chat/qtdchataction.cpp:154
+#, fuzzy
+#| msgid "is recording..."
+msgid "Recording audio..."
+msgstr "est registrende..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:155
 #, fuzzy
 #| msgid "is recording..."
 msgid "is recording audio..."
 msgstr "est registrende..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:136
+#: ../libs/qtdlib/chat/qtdchataction.cpp:156
 #, fuzzy
 #| msgid "are recording..."
 msgid "are recording audio..."
 msgstr "sunt registrende..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:143
+#: ../libs/qtdlib/chat/qtdchataction.cpp:163
+#, fuzzy
+#| msgid "is choosing location..."
+msgid "Uploading audio..."
+msgstr "est seberende una positzione..."
+
+#: ../libs/qtdlib/chat/qtdchataction.cpp:164
 #, fuzzy
 #| msgid "is choosing location..."
 msgid "is uploading audio..."
 msgstr "est seberende una positzione..."
 
-#: ../libs/qtdlib/chat/qtdchataction.cpp:144
+#: ../libs/qtdlib/chat/qtdchataction.cpp:165
 #, fuzzy
 #| msgid "are choosing location..."
 msgid "are uploading audio..."
@@ -1367,7 +1465,7 @@ msgstr "Orìgine disconnotu"
 msgid "Unimplemented:"
 msgstr "No implementadu:"
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:251
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:252
 msgid "Unread Messages"
 msgstr "Messàgios non lèghidos"
 
@@ -1532,6 +1630,9 @@ msgstr "at atualizadu sa foto de su profilu"
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
 msgstr "Tenes unu messàgiu nou"
+
+#~ msgid "Do you want to send the imported files to %1?"
+#~ msgstr "Boles imbiare is archìvios importados a %1?"
 
 #, fuzzy
 #~| msgid "Select destination or cancel..."
