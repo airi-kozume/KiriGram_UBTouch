@@ -3,7 +3,7 @@
 #include "qtdinputmessagephoto.h"
 
 QTdInputMessagePhoto::QTdInputMessagePhoto(QObject *parent)
-    : QTdInputMessageContent(parent)
+    : QTdInputMessageContentAttachmentCaption(parent)
     , m_photo(QString())
     , m_width(0)
     , m_height(0)

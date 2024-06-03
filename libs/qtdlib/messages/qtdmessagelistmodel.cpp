@@ -6,12 +6,13 @@
 #include <QTimer>
 #include <QAudioRecorder>
 #include "client/qtdclient.h"
+#include "requests/qtdinputmessagecontentattachmentcaption.h"
 #include "requests/qtdsendmessagerequest.h"
+#include "requests/qtdsendmessagealbumrequest.h"
 #include "requests/qtdgetchathistoryrequest.h"
 #include "requests/qtdeditmessagetextrequest.h"
 #include "requests/qtdeditmessagecaptionrequest.h"
 #include "requests/content/qtdinputmessagetext.h"
-#include "requests/content/qtdinputmessagephoto.h"
 #include "requests/content/qtdinputmessagevideo.h"
 #include "requests/content/qtdinputmessageaudio.h"
 #include "requests/content/qtdinputmessagedocument.h"
@@ -31,6 +32,7 @@
 #include "utils/await.h"
 #include "requests/content/imessageattachmentcontent.h"
 #include "requests/content/imessagecaptioncontent.h"
+#include "requests/content/qtdinputmessagephoto.h"
 #include "chat/requests/qtdreportchatrequest.h"
 
 Q_GLOBAL_STATIC(QAudioRecorder, m_voiceNoteRecorder)
@@ -43,6 +45,7 @@ QTdMessageListModel::QTdMessageListModel(QObject *parent)
     , m_jumpToMessageId(0)
     ,m_highlightJumpedMessage(false)
     , m_isHandleUpdateLastChatMessageConnected(false)
+    , m_mediaSizeExtractor(new QTdMediaSizeExtractor(this))
 {
     m_model = new QQmlObjectListModel<QTdMessage>(this, "", "id");
     connect(QTdClient::instance(), &QTdClient::messages, this, &QTdMessageListModel::handleMessages);
@@ -57,7 +60,6 @@ QTdMessageListModel::QTdMessageListModel(QObject *parent)
 
     // check if m_voiceNoteRecorder has already been setup
     if (m_voiceNoteRecorder->outputLocation() == QUrl("")) {
-        //QAudioRecorder setup
         QScopedPointer<QAudioEncoderSettings> audioSettings(new QAudioEncoderSettings);
         audioSettings->setQuality(QMultimedia::HighQuality);
         audioSettings->setCodec("audio/x-opus");
@@ -71,7 +73,6 @@ QTdMessageListModel::QTdMessageListModel(QObject *parent)
         QString path = QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/ok.ogg";
         m_voiceNoteRecorder->setOutputLocation(QUrl(path));
     }
-
 }
 
 QTdChat *QTdMessageListModel::chat() const
@@ -102,7 +103,7 @@ bool QTdMessageListModel::hasNewer() const
         return false;
     }
 
-    // this fails if the first message is a date label, which achtually should never be the case
+    // this fails if the first message is a date label, which actually should never be the case
     return m_chat->lastMessage()->id() != m_model->first()->id();
 }
 
@@ -460,7 +461,8 @@ void QTdMessageListModel::sendMessage(const QString &fullmessage, const bool cle
     } while (currentMessagePos < plainText.length());
 }
 
-void QTdMessageListModel::setCaptionProperties(IMessageCaptionContent *contentObj, const QString &caption) {
+void QTdMessageListModel::setCaptionProperties(IMessageCaptionContent *contentObj, const QString &caption)
+{
     if (contentObj != nullptr) {
         QString plainText;
         qint32 maxCaptionLength = QTdClient::instance()->getOption("message_caption_length_max").toInt();
@@ -470,13 +472,15 @@ void QTdMessageListModel::setCaptionProperties(IMessageCaptionContent *contentOb
     }
 }
 
-void QTdMessageListModel::setAttachmentProperties(IMessageAttachmentContent *contentObj, const QString &attachmentUrl) {
+void QTdMessageListModel::setAttachmentProperties(IMessageAttachmentContent *contentObj, const QString &attachmentUrl)
+{
     if (contentObj != nullptr) {
         contentObj->setAttachmentPath(attachmentUrl);
     }
 }
 
-void QTdMessageListModel::prepareAndSendAttachmentMessage(QTdInputMessageContent *content, const qint64 &replyToMessageId) {
+void QTdMessageListModel::prepareAndSendAttachmentMessage(QTdInputMessageContent *content, const qint64 &replyToMessageId)
+{
     if (!m_chat) {
         return;
     }
@@ -487,28 +491,65 @@ void QTdMessageListModel::prepareAndSendAttachmentMessage(QTdInputMessageContent
     QTdClient::instance()->sendAsync(request.data(), &QTdClient::message);
 }
 
+void QTdMessageListModel::prepareAndSendAttachmentMessageAlbum(QList<QTdInputMessageContent *> &contents, const qint64 &replyToMessageId)
+{
+    if (!m_chat) {
+        return;
+    }
+    QScopedPointer<QTdSendMessageAlbumRequest> request(new QTdSendMessageAlbumRequest);
+    request->setChatId(m_chat->id());
+    request->setContents(contents);
+    request->setReplyToMessageId(replyToMessageId);
+    QTdClient::instance()->sendAsync(request.data(), &QTdClient::message);
+}
+
+void QTdMessageListModel::sendMedia(const QString &url, const QString &caption, const qint64 &replyToMessageId, InputMessageType inputMessageType)
+{
+    QTdInputMessageContentAttachmentCaption* messageContent(QTdInputMessageContentFactory::create(inputMessageType));
+    setAttachmentProperties(messageContent, url);
+    setCaptionProperties(messageContent, caption);
+    prepareAndSendAttachmentMessage(messageContent, replyToMessageId);
+}
+
 void QTdMessageListModel::sendPhoto(const QString &url, const QString &caption, const qint64 &replyToMessageId)
 {
-    QScopedPointer<QTdInputMessagePhoto> messageContent(new QTdInputMessagePhoto);
-    setAttachmentProperties(messageContent.data(), url);
-    setCaptionProperties(messageContent.data(), caption);
-    prepareAndSendAttachmentMessage(messageContent.data(), replyToMessageId);
+    sendMedia(url, caption, replyToMessageId, Photo);
+}
+
+void QTdMessageListModel::sendPhotoAlbum(const QList<QString> &urls, const QString &caption, const qint64 &replyToMessageId)
+{
+    sendAlbum(urls, caption, replyToMessageId, Photo);
+}
+
+void QTdMessageListModel::sendVideoAlbum(const QList<QString> &urls, const QString &caption, const qint64 &replyToMessageId)
+{
+    sendAlbum(urls, caption, replyToMessageId, Video);
+}
+
+void QTdMessageListModel::sendAlbum(const QList<QString> &urls, const QString &caption, const qint64 &replyToMessageId, const InputMessageType type)
+{
+    //sendMessageAlbum size must be between 2 and 10
+    //so if we have more than 10 urls we send multiple messageAlbum
+    for (int i = 0; i < urls.size(); i+=10) {
+        QList<QTdInputMessageContent *> messageContents;
+        for (int j = 0; j < 10 && j+i < urls.size(); j++) {
+            QTdInputMessageContentAttachmentCaption *messageContent = QTdInputMessageContentFactory::create(type);
+            setAttachmentProperties(messageContent, urls.at(j+i));
+            setCaptionProperties(messageContent, caption);
+            messageContents.append(messageContent);
+        }
+        prepareAndSendAttachmentMessageAlbum(messageContents, replyToMessageId);
+    }
 }
 
 void QTdMessageListModel::sendAudio(const QString &url, const QString &caption, const qint64 &replyToMessageId)
 {
-    QScopedPointer<QTdInputMessageAudio> messageContent(new QTdInputMessageAudio);
-    setAttachmentProperties(messageContent.data(), url);
-    setCaptionProperties(messageContent.data(), caption);
-    prepareAndSendAttachmentMessage(messageContent.data(), replyToMessageId);
+    sendMedia(url, caption, replyToMessageId, Audio);
 }
 
 void QTdMessageListModel::sendVideo(const QString &url, const QString &caption, const qint64 &replyToMessageId)
 {
-    QScopedPointer<QTdInputMessageVideo> messageContent(new QTdInputMessageVideo);
-    setAttachmentProperties(messageContent.data(), url);
-    setCaptionProperties(messageContent.data(), caption);
-    prepareAndSendAttachmentMessage(messageContent.data(), replyToMessageId);
+    sendMedia(url, caption, replyToMessageId, Video);
 }
 
 void QTdMessageListModel::sendContact(const QString &firstName, const QString &lastName, const QString &phone, const qint64 &replyToMessageId)
@@ -522,10 +563,7 @@ void QTdMessageListModel::sendContact(const QString &firstName, const QString &l
 
 void QTdMessageListModel::sendDocument(const QString &url, const QString &caption, const qint64 &replyToMessageId)
 {
-    QScopedPointer<QTdInputMessageDocument> messageContent(new QTdInputMessageDocument);
-    setAttachmentProperties(messageContent.data(), url);
-    setCaptionProperties(messageContent.data(), caption);
-    prepareAndSendAttachmentMessage(messageContent.data(), replyToMessageId);
+    sendMedia(url, caption, replyToMessageId, Document);
 }
 
 void QTdMessageListModel::sendLocation(const double latitude, const double longitude, const qint32 livePeriod)
@@ -624,12 +662,12 @@ void QTdMessageListModel::deleteMessages(const QList<qint64> &messageIds, const 
 
 void QTdMessageListModel::setMessagesRead(QList<qint64> &messages)
 {
-    //TODO: Determine how to detect which messages are in the visible part of the window
+    // TODO: Determine how to detect which messages are in the visible part of the window
     QScopedPointer<QTdViewMessagesRequest> req(new QTdViewMessagesRequest);
     req->setChatId(m_chat->id());
     req->setMessageIds(messages);
     QTdClient::instance()->send(req.data());
-    if(messages.contains(m_chat->lastMessage()->id())) {
+    if (messages.contains(m_chat->lastMessage()->id())) {
         QTdClient::instance()->clearNotificationFor(m_chat->id());
     }
 }
@@ -654,8 +692,7 @@ void QTdMessageListModel::jumpToMessage(const qint64 messageId, const bool isToB
 void QTdMessageListModel::handleUpdateFileGenerationStart(const QJsonObject &json)
 {
     QString destinationPath = json["destination_path"].toString();
-    if (QFile::exists(destinationPath))
-    {
+    if (QFile::exists(destinationPath)) {
         QFile::remove(destinationPath);
     }
 
@@ -672,8 +709,7 @@ void QTdMessageListModel::handleUpdateFileGenerationStart(const QJsonObject &jso
     } else {
         result = QFile::rename(originalPath, destinationPath);
     }
-    if (!result)
-    {
+    if (!result) {
         qWarning() << "Could not move" << originalPath << "to" << destinationPath;
         QJsonObject error = QJsonObject {
             { "@type", "error" },
@@ -690,7 +726,8 @@ void QTdMessageListModel::handleUpdateFileGenerationStop(const QJsonObject &json
     m_fileGenerationId = "";
 }
 
-void QTdMessageListModel::handleUpdateMessageInteractionInfo(const QJsonObject &json) {
+void QTdMessageListModel::handleUpdateMessageInteractionInfo(const QJsonObject &json)
+{
 
     auto chatId = qint64(json["chat_id"].toDouble());
     if (!m_chat || m_chat->id() != chatId) {
@@ -707,7 +744,8 @@ void QTdMessageListModel::handleUpdateMessageInteractionInfo(const QJsonObject &
     message->interactionInfo()->unmarshalJson(interactionInfo);
 }
 
-void QTdMessageListModel::handleRequestMessageLinkCompleted(const QJsonObject &json) {
+void QTdMessageListModel::handleRequestMessageLinkCompleted(const QJsonObject &json)
+{
     auto link = json["link"].toString();
     emit messageLinkReceived(link);
 }
@@ -720,15 +758,14 @@ void QTdMessageListModel::registerVoiceNote(const QString &filename)
 
 void QTdMessageListModel::stopVoiceNote()
 {
-   qWarning() << "Stopping voice note recording";
+    qWarning() << "Stopping voice note recording";
     m_voiceNoteRecorder->stop();
 }
 
 void QTdMessageListModel::deleteVoiceNote(const QString &filename)
 {
     QFile file(filename);
-    if (!file.remove())
-    {
+    if (!file.remove()) {
         qWarning() << "Could not delete temp voice note:" << filename;
     }
 }
@@ -747,40 +784,41 @@ void QTdMessageListModel::reportChat(const QString chatId, const QTdChatReportRe
 
     QScopedPointer<QTdReportChatRequest> req(new QTdReportChatRequest);
     req->setChatId(chatId);
-    //req->setMessageIds(messages);
+    // req->setMessageIds(messages);
     QScopedPointer<QTdChatReportReason> reasonObj;
-    switch(reason) {
-        case QTdChatReportReason::ChatReportReasonChildAbuse:
-            reasonObj.reset(new QTdChatReportReasonChildAbuse());
-            break;
-        case QTdChatReportReason::ChatReportReasonCopyright:
-            reasonObj.reset(new QTdChatReportReasonCopyright());
-            break;
-        case QTdChatReportReason::ChatReportReasonCustom:
-            reasonObj.reset(new QTdChatReportReasonCustom());
-            break;
-        case QTdChatReportReason::ChatReportReasonFake:
-            reasonObj.reset(new QTdChatReportReasonFake());
-            break;
-        case QTdChatReportReason::ChatReportReasonPornography:
-            reasonObj.reset(new QTdChatReportReasonPornograhpy());
-            break;
-        case QTdChatReportReason::ChatReportReasonSpam:
-            reasonObj.reset(new QTdChatReportReasonSpam());
-            break;
-        case QTdChatReportReason::ChatReportReasonUnrelatedLocation:
-            reasonObj.reset(new QTdChatReportReasonUnrelatedLocation());
-            break;
-        case QTdChatReportReason::ChatReportReasonViolence:
-            reasonObj.reset(new QTdChatReportReasonViolence());
-            break;
+    switch (reason) {
+    case QTdChatReportReason::ChatReportReasonChildAbuse:
+        reasonObj.reset(new QTdChatReportReasonChildAbuse());
+        break;
+    case QTdChatReportReason::ChatReportReasonCopyright:
+        reasonObj.reset(new QTdChatReportReasonCopyright());
+        break;
+    case QTdChatReportReason::ChatReportReasonCustom:
+        reasonObj.reset(new QTdChatReportReasonCustom());
+        break;
+    case QTdChatReportReason::ChatReportReasonFake:
+        reasonObj.reset(new QTdChatReportReasonFake());
+        break;
+    case QTdChatReportReason::ChatReportReasonPornography:
+        reasonObj.reset(new QTdChatReportReasonPornograhpy());
+        break;
+    case QTdChatReportReason::ChatReportReasonSpam:
+        reasonObj.reset(new QTdChatReportReasonSpam());
+        break;
+    case QTdChatReportReason::ChatReportReasonUnrelatedLocation:
+        reasonObj.reset(new QTdChatReportReasonUnrelatedLocation());
+        break;
+    case QTdChatReportReason::ChatReportReasonViolence:
+        reasonObj.reset(new QTdChatReportReasonViolence());
+        break;
     }
     req->setReason(reasonObj.data());
     req->setText(text);
     req->sendAsync();
 }
 
-void QTdMessageListModel::requestMessageLink(const QString chatId, const QString messageId) {
+void QTdMessageListModel::requestMessageLink(const QString chatId, const QString messageId)
+{
     QScopedPointer<QTdGetMessageLinkRequest> req(new QTdGetMessageLinkRequest);
     req->setChatId(chatId.toLong());
     req->setMessageId(messageId.toLong());

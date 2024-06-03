@@ -29,6 +29,7 @@ UITK_Popups.Dialog {
     }
 
     UITK.Button {
+        id: confirmButton
         text: dialogue.confirmButtonText
         color: dialogue.confirmButtonColor
         onClicked: {
@@ -45,5 +46,9 @@ UITK_Popups.Dialog {
             dialogue.canceled();
             UITK_Popups.PopupUtils.close(dialogue)
         }
+    }
+
+    function setConfirmButtonEnabled(enabled) {
+        confirmButton.enabled = enabled
     }
 }

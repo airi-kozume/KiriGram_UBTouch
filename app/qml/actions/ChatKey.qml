@@ -15,7 +15,9 @@ KeyTable {
     property string showSendMessageWithOptions
     property string sendMessageWithOptions
     property string sendPhoto
+    property string sendPhotoAlbum
     property string sendVideo
+    property string sendVideoAlbum
     property string sendAudio
     property string sendContact
     property string sendContactParsed

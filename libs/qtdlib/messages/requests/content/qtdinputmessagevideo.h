@@ -7,16 +7,13 @@
 #include <QDebug>
 #include <QScopedPointer>
 
-#include "imessageattachmentcontent.h"
-#include "imessagecaptioncontent.h"
-#include "../qtdinputmessagecontent.h"
+#include "../qtdinputmessagecontentattachmentcaption.h"
 #include "qtdinputthumbnail.h"
 #include "../../../utils/qtdmediatools.h"
 
-class QTdInputMessageVideo : public QTdInputMessageContent, public IMessageCaptionContent, public IMessageAttachmentContent
+class QTdInputMessageVideo : public QTdInputMessageContentAttachmentCaption
 {
     Q_OBJECT
-    Q_INTERFACES(IMessageCaptionContent IMessageAttachmentContent)
 
 public:
     explicit QTdInputMessageVideo(QObject *parent = nullptr);

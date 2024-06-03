@@ -1,7 +1,7 @@
 #include "qtdinputmessageaudio.h"
 
 QTdInputMessageAudio::QTdInputMessageAudio(QObject *parent)
-    : QTdInputMessageContent(parent)
+    : QTdInputMessageContentAttachmentCaption(parent)
     , m_audio(QString())
     , m_caption(QString())
     , m_captionEntities(QJsonArray())

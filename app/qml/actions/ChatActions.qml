@@ -19,7 +19,9 @@ ActionCreator {
     signal showSendMessageWithOptions(string text, string replyId);
     signal sendMessageWithOptions(string text, bool disableNotification, int sendDate, string replyId);
     signal sendPhoto(string url, string text);
+    signal sendPhotoAlbum(var urls, string captionText);
     signal sendVideo(string url, string text);
+    signal sendVideoAlbum(var urls, string captionText);
     signal sendAudio(string url, string text);
     signal sendContact(string url);
     signal sendContactParsed(string firstName, string lastName, string phone);

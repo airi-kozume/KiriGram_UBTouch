@@ -7,6 +7,7 @@
 #include <QtConcurrent>
 #include <QImageReader>
 #include <QEventLoop>
+#include <QFile>
 
 QTdThumbnailExtractor::QTdThumbnailExtractor(QObject *parent)
     : QObject(parent)
@@ -44,11 +45,21 @@ std::tuple<qint32, qint32> QTdMediaSizeExtractor::extractPictureSize(QString pic
 {
     QImageReader reader(picturePath);
     reader.setAutoTransform(true);
-    auto image = reader.read();
-    QSize sizeOfImage = image.size();
+    QSize sizeOfImage = reader.size();
     int height = sizeOfImage.height();
     int width = sizeOfImage.width();
     return std::make_tuple(width, height);
+}
+
+bool QTdMediaSizeExtractor::canBeSendCompressed(QString picturePath) {
+    QImageReader reader(picturePath);
+    reader.setAutoTransform(true);
+    QSize sizeOfImage = reader.size();
+    int height = sizeOfImage.height();
+    int width = sizeOfImage.width();
+    QFile file(picturePath);
+    qDebug() << "path: " << picturePath << ", height: " << height << ", width: " << width << ", size: " << file.size();
+    return height + width <= 10000 && width / height <= 20.0 && file.size() <= 10485760;
 }
 
 // TODO see include file

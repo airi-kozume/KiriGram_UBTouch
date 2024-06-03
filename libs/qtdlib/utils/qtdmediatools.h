@@ -33,6 +33,7 @@ public:
     //TODO: This is to be implemented in a smarter way
     //std::tuple<qint32, qint32> extractVideoSize(QString videoPath);
     std::tuple<qint32, qint32> extractPictureSize(QString picturePath);
+    Q_INVOKABLE bool canBeSendCompressed(QString picturePath);
 
 private slots:
     void onMediaMetadataChanged();

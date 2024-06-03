@@ -6,14 +6,11 @@
 #include <QString>
 #include <QDebug>
 
-#include "imessageattachmentcontent.h"
-#include "imessagecaptioncontent.h"
-#include "../qtdinputmessagecontent.h"
+#include "../qtdinputmessagecontentattachmentcaption.h"
 
-class QTdInputMessageDocument : public QTdInputMessageContent, public IMessageCaptionContent, public IMessageAttachmentContent
+class QTdInputMessageDocument : public QTdInputMessageContentAttachmentCaption
 {
     Q_OBJECT
-    Q_INTERFACES(IMessageCaptionContent IMessageAttachmentContent)
 
 public:
     explicit QTdInputMessageDocument(QObject *parent = nullptr);
