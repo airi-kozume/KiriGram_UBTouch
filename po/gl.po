@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-12-22 15:29+0000\n"
+"POT-Creation-Date: 2024-01-15 23:33+0000\n"
 "PO-Revision-Date: 2021-05-21 16:47+0000\n"
 "Last-Translator: Davidrebolomaga <davidre345@hotmail.com>\n"
 "Language-Team: Galician <https://translate.ubports.com/projects/ubports/"
@@ -73,7 +73,7 @@ msgstr "A mensaxe eliminarase só para ti. De verdade queres eliminalo?"
 #: ../app/qml/delegates/MessageBubbleItem.qml:37
 #: ../app/qml/middleware/SettingsMiddleware.qml:28
 #: ../app/qml/pages/ProxyManagementPage.qml:78
-#: ../app/qml/pages/SettingsPage.qml:166 ../app/qml/pages/UserListPage.qml:121
+#: ../app/qml/pages/SettingsPage.qml:193 ../app/qml/pages/UserListPage.qml:121
 #: ../app/qml/pages/UserListPage.qml:215
 msgid "Delete"
 msgstr "Eliminar"
@@ -120,7 +120,7 @@ msgstr "Mensaxes gardadas"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:524
-#: ../app/qml/pages/MessageListPage.qml:898
+#: ../app/qml/pages/MessageListPage.qml:894
 msgid "Send"
 msgstr "Enviar"
 
@@ -225,7 +225,7 @@ msgstr "Información do paquete de adhesivos"
 msgid "Copy link"
 msgstr "Copiar"
 
-#: ../app/qml/delegates/MessageBubbleItem.qml:89
+#: ../app/qml/delegates/MessageBubbleItem.qml:88
 #: ../app/qml/pages/ChatListPage.qml:500
 msgid "Forward"
 msgstr "Reenviar"
@@ -300,7 +300,7 @@ msgid "Forwarded from %1"
 msgstr "Reenviar desde %1"
 
 #. TRANSLATORS: This is the duration of a phone call in hours:minutes:seconds format
-#: ../app/qml/delegates/MessageContentCall.qml:59
+#: ../app/qml/delegates/MessageContentCall.qml:62
 msgid "Duration: %1:%2:%3"
 msgstr "Duración: %1:%2:%3"
 
@@ -636,75 +636,75 @@ msgstr[1] ", %1 en liña"
 msgid "Telegram"
 msgstr "Telegram"
 
-#: ../app/qml/pages/MessageListPage.qml:228
+#: ../app/qml/pages/MessageListPage.qml:226
 #, fuzzy
 #| msgid "Unknown joined group"
 msgid "Unknown contact"
 msgstr "Un descoñecido uniuse ao grupo"
 
-#: ../app/qml/pages/MessageListPage.qml:230
+#: ../app/qml/pages/MessageListPage.qml:228
 msgid "You were added to an unknown chat"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:244
+#: ../app/qml/pages/MessageListPage.qml:242
 #, fuzzy
 #| msgid "Add Contact"
 msgid "Add to contacts"
 msgstr "Engadir Contacto"
 
-#: ../app/qml/pages/MessageListPage.qml:246
+#: ../app/qml/pages/MessageListPage.qml:244
 msgid "Report spam and leave"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:367
+#: ../app/qml/pages/MessageListPage.qml:363
 msgid "You are not allowed to post in this channel"
 msgstr "Non podes publicar a esta canle"
 
-#: ../app/qml/pages/MessageListPage.qml:371
+#: ../app/qml/pages/MessageListPage.qml:367
 msgid "Waiting for other party to accept the secret chat..."
 msgstr "Estase esperando que a outra parte acepta a conversa secreta..."
 
-#: ../app/qml/pages/MessageListPage.qml:373
+#: ../app/qml/pages/MessageListPage.qml:369
 msgid "Secret chat has been closed"
 msgstr "A conversa secreta foi pechada"
 
-#: ../app/qml/pages/MessageListPage.qml:381
+#: ../app/qml/pages/MessageListPage.qml:377
 msgid "You left this group"
 msgstr "Saíches deste grupo"
 
-#: ../app/qml/pages/MessageListPage.qml:384
+#: ../app/qml/pages/MessageListPage.qml:380
 msgid "You have been banned"
 msgstr "Bloqueáronte"
 
-#: ../app/qml/pages/MessageListPage.qml:387
+#: ../app/qml/pages/MessageListPage.qml:383
 msgid "You are not allowed to post in this group"
 msgstr "Non podes publicar a este grupo"
 
-#: ../app/qml/pages/MessageListPage.qml:391
+#: ../app/qml/pages/MessageListPage.qml:387
 msgid "You can't write here. Reason unkown"
 msgstr "Non podes escribir aquí. Por unha razón descoñecida"
 
-#: ../app/qml/pages/MessageListPage.qml:414
+#: ../app/qml/pages/MessageListPage.qml:410
 msgid "Join"
 msgstr "Unirse"
 
-#: ../app/qml/pages/MessageListPage.qml:552
+#: ../app/qml/pages/MessageListPage.qml:548
 msgid "Type a message..."
 msgstr "Escribir unha mensaxe..."
 
-#: ../app/qml/pages/MessageListPage.qml:786
+#: ../app/qml/pages/MessageListPage.qml:782
 msgid "<<< Swipe to cancel"
 msgstr "<<< Deslice para cancelar"
 
-#: ../app/qml/pages/MessageListPage.qml:896
+#: ../app/qml/pages/MessageListPage.qml:892
 msgid "Do you want to share your location with %1?"
 msgstr "Ten a certeza de compartir a súa posición con %1?"
 
-#: ../app/qml/pages/MessageListPage.qml:909
+#: ../app/qml/pages/MessageListPage.qml:905
 msgid "Requesting location from OS..."
 msgstr "Pedindo localización ao SO..."
 
-#: ../app/qml/pages/MessageListPage.qml:1002
+#: ../app/qml/pages/MessageListPage.qml:999
 msgid "Copied message link to clipboard!"
 msgstr ""
 
@@ -738,7 +738,7 @@ msgstr ""
 "Comprobe a imaxe ou o texto. Se coinciden cos do dispositivo de <b>% 1 </b>, "
 "outórgase a criptografía de extremo a extremo."
 
-#: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:156
+#: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:183
 msgid "Logout"
 msgstr "Rematar sesión"
 
@@ -754,7 +754,11 @@ msgstr "Estado da conexión"
 msgid "Toggle message status indicators"
 msgstr "Cambia o indicador de estado das mensaxes"
 
-#: ../app/qml/pages/SettingsPage.qml:154
+#: ../app/qml/pages/SettingsPage.qml:161
+msgid "Navigate through replied messages"
+msgstr ""
+
+#: ../app/qml/pages/SettingsPage.qml:181
 msgid ""
 "Warning: Logging out will delete all local data from this device, including "
 "secret chats. Are you still sure you want to log out?"
@@ -762,7 +766,7 @@ msgstr ""
 "Aviso: pechar a sesión eliminará todos os datos deste dispositivo, incluíndo "
 "as conversas secretas. Seguro que aínda desexa pechar a sesión?"
 
-#: ../app/qml/pages/SettingsPage.qml:164
+#: ../app/qml/pages/SettingsPage.qml:191
 msgid ""
 "Warning: Deleting the account will delete all the data you ever received or "
 "sent using telegram except for data you have explicitly saved outside the "
@@ -963,17 +967,17 @@ msgstr "Oops! Erro interno."
 msgid "Registration not expected right now"
 msgstr "Agora non se espera un rexistro"
 
-#: ../app/qml/stores/ChatStateStore.qml:42
-#: ../app/qml/stores/ChatStateStore.qml:48
-#: ../app/qml/stores/SettingsStore.qml:26
+#: ../app/qml/stores/ChatStateStore.qml:43
+#: ../app/qml/stores/ChatStateStore.qml:49
+#: ../app/qml/stores/SettingsStore.qml:28
 msgid "Error"
 msgstr "Erro"
 
-#: ../app/qml/stores/ChatStateStore.qml:42
+#: ../app/qml/stores/ChatStateStore.qml:43
 msgid "No valid location received after 180 seconds!"
 msgstr "Despois de 180 segundos non se recibiu ningunha posición válida!"
 
-#: ../app/qml/stores/ChatStateStore.qml:48
+#: ../app/qml/stores/ChatStateStore.qml:49
 msgid "Username <b>@%1</b> not found"
 msgstr "Non se atopou o nome de usuario <b>@%1</b>"
 
@@ -1357,7 +1361,7 @@ msgstr "Un descoñecido uniuse ao grupo"
 msgid "Unimplemented:"
 msgstr "Sen implementación:"
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:252
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:251
 msgid "Unread Messages"
 msgstr "Mensaxes non lidas"
 

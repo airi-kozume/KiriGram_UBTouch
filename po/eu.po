@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-12-22 15:29+0000\n"
+"POT-Creation-Date: 2024-01-15 23:33+0000\n"
 "PO-Revision-Date: 2023-01-20 19:54+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Basque <https://hosted.weblate.org/projects/ubports/teleports/"
@@ -74,7 +74,7 @@ msgstr ""
 #: ../app/qml/delegates/MessageBubbleItem.qml:37
 #: ../app/qml/middleware/SettingsMiddleware.qml:28
 #: ../app/qml/pages/ProxyManagementPage.qml:78
-#: ../app/qml/pages/SettingsPage.qml:166 ../app/qml/pages/UserListPage.qml:121
+#: ../app/qml/pages/SettingsPage.qml:193 ../app/qml/pages/UserListPage.qml:121
 #: ../app/qml/pages/UserListPage.qml:215
 msgid "Delete"
 msgstr "Ezabatu"
@@ -122,7 +122,7 @@ msgstr "Gordetako mezuak"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:524
-#: ../app/qml/pages/MessageListPage.qml:898
+#: ../app/qml/pages/MessageListPage.qml:894
 msgid "Send"
 msgstr ""
 
@@ -225,7 +225,7 @@ msgstr "Eranskailu sortaren informazioa"
 msgid "Copy link"
 msgstr "Kopiatu"
 
-#: ../app/qml/delegates/MessageBubbleItem.qml:89
+#: ../app/qml/delegates/MessageBubbleItem.qml:88
 #: ../app/qml/pages/ChatListPage.qml:500
 msgid "Forward"
 msgstr "Birbidali"
@@ -316,7 +316,7 @@ msgid "Forwarded from %1"
 msgstr "Birbidali"
 
 #. TRANSLATORS: This is the duration of a phone call in hours:minutes:seconds format
-#: ../app/qml/delegates/MessageContentCall.qml:59
+#: ../app/qml/delegates/MessageContentCall.qml:62
 #, fuzzy
 msgid "Duration: %1:%2:%3"
 msgstr "Iraupena: %1.%2"
@@ -664,77 +664,77 @@ msgstr[1] "Lineaz kanpo"
 msgid "Telegram"
 msgstr "Telegram"
 
-#: ../app/qml/pages/MessageListPage.qml:228
+#: ../app/qml/pages/MessageListPage.qml:226
 #, fuzzy
 #| msgid "%1 joined the group"
 msgid "Unknown contact"
 msgstr "%1 taldera batu da"
 
-#: ../app/qml/pages/MessageListPage.qml:230
+#: ../app/qml/pages/MessageListPage.qml:228
 msgid "You were added to an unknown chat"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:244
+#: ../app/qml/pages/MessageListPage.qml:242
 msgid "Add to contacts"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:246
+#: ../app/qml/pages/MessageListPage.qml:244
 msgid "Report spam and leave"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:367
+#: ../app/qml/pages/MessageListPage.qml:363
 msgid "You are not allowed to post in this channel"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:371
+#: ../app/qml/pages/MessageListPage.qml:367
 msgid "Waiting for other party to accept the secret chat..."
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:373
+#: ../app/qml/pages/MessageListPage.qml:369
 #, fuzzy
 msgid "Secret chat has been closed"
 msgstr "deia amaitu egin da"
 
-#: ../app/qml/pages/MessageListPage.qml:381
+#: ../app/qml/pages/MessageListPage.qml:377
 #, fuzzy
 msgid "You left this group"
 msgstr "%1 (e)k taldea utzi du"
 
-#: ../app/qml/pages/MessageListPage.qml:384
+#: ../app/qml/pages/MessageListPage.qml:380
 #, fuzzy
 #| msgid "You have a new message"
 msgid "You have been banned"
 msgstr "Mezu berri bat daukazu"
 
-#: ../app/qml/pages/MessageListPage.qml:387
+#: ../app/qml/pages/MessageListPage.qml:383
 msgid "You are not allowed to post in this group"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:391
+#: ../app/qml/pages/MessageListPage.qml:387
 msgid "You can't write here. Reason unkown"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:414
+#: ../app/qml/pages/MessageListPage.qml:410
 msgid "Join"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:552
+#: ../app/qml/pages/MessageListPage.qml:548
 msgid "Type a message..."
 msgstr "Mezu bat idatzi..."
 
-#: ../app/qml/pages/MessageListPage.qml:786
+#: ../app/qml/pages/MessageListPage.qml:782
 msgid "<<< Swipe to cancel"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:896
+#: ../app/qml/pages/MessageListPage.qml:892
 msgid "Do you want to share your location with %1?"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:909
+#: ../app/qml/pages/MessageListPage.qml:905
 msgid "Requesting location from OS..."
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:1002
+#: ../app/qml/pages/MessageListPage.qml:999
 msgid "Copied message link to clipboard!"
 msgstr ""
 
@@ -766,7 +766,7 @@ msgid ""
 "device, end-to-end cryptography is granted."
 msgstr ""
 
-#: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:156
+#: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:183
 msgid "Logout"
 msgstr "Saioa itxi"
 
@@ -782,7 +782,11 @@ msgstr ""
 msgid "Toggle message status indicators"
 msgstr ""
 
-#: ../app/qml/pages/SettingsPage.qml:154
+#: ../app/qml/pages/SettingsPage.qml:161
+msgid "Navigate through replied messages"
+msgstr ""
+
+#: ../app/qml/pages/SettingsPage.qml:181
 msgid ""
 "Warning: Logging out will delete all local data from this device, including "
 "secret chats. Are you still sure you want to log out?"
@@ -790,7 +794,7 @@ msgstr ""
 "Adi: Saioa ixteak gailu honetako datu guztiak ezabatuko ditu, berriketa "
 "sekretuak barne. Ziur oraindik saioa itxi nahi duzula?"
 
-#: ../app/qml/pages/SettingsPage.qml:164
+#: ../app/qml/pages/SettingsPage.qml:191
 msgid ""
 "Warning: Deleting the account will delete all the data you ever received or "
 "sent using telegram except for data you have explicitly saved outside the "
@@ -990,17 +994,17 @@ msgstr "Hara! Barne akatsa."
 msgid "Registration not expected right now"
 msgstr "Autentifikazio kodea ez da orain espero"
 
-#: ../app/qml/stores/ChatStateStore.qml:42
-#: ../app/qml/stores/ChatStateStore.qml:48
-#: ../app/qml/stores/SettingsStore.qml:26
+#: ../app/qml/stores/ChatStateStore.qml:43
+#: ../app/qml/stores/ChatStateStore.qml:49
+#: ../app/qml/stores/SettingsStore.qml:28
 msgid "Error"
 msgstr ""
 
-#: ../app/qml/stores/ChatStateStore.qml:42
+#: ../app/qml/stores/ChatStateStore.qml:43
 msgid "No valid location received after 180 seconds!"
 msgstr ""
 
-#: ../app/qml/stores/ChatStateStore.qml:48
+#: ../app/qml/stores/ChatStateStore.qml:49
 msgid "Username <b>@%1</b> not found"
 msgstr ""
 
@@ -1371,7 +1375,7 @@ msgstr "%1 taldera batu da"
 msgid "Unimplemented:"
 msgstr ""
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:252
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:251
 #, fuzzy
 msgid "Unread Messages"
 msgstr "Gordetako mezuak"

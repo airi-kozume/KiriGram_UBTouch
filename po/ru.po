@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-12-22 15:29+0000\n"
+"POT-Creation-Date: 2024-01-15 23:33+0000\n"
 "PO-Revision-Date: 2024-02-22 07:21+0000\n"
 "Last-Translator: Семёнов Герман <GermanAizek@yandex.ru>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/ubports/"
@@ -71,7 +71,7 @@ msgstr ""
 #: ../app/qml/delegates/MessageBubbleItem.qml:37
 #: ../app/qml/middleware/SettingsMiddleware.qml:28
 #: ../app/qml/pages/ProxyManagementPage.qml:78
-#: ../app/qml/pages/SettingsPage.qml:166 ../app/qml/pages/UserListPage.qml:121
+#: ../app/qml/pages/SettingsPage.qml:193 ../app/qml/pages/UserListPage.qml:121
 #: ../app/qml/pages/UserListPage.qml:215
 msgid "Delete"
 msgstr "Удалить"
@@ -117,7 +117,7 @@ msgstr "Параметры отправки сообщений"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:524
-#: ../app/qml/pages/MessageListPage.qml:898
+#: ../app/qml/pages/MessageListPage.qml:894
 msgid "Send"
 msgstr "Отправить"
 
@@ -213,7 +213,7 @@ msgstr "Информация о наборе стикеров"
 msgid "Copy link"
 msgstr "Скопировать ссылку"
 
-#: ../app/qml/delegates/MessageBubbleItem.qml:89
+#: ../app/qml/delegates/MessageBubbleItem.qml:88
 #: ../app/qml/pages/ChatListPage.qml:500
 msgid "Forward"
 msgstr "Переслать"
@@ -289,7 +289,7 @@ msgid "Forwarded from %1"
 msgstr "Переслано от %1"
 
 #. TRANSLATORS: This is the duration of a phone call in hours:minutes:seconds format
-#: ../app/qml/delegates/MessageContentCall.qml:59
+#: ../app/qml/delegates/MessageContentCall.qml:62
 msgid "Duration: %1:%2:%3"
 msgstr "Продолжительность: %1:%2:%3"
 
@@ -622,71 +622,71 @@ msgstr[2] ", %1 в сети"
 msgid "Telegram"
 msgstr "Телеграм"
 
-#: ../app/qml/pages/MessageListPage.qml:228
+#: ../app/qml/pages/MessageListPage.qml:226
 msgid "Unknown contact"
 msgstr "Неизвестный контакт"
 
-#: ../app/qml/pages/MessageListPage.qml:230
+#: ../app/qml/pages/MessageListPage.qml:228
 msgid "You were added to an unknown chat"
 msgstr "Вас добавили к неизвестному чату"
 
-#: ../app/qml/pages/MessageListPage.qml:244
+#: ../app/qml/pages/MessageListPage.qml:242
 msgid "Add to contacts"
 msgstr "Добавить к контактам"
 
-#: ../app/qml/pages/MessageListPage.qml:246
+#: ../app/qml/pages/MessageListPage.qml:244
 msgid "Report spam and leave"
 msgstr "Сообщить о спаме и выйти"
 
-#: ../app/qml/pages/MessageListPage.qml:367
+#: ../app/qml/pages/MessageListPage.qml:363
 msgid "You are not allowed to post in this channel"
 msgstr "У Вас нет прав для отправки сообщений в этом канале"
 
-#: ../app/qml/pages/MessageListPage.qml:371
+#: ../app/qml/pages/MessageListPage.qml:367
 msgid "Waiting for other party to accept the secret chat..."
 msgstr "Ожидайте, когда другой участник присоединится к приватной беседе..."
 
-#: ../app/qml/pages/MessageListPage.qml:373
+#: ../app/qml/pages/MessageListPage.qml:369
 msgid "Secret chat has been closed"
 msgstr "Приватная беседа была закрыта"
 
-#: ../app/qml/pages/MessageListPage.qml:381
+#: ../app/qml/pages/MessageListPage.qml:377
 msgid "You left this group"
 msgstr "Вы покинули эту группу"
 
-#: ../app/qml/pages/MessageListPage.qml:384
+#: ../app/qml/pages/MessageListPage.qml:380
 msgid "You have been banned"
 msgstr "Вас заблокировали"
 
-#: ../app/qml/pages/MessageListPage.qml:387
+#: ../app/qml/pages/MessageListPage.qml:383
 msgid "You are not allowed to post in this group"
 msgstr "Вам запрещено публиковать сообщения в этой группе"
 
-#: ../app/qml/pages/MessageListPage.qml:391
+#: ../app/qml/pages/MessageListPage.qml:387
 msgid "You can't write here. Reason unkown"
 msgstr "Вы не можете писать здесь. Причина неизвестна"
 
-#: ../app/qml/pages/MessageListPage.qml:414
+#: ../app/qml/pages/MessageListPage.qml:410
 msgid "Join"
 msgstr "Присоединиться"
 
-#: ../app/qml/pages/MessageListPage.qml:552
+#: ../app/qml/pages/MessageListPage.qml:548
 msgid "Type a message..."
 msgstr "Написать сообщение..."
 
-#: ../app/qml/pages/MessageListPage.qml:786
+#: ../app/qml/pages/MessageListPage.qml:782
 msgid "<<< Swipe to cancel"
 msgstr "<<< Смахни для отмены"
 
-#: ../app/qml/pages/MessageListPage.qml:896
+#: ../app/qml/pages/MessageListPage.qml:892
 msgid "Do you want to share your location with %1?"
 msgstr "Вы хотите поделиться своим местоположением с %1?"
 
-#: ../app/qml/pages/MessageListPage.qml:909
+#: ../app/qml/pages/MessageListPage.qml:905
 msgid "Requesting location from OS..."
 msgstr "Запрос местоположения у ОС..."
 
-#: ../app/qml/pages/MessageListPage.qml:1002
+#: ../app/qml/pages/MessageListPage.qml:999
 msgid "Copied message link to clipboard!"
 msgstr "Ссылка на сообщение скопирована в буфер обмена!"
 
@@ -720,7 +720,7 @@ msgstr ""
 "Проверьте изображение или текст. Если они совпадают с изображением и текстом "
 "на устройстве <b>%1</b>, то зашифрованное соединение гарантированно."
 
-#: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:156
+#: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:183
 msgid "Logout"
 msgstr "Выйти"
 
@@ -736,7 +736,11 @@ msgstr "Состояние соединения"
 msgid "Toggle message status indicators"
 msgstr "Переключить индикаторы состояния сообщения"
 
-#: ../app/qml/pages/SettingsPage.qml:154
+#: ../app/qml/pages/SettingsPage.qml:161
+msgid "Navigate through replied messages"
+msgstr ""
+
+#: ../app/qml/pages/SettingsPage.qml:181
 msgid ""
 "Warning: Logging out will delete all local data from this device, including "
 "secret chats. Are you still sure you want to log out?"
@@ -744,7 +748,7 @@ msgstr ""
 "Предупреждение: Выход из системы удалит все локальные данные с этого "
 "устройства, включая приватные беседы. Вы всё ещё уверены, что хотите выйти?"
 
-#: ../app/qml/pages/SettingsPage.qml:164
+#: ../app/qml/pages/SettingsPage.qml:191
 msgid ""
 "Warning: Deleting the account will delete all the data you ever received or "
 "sent using telegram except for data you have explicitly saved outside the "
@@ -940,17 +944,17 @@ msgstr "Упс! Внутренняя ошибка."
 msgid "Registration not expected right now"
 msgstr "В настоящий момент регистрация не ожидается"
 
-#: ../app/qml/stores/ChatStateStore.qml:42
-#: ../app/qml/stores/ChatStateStore.qml:48
-#: ../app/qml/stores/SettingsStore.qml:26
+#: ../app/qml/stores/ChatStateStore.qml:43
+#: ../app/qml/stores/ChatStateStore.qml:49
+#: ../app/qml/stores/SettingsStore.qml:28
 msgid "Error"
 msgstr "Ошибка"
 
-#: ../app/qml/stores/ChatStateStore.qml:42
+#: ../app/qml/stores/ChatStateStore.qml:43
 msgid "No valid location received after 180 seconds!"
 msgstr "Не удалось получить корректное местоположение в течение 180 секунд!"
 
-#: ../app/qml/stores/ChatStateStore.qml:48
+#: ../app/qml/stores/ChatStateStore.qml:49
 msgid "Username <b>@%1</b> not found"
 msgstr "Пользователь <b>@%1</b> не найден"
 
@@ -1282,7 +1286,7 @@ msgstr "Неизвестное происхождение"
 msgid "Unimplemented:"
 msgstr "Не реализованное:"
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:252
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:251
 msgid "Unread Messages"
 msgstr "Непрочитанные сообщения"
 

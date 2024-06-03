@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-12-22 15:29+0000\n"
+"POT-Creation-Date: 2024-01-15 23:33+0000\n"
 "PO-Revision-Date: 2024-04-18 07:09+0000\n"
 "Last-Translator: 复予 <clonewith@qq.com>\n"
 "Language-Team: Chinese (Simplified) <https://hosted.weblate.org/projects/"
@@ -67,7 +67,7 @@ msgstr "将只为您删除此消息。您真的要删除吗？"
 #: ../app/qml/delegates/MessageBubbleItem.qml:37
 #: ../app/qml/middleware/SettingsMiddleware.qml:28
 #: ../app/qml/pages/ProxyManagementPage.qml:78
-#: ../app/qml/pages/SettingsPage.qml:166 ../app/qml/pages/UserListPage.qml:121
+#: ../app/qml/pages/SettingsPage.qml:193 ../app/qml/pages/UserListPage.qml:121
 #: ../app/qml/pages/UserListPage.qml:215
 msgid "Delete"
 msgstr "删除"
@@ -111,7 +111,7 @@ msgstr "发送消息设置"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:524
-#: ../app/qml/pages/MessageListPage.qml:898
+#: ../app/qml/pages/MessageListPage.qml:894
 msgid "Send"
 msgstr "发送"
 
@@ -205,7 +205,7 @@ msgstr "贴纸包信息"
 msgid "Copy link"
 msgstr "复制链接"
 
-#: ../app/qml/delegates/MessageBubbleItem.qml:89
+#: ../app/qml/delegates/MessageBubbleItem.qml:88
 #: ../app/qml/pages/ChatListPage.qml:500
 msgid "Forward"
 msgstr "转发"
@@ -279,7 +279,7 @@ msgid "Forwarded from %1"
 msgstr "从 %1 转发"
 
 #. TRANSLATORS: This is the duration of a phone call in hours:minutes:seconds format
-#: ../app/qml/delegates/MessageContentCall.qml:59
+#: ../app/qml/delegates/MessageContentCall.qml:62
 msgid "Duration: %1:%2:%3"
 msgstr "时长：%1:%2:%3"
 
@@ -606,71 +606,71 @@ msgstr[0] "，%1 人在线"
 msgid "Telegram"
 msgstr "Telegram"
 
-#: ../app/qml/pages/MessageListPage.qml:228
+#: ../app/qml/pages/MessageListPage.qml:226
 msgid "Unknown contact"
 msgstr "未知联系人"
 
-#: ../app/qml/pages/MessageListPage.qml:230
+#: ../app/qml/pages/MessageListPage.qml:228
 msgid "You were added to an unknown chat"
 msgstr "您已被添加到未知聊天"
 
-#: ../app/qml/pages/MessageListPage.qml:244
+#: ../app/qml/pages/MessageListPage.qml:242
 msgid "Add to contacts"
 msgstr "添加到联系人"
 
-#: ../app/qml/pages/MessageListPage.qml:246
+#: ../app/qml/pages/MessageListPage.qml:244
 msgid "Report spam and leave"
 msgstr "举报垃圾消息并离开"
 
-#: ../app/qml/pages/MessageListPage.qml:367
+#: ../app/qml/pages/MessageListPage.qml:363
 msgid "You are not allowed to post in this channel"
 msgstr "您无权在此频道中发帖"
 
-#: ../app/qml/pages/MessageListPage.qml:371
+#: ../app/qml/pages/MessageListPage.qml:367
 msgid "Waiting for other party to accept the secret chat..."
 msgstr "正在等待对方接受私密聊天..."
 
-#: ../app/qml/pages/MessageListPage.qml:373
+#: ../app/qml/pages/MessageListPage.qml:369
 msgid "Secret chat has been closed"
 msgstr "私密聊天已被关闭"
 
-#: ../app/qml/pages/MessageListPage.qml:381
+#: ../app/qml/pages/MessageListPage.qml:377
 msgid "You left this group"
 msgstr "您离开了此群组"
 
-#: ../app/qml/pages/MessageListPage.qml:384
+#: ../app/qml/pages/MessageListPage.qml:380
 msgid "You have been banned"
 msgstr "您已被封禁"
 
-#: ../app/qml/pages/MessageListPage.qml:387
+#: ../app/qml/pages/MessageListPage.qml:383
 msgid "You are not allowed to post in this group"
 msgstr "您无权在此群组发帖"
 
-#: ../app/qml/pages/MessageListPage.qml:391
+#: ../app/qml/pages/MessageListPage.qml:387
 msgid "You can't write here. Reason unkown"
 msgstr "您无法在此处输入。原因未知"
 
-#: ../app/qml/pages/MessageListPage.qml:414
+#: ../app/qml/pages/MessageListPage.qml:410
 msgid "Join"
 msgstr "加入"
 
-#: ../app/qml/pages/MessageListPage.qml:552
+#: ../app/qml/pages/MessageListPage.qml:548
 msgid "Type a message..."
 msgstr "输入消息..."
 
-#: ../app/qml/pages/MessageListPage.qml:786
+#: ../app/qml/pages/MessageListPage.qml:782
 msgid "<<< Swipe to cancel"
 msgstr "<<< 滑动以取消"
 
-#: ../app/qml/pages/MessageListPage.qml:896
+#: ../app/qml/pages/MessageListPage.qml:892
 msgid "Do you want to share your location with %1?"
 msgstr "您要与 %1 共享您的位置吗？"
 
-#: ../app/qml/pages/MessageListPage.qml:909
+#: ../app/qml/pages/MessageListPage.qml:905
 msgid "Requesting location from OS..."
 msgstr "正在向系统请求位置..."
 
-#: ../app/qml/pages/MessageListPage.qml:1002
+#: ../app/qml/pages/MessageListPage.qml:999
 msgid "Copied message link to clipboard!"
 msgstr "消息链接已复制到剪贴板！"
 
@@ -702,7 +702,7 @@ msgid ""
 "device, end-to-end cryptography is granted."
 msgstr "检查图像或文本。如果与 <b>%1</b> 设备上的一致，则端到端加密可用。"
 
-#: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:156
+#: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:183
 msgid "Logout"
 msgstr "登出"
 
@@ -718,13 +718,18 @@ msgstr "连接状态"
 msgid "Toggle message status indicators"
 msgstr "切换消息状态指示器"
 
-#: ../app/qml/pages/SettingsPage.qml:154
+#: ../app/qml/pages/SettingsPage.qml:161
+msgid "Navigate through replied messages"
+msgstr ""
+
+#: ../app/qml/pages/SettingsPage.qml:181
 msgid ""
 "Warning: Logging out will delete all local data from this device, including "
 "secret chats. Are you still sure you want to log out?"
-msgstr "警告：登出时会从此设备删除所有本地数据，包括私密聊天。您仍然确定要登出吗？"
+msgstr ""
+"警告：登出时会从此设备删除所有本地数据，包括私密聊天。您仍然确定要登出吗？"
 
-#: ../app/qml/pages/SettingsPage.qml:164
+#: ../app/qml/pages/SettingsPage.qml:191
 msgid ""
 "Warning: Deleting the account will delete all the data you ever received or "
 "sent using telegram except for data you have explicitly saved outside the "
@@ -796,8 +801,9 @@ msgstr "重发代码..."
 msgid ""
 "Note: If this is your first signup to Telegram you must register your "
 "account via an official mobile App (Android or iOS) first."
-msgstr "注意：如果您首次注册 Telegram，您必须先使用官方移动应用（Android 或 "
-"iOS）注册账户。"
+msgstr ""
+"注意：如果您首次注册 Telegram，您必须先使用官方移动应用（Android 或 iOS）注册"
+"账户。"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:18
 msgid "Enter Password"
@@ -883,8 +889,9 @@ msgstr "仅 HTTP："
 msgid ""
 "Unsupported code verification was requested by the server. Please register "
 "your account via an official mobile App (Android or iOS) first and try again."
-msgstr "服务器请求的代码验证不受支持。请先用官方移动应用（Android 或 "
-"iOS）注册账户，然后再试。"
+msgstr ""
+"服务器请求的代码验证不受支持。请先用官方移动应用（Android 或 iOS）注册账户，"
+"然后再试。"
 
 #: ../app/qml/stores/AuthStateStore.qml:66
 msgid "Invalid phone number!"
@@ -910,17 +917,17 @@ msgstr "不好！发生了内部错误。"
 msgid "Registration not expected right now"
 msgstr "现在无需注册"
 
-#: ../app/qml/stores/ChatStateStore.qml:42
-#: ../app/qml/stores/ChatStateStore.qml:48
-#: ../app/qml/stores/SettingsStore.qml:26
+#: ../app/qml/stores/ChatStateStore.qml:43
+#: ../app/qml/stores/ChatStateStore.qml:49
+#: ../app/qml/stores/SettingsStore.qml:28
 msgid "Error"
 msgstr "错误"
 
-#: ../app/qml/stores/ChatStateStore.qml:42
+#: ../app/qml/stores/ChatStateStore.qml:43
 msgid "No valid location received after 180 seconds!"
 msgstr "180 秒后未接收到有效位置！"
 
-#: ../app/qml/stores/ChatStateStore.qml:48
+#: ../app/qml/stores/ChatStateStore.qml:49
 msgid "Username <b>@%1</b> not found"
 msgstr "找不到用户名 <b>@%1</b>"
 
@@ -1250,7 +1257,7 @@ msgstr "未知来源"
 msgid "Unimplemented:"
 msgstr "未实现："
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:252
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:251
 msgid "Unread Messages"
 msgstr "未读消息"
 

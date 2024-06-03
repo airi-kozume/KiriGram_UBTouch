@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-12-22 15:29+0000\n"
+"POT-Creation-Date: 2024-01-15 23:33+0000\n"
 "PO-Revision-Date: 2023-12-31 08:27+0000\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/ubports/teleports/"
@@ -71,7 +71,7 @@ msgstr ""
 #: ../app/qml/delegates/MessageBubbleItem.qml:37
 #: ../app/qml/middleware/SettingsMiddleware.qml:28
 #: ../app/qml/pages/ProxyManagementPage.qml:78
-#: ../app/qml/pages/SettingsPage.qml:166 ../app/qml/pages/UserListPage.qml:121
+#: ../app/qml/pages/SettingsPage.qml:193 ../app/qml/pages/UserListPage.qml:121
 #: ../app/qml/pages/UserListPage.qml:215
 msgid "Delete"
 msgstr "Verwijderen"
@@ -116,7 +116,7 @@ msgstr "Berichten versturen"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:524
-#: ../app/qml/pages/MessageListPage.qml:898
+#: ../app/qml/pages/MessageListPage.qml:894
 msgid "Send"
 msgstr "Versturen"
 
@@ -211,7 +211,7 @@ msgstr "Stickerpakketinformatie"
 msgid "Copy link"
 msgstr "Link kopiëren"
 
-#: ../app/qml/delegates/MessageBubbleItem.qml:89
+#: ../app/qml/delegates/MessageBubbleItem.qml:88
 #: ../app/qml/pages/ChatListPage.qml:500
 msgid "Forward"
 msgstr "Doorsturen"
@@ -286,7 +286,7 @@ msgid "Forwarded from %1"
 msgstr "Doorgestuurd door %1"
 
 #. TRANSLATORS: This is the duration of a phone call in hours:minutes:seconds format
-#: ../app/qml/delegates/MessageContentCall.qml:59
+#: ../app/qml/delegates/MessageContentCall.qml:62
 msgid "Duration: %1:%2:%3"
 msgstr "Duur: %1:%2:%3"
 
@@ -616,71 +616,71 @@ msgstr[1] "- %1 online"
 msgid "Telegram"
 msgstr "Telegram"
 
-#: ../app/qml/pages/MessageListPage.qml:228
+#: ../app/qml/pages/MessageListPage.qml:226
 msgid "Unknown contact"
 msgstr "Onbekende contactpersoon"
 
-#: ../app/qml/pages/MessageListPage.qml:230
+#: ../app/qml/pages/MessageListPage.qml:228
 msgid "You were added to an unknown chat"
 msgstr "Je bent toegevoegd aan een onbekend gesprek"
 
-#: ../app/qml/pages/MessageListPage.qml:244
+#: ../app/qml/pages/MessageListPage.qml:242
 msgid "Add to contacts"
 msgstr "Toevoegen aan contactpersonen"
 
-#: ../app/qml/pages/MessageListPage.qml:246
+#: ../app/qml/pages/MessageListPage.qml:244
 msgid "Report spam and leave"
 msgstr "Melden als spam en verlaten"
 
-#: ../app/qml/pages/MessageListPage.qml:367
+#: ../app/qml/pages/MessageListPage.qml:363
 msgid "You are not allowed to post in this channel"
 msgstr "Je hebt geen toestemming om berichten te plaatsen in deze chat"
 
-#: ../app/qml/pages/MessageListPage.qml:371
+#: ../app/qml/pages/MessageListPage.qml:367
 msgid "Waiting for other party to accept the secret chat..."
 msgstr "Bezig met wachten op de ander om de geheime chat te accepteren…"
 
-#: ../app/qml/pages/MessageListPage.qml:373
+#: ../app/qml/pages/MessageListPage.qml:369
 msgid "Secret chat has been closed"
 msgstr "De geheime chat is beëindigd"
 
-#: ../app/qml/pages/MessageListPage.qml:381
+#: ../app/qml/pages/MessageListPage.qml:377
 msgid "You left this group"
 msgstr "Je hebt de groep verlaten"
 
-#: ../app/qml/pages/MessageListPage.qml:384
+#: ../app/qml/pages/MessageListPage.qml:380
 msgid "You have been banned"
 msgstr "Je bent verbannen"
 
-#: ../app/qml/pages/MessageListPage.qml:387
+#: ../app/qml/pages/MessageListPage.qml:383
 msgid "You are not allowed to post in this group"
 msgstr "Je hebt geen toestemming om berichten te plaatsen in deze groep"
 
-#: ../app/qml/pages/MessageListPage.qml:391
+#: ../app/qml/pages/MessageListPage.qml:387
 msgid "You can't write here. Reason unkown"
 msgstr "Om onbekende reden kun je hier niks schrijven"
 
-#: ../app/qml/pages/MessageListPage.qml:414
+#: ../app/qml/pages/MessageListPage.qml:410
 msgid "Join"
 msgstr "Lid worden"
 
-#: ../app/qml/pages/MessageListPage.qml:552
+#: ../app/qml/pages/MessageListPage.qml:548
 msgid "Type a message..."
 msgstr "Typ een bericht…"
 
-#: ../app/qml/pages/MessageListPage.qml:786
+#: ../app/qml/pages/MessageListPage.qml:782
 msgid "<<< Swipe to cancel"
 msgstr "<<< Veeg om af te breken"
 
-#: ../app/qml/pages/MessageListPage.qml:896
+#: ../app/qml/pages/MessageListPage.qml:892
 msgid "Do you want to share your location with %1?"
 msgstr "Wil je je locatie delen met %1?"
 
-#: ../app/qml/pages/MessageListPage.qml:909
+#: ../app/qml/pages/MessageListPage.qml:905
 msgid "Requesting location from OS..."
 msgstr "Bezig met opvragen van locatie…"
 
-#: ../app/qml/pages/MessageListPage.qml:1002
+#: ../app/qml/pages/MessageListPage.qml:999
 msgid "Copied message link to clipboard!"
 msgstr "Het bericht is gekopieerd naar het klembord!"
 
@@ -714,7 +714,7 @@ msgstr ""
 "Controleer de afbeelding of tekst. Als deze overeenkomt met die op <b>%1</"
 "b>'s apparaat, dan is er eind-tot-eindversleuteling."
 
-#: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:156
+#: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:183
 msgid "Logout"
 msgstr "Uitloggen"
 
@@ -730,7 +730,11 @@ msgstr "Verbindingsstatus"
 msgid "Toggle message status indicators"
 msgstr "Berichtstatusindicators tonen/verbergen"
 
-#: ../app/qml/pages/SettingsPage.qml:154
+#: ../app/qml/pages/SettingsPage.qml:161
+msgid "Navigate through replied messages"
+msgstr ""
+
+#: ../app/qml/pages/SettingsPage.qml:181
 msgid ""
 "Warning: Logging out will delete all local data from this device, including "
 "secret chats. Are you still sure you want to log out?"
@@ -738,7 +742,7 @@ msgstr ""
 "Waarschuwing: door uit te loggen worden alle lokaal opgeslagen gegevens, "
 "inclusief geheime chats, verwijderd. Weet je zeker dat je wilt uitloggen?"
 
-#: ../app/qml/pages/SettingsPage.qml:164
+#: ../app/qml/pages/SettingsPage.qml:191
 msgid ""
 "Warning: Deleting the account will delete all the data you ever received or "
 "sent using telegram except for data you have explicitly saved outside the "
@@ -930,17 +934,17 @@ msgstr "Oeps! Interne foutmelding."
 msgid "Registration not expected right now"
 msgstr "Registratie nu niet verwacht"
 
-#: ../app/qml/stores/ChatStateStore.qml:42
-#: ../app/qml/stores/ChatStateStore.qml:48
-#: ../app/qml/stores/SettingsStore.qml:26
+#: ../app/qml/stores/ChatStateStore.qml:43
+#: ../app/qml/stores/ChatStateStore.qml:49
+#: ../app/qml/stores/SettingsStore.qml:28
 msgid "Error"
 msgstr "Foutmelding"
 
-#: ../app/qml/stores/ChatStateStore.qml:42
+#: ../app/qml/stores/ChatStateStore.qml:43
 msgid "No valid location received after 180 seconds!"
 msgstr "Geen geldige locatie ontvangen na 180 seconden!"
 
-#: ../app/qml/stores/ChatStateStore.qml:48
+#: ../app/qml/stores/ChatStateStore.qml:49
 msgid "Username <b>@%1</b> not found"
 msgstr "<b>@%1</b> is niet gevonden"
 
@@ -1270,7 +1274,7 @@ msgstr "Onbekende herkomst"
 msgid "Unimplemented:"
 msgstr "Niet geïmplementeerd:"
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:252
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:251
 msgid "Unread Messages"
 msgstr "Ongelezen berichten"
 
