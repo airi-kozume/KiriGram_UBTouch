@@ -404,11 +404,15 @@ private:
     struct useraction
     {
         QTdInt64 userId;
+        bool isPersonal;
+        QString personal_description;
         QString singular_description;
         QString plural_description;
         useraction() {}
-        useraction(const qint64 id, const QString singular_desc, const QString plural_desc)
+        useraction(const qint64 id, const bool personal, const QString personal_desc, const QString singular_desc, const QString plural_desc)
             : userId(id)
+            , isPersonal(personal)
+            , personal_description(personal_desc)
             , singular_description(singular_desc)
             , plural_description(plural_desc)
         {
