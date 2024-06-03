@@ -9,6 +9,7 @@ Store {
     readonly property alias uitkTheme: s.uitkTheme
     readonly property alias u1DialogShown: s.onceDialog
     readonly property alias indicators: s.indicators
+    readonly property alias citationStackEnabled: s.citationStackEnabled
     readonly property alias proxies: settings.proxies
     Qtlabs.Settings {
         id: s
@@ -17,6 +18,7 @@ Store {
         // Dialog shown for U1 account needed for push notifications
         property bool onceDialog: false
         property bool indicators: false
+        property bool citationStackEnabled: true
     }
 
     Settings {
@@ -107,6 +109,13 @@ Store {
         type: SettingsKey.fetchProxyServers
         onDispatched: {
             settings.fetchProxyServers()
+        }
+    }
+
+    Filter {
+        type: SettingsKey.setCitationStackEnabled
+        onDispatched: {
+            s.citationStackEnabled = message.enabled
         }
     }
 

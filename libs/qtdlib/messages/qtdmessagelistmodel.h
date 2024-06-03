@@ -92,7 +92,7 @@ public slots:
     //sendMessage(message, true, replyToMessageId, disableNotification, sendDate);
     void deleteMessage(const qint64 messageId, const bool revoke);
     void deleteMessages(const QList<qint64> &messageIds, const bool revoke);
-    void jumpToMessage(const qint64 messageId);
+    void jumpToMessage(const qint64 messageId, const bool isToBeHighlighted);
     void registerVoiceNote(const QString &filename);
     void stopVoiceNote();
     void deleteVoiceNote(const QString &filename);
@@ -127,6 +127,7 @@ private:
     QTdJumpToWindowMessageHandler jumpToWindowMessageHandler;
     bool m_isHandleUpdateLastChatMessageConnected;
     qint64 m_jumpToMessageId;
+    bool m_highlightJumpedMessage;
     QString m_fileGenerationId;
 
     QTdMessage *getDateLabelIfNeeded(QTdMessage *firstMessage, QTdMessage *secondMessage);

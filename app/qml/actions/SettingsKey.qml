@@ -5,6 +5,7 @@ import QuickFlux 1.1
 KeyTable {
     property string setTheme
     property string toggleIndicators
+    property string setCitationStackEnabled
 
     /**
      * Callback key to dispatch after prompting

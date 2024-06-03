@@ -37,7 +37,7 @@ UITK.ListItem {
                 text: i18n.tr("Delete")
                 onTriggered: UITK_Popups.PopupUtils.open("qrc:/components/DeleteDialog.qml", base, {message:base.message, chat: base.chat})
 
-                visible: message.canBeDeletedOnlyForSelf || message.canBeDeletedForAllUsers
+                visible: message && (message.canBeDeletedOnlyForSelf || message.canBeDeletedForAllUsers)
             }
         ]
     }
@@ -47,7 +47,7 @@ UITK.ListItem {
             UITK.Action {
                 iconName: "edit-copy"
                 text: i18n.tr("Copy")
-                visible: message.content.type == QTdObject.MESSAGE_TEXT
+                visible: message && message.content.type == QTdObject.MESSAGE_TEXT
                 onTriggered: {
                     var mimeData = UITK.Clipboard.newData();
                     mimeData.text = message.content.text.text;
@@ -57,7 +57,7 @@ UITK.ListItem {
             UITK.Action {
                 iconName: "edit"
                 text: i18n.tr("Edit")
-                visible: message.canBeEdited
+                visible: message && message.canBeEdited
                 onTriggered: {
                     AppActions.chat.requestEditMessage(message)
                 }
@@ -65,13 +65,13 @@ UITK.ListItem {
             UITK.Action {
                 iconName: "mail-reply"
                 text: i18n.tr("Reply")
-                visible: !message.isChannelPost
+                visible: message && !message.isChannelPost
                 onTriggered: AppActions.chat.requestReplyToMessage(message)
             },
             UITK.Action {
                 iconName: "info"
                 text: i18n.tr("Sticker Pack info")
-                visible: message.content.type === QTdObject.MESSAGE_STICKER
+                visible: message && message.content.type === QTdObject.MESSAGE_STICKER
                 onTriggered: AppActions.chat.showStickerPack(message.content.sticker.setId)
             },
             UITK.Action {
@@ -86,7 +86,7 @@ UITK.ListItem {
             UITK.Action {
                 iconName: "next"
                 text: i18n.tr("Forward")
-                visible: message.canBeForwarded
+                visible: message && message.canBeForwarded
                 onTriggered: AppActions.chat.forwardMessage([message.id])
             }
         ]
@@ -97,22 +97,22 @@ UITK.ListItem {
         anchors {
             fill: parent
             margins: Suru.units.gu(1)
-            topMargin: message.sameSenderAsNextMessage && !message.isLatest ? Suru.units.dp(2) : Suru.units.dp(3)
-            bottomMargin: message.sameSenderAsPreviousMessage && !message.isLatest ? Suru.units.dp(2) : Suru.units.dp(3)
+            topMargin: message && message.sameSenderAsNextMessage && !message.isLatest ? Suru.units.dp(2) : Suru.units.dp(3)
+            bottomMargin: message && message.sameSenderAsPreviousMessage && !message.isLatest ? Suru.units.dp(2) : Suru.units.dp(3)
         }
 
         Item {
             width: Suru.units.gu(4.5)
             height: Suru.units.gu(4.5)
             Layout.alignment: Qt.AlignBottom | Qt.AlignLeft
-            visible: !(message.isOutgoing || chat.isPrivate || chat.isSecret || chat.isChannel)
+            visible: message && !(message.isOutgoing || chat.isPrivate || chat.isSecret || chat.isChannel)
 
             GenericPhoto {
-                visible: !message.sameSenderAsPreviousMessage
+                visible: message && !message.sameSenderAsPreviousMessage
                 anchors.fill: parent
-                photoPath: message.sender.smallPhotoPath
-                initials: message.sender.initials
-                avatarColor: message.sender.avatarColor
+                photoPath: message && message.sender.smallPhotoPath
+                initials: message && message.sender.initials
+                avatarColor: message && message.sender.avatarColor
             }
             MouseArea {
                 anchors.fill: parent
@@ -133,7 +133,7 @@ UITK.ListItem {
                 if (transparentBackground) {
                     return "transparent"
                 }
-                if (message.isOutgoing) {
+                if (message && message.isOutgoing) {
                     if (message.content.type === QTdObject.MESSAGE_CALL) {
                         return Suru.secondaryBackgroundColor
                     }
@@ -155,7 +155,7 @@ UITK.ListItem {
             }
 
             radius: Suru.units.dp(4)
-            Layout.alignment: message.isOutgoing ? Qt.AlignRight : Qt.AlignLeft
+            Layout.alignment: message && message.isOutgoing ? Qt.AlignRight : Qt.AlignLeft
             Layout.minimumWidth: Math.min(maxAvailableWidthNoMargins, mc.width + mc.horizontalMargins)
             Layout.maximumWidth: Layout.minimumWidth
             Layout.preferredHeight: mc.height
@@ -176,9 +176,9 @@ UITK.ListItem {
                 anchors {
                     top: parent.top
                     topMargin: mcMargins
-                    left: !message.isOutgoing ? parent.left : undefined
+                    left: message && !message.isOutgoing ? parent.left : undefined
                     leftMargin: mcMargins
-                    right: message.isOutgoing ? parent.right: undefined
+                    right: message && message.isOutgoing ? parent.right: undefined
                     rightMargin: mcMargins
                 }
 
@@ -190,7 +190,7 @@ UITK.ListItem {
                 height: childrenRect.height
 
                 Item {
-                    visible: !(message.isOutgoing || chat.isPrivate || chat.isSecret) && !message.sameSenderAsNextMessage
+                    visible: message && (!(message.isOutgoing || chat.isPrivate || chat.isSecret) && !message.sameSenderAsNextMessage)
                     width: parent.width
                     height: Suru.units.gu(mcMargins == 0 ? 3 : 2.5)
 
@@ -201,11 +201,11 @@ UITK.ListItem {
                         Label {
                             Layout.fillWidth: true
                             id: senderLabel
-                            text: message.sender ? message.sender.fullName : ""
+                            text: message && message.sender ? message.sender.fullName : ""
                             font.bold: false
                             elide: Text.ElideRight
                             wrapMode: Text.NoWrap
-                            color: message.sender ? message.sender.avatarColor : ""
+                            color: message && message.sender ? message.sender.avatarColor : ""
                             Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
                             Layout.leftMargin: mcMargins == 0 ? Suru.units.dp(5) : 0
                         }
@@ -235,7 +235,7 @@ UITK.ListItem {
                             enabled: base.indicatorsEnabled
 
                             state: {
-                                if(message.isOutgoing) {
+                                if(message && message.isOutgoing) {
                                     if(message.content.type === QTdObject.MESSAGE_CALL) {
                                         return "new";
                                     }
@@ -256,7 +256,7 @@ UITK.ListItem {
         }
 
         Item {
-            Layout.fillWidth: !message.isOutgoing
+            Layout.fillWidth: message && !message.isOutgoing
         }
     }
 
@@ -267,7 +267,7 @@ UITK.ListItem {
         easing.type: Easing.OutSine
         from: base.highlightColor
         to: "transparent"
-        duration: 750
+        duration: 2000
     }
     function highlight() {
         highlightAnimation.complete()

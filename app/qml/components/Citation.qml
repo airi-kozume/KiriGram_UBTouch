@@ -64,9 +64,8 @@ Item {
         anchors.fill: parent
         enabled: parent.visible
         onClicked: {
-            // Disable for 0.6.0, finish and reenable it for 0.7.0
-            //AppActions.chat.jumpToMessage(message.messageRepliedTo.id)
-            //message.messageRepliedTo.highlight()    //FIXME - this doesn't work
+            AppActions.chat.pushCitationStack(message.id);
+            AppActions.chat.jumpToMessage(message.messageRepliedTo.id, true);
         }
     }
 }

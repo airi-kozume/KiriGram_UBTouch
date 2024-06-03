@@ -62,8 +62,11 @@ ActionCreator {
     signal openMessageContent(string chatId, string messageId)
     signal setTTL(var chat)
     signal sendSetTTL(string id, int ttl)
-    signal jumpToMessage(string id)
     signal setPollAnswer(string chatId, string messageId, var optionIds)
+    signal clearCitationStack()
+    signal pushCitationStack(string messageId)
+    signal jumpToLastWithCitationStack()
+    signal jumpToMessage(string id, bool isToBeHighlighted)
 
     signal removeChatActionBar()
     signal reportChat(string id, var reason, string text)

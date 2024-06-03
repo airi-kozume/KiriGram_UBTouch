@@ -201,12 +201,10 @@ Page {
     }
 
     FlyingButton {
-        onClicked: {
-            AppActions.chat.jumpToMessage(Telegram.chats.currentChat.lastMessage.id)
-        }
+        onClicked: AppActions.chat.jumpToLastWithCitationStack()
         iconName: "toolkit_chevron-down_3gu"
         anchors.bottom: infoBox.enabled ? infoBox.top : msgListLayout.bottom
-        visibleState: msgList.visibleArea.yPosition < 1.0 - msgList.visibleArea.heightRatio - 0.01 && !attach_panel_object.visible
+        visibleState: (msgList.visibleArea.yPosition < 1.0 - msgList.visibleArea.heightRatio - 0.01 && !attach_panel_object.visible) || Telegram.chats.citationStack.length > 0
     }
 
     ColumnLayout {
@@ -314,19 +312,14 @@ Page {
                     if (visibleArea.yPosition > 1 - visibleArea.heightRatio - 0.05 && model.count > 10) {
                         AppActions.chat.loadNewerMessages()
                     }
-                }
-
-                onMovingChanged: {
-                    if (moving && highlightRangeMode != ListView.NoHighlightRange) {
-                        // this would smooth scrolling maybe, but must not be set when jumping to messages
-                        // highlightRangeMode = ListView.NoHighlightRange;
+                    //when reaching the bottom of messages list, clear the citation stack
+                    if ((visibleArea.yPosition === 1.0 - msgList.visibleArea.heightRatio) && model.count > 0 && (currentChat.lastMessage.id === model.get(0).id)) {
+                        AppActions.chat.clearCitationStack()
                     }
                 }
             }
         }
     }
-
-    
 
     InputInfoBox {
         id: infoBox
@@ -977,12 +970,13 @@ Page {
                 d.messageOfInterest = message.message;
             }
         }
-
     }
 
     onCurrentMessageIndexChanged: {
-        msgList.currentIndex = currentMessageIndex
-        msgList.positionViewAtIndex(currentMessageIndex, ListView.Center);
+        if (currentMessageIndex !== -1) {
+            msgList.currentIndex = currentMessageIndex
+            msgList.positionViewAtIndex(currentMessageIndex, ListView.Center);
+        }
     }
 
     Connections {
