@@ -9,10 +9,12 @@
 #include "qtdchatstate.h"
 #include "qtdmessage.h"
 #include "requests/qtdinputmessagecontent.h"
+#include "requests/qtdinputmessagecontentfactory.h"
 #include "requests/content/imessageattachmentcontent.h"
 #include "requests/content/imessagecaptioncontent.h"
 #include "chat/requests/qtdchatreportreason.h"
 #include "chat/requests/qtdreportchatrequest.h"
+#include "../utils/qtdmediatools.h"
 
 #define MESSAGE_LOAD_WINDOW 60
 
@@ -72,11 +74,14 @@ public slots:
     void setCaptionProperties(IMessageCaptionContent *contentObj, const QString &caption);
     void setAttachmentProperties(IMessageAttachmentContent *contentObj, const QString &attachmentUrl);
     void prepareAndSendAttachmentMessage(QTdInputMessageContent *contentObj, const qint64 &replyToMessageId);
+    void prepareAndSendAttachmentMessageAlbum(QList<QTdInputMessageContent*> &contents, const qint64 &replyToMessageId);
     void sendMessage(const QString &message, const bool clearDraft = false, const bool disableNotification = false, const qint32 sendDate = 0, const QString &replyToMessageId = "0");
 
     void sendPhoto(const QString &url, const QString &caption, const qint64 &replyToMessageId);
     void sendAudio(const QString &url, const QString &caption, const qint64 &replyToMessageId);
     void sendVideo(const QString &url, const QString &caption, const qint64 &replyToMessageId);
+    void sendPhotoAlbum(const QList<QString> &urls, const QString &caption, const qint64 &replyToMessageId);
+    void sendVideoAlbum(const QList<QString> &urls, const QString &caption, const qint64 &replyToMessageId);
     void sendContact(const QString &firstName, const QString &lastName, const QString &phone, const qint64 &replyToMessageId);
     void sendDocument(const QString &url, const QString &caption, const qint64 &replyToMessageId);
     void sendLocation(const double latitude, const double longitude, const qint32 livePeriod);
@@ -129,6 +134,7 @@ private:
     qint64 m_jumpToMessageId;
     bool m_highlightJumpedMessage;
     QString m_fileGenerationId;
+    QScopedPointer<QTdMediaSizeExtractor> m_mediaSizeExtractor;
 
     QTdMessage *getDateLabelIfNeeded(QTdMessage *firstMessage, QTdMessage *secondMessage);
     void setMessagesRead(QList<qint64> &messages);
@@ -136,7 +142,8 @@ private:
     void prependMessage(QTdMessage *message);
     bool isUpToDateAndFollowing() const;
     bool hasNewer() const;
-
+    void sendMedia(const QString &url, const QString &caption, const qint64 &replyToMessageId, InputMessageType inputMessageType);
+    void sendAlbum(const QList<QString> &urls, const QString &caption, const qint64 &replyToMessageId, const InputMessageType type);
 };
 
 #endif // QTDMESSAGELISTMODEL_H

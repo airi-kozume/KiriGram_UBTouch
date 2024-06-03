@@ -222,12 +222,14 @@ set(
     messages/requests/qtdgetmessagerequest.cpp
     messages/requests/qtdgetmessagelinkrequest.cpp
     messages/requests/qtdinputmessagecontent.cpp
+    messages/requests/qtdinputmessagecontentattachmentcaption.cpp
     messages/requests/qtdinputmessagecontentfactory.cpp
     messages/requests/qtdsendmessagerequest.cpp
     messages/requests/qtdviewmessagesrequest.cpp
     messages/requests/qtdopenmessagecontentrequest.cpp
     messages/requests/qtdmessagesendoptions.cpp
     messages/requests/qtdsetpollanswerrequest.cpp
+    messages/requests/qtdsendmessagealbumrequest.cpp
     models/QmlObjectListModel.cpp
     models/QmlVariantListModel.cpp
     network/qtdnetworktype.cpp

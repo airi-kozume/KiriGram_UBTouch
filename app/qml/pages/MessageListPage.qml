@@ -478,26 +478,13 @@ Page {
             onMediaReceived: {
                 importInProgress = true;
                 importFileStatus.clear();
-                for ( var i = 0; i < importedFiles.length; i++ ) {
-                    var fileName = String(importedFiles[i].url).replace('file://', '')
+                const fileNames = [];
+                for (let i = 0; i < importedFiles.length; i++) {
+                    const fileName = contentType == ContentHub.ContentType.Contacts ? importedFiles[i].url : String(importedFiles[i].url).replace('file://', '')
                     importFileStatus.set(fileName, false);
-                    switch(contentType) {
-                        case ContentHub.ContentType.Pictures:
-                            AppActions.chat.sendPhoto(fileName, "");
-                        break;
-                        case ContentHub.ContentType.Videos:
-                            AppActions.chat.sendVideo(fileName, "");
-                        break;
-                        case ContentHub.ContentType.Music:
-                            AppActions.chat.sendAudio(fileName, "");
-                        break;
-                        case ContentHub.ContentType.Contacts:
-                            AppActions.chat.sendContact(importedFiles[i].url);
-                        break;
-                        default:
-                            AppActions.chat.sendDocument(fileName, "");
-                    }
+                    fileNames[i] = fileName;
                 }
+                UITK_Popups.PopupUtils.open("qrc:/components/SendMediaDialog.qml", input, {mediaType: contentType, fileNames: fileNames, incomingText: ''})
             }
         }
 

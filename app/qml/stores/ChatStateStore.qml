@@ -3,6 +3,7 @@ import QuickFlux 1.1
 import QTelegram 1.0
 import Lomiri.Content 1.1 as ContentHub
 import Lomiri.Components 1.3 as UITK
+import Lomiri.Components.Popups 1.3 as UITK_Popups
 import "../actions"
 
 Store {
@@ -344,35 +345,11 @@ Store {
         onDispatched: {
             chatList.listMode = ChatList.Idle;
             AppActions.chat.setCurrentChat(message.chat);
-            if (message.text.length > 0 && importedFiles.length > 1 || importedFileType === ContentHub.ContentType.Contacts) {
-                AppActions.chat.sendMessage(message.text);
-                message.text = "";
-            }
+            const fileNames = [];
             for (let i = 0; i < importedFiles.length; i++) {
-                const fileName = String(importedFiles[i]).replace('file://', '');
-                switch(importedFileType) {
-                    case ContentHub.ContentType.Pictures:
-                        AppActions.chat.sendPhoto(fileName, message.text);
-                        break;
-                    case ContentHub.ContentType.Videos:
-                        AppActions.chat.sendVideo(fileName, message.text);
-                        break;
-                    case ContentHub.ContentType.Music:
-                        AppActions.chat.sendAudio(fileName, message.text);
-                        break;
-                    case ContentHub.ContentType.Contacts:
-                        AppActions.chat.sendContact(importedFiles[i]);
-                        break;
-                    case ContentHub.ContentType.Text:
-                        AppActions.chat.sendMessage(message.text);
-                        break;
-                    case ContentHub.ContentType.Links:
-                        AppActions.chat.sendMessage(message.text);
-                        break;
-                    default:
-                        AppActions.chat.sendDocument(fileName, message.text);
-                }
+                fileNames[i] = importedFileType == ContentHub.ContentType.Contacts ? importedFiles[i] : String(importedFiles[i]).replace('file://', '');
             }
+            UITK_Popups.PopupUtils.open("qrc:/components/SendMediaDialog.qml", null, {mediaType: importedFileType, fileNames: fileNames, incomingText: message.text})
             importedFiles = [];
             importedFileType = "";
         }
@@ -387,12 +364,20 @@ Store {
     }
 
     Filter {
+        type: ChatKey.sendPhotoAlbum
+        onDispatched: {
+            messageList.sendPhotoAlbum(message.urls, message.captionText, 0);
+        }
+    }
+
+    Filter {
         type: ChatKey.sendAudio
         onDispatched: {
             console.log("Send audio %1".arg(message.url));
             messageList.sendAudio(message.url, message.text, 0);
         }
     }
+
     Filter {
         type: ChatKey.sendVideo
         onDispatched: {
@@ -400,6 +385,14 @@ Store {
             messageList.sendVideo(message.url, message.text, 0);
         }
     }
+
+    Filter {
+        type: ChatKey.sendVideoAlbum
+        onDispatched: {
+            messageList.sendVideoAlbum(message.urls, message.captionText, 0);
+        }
+    }
+
     Filter {
         type: ChatKey.sendContactParsed
         onDispatched: {

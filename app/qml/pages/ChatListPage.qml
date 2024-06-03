@@ -242,7 +242,8 @@ Page {
                             UITK_Popups.PopupUtils.open(forwardConfirmationDialog);
                         } else if (Telegram.chats.listMode == ChatList.ImportingAttachments) {
                             userSelectedChat = chat;
-                            UITK_Popups.PopupUtils.open(importConfirmationDialog);
+                            AppActions.chat.sendImportData(userSelectedChat, incomingTextFromContentHub);
+                            incomingTextFromContentHub  = ''
                         } else {
                             if (searchText.text !== "") {
                                 searchTimer.stop();
@@ -523,8 +524,7 @@ Page {
                         Component {
                             id: importConfirmationDialog
                             PopupDialog {
-                                text: incomingTextFromContentHub == "" ? i18n.tr("Do you want to send the imported files to %1?").arg(userSelectedChat.title)
-                                                                    : i18n.tr("Do you want to send the imported text to %1?").arg(userSelectedChat.title)
+                                text: i18n.tr("Do you want to send the imported text to %1?").arg(userSelectedChat.title)
                                 confirmButtonColor: theme.palette.normal.focus
                                 confirmButtonText: i18n.tr("Send")
                                 onConfirmed: {

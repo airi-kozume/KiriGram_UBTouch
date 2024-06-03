@@ -102,6 +102,7 @@ void QTdLib::registerQmlTypes()
 
     // qtdlib common
     qmlRegisterUncreatableType<QTdObject>(uri, 1, 0, "QTdObject", "Base TD c++ class");
+    qmlRegisterType<QTdMediaSizeExtractor>(uri, 1, 0, "QTdMediaSizeExtractor");
 
     // qtdlib chat
     qmlRegisterUncreatableType<QTdChat>(uri, 1, 0, "QTdChat", "c++ class");

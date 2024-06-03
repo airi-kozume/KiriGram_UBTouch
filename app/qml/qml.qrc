@@ -40,6 +40,7 @@
         <file>components/PopupDialog.qml</file>
         <file>components/PopupWaitCancel.qml</file>
         <file>components/ReplyMarkupShowKeyboard.qml</file>
+        <file>components/SendMediaDialog.qml</file>
         <file>components/SendMessageOptionsDialog.qml</file>
         <file>components/SetTTLDialog.qml</file>
         <file>components/StickerPanel.qml</file>

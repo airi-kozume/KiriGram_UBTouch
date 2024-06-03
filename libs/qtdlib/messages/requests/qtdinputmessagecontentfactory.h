@@ -1,11 +1,18 @@
 #ifndef QTDINPUTMESSAGECONTENTFACTORY_H
 #define QTDINPUTMESSAGECONTENTFACTORY_H
 
-#include "qtdinputmessagecontent.h"
+#include "qtdinputmessagecontentattachmentcaption.h"
+
+enum InputMessageType {
+    Photo,
+    Video,
+    Audio,
+    Document,
+};
 
 struct QTdInputMessageContentFactory
 {
-    static QTdInputMessageContent *create(const QJsonObject &json, QObject *parent = Q_NULLPTR);
+    static QTdInputMessageContentAttachmentCaption *create(const InputMessageType type, QObject *parent = nullptr);
 };
 
 #endif // QTDINPUTMESSAGECONTENTFACTORY_H

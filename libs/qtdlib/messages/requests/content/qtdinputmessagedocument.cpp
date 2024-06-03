@@ -1,7 +1,7 @@
 #include "qtdinputmessagedocument.h"
 
 QTdInputMessageDocument::QTdInputMessageDocument(QObject *parent)
-    : QTdInputMessageContent(parent)
+    : QTdInputMessageContentAttachmentCaption(parent)
     , m_document(QString())
     , m_caption(QString())
     , m_captionEntities(QJsonArray())
