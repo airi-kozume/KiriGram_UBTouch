@@ -233,22 +233,7 @@ UITK.ListItem {
                         MessageStatusIndicator {
                             bgColor: contentCol.color
                             enabled: base.indicatorsEnabled
-
-                            state: {
-                                if(message && message.isOutgoing) {
-                                    if(message.content.type === QTdObject.MESSAGE_CALL) {
-                                        return "new";
-                                    }
-                                    if(message.sendingState) {
-                                        return "outgoing";
-                                    }
-                                    if(message.id > chat.lastReadOutboxMessageId) {
-                                        return "sent";
-                                    }
-                                    return "read";
-                                }
-                                return "incoming";
-                            }
+                            statusMessage: message
                         }
                     }
                 }

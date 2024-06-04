@@ -359,14 +359,14 @@ Store {
         type: ChatKey.sendPhoto
         onDispatched: {
             console.log("Send photo %1".arg(message.url));
-            messageList.sendPhoto(message.url, message.text, 0);
+            messageList.sendPhoto(message.url, message.text, message.replyId);
         }
     }
 
     Filter {
         type: ChatKey.sendPhotoAlbum
         onDispatched: {
-            messageList.sendPhotoAlbum(message.urls, message.captionText, 0);
+            messageList.sendPhotoAlbum(message.urls, message.captionText, message.replyId);
         }
     }
 
@@ -374,7 +374,7 @@ Store {
         type: ChatKey.sendAudio
         onDispatched: {
             console.log("Send audio %1".arg(message.url));
-            messageList.sendAudio(message.url, message.text, 0);
+            messageList.sendAudio(message.url, message.text, message.replyId);
         }
     }
 
@@ -382,14 +382,14 @@ Store {
         type: ChatKey.sendVideo
         onDispatched: {
             console.log("Send video %1".arg(message.url));
-            messageList.sendVideo(message.url, message.text, 0);
+            messageList.sendVideo(message.url, message.text, message.replyId);
         }
     }
 
     Filter {
         type: ChatKey.sendVideoAlbum
         onDispatched: {
-            messageList.sendVideoAlbum(message.urls, message.captionText, 0);
+            messageList.sendVideoAlbum(message.urls, message.captionText, message.replyId);
         }
     }
 
@@ -397,14 +397,14 @@ Store {
         type: ChatKey.sendContactParsed
         onDispatched: {
             console.log("Send contact %1 %2 %3".arg(message.firstName).arg(message.lastName).arg(message.phone));
-            messageList.sendContact(message.firstName, message.lastName, message.phone, 0);
+            messageList.sendContact(message.firstName, message.lastName, message.phone, message.replyId);
         }
     }
     Filter {
         type: ChatKey.sendDocument
         onDispatched: {
             console.log("Send document %1".arg(message.url));
-            messageList.sendDocument(message.url, message.text, 0);
+            messageList.sendDocument(message.url, message.text, message.replyId);
         }
     }
 
@@ -419,7 +419,7 @@ Store {
     Filter {
         type: ChatKey.sendLocation
         onDispatched: {
-            messageList.sendLocation(message.latitude, message.longitude, message.livePeriod);
+            messageList.sendLocation(message.latitude, message.longitude, message.livePeriod, message.replyId);
         }
     }
 

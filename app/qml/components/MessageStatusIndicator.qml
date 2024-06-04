@@ -14,6 +14,7 @@ Item {
     property var minHeight: Suru.units.dp(2)
     property var maxSize: Suru.units.dp(12)
     property var bgColor: null
+    property var statusMessage: null
 
     states: [
         State {
@@ -53,7 +54,24 @@ Item {
         }
     ]
 
-    state: "unread"
+    state: {
+        if (statusMessage.isOutgoing) {
+            if (statusMessage.content.type === QTdObject.MESSAGE_CALL) {
+                return "new";
+            }
+
+            if (statusMessage.sendingState) {
+                return "outgoing";
+            }
+
+            if (statusMessage.id > chat.lastReadOutboxMessageId) {
+                return "sent";
+            }
+
+            return "read";
+        }
+        return "incoming";
+    }
 
     Image {
         id: indicatorImage
