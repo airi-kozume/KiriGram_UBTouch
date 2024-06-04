@@ -11,6 +11,7 @@ PopupDialog {
     property var mediaType
     property string incomingText
     property var fileNames
+    property string replyId
     property bool forcedUncompressedBySystem: false
     property bool sendUncompressed: false
     text: mediaType == ContentHub.ContentType.Text || mediaType == ContentHub.ContentType.Links ?
@@ -25,29 +26,29 @@ PopupDialog {
             sendPictures(captionText);
         } else if (mediaType === ContentHub.ContentType.Videos) {
             if (fileNames.length == 1) {
-                AppActions.chat.sendVideo(fileNames[0], captionText);
+                AppActions.chat.sendVideo(fileNames[0], captionText, replyId);
             } else {
-                AppActions.chat.sendVideoAlbum(fileNames, captionText);
+                AppActions.chat.sendVideoAlbum(fileNames, captionText, replyId);
             }
         } else {
             if (captionText.length > 0 && mediaType === ContentHub.ContentType.Contacts) {
-                AppActions.chat.sendMessage(captionText);
+                AppActions.chat.sendMessage(captionText, replyId);
                 captionText = "";
             }
             for (let i=0; i < fileNames.length; i++) {
                 switch (mediaType) {
                 case ContentHub.ContentType.Music:
-                    AppActions.chat.sendAudio(fileNames[i], captionText);
+                    AppActions.chat.sendAudio(fileNames[i], captionText, replyId);
                     break;
                 case ContentHub.ContentType.Contacts:
-                    AppActions.chat.sendContact(fileNames[i]);
+                    AppActions.chat.sendContact(fileNames[i], replyId);
                     break;
                 case ContentHub.ContentType.Text:
                 case ContentHub.ContentType.Links:
-                    AppActions.chat.sendMessage(captionText);
+                    AppActions.chat.sendMessage(captionText, replyId);
                     break;
                 default:
-                    AppActions.chat.sendDocument(fileNames[i], captionText);
+                    AppActions.chat.sendDocument(fileNames[i], captionText, replyId);
                 }
             }
         }
@@ -140,21 +141,21 @@ PopupDialog {
         setConfirmButtonEnabled(true)
     }
 
-    function sendPictures(captionText) {
+    function sendPictures(captionText, replyId) {
         const files = []
         for (let i = 0; i < filesToSend.count; i++) {
             files.push(filesToSend.get(i).path)
         }
         if (sendMediaDialog.forcedUncompressedBySystem || sendMediaDialog.sendUncompressed) {
-            AppActions.chat.sendDocument(files[0], captionText);
+            AppActions.chat.sendDocument(files[0], captionText, replyId);
             for (let i = 1; i < files.length; i++) {
-                AppActions.chat.sendDocument(files[i], "");
+                AppActions.chat.sendDocument(files[i], "", replyId);
             }
         } else {
             if (files.length == 1) {
-                AppActions.chat.sendPhoto(files[0], captionText);
+                AppActions.chat.sendPhoto(files[0], captionText, replyId);
             } else {
-                AppActions.chat.sendPhotoAlbum(files, captionText);
+                AppActions.chat.sendPhotoAlbum(files, captionText, replyId);
             }
         }
     }

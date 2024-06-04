@@ -566,12 +566,12 @@ void QTdMessageListModel::sendDocument(const QString &url, const QString &captio
     sendMedia(url, caption, replyToMessageId, Document);
 }
 
-void QTdMessageListModel::sendLocation(const double latitude, const double longitude, const qint32 livePeriod)
+void QTdMessageListModel::sendLocation(const double latitude, const double longitude, const qint32 livePeriod, const qint64 &replyToMessageId)
 {
     QScopedPointer<QTdInputMessageLocation> messageContent(new QTdInputMessageLocation);
     messageContent->setLocation(latitude, longitude);
     messageContent->setLivePeriod(livePeriod);
-    prepareAndSendAttachmentMessage(messageContent.data(), 0);
+    prepareAndSendAttachmentMessage(messageContent.data(), replyToMessageId);
 }
 
 void QTdMessageListModel::sendSticker(QTdSticker *sticker, const QString &replyToMessageId)

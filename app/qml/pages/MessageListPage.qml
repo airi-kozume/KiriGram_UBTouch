@@ -479,12 +479,14 @@ Page {
                 importInProgress = true;
                 importFileStatus.clear();
                 const fileNames = [];
+                const replyId = d.messageOfInterest ? d.messageOfInterest.id : 0;
                 for (let i = 0; i < importedFiles.length; i++) {
                     const fileName = contentType == ContentHub.ContentType.Contacts ? importedFiles[i].url : String(importedFiles[i].url).replace('file://', '')
                     importFileStatus.set(fileName, false);
                     fileNames[i] = fileName;
                 }
-                UITK_Popups.PopupUtils.open("qrc:/components/SendMediaDialog.qml", input, {mediaType: contentType, fileNames: fileNames, incomingText: ''})
+                UITK_Popups.PopupUtils.open("qrc:/components/SendMediaDialog.qml", input, {mediaType: contentType, fileNames: fileNames, incomingText: '', replyId: replyId})
+                d.chatState = ChatState.Default;
             }
         }
 

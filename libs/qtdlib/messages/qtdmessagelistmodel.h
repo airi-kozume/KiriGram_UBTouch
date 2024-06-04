@@ -84,7 +84,7 @@ public slots:
     void sendVideoAlbum(const QList<QString> &urls, const QString &caption, const qint64 &replyToMessageId);
     void sendContact(const QString &firstName, const QString &lastName, const QString &phone, const qint64 &replyToMessageId);
     void sendDocument(const QString &url, const QString &caption, const qint64 &replyToMessageId);
-    void sendLocation(const double latitude, const double longitude, const qint32 livePeriod);
+    void sendLocation(const double latitude, const double longitude, const qint32 livePeriod, const qint64 &replyToMessageId);
     void sendSticker(QTdSticker *sticker, const QString &replyToMessageId = "");
     void sendVoiceNote(const QString &filename, const qint64 &replyToMessageId);
 

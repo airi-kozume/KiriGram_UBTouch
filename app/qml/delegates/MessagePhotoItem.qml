@@ -8,6 +8,7 @@ import QuickFlux 1.1
 MessageBubbleItem {
     id: bubble
     multimediaLayout: message && message.content.caption.text == ""
+    indicatorsEnabled: Telegram.settingsStore.indicators
     mcMargins: 0
     MessageContentPhoto {
         message: bubble.message

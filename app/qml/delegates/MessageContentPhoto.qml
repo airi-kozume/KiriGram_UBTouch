@@ -74,6 +74,11 @@ MessageContentBase {
                     Suru.theme: Suru.Dark
                     textStyle: Suru.PrimaryText
                     opacity: 1
+
+                    MessageStatusIndicator {
+                        enabled: indicatorsEnabled
+                        statusMessage: message
+                    }
                 }
             }
 
