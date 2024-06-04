@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-06-03 20:45+0000\n"
-"PO-Revision-Date: 2023-12-31 08:27+0000\n"
+"PO-Revision-Date: 2024-06-11 10:09+0000\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/ubports/teleports/"
 "nl/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.4-dev\n"
+"X-Generator: Weblate 5.6-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -100,13 +100,13 @@ msgstr "Annuleren"
 
 #: ../app/qml/components/SendMediaDialog.qml:17
 msgid "Would you like to send text?"
-msgstr ""
+msgstr "Wil je een tekstbericht versturen?"
 
 #: ../app/qml/components/SendMediaDialog.qml:18
 msgid "Would you like to send file?"
 msgid_plural "Would you like to send files?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Wil je een bestand versturen?"
+msgstr[1] "Wil je bestanden versturen?"
 
 #: ../app/qml/components/SendMediaDialog.qml:20
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
@@ -116,10 +116,8 @@ msgid "Send"
 msgstr "Versturen"
 
 #: ../app/qml/components/SendMediaDialog.qml:83
-#, fuzzy
-#| msgid "Send message"
 msgid "Send uncompressed"
-msgstr "Bericht versturen"
+msgstr "Origineel versturen"
 
 #: ../app/qml/components/SendMediaDialog.qml:119
 #: ../app/qml/pages/ChatListPage.qml:519 ../app/qml/pages/ChatListPage.qml:543
@@ -734,7 +732,7 @@ msgstr "Berichtstatusindicators tonen/verbergen"
 
 #: ../app/qml/pages/SettingsPage.qml:161
 msgid "Navigate through replied messages"
-msgstr ""
+msgstr "Door beantwoorde berichten bladeren"
 
 #: ../app/qml/pages/SettingsPage.qml:181
 msgid ""
@@ -975,10 +973,8 @@ msgid "Me"
 msgstr "Ik"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:7
-#, fuzzy
-#| msgid "is doing something..."
 msgid "Doing something..."
-msgstr "is iets aan het doen…"
+msgstr "Iets aan het doen…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:8
 msgid "is doing something..."
@@ -989,10 +985,8 @@ msgid "are doing something..."
 msgstr "zijn iets aan het doen…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:37
-#, fuzzy
-#| msgid "is choosing a contact..."
 msgid "Choosing a contact..."
-msgstr "kiest een contactpersoon…"
+msgstr "Contactpersoon kiezen…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:38
 msgid "is choosing a contact..."
@@ -1003,10 +997,8 @@ msgid "are choosing a contact..."
 msgstr "kiezen een contactpersoon…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:46
-#, fuzzy
-#| msgid "is recording a video..."
 msgid "Recording a video"
-msgstr "is een video aan het opnemen…"
+msgstr "Video opnemen"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
 msgid "is recording a video..."
@@ -1017,10 +1009,8 @@ msgid "are recording a video..."
 msgstr "zijn een video aan het opnemen…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:55
-#, fuzzy
-#| msgid "is choosing a location..."
 msgid "Choosing a location..."
-msgstr "kiest een locatie…"
+msgstr "Locatie kiezen…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:56
 msgid "is choosing a location..."
@@ -1031,10 +1021,8 @@ msgid "are choosing a location..."
 msgstr "kiezen een locatie…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:64
-#, fuzzy
-#| msgid "is recording a video note..."
 msgid "Recording a video note..."
-msgstr "is een videoboodschap aan het opnemen…"
+msgstr "Videoboodschap aan het opnemen…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:65
 msgid "is recording a video note..."
@@ -1045,10 +1033,8 @@ msgid "are recording a video note..."
 msgstr "zijn een videoboodschap aan het opnemen…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:73
-#, fuzzy
-#| msgid "is recording a voice note..."
 msgid "Recording a voice note..."
-msgstr "is een spraakboodschap aan het opnemen…"
+msgstr "Spraakboodschap aan het opnemen…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:74
 msgid "is recording a voice note..."
@@ -1059,10 +1045,8 @@ msgid "are recording a voice note..."
 msgstr "zijn een spraakboodschap aan het opnemen…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:82
-#, fuzzy
-#| msgid "is starting a game..."
 msgid "Starting a game..."
-msgstr "is een spel aan het starten…"
+msgstr "Spel aan het starten…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:83
 msgid "is starting a game..."
@@ -1073,10 +1057,8 @@ msgid "are starting a game..."
 msgstr "zijn een spel aan het starten…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:91
-#, fuzzy
-#| msgid "is typing..."
 msgid "Typing..."
-msgstr "is aan het typen…"
+msgstr "Aan het typen…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:92
 msgid "is typing..."
@@ -1087,10 +1069,8 @@ msgid "are typing..."
 msgstr "zijn aan het typen…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:100
-#, fuzzy
-#| msgid "is uploading a document..."
 msgid "Uploading a document..."
-msgstr "is een document aan het uploaden…"
+msgstr "Document aan het uploaden…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:101
 msgid "is uploading a document..."
@@ -1101,10 +1081,8 @@ msgid "are uploading a document..."
 msgstr "zijn een document aan het uploaden…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:109
-#, fuzzy
-#| msgid "is uploading a photo..."
 msgid "Uploading a photo..."
-msgstr "is een foto aan het uploaden…"
+msgstr "Foto aan het uploaden…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:110
 msgid "is uploading a photo..."
@@ -1115,10 +1093,8 @@ msgid "are uploading a photo..."
 msgstr "zijn een foto aan het uploaden…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:118
-#, fuzzy
-#| msgid "is uploading a video..."
 msgid "Uploading a video..."
-msgstr "is een video aan het uploaden…"
+msgstr "Video aan het uploaden…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:119
 msgid "is uploading a video..."
@@ -1129,10 +1105,8 @@ msgid "are uploading a video..."
 msgstr "zijn een video aan het uploaden…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:127
-#, fuzzy
-#| msgid "is uploading a video note..."
 msgid "Uploading a video note..."
-msgstr "is een videoboodschap aan het uploaden…"
+msgstr "Videoboodschap aan het uploaden…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:128
 msgid "is uploading a video note..."
@@ -1143,10 +1117,8 @@ msgid "are uploading a video note..."
 msgstr "zijn een videoboodschap aan het uploaden…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:136
-#, fuzzy
-#| msgid "is uploading a voice note..."
 msgid "Uploading a voice note..."
-msgstr "is een spraakboodschap aan het uploaden…"
+msgstr "Spraakboodschap aan het uploaden…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:137
 msgid "is uploading a voice note..."
@@ -1157,10 +1129,8 @@ msgid "are uploading a voice note..."
 msgstr "zijn een spraakboodschap aan het uploaden…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:145
-#, fuzzy
-#| msgid "is choosing a sticker..."
 msgid "Choosing a sticker..."
-msgstr "is een sticker aan het kiezen…"
+msgstr "Sticker aan het kiezen…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:146
 msgid "is choosing a sticker..."
@@ -1171,10 +1141,8 @@ msgid "are choosing a sticker..."
 msgstr "zijn een sticker aan het kiezen…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:154
-#, fuzzy
-#| msgid "is recording audio..."
 msgid "Recording audio..."
-msgstr "is audio aan het opnemen…"
+msgstr "Audio aan het opnemen…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:155
 msgid "is recording audio..."
@@ -1185,10 +1153,8 @@ msgid "are recording audio..."
 msgstr "zijn audio aan het opnemen…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:163
-#, fuzzy
-#| msgid "is uploading audio..."
 msgid "Uploading audio..."
-msgstr "is audio aan het uploaden…"
+msgstr "Audio aan het uploaden…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:164
 msgid "is uploading audio..."
