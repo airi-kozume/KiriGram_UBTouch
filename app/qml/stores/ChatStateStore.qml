@@ -725,13 +725,22 @@ Store {
         return tgUri
     }
 
+    function parseQueryParams(params) {
+        const list = params.split('&');
+        return list.reduce((ret, param) => {
+            const [ key, value ] = param.split('=');
+            ret[key] = value;
+            return ret;
+        }, {});
+    }
+
     /**
      * @brief processTgUri function
      *
      * User opened a deep link to a chat or something
      */
     function processTgUri(uri) {
-        var command
+        let command
         if (uri.startsWith("tg://")) {
             command = uri.substr(5)
         } else if (uri.startsWith("tg:")) {
@@ -740,16 +749,17 @@ Store {
             return
         }
         command = command.split("?")
+        const args = command.length > 1 ? parseQueryParams(command[1]) : {}
         switch (command[0]) {
         case "resolve":
             // tg://resolve?domain=<username>
-            var args = command[1].split("&")
-            for (var i = 0; i < args.length; i++) {
-                var param = args[i].split("=")[0]
-                var value = args[i].split("=")[1]
+            const resolveArgs = command[1].split("&")
+            for (let i = 0; i < resolveArgs.length; i++) {
+                const param = resolveArgs[i].split("=")[0]
+                const value = resolveArgs[i].split("=")[1]
                 switch(param) {
                 case "domain":
-                    var chatId = chatList.chatIdByUsername(value)
+                    const chatId = chatList.chatIdByUsername(value)
                     if (currentChat && currentChat.isOpen && currentChat.rawId !== chatId) {
                         AppActions.view.popFromStack()
                         AppActions.chat.setCurrentChatById(chatId)
@@ -765,9 +775,54 @@ Store {
             break
         case "join":
             // tg://join?invite=XXXXXXXXXX
-            var args = command[1].split("&")
-            var inviteId = args[0].split("=")[1]
+            const inviteId = args.invite
             AppActions.chat.checkChatInviteLink(inviteId)
+            break
+        case "proxy":
+            // tg://proxy?server=<server link>&port=<port>&secret=<secret> for MTProto proxies
+            // tg://proxy?proxy=<http proxy link>&port=<port>&user=<username>&pass=<password> for HTTP proxies
+
+            const isHttp = args.server === undefined
+
+            const mtprotoProxy = {}
+            mtprotoProxy.id = -1
+
+            mtprotoProxy.server = isHttp ? args.proxy : args.server
+
+            mtprotoProxy.port = args.port
+            mtprotoProxy.type = {}
+            mtprotoProxy.type.type = isHttp ? 0 : 1 // 0 is HTTP, 1 is MTProto, 2 is SOCKS5
+
+            if (!isHttp) {
+                mtprotoProxy.type.secret = args.secret
+            }
+
+            if (isHttp) {
+                mtprotoProxy.type.username = args.user
+                mtprotoProxy.type.password = args.pass
+            }
+
+            AppActions.view.pushToStack("qrc:/pages/settings/AddOrEditProxyPage.qml", {proxy: mtprotoProxy})
+            break
+        case "socks":
+            // tg://socks?server=<server link>&port=<port> for SOCKS5 proxies
+
+            const socksProxy = {}
+            socksProxy.id = -1
+            socksProxy.server = args.server
+            socksProxy.port = args.port
+            socksProxy.type = {}
+            socksProxy.type.type = 2
+            
+            if (args.user.length > 0) {
+                socksProxy.type.username = args.user
+            }
+
+            if (args.pass.length > 0) {
+                socksProxy.type.password = args.pass
+            }
+
+            AppActions.view.pushToStack("qrc:/pages/settings/AddOrEditProxyPage.qml", {proxy: socksProxy})
             break
         default:
             console.log("Unhandled command: " + command)
