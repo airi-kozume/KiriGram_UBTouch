@@ -709,7 +709,7 @@ Page {
                                 AppActions.chat.stopVoiceNote()
                                 voiceNoteItem.recording = false
                                 pressEffect.start()
-                                AppActions.chat.sendVoiceNote(voiceNoteItem.filename.replace('file://', ''))
+                                AppActions.chat.sendVoiceNote(voiceNoteItem.filename.replace('file://', ''), 0);
                             }
                         }
                         onCanceled: {
