@@ -37,6 +37,7 @@ KeyTable {
     property string sendEditMessageText
     property string sendEditMessageCaption
     property string requestReplyToMessage
+    property string clearReply
     property string sendReplyToMessage
     property string showStickerPack
     property string forwardMessage

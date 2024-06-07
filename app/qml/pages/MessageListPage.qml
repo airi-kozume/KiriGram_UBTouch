@@ -486,7 +486,6 @@ Page {
                     fileNames[i] = fileName;
                 }
                 UITK_Popups.PopupUtils.open("qrc:/components/SendMediaDialog.qml", input, {mediaType: contentType, fileNames: fileNames, incomingText: '', replyId: replyId})
-                d.chatState = ChatState.Default;
             }
         }
 
@@ -573,7 +572,7 @@ Page {
                     }
 
                     text = "";
-                    d.chatState = ChatState.Default;
+                    AppActions.chat.clearReply();
                 }
                 function sendIfEnter(event) {
                     if (event.modifiers & Qt.ShiftModifier) {
@@ -957,6 +956,14 @@ Page {
                 entry.forceActiveFocus()
                 d.chatState = ChatState.ReplyingToMessage
                 d.messageOfInterest = message.message;
+            }
+        }
+
+        Filter {
+            type: ChatKey.clearReply
+            onDispatched: {
+                d.chatState = ChatState.Default;
+                d.messageOfInterest = null;
             }
         }
     }

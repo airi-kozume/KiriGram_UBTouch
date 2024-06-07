@@ -23,7 +23,7 @@ PopupDialog {
         let captionText = caption.text.trim();
 
         if (mediaType === ContentHub.ContentType.Pictures) {
-            sendPictures(captionText);
+            sendPictures(captionText, replyId);
         } else if (mediaType === ContentHub.ContentType.Videos) {
             if (fileNames.length == 1) {
                 AppActions.chat.sendVideo(fileNames[0], captionText, replyId);
@@ -51,6 +51,9 @@ PopupDialog {
                     AppActions.chat.sendDocument(fileNames[i], captionText, replyId);
                 }
             }
+        }
+        if (replyId > 0) {
+            AppActions.chat.clearReply();
         }
     }
 
