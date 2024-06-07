@@ -47,6 +47,7 @@ ActionCreator {
     signal sendEditMessageText(string id, string text)
     signal sendEditMessageCaption(string id, string text)
     signal requestReplyToMessage(var message)
+    signal clearReply()
     signal sendReplyToMessage(string id, string text)
     signal showStickerPack(string stickerId)
     signal setChatDraftMessage(string draftText, string replyToMessageId)
