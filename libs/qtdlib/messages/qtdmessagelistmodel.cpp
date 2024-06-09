@@ -92,19 +92,18 @@ bool QTdMessageListModel::isUpToDateAndFollowing() const
 
 bool QTdMessageListModel::hasNewer() const
 {
-    // when setting messages read, model is already up to date, but hasUnreadMessages still true
-    if (!m_chat->hasUnreadMessages())
-    {
-        return false;
-    }
-
     if (m_model->isEmpty())
     {
         return false;
     }
 
+    // when setting messages read, model is already up to date, but hasUnreadMessages still true
+    bool hasUnread = m_chat->hasUnreadMessages();
+
     // this fails if the first message is a date label, which actually should never be the case
-    return m_chat->lastMessage()->id() != m_model->first()->id();
+    bool lastMessageVisible = m_chat->lastMessage()->id() == m_model->first()->id();
+
+    return hasUnread || !lastMessageVisible;
 }
 
 void QTdMessageListModel::setChat(QTdChat *chat)
@@ -129,9 +128,9 @@ void QTdMessageListModel::setChat(QTdChat *chat)
     }
 
     connect(m_chat, &QTdChat::closed, this, &QTdMessageListModel::cleanUp);
+    m_highlightJumpedMessage = false;
     if (m_chat->hasUnreadMessages()) {
         m_jumpToMessageId = m_chat->lastReadInboxMessageId();
-        m_highlightJumpedMessage = false;
         m_messageHandler = &jumpToWindowMessageHandler;
         loadMessages(m_chat->lastReadInboxMessageId(), MESSAGE_LOAD_WINDOW / 2, MESSAGE_LOAD_WINDOW / 2);
     } else {
@@ -147,6 +146,11 @@ void QTdMessageListModel::setChat(QTdChat *chat)
 void QTdMessageListModel::loadNewer()
 {
     if (!m_chat) {
+        return;
+    }
+    //This is to avoid loading messages when messages list is at the bottom (latest message shown)
+    //and user scrolls down
+    if (isUpToDateAndFollowing()) {
         return;
     }
     if (m_messageHandler) {
@@ -212,6 +216,10 @@ void QTdMessageListModel::handleMessages(const QJsonObject &json)
         m_messageHandler = Q_NULLPTR;
     }
 
+    //When user jumped to an old message and the current view does not contain latest message
+    //we don't want to enter this if block, otherwise scrolling down would not load messages
+    //and messages list would be stuck in a wrong state.
+    //hasNewer will tell if that is the case returning true when latest message is not in current messages list
     if (!hasNewer() && !m_isHandleUpdateLastChatMessageConnected) {
         connect(QTdClient::instance(), &QTdClient::updateChatLastMessage, this, &QTdMessageListModel::handleUpdateChatLastMessage);
         m_isHandleUpdateLastChatMessageConnected = true;
@@ -684,6 +692,7 @@ void QTdMessageListModel::jumpToMessage(const qint64 messageId, const bool isToB
         cleanUp();
         m_jumpToMessageId = messageId;
         m_highlightJumpedMessage = isToBeHighlighted;
+        m_isHandleUpdateLastChatMessageConnected = false;
         m_messageHandler = &jumpToWindowMessageHandler;
         loadMessages(messageId, MESSAGE_LOAD_WINDOW / 2, MESSAGE_LOAD_WINDOW / 2);
     }
