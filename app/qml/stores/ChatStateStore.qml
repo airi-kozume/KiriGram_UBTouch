@@ -37,7 +37,7 @@ Store {
         }
         onPositionInfoReceived: {
             AppActions.chat.stopWaitLocation();
-            AppActions.chat.sendLocation(latitude, longitude, 0);
+            AppActions.chat.sendLocation(latitude, longitude, 0, 0);
         }
         onPositionInfoTimeout: {
             AppActions.chat.stopWaitLocation();
