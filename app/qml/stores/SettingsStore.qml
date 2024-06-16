@@ -25,6 +25,7 @@ Store {
         // Dialog shown for U1 account needed for push notifications
         property bool onceDialog: false
         property bool indicators: false
+        property bool citationStackEnabled: true
         // used to set where the flying back button is to be used
         property bool backInChat: false
         property bool backInSettings: false
