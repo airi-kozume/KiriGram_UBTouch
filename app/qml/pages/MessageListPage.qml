@@ -300,6 +300,7 @@ Page {
                         width: parent.width
                         height: childrenRect.height
                         Component.onCompleted: setSource(delegateMap.findComponent(modelData.content.type), {
+                            index: model.index,
                             message: modelData,
                             chat: Telegram.chats.chat,
                             indicatorsEnabled: Telegram.settingsStore.indicators,
@@ -969,6 +970,14 @@ Page {
             onDispatched: {
                 d.chatState = ChatState.Default;
                 d.messageOfInterest = null;
+            }
+        }
+
+        Filter {
+            type: ChatKey.positionViewAtMessageId
+            onDispatched: {
+                msgList.currentIndex = message.messageIndex;
+                msgList.positionViewAtIndex(message.messageIndex, ListView.Center);
             }
         }
     }

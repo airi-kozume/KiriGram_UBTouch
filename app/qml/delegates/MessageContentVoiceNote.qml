@@ -10,6 +10,7 @@ import "../actions"
 import "../components"
 
 MessageContentBase {
+    property int index: -1
     property QTdMessageVoiceNote voiceNote: message.content
     property QTdLocalFile voiceLocal: voiceNote.voiceNote.voice.local
     property url localFileSource: voiceNote && voiceLocal.path ? Qt.resolvedUrl("file://" + voiceLocal.path) : ""
@@ -54,7 +55,6 @@ MessageContentBase {
             }
             value: audioPlayer.position / audioPlayer.duration
             visible: false
-            //waveForm: new TextEncoder().encode(voiceNote.voiceNote.waveform)
         }
 
         TextEdit {
@@ -90,7 +90,8 @@ MessageContentBase {
                     messageContentOpening()
                     audioPlayer.playAudio({
                         "localFileSource": localFileSource,
-                        "index": message.rawId
+                        "id": message.rawId,
+                        "index": index
                     })
                 }
             }
@@ -102,7 +103,8 @@ MessageContentBase {
             } else {
                 audioPlayer.enqueue({
                     "localFileSource": localFileSource,
-                    "index": message.rawId
+                    "id": message.rawId,
+                    "index": index
                 })
             }
         }
@@ -110,12 +112,13 @@ MessageContentBase {
         Connections {
             target: voiceNote.voiceNote.voice
             onFileChanged: {
-                if (localFileSource == "") {
+                if (localFileSource === "") {
                     return;
                 }
                 audioPlayer.enqueue({
                     "localFileSource": localFileSource,
-                    "index": message.rawId
+                    "id": message.rawId,
+                    "index": index
                 })
             }
         }
@@ -123,23 +126,20 @@ MessageContentBase {
         Connections {
             target: audioPlayer
             onPlayedAudio: {
-                if (audio == message.rawId) {
+                if (audio === message.rawId) {
                     playIcon.name = "media-playback-pause"
                     progressBar.visible = true
-                    //progressBar.play()
                 }
             }
             onPausedAudio: {
-                if (audio == message.rawId) {
+                if (audio === message.rawId) {
                     playIcon.name = "media-playback-start"
-                    //progressBar.pause()
                 }
             }
             onStoppedAudio: {
-                if (audio == message.rawId) {
+                if (audio === message.rawId) {
                     playIcon.name = "media-playback-start"
                     progressBar.visible = false
-                    //progressBar.stop()
                 }
             }
         }

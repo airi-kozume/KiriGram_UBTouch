@@ -8,6 +8,7 @@ import QuickFlux 1.1
 MessageBubbleItem {
     id: bubble
     MessageContentVoiceNote {
+        index: bubble.index
         message: bubble.message
     }
 }

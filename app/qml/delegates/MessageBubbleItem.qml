@@ -16,6 +16,7 @@ UITK.ListItem {
     height: contentCol.height + row.anchors.topMargin + row.anchors.bottomMargin
     divider.visible: false
 
+    property int index: -1
     property QTdMessage message: null
     property QTdChat chat: null
     property bool indicatorsEnabled: false
