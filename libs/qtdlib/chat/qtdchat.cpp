@@ -672,11 +672,6 @@ void QTdChat::positionMessageListViewAtIndex(int index)
 {
     m_currentMessageIndex = index;
     emit currentMessageIndexChanged();
-    //When signal is emitted but the variable value is not changed
-    //signal is not propagated to qml
-    //resetting it to -1 avoids it
-    m_currentMessageIndex = -1;
-    emit currentMessageIndexChanged();
 }
 
 QTdDraftMessage *QTdChat::draftMessage() const

@@ -968,13 +968,6 @@ Page {
         }
     }
 
-    onCurrentMessageIndexChanged: {
-        if (currentMessageIndex !== -1) {
-            msgList.currentIndex = currentMessageIndex
-            msgList.positionViewAtIndex(currentMessageIndex, ListView.Center);
-        }
-    }
-
     Connections {
         target: Telegram.chats.messageListController
         onImportFileFinished: (fileName) => {
@@ -990,6 +983,15 @@ Page {
             const messageLink = UITK.Clipboard.newData();
             UITK.Clipboard.push(link);
             AppActions.view.showAutoCloseNotification(i18n.tr("Copied message link to clipboard!"));
+        }
+    }
+
+    Connections {
+        target: currentChat
+
+        onCurrentMessageIndexChanged: {
+            msgList.currentIndex = currentChat.currentMessageIndex
+            msgList.positionViewAtIndex(currentChat.currentMessageIndex, ListView.Center);
         }
     }
 }
