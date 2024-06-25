@@ -379,6 +379,13 @@ Store {
     }
 
     Filter {
+        type: ChatKey.sendAudioAlbum
+        onDispatched: {
+            messageList.sendAudioAlbum(message.urls, message.captionText, message.replyId);
+        }
+    }
+
+    Filter {
         type: ChatKey.sendVideo
         onDispatched: {
             console.log("Send video %1".arg(message.url));
@@ -405,6 +412,13 @@ Store {
         onDispatched: {
             console.log("Send document %1".arg(message.url));
             messageList.sendDocument(message.url, message.text, message.replyId);
+        }
+    }
+
+    Filter {
+        type: ChatKey.sendDocumentAlbum
+        onDispatched: {
+            messageList.sendDocumentAlbum(message.urls, message.captionText, message.replyId);
         }
     }
 

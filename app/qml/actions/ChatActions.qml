@@ -23,9 +23,11 @@ ActionCreator {
     signal sendVideo(string url, string text, string replyId);
     signal sendVideoAlbum(var urls, string captionText, string replyId);
     signal sendAudio(string url, string text, string replyId);
+    signal sendAudioAlbum(var urls, string captionText, string replyId);
     signal sendContact(string url, string replyId);
     signal sendContactParsed(string firstName, string lastName, string phone, string replyId);
     signal sendDocument(string url, string text, string replyId);
+    signal sendDocumentAlbum(var urls, string captionText, string replyId);
     signal sendSticker(var sticker, string replyId);
     signal sendVoiceNote(string filename, string replyId);
     signal sendLocation(double latitude, double longitude, int livePeriod, string replyId);
