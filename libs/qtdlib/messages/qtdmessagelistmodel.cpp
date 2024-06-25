@@ -547,6 +547,11 @@ void QTdMessageListModel::sendAudio(const QString &url, const QString &caption, 
     sendMedia(url, caption, replyToMessageId, Audio);
 }
 
+void QTdMessageListModel::sendAudioAlbum(const QList<QString> &urls, const QString &caption, const qint64 &replyToMessageId)
+{
+    sendAlbum(urls, caption, replyToMessageId, Audio);
+}
+
 void QTdMessageListModel::sendVideo(const QString &url, const QString &caption, const qint64 &replyToMessageId)
 {
     sendMedia(url, caption, replyToMessageId, Video);
@@ -564,6 +569,11 @@ void QTdMessageListModel::sendContact(const QString &firstName, const QString &l
 void QTdMessageListModel::sendDocument(const QString &url, const QString &caption, const qint64 &replyToMessageId)
 {
     sendMedia(url, caption, replyToMessageId, Document);
+}
+
+void QTdMessageListModel::sendDocumentAlbum(const QList<QString> &urls, const QString &caption, const qint64 &replyToMessageId)
+{
+    sendAlbum(urls, caption, replyToMessageId, Document);
 }
 
 void QTdMessageListModel::sendLocation(const double latitude, const double longitude, const qint32 livePeriod, const qint64 &replyToMessageId)

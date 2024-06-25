@@ -19,9 +19,11 @@ KeyTable {
     property string sendVideo
     property string sendVideoAlbum
     property string sendAudio
+    property string sendAudioAlbum
     property string sendContact
     property string sendContactParsed
     property string sendDocument
+    property string sendDocumentAlbum
     property string sendSticker
     property string requestLocation
     property string sendLocation

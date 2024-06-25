@@ -14,7 +14,8 @@ PopupDialog {
     property string replyId
     property bool forcedUncompressedBySystem: false
     property bool sendUncompressed: false
-    text: mediaType == ContentHub.ContentType.Text || mediaType == ContentHub.ContentType.Links ?
+    property bool sendAsAlbum: true
+    text: mediaType === ContentHub.ContentType.Text || mediaType === ContentHub.ContentType.Links ?
         i18n.tr("Would you like to send text?") :
         i18n.tr("Would you like to send file?", "Would you like to send files?", fileNames.length)
     confirmButtonColor: theme.palette.normal.focus
@@ -22,35 +23,38 @@ PopupDialog {
     onConfirmed: {
         let captionText = caption.text.trim();
 
-        if (mediaType === ContentHub.ContentType.Pictures) {
-            sendPictures(captionText, replyId);
-        } else if (mediaType === ContentHub.ContentType.Videos) {
-            if (fileNames.length == 1) {
-                AppActions.chat.sendVideo(fileNames[0], captionText, replyId);
-            } else {
-                AppActions.chat.sendVideoAlbum(fileNames, captionText, replyId);
-            }
-        } else {
-            if (captionText.length > 0 && mediaType === ContentHub.ContentType.Contacts) {
-                AppActions.chat.sendMessage(captionText, replyId);
-                captionText = "";
-            }
-            for (let i=0; i < fileNames.length; i++) {
-                switch (mediaType) {
-                case ContentHub.ContentType.Music:
-                    AppActions.chat.sendAudio(fileNames[i], captionText, replyId);
-                    break;
-                case ContentHub.ContentType.Contacts:
-                    AppActions.chat.sendContact(fileNames[i], replyId);
-                    break;
-                case ContentHub.ContentType.Text:
-                case ContentHub.ContentType.Links:
+        switch (mediaType) {
+            case ContentHub.ContentType.Pictures:
+                sendPictures(captionText, replyId);
+                break;
+            case ContentHub.ContentType.Music:
+                sendSingleOrAlbum(fileNames, captionText, AppActions.chat.sendAudio, AppActions.chat.sendAudioAlbum);
+                break;
+            case ContentHub.ContentType.Videos:
+                sendSingleOrAlbum(fileNames, captionText, AppActions.chat.sendVideo, AppActions.chat.sendVideoAlbum);
+                break;
+            case ContentHub.ContentType.Documents:
+                sendSingleOrAlbum(fileNames, captionText, AppActions.chat.sendDocument, AppActions.chat.sendDocumentAlbum);
+                break;
+            default:
+                if (captionText.length > 0 && mediaType === ContentHub.ContentType.Contacts) {
                     AppActions.chat.sendMessage(captionText, replyId);
-                    break;
-                default:
-                    AppActions.chat.sendDocument(fileNames[i], captionText, replyId);
+                    captionText = "";
                 }
-            }
+                for (let i = 0; i < fileNames.length; i++) {
+                    switch (mediaType) {
+                        case ContentHub.ContentType.Contacts:
+                            AppActions.chat.sendContact(fileNames[i], replyId);
+                            break;
+                        case ContentHub.ContentType.Text:
+                        case ContentHub.ContentType.Links:
+                            AppActions.chat.sendMessage(captionText, replyId);
+                            break;
+                        default:
+                            AppActions.chat.sendDocument(fileNames[i], captionText, replyId);
+                    }
+                }
+                break;
         }
         if (replyId > 0) {
             AppActions.chat.clearReply();
@@ -92,6 +96,34 @@ PopupDialog {
                             return
                         }
                         checkBox.checked = !checkBox.checked
+                    }
+                }
+            }
+        }
+
+        Row {
+            id: sendAsAlbumRow
+            spacing: 24
+            bottomPadding: 24
+            visible: fileNames.length >1 && (mediaType === ContentHub.ContentType.Pictures || mediaType === ContentHub.ContentType.Videos
+                || mediaType === ContentHub.ContentType.Music || mediaType === ContentHub.ContentType.Documents)
+
+            UITK.CheckBox {
+                id: sendAsAlbumCheckBox
+                enabled: !sendMediaDialog.forcedUncompressedBySystem
+                checked: !sendMediaDialog.forcedUncompressedBySystem
+                onCheckedChanged: sendMediaDialog.sendAsAlbum = checked
+            }
+            UITK.Label {
+                id: sendAsAlbumLabel
+                text: i18n.tr("Send as album")
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: {
+                        if (sendMediaDialog.forcedUncompressedBySystem) {
+                            return
+                        }
+                        sendAsAlbumCheckBox.checked = !sendAsAlbumCheckBox.checked
                     }
                 }
             }
@@ -150,16 +182,27 @@ PopupDialog {
             files.push(filesToSend.get(i).path)
         }
         if (sendMediaDialog.forcedUncompressedBySystem || sendMediaDialog.sendUncompressed) {
-            AppActions.chat.sendDocument(files[0], captionText, replyId);
-            for (let i = 1; i < files.length; i++) {
-                AppActions.chat.sendDocument(files[i], "", replyId);
-            }
+            sendSingleOrAlbum(files, captionText, AppActions.chat.sendDocument, AppActions.chat.sendDocumentAlbum);
         } else {
-            if (files.length == 1) {
+            if (files.length == 1 || !sendMediaDialog.sendAsAlbum) {
                 AppActions.chat.sendPhoto(files[0], captionText, replyId);
+                for (let i = 1; i < files.length; i++) {
+                    AppActions.chat.sendPhoto(files[i], "", replyId);
+                }
             } else {
                 AppActions.chat.sendPhotoAlbum(files, captionText, replyId);
             }
+        }
+    }
+
+    function sendSingleOrAlbum(fileNames, captionText, callBackSingle, callBackAlbum) {
+        if (fileNames.length === 1 || !sendMediaDialog.sendAsAlbum) {
+            callBackSingle(fileNames[0], captionText, replyId);
+            for (let i = 1; i < fileNames.length; i++) {
+                AppActions.chat.sendVideo(fileNames[i], "", replyId);
+            }
+        } else {
+            callBackAlbum(fileNames, captionText, replyId);
         }
     }
 }
