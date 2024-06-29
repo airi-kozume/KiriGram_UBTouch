@@ -21,30 +21,12 @@ private:
     Q_DISABLE_COPY(QTdStickerType)
 };
 
-class QTdStickerTypeStatic : public QTdStickerType
+class QTdStickerTypeRegular : public QTdStickerType
 {
     Q_OBJECT
 
 public:
-    explicit QTdStickerTypeStatic(QObject *parent = nullptr);
-
-};
-
-class QTdStickerTypeAnimated : public QTdStickerType
-{
-    Q_OBJECT
-
-public:
-    explicit QTdStickerTypeAnimated(QObject *parent = nullptr);
-
-};
-
-class QTdStickerTypeVideo : public QTdStickerType
-{
-    Q_OBJECT
-
-public:
-    explicit QTdStickerTypeVideo(QObject *parent = nullptr);
+    explicit QTdStickerTypeRegular(QObject *parent = nullptr);
 
 };
 
@@ -54,6 +36,15 @@ class QTdStickerTypeMask : public QTdStickerType
 
 public:
     explicit QTdStickerTypeMask(QObject *parent = nullptr);
+
+};
+
+class QTdStickerTypeCustomEmoji : public QTdStickerType
+{
+    Q_OBJECT
+
+public:
+    explicit QTdStickerTypeCustomEmoji(QObject *parent = nullptr);
 
 };
 

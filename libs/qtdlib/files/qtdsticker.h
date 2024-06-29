@@ -6,6 +6,7 @@
 #include "common/qabstracttdobject.h"
 #include "common/qtdint.h"
 #include "qtdthumbnail.h"
+#include "sticker/qtdstickerformat.h"
 #include "sticker/qtdstickertype.h"
 
 class QTdSticker : public QTdObject
@@ -50,6 +51,7 @@ private:
     qint32 m_width;
     qint32 m_height;
     QString m_emoji;
+    QScopedPointer<QTdStickerFormat> m_format;
     QScopedPointer<QTdStickerType> m_type;
     bool m_isMask;
     QScopedPointer<QTdThumbnail> m_thumbnail;

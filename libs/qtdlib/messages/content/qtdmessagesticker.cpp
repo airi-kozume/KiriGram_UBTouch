@@ -13,6 +13,10 @@ QTdSticker *QTdMessageSticker::sticker() const
     return m_sticker.data();
 }
 
+bool QTdMessageSticker::isPremium() const {
+    return m_is_premium;
+}
+
 void QTdMessageSticker::unmarshalJson(const QJsonObject &json)
 {
     QTdMessageContent::unmarshalJson(json);
@@ -24,6 +28,7 @@ void QTdMessageSticker::unmarshalJson(const QJsonObject &json)
     } else {
         m_sticker->unmarshalJson(json["sticker"].toObject());
     }
+    m_is_premium = json["is_premium"].toBool(); 
     m_infoImageUrl = QUrl("image://photo/" + m_sticker->thumbnail()->file()->local()->path());
     m_typeText = m_sticker->emoji() + " " + gettext("Sticker");
 }

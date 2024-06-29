@@ -63,6 +63,13 @@ public:
     explicit QTdKeyboardButtonTypeText(QObject *parent = nullptr);
 };
 
+class QTdKeyboardButtonTypeWebApp: public QTdKeyboardButtonType
+{
+    Q_OBJECT
+public:
+    explicit QTdKeyboardButtonTypeWebApp(QObject *parent = nullptr);
+};
+
 class QTdInlineKeyboardButtonTypeBuy : public QTdKeyboardButtonType
 {
     Q_OBJECT
@@ -118,6 +125,14 @@ class QTdInlineKeyboardButtonTypeUser : public QTdKeyboardButtonType
 public:
     explicit QTdInlineKeyboardButtonTypeUser(QObject *parent = nullptr);
 };
+
+class QTdInlineKeyboardButtonTypeWebApp : public QTdKeyboardButtonType
+{
+    Q_OBJECT
+public:
+    explicit QTdInlineKeyboardButtonTypeWebApp(QObject *parent = nullptr);
+};
+
 
 struct QTdKeyboardButtonTypeFactory
 {

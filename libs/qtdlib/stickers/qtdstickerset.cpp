@@ -7,9 +7,14 @@ QTdStickerSet::QTdStickerSet(QObject *parent)
     , m_title("")
     , m_name("")
     , m_thumbnail(new QTdThumbnail())
+    , m_format(new QTdStickerFormat())
+    , m_type(new QTdStickerType())
     , m_hasThumbnail(false)
     , m_isAnimated(false)
     , m_detailsLoaded(false)
+    , m_isInstalled(false)
+    , m_isArchived(false)
+    , m_isOfficial(false)
 {
     m_stickers.reset(new QQmlObjectListModel<QTdSticker>(this, "", "id"));
     connect(QTdClient::instance(), &QTdClient::stickerSet, this, &QTdStickerSet::handleDetails);
@@ -79,7 +84,13 @@ void QTdStickerSet::unmarshalJson(const QJsonObject &json)
     } else {
         m_hasThumbnail = false;
     }
+    m_format.reset(QTdStickerFormatFactory::create(json["format"].toObject(), this));
+    m_type.reset(QTdStickerTypeFactory::create(json["type"].toObject(), this));
     m_isAnimated = json["is_animated"].toBool();
+    m_isInstalled = json["is_installed"].toBool();
+    m_isArchived = json["is_archived"].toBool();
+    m_isOfficial = json["is_official"].toBool();
+
     if (json.contains("covers") && !m_hasThumbnail) {
         auto coversArray = json["covers"].toArray();
         if (!coversArray.isEmpty()) {

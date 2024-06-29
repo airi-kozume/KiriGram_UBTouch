@@ -44,9 +44,14 @@ private:
     QString m_title;
     QString m_name;
     QScopedPointer<QTdThumbnail> m_thumbnail;
+    QScopedPointer<QTdStickerFormat> m_format;
+    QScopedPointer<QTdStickerType> m_type;
     bool m_hasThumbnail;
     bool m_isAnimated;
     bool m_detailsLoaded;
+    bool m_isInstalled;
+    bool m_isArchived;
+    bool m_isOfficial;
 };
 
 #endif // QTDSTICKERSET_H
