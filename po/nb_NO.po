@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-06-29 09:55+0000\n"
-"PO-Revision-Date: 2024-03-14 05:20+0000\n"
+"PO-Revision-Date: 2024-07-01 10:46+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/ubports/"
 "teleports/nb_NO/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.5-dev\n"
+"X-Generator: Weblate 5.7-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -100,13 +100,13 @@ msgstr "Avbryt"
 
 #: ../app/qml/components/SendMediaDialog.qml:19
 msgid "Would you like to send text?"
-msgstr ""
+msgstr "Hvor ønsker du å sende tekst?"
 
 #: ../app/qml/components/SendMediaDialog.qml:20
 msgid "Would you like to send file?"
 msgid_plural "Would you like to send files?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Hvor ønsker du å sende en fil?"
+msgstr[1] "Hvor ønsker du å sende filer?"
 
 #: ../app/qml/components/SendMediaDialog.qml:22
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
@@ -123,7 +123,7 @@ msgstr "Send melding"
 
 #: ../app/qml/components/SendMediaDialog.qml:119
 msgid "Send as album"
-msgstr ""
+msgstr "Send som album"
 
 #: ../app/qml/components/SendMediaDialog.qml:155
 #: ../app/qml/pages/ChatListPage.qml:519 ../app/qml/pages/ChatListPage.qml:543
@@ -753,8 +753,9 @@ msgid "Toggle message status indicators"
 msgstr "Veksle indikatorer for meldingsstatus"
 
 #: ../app/qml/pages/SettingsPage.qml:161
+#, fuzzy
 msgid "Navigate through replied messages"
-msgstr ""
+msgstr "Naviger besvarte meldinger"
 
 #: ../app/qml/pages/SettingsPage.qml:181
 #, fuzzy
