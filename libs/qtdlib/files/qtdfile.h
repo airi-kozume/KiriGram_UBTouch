@@ -38,8 +38,8 @@ private slots:
     void handleUpdateFile(const QJsonObject &json);
 
 private:
-    QTdInt32 m_size;
-    QTdInt32 m_expectedSize;
+    QTdInt53 m_size;
+    QTdInt53 m_expectedSize;
     QScopedPointer<QTdLocalFile> m_local;
     QScopedPointer<QTdRemoteFile> m_remote;
 };

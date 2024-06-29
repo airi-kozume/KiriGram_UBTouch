@@ -28,6 +28,11 @@ QTdKeyboardButtonTypeText::QTdKeyboardButtonTypeText(QObject *parent)
 {
 }
 
+QTdKeyboardButtonTypeWebApp::QTdKeyboardButtonTypeWebApp(QObject *parent)
+    : QTdKeyboardButtonType(parent)
+{
+}
+
 QTdInlineKeyboardButtonTypeBuy::QTdInlineKeyboardButtonTypeBuy(QObject *parent)
     : QTdKeyboardButtonType(parent)
 {
@@ -68,6 +73,11 @@ QTdInlineKeyboardButtonTypeUser::QTdInlineKeyboardButtonTypeUser(QObject *parent
 {
 }
 
+QTdInlineKeyboardButtonTypeWebApp::QTdInlineKeyboardButtonTypeWebApp(QObject *parent)
+    : QTdKeyboardButtonType(parent)
+{
+}
+
 QTdKeyboardButtonType *QTdKeyboardButtonTypeFactory::create(const QJsonObject &data, QObject *parent)
 {
     const QString type = data["@type"].toString();
@@ -81,6 +91,8 @@ QTdKeyboardButtonType *QTdKeyboardButtonTypeFactory::create(const QJsonObject &d
         result = new QTdKeyboardButtonTypeRequestPoll(parent);
     } else if (type == "keyboardButtonTypeText") {
         result = new QTdKeyboardButtonTypeText(parent);
+    } else if (type == "keyboardButtonTypeWebApp") {
+        result = new QTdKeyboardButtonTypeWebApp(parent);
     } else if (type == "inlineKeyboardButtonTypeBuy") {
         result = new QTdInlineKeyboardButtonTypeBuy(parent);
     } else if (type == "inlineKeyboardButtonTypeCallback") {
@@ -97,6 +109,8 @@ QTdKeyboardButtonType *QTdKeyboardButtonTypeFactory::create(const QJsonObject &d
         result = new QTdInlineKeyboardButtonTypeUrl(parent);
     } else if (type == "inlineKeyboardButtonTypeUser") {
         result = new QTdInlineKeyboardButtonTypeUser(parent);
+    } else if (type == "inlineKeyboardButtonTypeWebApp") {
+        result = new QTdInlineKeyboardButtonTypeWebApp(parent);
     } else {
         qWarning() << "Unknown keyboard button type:" << type;
     }

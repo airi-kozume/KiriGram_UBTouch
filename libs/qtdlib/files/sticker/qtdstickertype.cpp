@@ -8,23 +8,10 @@ QTdStickerType::QTdStickerType(QObject *parent)
 
 }
 
-
-QTdStickerTypeStatic::QTdStickerTypeStatic(QObject *parent)
+QTdStickerTypeRegular::QTdStickerTypeRegular(QObject *parent)
     : QTdStickerType(parent)
 {
-    setType(STICKER_TYPE_STATIC);
-}
-
-QTdStickerTypeAnimated::QTdStickerTypeAnimated(QObject *parent)
-    : QTdStickerType(parent)
-{
-    setType(STICKER_TYPE_ANIMATED);
-}
-
-QTdStickerTypeVideo::QTdStickerTypeVideo(QObject *parent)
-    : QTdStickerType(parent)
-{
-    setType(STICKER_TYPE_VIDEO);
+    setType(STICKER_TYPE_REGULAR);
 }
 
 QTdStickerTypeMask::QTdStickerTypeMask(QObject *parent)
@@ -34,20 +21,24 @@ QTdStickerTypeMask::QTdStickerTypeMask(QObject *parent)
 }
 
 
+QTdStickerTypeCustomEmoji::QTdStickerTypeCustomEmoji(QObject *parent)
+    : QTdStickerType(parent)
+{
+    setType(STICKER_TYPE_CUSTOM_EMOJI);
+}
+
 QTdStickerType *QTdStickerTypeFactory::create(const QJsonObject &json, QObject *parent)
 {
     const QString type = json["@type"].toString();
 
     QTdStickerType *result;
 
-    if (type == "stickerTypeStatic") {
-        result = new QTdStickerTypeStatic(parent);
-    } else if (type == "stickerTypeAnimated") {
-        result = new QTdStickerTypeAnimated(parent);
-    } else if (type == "stickerTypeVideo") {
-        result = new QTdStickerTypeVideo(parent);
+    if (type == "stickerTypeRegular") {
+        result = new QTdStickerTypeRegular(parent);
     } else if (type == "stickerTypeMask") {
         result = new QTdStickerTypeMask(parent);
+    } else if (type == "stickerTypeCustomEmoji") {
+        result = new QTdStickerTypeCustomEmoji(parent);
     } else {
         qWarning() << "Received unknown sticker type" << type << json;
         return new QTdStickerType(parent);

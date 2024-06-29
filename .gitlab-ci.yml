@@ -9,9 +9,9 @@ stages:
 variables:
   GIT_SUBMODULE_STRATEGY: 'recursive'
   DOCKER_DRIVER: overlay2
-  CLICKABLE_VERSION: "7.7.3"
+  CLICKABLE_VERSION: "8.2.0"
   UT_VERSION: "20.04"
-  TDLIB_VERSION: "1.8.2"
+  TDLIB_VERSION: "1.8.11"
 
 default:
   image: "clickable/ci-$UT_VERSION-$ARCH:$CLICKABLE_VERSION"

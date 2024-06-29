@@ -12,8 +12,7 @@ void QTdAuthParametersResponse::setParameters(QTdAuthParams *params)
 
 QJsonObject QTdAuthParametersResponse::marshalJson()
 {
-    return QJsonObject{
-        { "@type", "setTdlibParameters" },
-        { "parameters", m_params },
-    };
+    auto result = m_params;
+    result.insert("@type", "setTdlibParameters");
+    return result;
 }

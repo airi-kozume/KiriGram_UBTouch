@@ -6,6 +6,8 @@ QTdSticker::QTdSticker(QObject *parent)
     , m_width(0)
     , m_height(0)
     , m_isMask(false)
+    , m_format(new QTdStickerFormat)
+    , m_type(new QTdStickerType)
     , m_thumbnail(new QTdThumbnail)
     , m_sticker(new QTdFile)
 {
@@ -49,6 +51,7 @@ void QTdSticker::unmarshalJson(const QJsonObject &json)
     m_width = qint32(json["width"].toInt());
     m_height = qint32(json["height"].toInt());
     m_emoji = json["emoji"].toString();
+    m_format.reset(QTdStickerFormatFactory::create(json["format"].toObject(), this));
     m_type.reset(QTdStickerTypeFactory::create(json["type"].toObject(), this));
     m_isMask = json["is_mask"].toBool();
     if (json.contains("thumbnail")) {
@@ -71,14 +74,12 @@ bool QTdSticker::isMask() const
 QString QTdSticker::qmlType() const
 {
     switch(m_type->type()) {
-    case STICKER_TYPE_STATIC:
-        return "stickerTypeStatic";
-    case STICKER_TYPE_ANIMATED:
-        return "stickerTypeAnimated";
-    case STICKER_TYPE_VIDEO:
-        return "stickerTypeVideo";
+    case STICKER_TYPE_REGULAR:
+        return "stickerTypeRegular";
     case STICKER_TYPE_MASK:
         return "stickerTypeMask";
+    case STICKER_TYPE_CUSTOM_EMOJI:
+        return "stickerTypeCustomEmoji";
     default:
         return "";
     }

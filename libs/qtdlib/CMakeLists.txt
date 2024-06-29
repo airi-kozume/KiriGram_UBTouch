@@ -10,7 +10,7 @@ endif()
 
 #set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
-find_package(Td 1.8.2 REQUIRED)
+find_package(Td 1.8.11 REQUIRED)
 find_package(Qt5Core REQUIRED)
 find_package(Qt5Qml REQUIRED)
 find_package(Qt5Quick REQUIRED)
@@ -145,6 +145,7 @@ set(
     files/qtdthumbnail.cpp
     files/qtdminithumbnail.cpp
     files/sticker/qtdstickertype.cpp
+    files/sticker/qtdstickerformat.cpp
     messages/content/qtdformattedtext.cpp
     messages/content/qtdmessageanimation.cpp
     messages/content/qtdmessageunreadlabel.cpp
