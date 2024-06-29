@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-06-03 20:45+0000\n"
+"POT-Creation-Date: 2024-06-29 09:55+0000\n"
 "PO-Revision-Date: 2021-10-24 12:10+0000\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <https://translate.ubports.com/projects/ubports/"
@@ -101,11 +101,11 @@ msgstr "בסדר"
 msgid "Cancel"
 msgstr "ביטול"
 
-#: ../app/qml/components/SendMediaDialog.qml:17
+#: ../app/qml/components/SendMediaDialog.qml:19
 msgid "Would you like to send text?"
 msgstr ""
 
-#: ../app/qml/components/SendMediaDialog.qml:18
+#: ../app/qml/components/SendMediaDialog.qml:20
 msgid "Would you like to send file?"
 msgid_plural "Would you like to send files?"
 msgstr[0] ""
@@ -113,20 +113,24 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: ../app/qml/components/SendMediaDialog.qml:20
+#: ../app/qml/components/SendMediaDialog.qml:22
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:529
-#: ../app/qml/pages/MessageListPage.qml:878
+#: ../app/qml/pages/MessageListPage.qml:879
 msgid "Send"
 msgstr "שלח"
 
-#: ../app/qml/components/SendMediaDialog.qml:83
+#: ../app/qml/components/SendMediaDialog.qml:91
 #, fuzzy
 #| msgid "Send message"
 msgid "Send uncompressed"
 msgstr "שלח הודעה"
 
 #: ../app/qml/components/SendMediaDialog.qml:119
+msgid "Send as album"
+msgstr ""
+
+#: ../app/qml/components/SendMediaDialog.qml:155
 #: ../app/qml/pages/ChatListPage.qml:519 ../app/qml/pages/ChatListPage.qml:543
 msgid "Enter optional message..."
 msgstr "הזן הודעה אופציונלית ..."
@@ -701,23 +705,23 @@ msgstr "אסור לך לכתוב כאן. הסיבה לא ידועה"
 msgid "Join"
 msgstr "הצטרפות"
 
-#: ../app/qml/pages/MessageListPage.qml:532
+#: ../app/qml/pages/MessageListPage.qml:533
 msgid "Type a message..."
 msgstr "הקלד הודעה..."
 
-#: ../app/qml/pages/MessageListPage.qml:766
+#: ../app/qml/pages/MessageListPage.qml:767
 msgid "<<< Swipe to cancel"
 msgstr "החלקה מבטלת >>>"
 
-#: ../app/qml/pages/MessageListPage.qml:876
+#: ../app/qml/pages/MessageListPage.qml:877
 msgid "Do you want to share your location with %1?"
 msgstr "לשתף את המיקום שלך עם %1?"
 
-#: ../app/qml/pages/MessageListPage.qml:889
+#: ../app/qml/pages/MessageListPage.qml:890
 msgid "Requesting location from OS..."
 msgstr "מתבקש מיקום ממערכת ההפעלה…"
 
-#: ../app/qml/pages/MessageListPage.qml:983
+#: ../app/qml/pages/MessageListPage.qml:985
 msgid "Copied message link to clipboard!"
 msgstr ""
 
@@ -1429,7 +1433,7 @@ msgstr "תמונה,"
 msgid "Pinned Message"
 msgstr "הודעה מוצמדת"
 
-#: ../libs/qtdlib/messages/content/qtdmessagesticker.cpp:28
+#: ../libs/qtdlib/messages/content/qtdmessagesticker.cpp:33
 msgid "Sticker"
 msgstr "סטיקיר"
 
@@ -1461,7 +1465,7 @@ msgstr "מקור לא ידוע"
 msgid "Unimplemented:"
 msgstr "לא מיושם:"
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:252
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:260
 msgid "Unread Messages"
 msgstr "הודעות שלא נקראו"
 

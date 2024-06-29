@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-06-03 20:45+0000\n"
+"POT-Creation-Date: 2024-06-29 09:55+0000\n"
 "PO-Revision-Date: 2024-04-18 07:09+0000\n"
 "Last-Translator: 复予 <clonewith@qq.com>\n"
 "Language-Team: Chinese (Simplified) <https://hosted.weblate.org/projects/"
@@ -93,29 +93,33 @@ msgstr "好的"
 msgid "Cancel"
 msgstr "取消"
 
-#: ../app/qml/components/SendMediaDialog.qml:17
+#: ../app/qml/components/SendMediaDialog.qml:19
 msgid "Would you like to send text?"
 msgstr ""
 
-#: ../app/qml/components/SendMediaDialog.qml:18
+#: ../app/qml/components/SendMediaDialog.qml:20
 msgid "Would you like to send file?"
 msgid_plural "Would you like to send files?"
 msgstr[0] ""
 
-#: ../app/qml/components/SendMediaDialog.qml:20
+#: ../app/qml/components/SendMediaDialog.qml:22
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:529
-#: ../app/qml/pages/MessageListPage.qml:878
+#: ../app/qml/pages/MessageListPage.qml:879
 msgid "Send"
 msgstr "发送"
 
-#: ../app/qml/components/SendMediaDialog.qml:83
+#: ../app/qml/components/SendMediaDialog.qml:91
 #, fuzzy
 #| msgid "Send message"
 msgid "Send uncompressed"
 msgstr "发送信息"
 
 #: ../app/qml/components/SendMediaDialog.qml:119
+msgid "Send as album"
+msgstr ""
+
+#: ../app/qml/components/SendMediaDialog.qml:155
 #: ../app/qml/pages/ChatListPage.qml:519 ../app/qml/pages/ChatListPage.qml:543
 msgid "Enter optional message..."
 msgstr "输入可选消息..."
@@ -655,23 +659,23 @@ msgstr "您无法在此处输入。原因未知"
 msgid "Join"
 msgstr "加入"
 
-#: ../app/qml/pages/MessageListPage.qml:532
+#: ../app/qml/pages/MessageListPage.qml:533
 msgid "Type a message..."
 msgstr "输入消息..."
 
-#: ../app/qml/pages/MessageListPage.qml:766
+#: ../app/qml/pages/MessageListPage.qml:767
 msgid "<<< Swipe to cancel"
 msgstr "<<< 滑动以取消"
 
-#: ../app/qml/pages/MessageListPage.qml:876
+#: ../app/qml/pages/MessageListPage.qml:877
 msgid "Do you want to share your location with %1?"
 msgstr "您要与 %1 共享您的位置吗？"
 
-#: ../app/qml/pages/MessageListPage.qml:889
+#: ../app/qml/pages/MessageListPage.qml:890
 msgid "Requesting location from OS..."
 msgstr "正在向系统请求位置..."
 
-#: ../app/qml/pages/MessageListPage.qml:983
+#: ../app/qml/pages/MessageListPage.qml:985
 msgid "Copied message link to clipboard!"
 msgstr "消息链接已复制到剪贴板！"
 
@@ -1322,7 +1326,7 @@ msgstr "照片，"
 msgid "Pinned Message"
 msgstr "已固定消息"
 
-#: ../libs/qtdlib/messages/content/qtdmessagesticker.cpp:28
+#: ../libs/qtdlib/messages/content/qtdmessagesticker.cpp:33
 msgid "Sticker"
 msgstr "贴纸"
 
@@ -1354,7 +1358,7 @@ msgstr "未知来源"
 msgid "Unimplemented:"
 msgstr "未实现："
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:252
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:260
 msgid "Unread Messages"
 msgstr "未读消息"
 

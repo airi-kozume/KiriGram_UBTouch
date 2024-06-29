@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-06-03 20:45+0000\n"
+"POT-Creation-Date: 2024-06-29 09:55+0000\n"
 "PO-Revision-Date: 2023-10-27 09:27+0000\n"
 "Last-Translator: Lundrin <berenyi.vilmos@tutanota.com>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/ubports/"
@@ -95,30 +95,34 @@ msgstr "Ok"
 msgid "Cancel"
 msgstr "Mégse"
 
-#: ../app/qml/components/SendMediaDialog.qml:17
+#: ../app/qml/components/SendMediaDialog.qml:19
 msgid "Would you like to send text?"
 msgstr ""
 
-#: ../app/qml/components/SendMediaDialog.qml:18
+#: ../app/qml/components/SendMediaDialog.qml:20
 msgid "Would you like to send file?"
 msgid_plural "Would you like to send files?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../app/qml/components/SendMediaDialog.qml:20
+#: ../app/qml/components/SendMediaDialog.qml:22
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:529
-#: ../app/qml/pages/MessageListPage.qml:878
+#: ../app/qml/pages/MessageListPage.qml:879
 msgid "Send"
 msgstr "Küldés"
 
-#: ../app/qml/components/SendMediaDialog.qml:83
+#: ../app/qml/components/SendMediaDialog.qml:91
 #, fuzzy
 #| msgid "Send message"
 msgid "Send uncompressed"
 msgstr "Üzenet küldése"
 
 #: ../app/qml/components/SendMediaDialog.qml:119
+msgid "Send as album"
+msgstr ""
+
+#: ../app/qml/components/SendMediaDialog.qml:155
 #: ../app/qml/pages/ChatListPage.qml:519 ../app/qml/pages/ChatListPage.qml:543
 msgid "Enter optional message..."
 msgstr "Írjon üzenetet (nem kötelező)..."
@@ -665,23 +669,23 @@ msgstr "Ide nem írhat. Oka ismeretlen"
 msgid "Join"
 msgstr "Csatlakozás"
 
-#: ../app/qml/pages/MessageListPage.qml:532
+#: ../app/qml/pages/MessageListPage.qml:533
 msgid "Type a message..."
 msgstr "Üzenet írása..."
 
-#: ../app/qml/pages/MessageListPage.qml:766
+#: ../app/qml/pages/MessageListPage.qml:767
 msgid "<<< Swipe to cancel"
 msgstr "<<< Csúsztasson a megszakításhoz"
 
-#: ../app/qml/pages/MessageListPage.qml:876
+#: ../app/qml/pages/MessageListPage.qml:877
 msgid "Do you want to share your location with %1?"
 msgstr "Meg akarja osztani a tartózkodási helyét %1 -vel?"
 
-#: ../app/qml/pages/MessageListPage.qml:889
+#: ../app/qml/pages/MessageListPage.qml:890
 msgid "Requesting location from OS..."
 msgstr "Tartózkodási hely lekérése op. rendszertől..."
 
-#: ../app/qml/pages/MessageListPage.qml:983
+#: ../app/qml/pages/MessageListPage.qml:985
 msgid "Copied message link to clipboard!"
 msgstr ""
 
@@ -1341,7 +1345,7 @@ msgstr "Fénykép,"
 msgid "Pinned Message"
 msgstr "Rögzített üzenet"
 
-#: ../libs/qtdlib/messages/content/qtdmessagesticker.cpp:28
+#: ../libs/qtdlib/messages/content/qtdmessagesticker.cpp:33
 msgid "Sticker"
 msgstr "Matrica"
 
@@ -1373,7 +1377,7 @@ msgstr "Ismeretlen forrás"
 msgid "Unimplemented:"
 msgstr "Nem implementált:"
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:252
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:260
 msgid "Unread Messages"
 msgstr "Olvasatlan Üzenetek"
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-06-03 20:45+0000\n"
+"POT-Creation-Date: 2024-06-29 09:55+0000\n"
 "PO-Revision-Date: 2019-09-25 20:51+0000\n"
 "Last-Translator: Moo <moose@mail.ru>\n"
 "Language-Team: Lithuanian <https://translate.ubports.com/projects/ubports/"
@@ -102,31 +102,35 @@ msgstr "Gerai"
 msgid "Cancel"
 msgstr "Atsisakyti"
 
-#: ../app/qml/components/SendMediaDialog.qml:17
+#: ../app/qml/components/SendMediaDialog.qml:19
 msgid "Would you like to send text?"
 msgstr ""
 
-#: ../app/qml/components/SendMediaDialog.qml:18
+#: ../app/qml/components/SendMediaDialog.qml:20
 msgid "Would you like to send file?"
 msgid_plural "Would you like to send files?"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: ../app/qml/components/SendMediaDialog.qml:20
+#: ../app/qml/components/SendMediaDialog.qml:22
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:529
-#: ../app/qml/pages/MessageListPage.qml:878
+#: ../app/qml/pages/MessageListPage.qml:879
 msgid "Send"
 msgstr "Siųsti"
 
-#: ../app/qml/components/SendMediaDialog.qml:83
+#: ../app/qml/components/SendMediaDialog.qml:91
 #, fuzzy
 #| msgid "Saved Messages"
 msgid "Send uncompressed"
 msgstr "Įrašytos žinutės"
 
 #: ../app/qml/components/SendMediaDialog.qml:119
+msgid "Send as album"
+msgstr ""
+
+#: ../app/qml/components/SendMediaDialog.qml:155
 #: ../app/qml/pages/ChatListPage.qml:519 ../app/qml/pages/ChatListPage.qml:543
 msgid "Enter optional message..."
 msgstr ""
@@ -709,23 +713,23 @@ msgstr ""
 msgid "Join"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:532
+#: ../app/qml/pages/MessageListPage.qml:533
 msgid "Type a message..."
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:766
+#: ../app/qml/pages/MessageListPage.qml:767
 msgid "<<< Swipe to cancel"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:876
+#: ../app/qml/pages/MessageListPage.qml:877
 msgid "Do you want to share your location with %1?"
 msgstr "Ar norite bendrinti savo buvimo vietą su %1?"
 
-#: ../app/qml/pages/MessageListPage.qml:889
+#: ../app/qml/pages/MessageListPage.qml:890
 msgid "Requesting location from OS..."
 msgstr "Užklausiama buvimo vieta iš OS..."
 
-#: ../app/qml/pages/MessageListPage.qml:983
+#: ../app/qml/pages/MessageListPage.qml:985
 msgid "Copied message link to clipboard!"
 msgstr ""
 
@@ -1391,7 +1395,7 @@ msgstr ""
 msgid "Pinned Message"
 msgstr "Neskaitytos žinutės"
 
-#: ../libs/qtdlib/messages/content/qtdmessagesticker.cpp:28
+#: ../libs/qtdlib/messages/content/qtdmessagesticker.cpp:33
 msgid "Sticker"
 msgstr "Lipdukas"
 
@@ -1428,7 +1432,7 @@ msgstr "%1 prisijungė prie grupės"
 msgid "Unimplemented:"
 msgstr "Neįgyvendinta:"
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:252
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:260
 msgid "Unread Messages"
 msgstr "Neskaitytos žinutės"
 

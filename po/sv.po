@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-06-03 20:45+0000\n"
+"POT-Creation-Date: 2024-06-29 09:55+0000\n"
 "PO-Revision-Date: 2024-01-18 03:57+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 <bittin@reimu.nl>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/ubports/"
@@ -96,30 +96,34 @@ msgstr "Okej"
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: ../app/qml/components/SendMediaDialog.qml:17
+#: ../app/qml/components/SendMediaDialog.qml:19
 msgid "Would you like to send text?"
 msgstr ""
 
-#: ../app/qml/components/SendMediaDialog.qml:18
+#: ../app/qml/components/SendMediaDialog.qml:20
 msgid "Would you like to send file?"
 msgid_plural "Would you like to send files?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../app/qml/components/SendMediaDialog.qml:20
+#: ../app/qml/components/SendMediaDialog.qml:22
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:529
-#: ../app/qml/pages/MessageListPage.qml:878
+#: ../app/qml/pages/MessageListPage.qml:879
 msgid "Send"
 msgstr "Skicka"
 
-#: ../app/qml/components/SendMediaDialog.qml:83
+#: ../app/qml/components/SendMediaDialog.qml:91
 #, fuzzy
 #| msgid "Send message"
 msgid "Send uncompressed"
 msgstr "Skicka meddelande"
 
 #: ../app/qml/components/SendMediaDialog.qml:119
+msgid "Send as album"
+msgstr ""
+
+#: ../app/qml/components/SendMediaDialog.qml:155
 #: ../app/qml/pages/ChatListPage.qml:519 ../app/qml/pages/ChatListPage.qml:543
 msgid "Enter optional message..."
 msgstr "Ange valfritt meddelande..."
@@ -664,23 +668,23 @@ msgstr "Du kan inte skriva här. Orsak okänd"
 msgid "Join"
 msgstr "Gå med"
 
-#: ../app/qml/pages/MessageListPage.qml:532
+#: ../app/qml/pages/MessageListPage.qml:533
 msgid "Type a message..."
 msgstr "Skriv ett meddelande..."
 
-#: ../app/qml/pages/MessageListPage.qml:766
+#: ../app/qml/pages/MessageListPage.qml:767
 msgid "<<< Swipe to cancel"
 msgstr "<<< Svep för att avbryta"
 
-#: ../app/qml/pages/MessageListPage.qml:876
+#: ../app/qml/pages/MessageListPage.qml:877
 msgid "Do you want to share your location with %1?"
 msgstr "Vill du dela din plats med %1?"
 
-#: ../app/qml/pages/MessageListPage.qml:889
+#: ../app/qml/pages/MessageListPage.qml:890
 msgid "Requesting location from OS..."
 msgstr "Begär plats från OS..."
 
-#: ../app/qml/pages/MessageListPage.qml:983
+#: ../app/qml/pages/MessageListPage.qml:985
 msgid "Copied message link to clipboard!"
 msgstr "Kopierade meddelande länk till urklipp!"
 
@@ -1338,7 +1342,7 @@ msgstr "Foto,"
 msgid "Pinned Message"
 msgstr "Fäst meddelande"
 
-#: ../libs/qtdlib/messages/content/qtdmessagesticker.cpp:28
+#: ../libs/qtdlib/messages/content/qtdmessagesticker.cpp:33
 msgid "Sticker"
 msgstr "Klistermärke"
 
@@ -1370,7 +1374,7 @@ msgstr "Okänt ursprung"
 msgid "Unimplemented:"
 msgstr "Oimplementerat:"
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:252
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:260
 msgid "Unread Messages"
 msgstr "Olästa meddelanden"
 
