@@ -257,6 +257,7 @@ set(
     user/qtduser.cpp
     user/qtdcontact.cpp
     user/qtduserfullinfo.cpp
+    user/qtdusernames.cpp
     user/qtdusers.cpp
     user/qtduserstatus.cpp
     user/qtduserstatusfactory.cpp

@@ -13,6 +13,7 @@ QTdUser::QTdUser(QObject *parent)
     , m_profilePhoto(new QTdProfilePhoto)
     , m_isVerified(false)
     , m_userType(Q_NULLPTR)
+    , m_userNames(Q_NULLPTR)
 {
     setType(USER);
     m_my_id = QTdClient::instance()->getOption("my_id").toLongLong();
@@ -23,7 +24,8 @@ void QTdUser::unmarshalJson(const QJsonObject &json)
     QTdObject::unmarshalJson(json);
     setFirstName(json["first_name"].toString());
     setLastName(json["last_name"].toString());
-    setUsername(json["username"].toString());
+    m_userNames.reset(new QTdUsernames(this));
+    m_userNames->unmarshalJson(json["usernames"].toObject());
     setPhoneNumber(json["phone_number"].toString());
     setStatus(QTdUserStatusFactory::create(json["status"].toObject(), this));
     m_isVerified = json["is_verified"].toBool();
@@ -141,15 +143,6 @@ void QTdUser::setLastName(QString lastName)
     emit nameChanged(m_lastName);
 }
 
-void QTdUser::setUsername(QString username)
-{
-    if (m_username == username)
-        return;
-
-    m_username = username;
-    emit nameChanged(m_username);
-}
-
 void QTdUser::setPhoneNumber(QString phoneNumber)
 {
     if (m_phoneNumber == phoneNumber)
@@ -193,7 +186,7 @@ QString QTdUser::lastName() const
 
 QString QTdUser::username() const
 {
-    return m_username;
+    return m_userNames->editableUsername();
 }
 
 QString QTdUser::fullName() const
@@ -207,7 +200,7 @@ QString QTdUser::fullName() const
             fullName = fullName + " " + m_lastName;
         return fullName;
     } else {
-        return m_username;
+        return m_userNames->editableUsername();
     }
 }
 
@@ -227,8 +220,8 @@ QString QTdUser::initials() const
     if (m_lastName != "") {
         return m_lastName.trimmed().left(2).toUpper();
     }
-    if (m_username != "") {
-        return m_username.trimmed().left(2).toUpper();
+    if (m_userNames->editableUsername() != "") {
+        return m_userNames->editableUsername().trimmed().left(2).toUpper();
     }
     return "";
 }
