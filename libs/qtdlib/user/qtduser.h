@@ -9,6 +9,7 @@
 #include "qtduserstatus.h"
 #include "qtdprofilephoto.h"
 #include "qtdusertype.h"
+#include "qtdusernames.h"
 
 /**
  * @brief The QTdUser class
@@ -20,7 +21,7 @@ class QTdUser : public QAbstractInt64Id
     Q_OBJECT
     Q_PROPERTY(QString firstName READ firstName WRITE setFirstName NOTIFY nameChanged)
     Q_PROPERTY(QString lastName READ lastName WRITE setLastName NOTIFY nameChanged)
-    Q_PROPERTY(QString username READ username WRITE setUsername NOTIFY nameChanged)
+    Q_PROPERTY(QString username READ username NOTIFY nameChanged)
     Q_PROPERTY(QString fullName READ fullName NOTIFY nameChanged)
     Q_PROPERTY(QString phoneNumber READ phoneNumber WRITE setPhoneNumber NOTIFY phoneNumberChanged)
     Q_PROPERTY(QString initials READ initials NOTIFY initialsChanged)
@@ -83,7 +84,6 @@ signals:
 public slots:
     void setFirstName(QString firstName);
     void setLastName(QString lastName);
-    void setUsername(QString username);
     void setPhoneNumber(QString phoneNumber);
     void setFullInfo(QTdUserFullInfo *fullInfo);
     void setStatus(QTdUserStatus *status);
@@ -92,7 +92,7 @@ private:
     Q_DISABLE_COPY(QTdUser)
     QString m_firstName;
     QString m_lastName;
-    QString m_username;
+    QScopedPointer<QTdUsernames> m_userNames;
     QString m_phoneNumber;
     qint64 m_my_id;
     QScopedPointer<QTdUserFullInfo> m_fullInfo;
