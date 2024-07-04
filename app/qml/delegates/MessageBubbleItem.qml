@@ -252,7 +252,7 @@ UITK.ListItem {
         easing.type: Easing.OutSine
         from: base.highlightColor
         to: "transparent"
-        duration: 2000
+        duration: 4000
     }
     function highlight() {
         highlightAnimation.complete()
