@@ -543,7 +543,9 @@ void QTdMessageListModel::sendAlbum(const QList<QString> &urls, const QString &c
         for (int j = 0; j < 10 && j+i < urls.size(); j++) {
             QTdInputMessageContentAttachmentCaption *messageContent = QTdInputMessageContentFactory::create(type);
             setAttachmentProperties(messageContent, urls.at(j+i));
-            setCaptionProperties(messageContent, caption);
+            if (i == 0 && j == 0) {
+                setCaptionProperties(messageContent, caption);
+            }
             messageContents.append(messageContent);
         }
         prepareAndSendAttachmentMessageAlbum(messageContents, replyToMessageId);
