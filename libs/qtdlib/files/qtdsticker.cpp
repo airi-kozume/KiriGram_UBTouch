@@ -71,16 +71,12 @@ bool QTdSticker::isMask() const
     return m_isMask;
 }
 
-QString QTdSticker::qmlType() const
+QTdStickerType *QTdSticker::qmlType() const
 {
-    switch(m_type->type()) {
-    case STICKER_TYPE_REGULAR:
-        return "stickerTypeRegular";
-    case STICKER_TYPE_MASK:
-        return "stickerTypeMask";
-    case STICKER_TYPE_CUSTOM_EMOJI:
-        return "stickerTypeCustomEmoji";
-    default:
-        return "";
-    }
+    return m_type.data();
+}
+
+QTdStickerFormat *QTdSticker::qmlFormat() const
+{
+    return m_format.data();
 }
