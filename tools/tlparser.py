@@ -7,6 +7,8 @@ from datetime import datetime
 TL_VECTOR_START = "vector<"
 TL_VECTOR_END = ">"
 
+generateFunctions = False
+
 def current_datetime():
     return datetime.now().date()
 
@@ -17,24 +19,37 @@ def lowfirst(s):
     return s[:1].lower() + s[1:]
 
 def parse_tl(tl):
+    global generateFunctions
     definitions = []
 
     lines = tl.strip().split('\n')
     for line in lines:
         line = line.strip()
+        if line and line.startswith('---functions---'):
+            generateFunctions = True
+            continue
         if line and not line.startswith('//'):  # Ignore empty lines and comments
             definitions.append(parse_definition(line))
 
     return definitions
 
 def parse_definition(line):
+    global generateFunctions
     match = re.match(r'(\w+)\s*(.*)\s*=\s*(\w+);', line)
     if not match:
         return None
     name = match.group(1)
     fields = match.group(2).split()
-    class_name = match.group(3)
+    if generateFunctions == False:
+        class_name = match.group(3)
+    else:
+        class_name = name
     return {'name': name, 'fields': fields, 'class_name': class_name}
+
+def generate_cpp_field(cpp_type, cpp_field_name):
+    if cpp_type.endswith('*'):
+        return f'    QScopedPointer<{cpp_type[:-1]}> m_{cpp_field_name};'
+    return f'    {cpp_type} m_{cpp_field_name};'
 
 def generate_cpp_class_or_method(definition):
     name = convert_to_camel_case(definition['name'])
@@ -58,7 +73,7 @@ def generate_cpp_class_or_method(definition):
         marshal_json_declarations.append(generate_marshal_json_declaration(cpp_field_name, field_name, field_type))
         json_unmarshal_type = tl_type_to_json_unmarshal_type(cpp_field_name, cpp_type, field_name, field_type)
         unmarshal_json_declarations.append(json_unmarshal_type)
-        cpp_fields.append(f'    {cpp_type} m_{cpp_field_name};')
+        cpp_fields.append(generate_cpp_field(cpp_type, cpp_field_name))
         init_params.append(f'{cpp_type} {cpp_field_name}_')
         init_body.append(f'        m_{cpp_field_name}({cpp_field_name}_)')
         cpp_params.append(f'{cpp_type} {cpp_field_name}')
@@ -174,18 +189,8 @@ def tl_type_to_json_unmarshal_type(cpp_field_name, cpp_type, field_name, tl_fiel
 
     unmarshal_cpp_type = tl_type_to_unmarshal_type(tl_field_type)
     match tl_field_type:
-        case 'double', 'int', 'int32', 'int53', 'int64', 'string', 'Bool':
+        case 'double' | 'int' | 'int32' | 'int53' | 'int64' | 'string' | 'Bool' | 'bytes':
             return f'    m_{cpp_field_name} = json["{field_name}"].{unmarshal_cpp_type};'
-        case 'int':
-            return f'    m_{cpp_field_name} = qint16(json["{field_name}"].toInt());'
-        case 'int32':
-            return f'    m_{cpp_field_name} = qint32(json["{field_name}"].toInt());'
-        case 'int53', 'int64':
-            return f'    m_{cpp_field_name} = json["{field_name}"].toVariant().toLongLong();'
-        case 'string':
-            return f'    m_{cpp_field_name} = json["{field_name}"].toString();'
-        case 'Bool':
-            return f'    m_{cpp_field_name} = json["{field_name}"].toBool();'
         case _:
             return f'    auto newValue = new {cpp_type[:-1]}(this);\n    jsonObj = json["{field_name}"].toObject();\n    newValue.unmarshalJson(jsonObj);\n    m_{cpp_field_name}.reset(newValue);'
         
@@ -210,11 +215,11 @@ def tl_type_to_unmarshal_type(tl_type):
     return {
         'int': 'toInt()',
         'int32': 'toInt()',
-        'int53': '.toVariant().toLongLong()',  # Since C++ doesn't have int53, we map it to int64
-        'int64': '.toVariant().toLongLong()',
+        'int53': 'toVariant().toLongLong()',  # Since C++ doesn't have int53, we map it to int64
+        'int64': 'toVariant().toLongLong()',
         'double': 'toDouble()',
         'string': 'toString()',
-        'bytes': 'std::vector<unsigned char>',
+        'bytes': 'toVariant().toByteArray()',
         'Bool': 'toBool()'
     }.get(tl_type, 'ERROR-unknown-type')
 
@@ -230,7 +235,7 @@ def tl_type_to_cpp_type(tl_type):
         'int64': 'qint64',
         'double': 'double',
         'string': 'QString',
-        'bytes': 'std::vector<unsigned char>',
+        'bytes': 'QByteArray',
         'Bool': 'bool',
     }.get(tl_type, f'QTd{convert_to_camel_case(tl_type)}*')
 
