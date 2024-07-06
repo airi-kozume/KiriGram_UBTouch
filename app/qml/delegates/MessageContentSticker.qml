@@ -13,31 +13,33 @@ MessageContentBase {
     // TODO: Consider thumbnail
     // property QTdFile thumbnail: stickerContent.sticker.thumbnail
     property QTdLocalFile localFile: file.local
-    property url localFileSource: localFile.path !== "" ? Qt.resolvedUrl("image://photo/" + localFile.path)
-                                                        : Qt.resolvedUrl("")
+    property url localFileSource: localFile.path !== "" ? Qt.resolvedUrl("file://" + localFile.path) : Qt.resolvedUrl("")
 
     Loader {
         id: stickerLoader
-        sourceComponent: stickerContent.sticker.stickerType == "stickerTypeAnimated" ? lottie : image
+        // TODO: Handle WebM stickers
+        sourceComponent: {
+            if (stickerContent.sticker.stickerFormat.type === QTdObject.STICKER_FORMAT_TGS) {
+                return lottie;
+            } else if (stickerContent.sticker.stickerFormat.type === QTdObject.STICKER_FORMAT_WEBP) {
+                return webpSticker;
+            }
+        }
         width: Math.min(d.maxStickerSize, maximumAvailableContentWidth)
         height: width * (stickerContent.sticker.height/stickerContent.sticker.width)
     }
     Component {
-        id: image
-        Image {
+        id: webpSticker
+        AnimatedImage {
+            asynchronous: true
             source: localFileSource
 
             function reload() {
-                source = Qt.resolvedUrl("")
                 source = localFileSource
+                playing = true
             }
 
-            // TODO: Handle Image.Error
-            BusyIndicator {
-                anchors.centerIn: parent
-                running: image.status === Image.Loading
-                         || image.status === Image.Null
-            }
+            Component.onCompleted: playing = true
         }
     }
     Component {
