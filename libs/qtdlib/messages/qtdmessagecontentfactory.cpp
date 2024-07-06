@@ -10,7 +10,7 @@
 #include "content/qtdmessagechatdeletemember.h"
 #include "content/qtdmessagechatdeletephoto.h"
 #include "content/qtdmessagechatjoinbylink.h"
-#include "content/qtdmessagechatsetttl.h"
+#include "content/qtdmessagechatsetmessageautodeletetime.h"
 #include "content/qtdmessagepinmessage.h"
 #include "content/qtdmessagechatupgradefrom.h"
 #include "content/qtdmessagechatupgradeto.h"
@@ -75,8 +75,8 @@ QTdMessageContent *QTdMessageContentFactory::create(const QJsonObject &json, QOb
         return new QTdMessageChatDeleteMember(parent);
     } else if (type == "messageChatDeletePhoto") {
         return new QTdMessageChatDeletePhoto(parent);
-    } else if (type == "messageChatSetTtl") {
-        return new QTdMessageChatSetTTL(parent);
+    } else if (type == "messageChatSetMessageAutoDeleteTime") {
+        return new QTdMessageChatSetMessageAutoDeleteTime(parent);
     } else if (type == "messageChatUpgradeFrom") {
         return new QTdMessageChatUpgradeFrom(parent);
     } else if (type == "messageChatUpgradeTo") {

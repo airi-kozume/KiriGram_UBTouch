@@ -29,7 +29,6 @@ set(QTDLIB "QTdlib")
 set(
     SRC
     # todo
-    # messages/content/qtdmessagecontactregistered.cpp
     # messages/content/qtdmessageexpiredphoto.cpp
     # messages/content/qtdmessageexpiredvideo.cpp
     # messages/content/qtdmessagegame.cpp
@@ -158,7 +157,7 @@ set(
     messages/content/qtdmessagechatdeletemember.cpp
     messages/content/qtdmessagechatdeletephoto.cpp
     messages/content/qtdmessagechatjoinbylink.cpp
-    messages/content/qtdmessagechatsetttl.cpp
+    messages/content/qtdmessagechatsetmessageautodeletetime.cpp
     messages/content/qtdmessagechatupgradefrom.cpp
     messages/content/qtdmessagechatupgradeto.cpp
     messages/content/qtdmessagecustomserviceaction.cpp
