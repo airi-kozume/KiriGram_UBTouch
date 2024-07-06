@@ -5,6 +5,7 @@
 #include <QScopedPointer>
 #include "qtdchat.h"
 #include "qtdchatmemberstatus.h"
+#include "user/qtdusernames.h"
 
 class QTdSuperGroupChat : public QTdChat
 {
@@ -82,7 +83,7 @@ private:
     void parseSuperGroupId();
     Q_DISABLE_COPY(QTdSuperGroupChat)
     QTdInt64 m_sgId;
-    QString m_username;
+    QScopedPointer<QTdUsernames> m_userNames;
     qint32 m_date;
     QScopedPointer<QTdChatMemberStatus> m_status;
     QTdInt32 m_memberCount;

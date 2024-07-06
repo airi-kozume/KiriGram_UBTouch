@@ -44,7 +44,7 @@ qint64 QTdSuperGroupChat::superGroupId() const
 
 QString QTdSuperGroupChat::userName() const
 {
-    return m_username;
+    return m_userNames->editableUsername();
 }
 
 QDateTime QTdSuperGroupChat::qmlDate() const
@@ -263,7 +263,8 @@ void QTdSuperGroupChat::updateSuperGroup(const QJsonObject &json)
     m_isChannel = json["is_channel"].toBool();
     m_isVerified = json["is_verified"].toBool();
     m_restrictionReason = json["restriction_reason"].toString();
-    m_username = json["username"].toString();
+    m_userNames.reset(new QTdUsernames(this));
+    m_userNames->unmarshalJson(json["usernames"].toObject());
     emit isWritableChanged();
     emit superGroupChanged();
     emit chatStatusChanged();
