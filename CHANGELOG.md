@@ -1,6 +1,22 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 1.20
+### Added
+- Jump to original messages from a reply message
+- A proxy can be added also by using a tg:// link from the web
+
+### Changed
+- Photo upload now can send files as uncompressed attachments for better quality
+- When deleting a message the option "Delete for everyone" is checked by default
+- Chat search field is cleared after entering a chat
+- Media attachments can be sent as album (display of albums still not working though)
+- Replying to a message can also be done by using a media attachment
+
+### Bugfix
+- Updated to tdlib 1.8.11 so that logging in into an account works again
+- User status text (xyz is typing...) work again as intended and are better understandable
+
 ## 1.19.1
 ### Bugfix
 - Hotfix for settings bug in 1.19.0
