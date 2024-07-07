@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-07-06 20:46+0000\n"
-"PO-Revision-Date: 2024-07-01 10:46+0000\n"
+"PO-Revision-Date: 2024-07-14 19:09+0000\n"
 "Last-Translator: gallegonovato <fran-carro@hotmail.es>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/ubports/"
 "teleports/es/>\n"
@@ -275,30 +275,26 @@ msgid "%1 deleted the chat photo"
 msgstr "%1 eliminó la foto del chat"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:14
-#, fuzzy
-#| msgid "1 day"
 msgid "%1 day"
 msgid_plural "%1 days"
-msgstr[0] "1 día"
-msgstr[1] "1 día"
+msgstr[0] "%1 día"
+msgstr[1] "%1 días"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:17
 msgid "%1 month"
 msgid_plural "%1 months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 mes"
+msgstr[1] "%1 meses"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:20
 msgid "%1 year"
 msgid_plural "%1 years"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 año"
+msgstr[1] "%1 años"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:25
-#, fuzzy
-#| msgid "Self-destruct timer was set to <b>%1</b>"
 msgid "Auto-delete timer was set to <b>%1</b>"
-msgstr "El temporizador de autodestrucción se definió a <b>%1</b>"
+msgstr "El temporizador del borrado automático se ha ajustado a <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatUpgradeFrom.qml:4
 #: ../app/qml/delegates/MessageChatUpgradeTo.qml:4
