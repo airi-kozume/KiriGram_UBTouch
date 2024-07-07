@@ -40,9 +40,9 @@ Item {
             id: senderLabel
             height: Suru.units.gu(2.5)
             width: contentWidth
-            text: messageCited.sender ? messageCited.sender.fullName : ""
+            text: messageCited.sender && messageCited.rawId > 0 ? messageCited.sender.fullName : ""
             font.bold: false
-            color: messageCited.sender ? messageCited.sender.avatarColor : ""
+            color: messageCited.sender && messageCited.rawId > 0 ? messageCited.sender.avatarColor : ""
         }
 
         TextMetrics {
@@ -53,7 +53,7 @@ Item {
         Loader {
             id: loader
             active: (messageCited != null)
-            Component.onCompleted: (messageCited && messageCited.content) ?
+            Component.onCompleted: (messageCited && messageCited.rawId > 0 && messageCited.content) ?
                                         setSource(contentDelegateMap.findComponent(messageCited.content.type), {message: messageCited}) :
                                         setSource("qrc:///delegates/MessageUnavailable.qml")
         }
@@ -64,6 +64,9 @@ Item {
         anchors.fill: parent
         enabled: parent.visible
         onClicked: {
+            if (!message.messageRepliedTo || message.messageRepliedTo.rawId === 0) {
+                return;
+            }
             AppActions.chat.pushCitationStack(message.id);
             AppActions.chat.jumpToMessage(message.messageRepliedTo.id, true);
         }

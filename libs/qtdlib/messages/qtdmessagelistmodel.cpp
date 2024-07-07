@@ -413,10 +413,17 @@ void QTdMessageListModel::handleUpdateDeleteMessages(const QJsonObject &json)
     }
     const QJsonArray messagesToDelete = json["message_ids"].toArray();
     foreach (QJsonValue messageToDelete, messagesToDelete) {
-        auto messageId = QString::number(messageToDelete.toVariant().toLongLong(), 'f', 0);
+        qint64 id = messageToDelete.toVariant().toLongLong();
+        auto messageId = QString::number(id, 'f', 0);
         QTdMessage *message = m_model->getByUid(messageId);
         if (!message) {
             continue;
+        }
+        foreach (QTdMessage *msg, m_model->toList()) {
+            if (msg->messageRepliedTo() && msg->messageRepliedTo()->id() == id) {
+                msg->messageRepliedTo()->unmarshalJson(QJsonObject{{"date",0}});
+                emit msg->messageRepliedToChanged();
+            }
         }
         m_model->remove(message);
     }
