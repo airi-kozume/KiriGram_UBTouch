@@ -38,7 +38,7 @@
 #include "messages/content/qtdmessagechatdeletemember.h"
 #include "messages/content/qtdmessagechatdeletephoto.h"
 #include "messages/content/qtdmessagechatjoinbylink.h"
-#include "messages/content/qtdmessagechatsetttl.h"
+#include "messages/content/qtdmessagechatsetmessageautodeletetime.h"
 #include "messages/content/qtdmessagechatupgradefrom.h"
 #include "messages/content/qtdmessagechatupgradeto.h"
 #include "messages/content/qtdmessagedocument.h"
@@ -188,7 +188,7 @@ void QTdLib::registerQmlTypes()
     qmlRegisterUncreatableType<QTdMessageChatDeleteMember>(uri, 1, 0, "QTdMessageChatDeleteMember", "C++ class");
     qmlRegisterUncreatableType<QTdMessageChatDeletePhoto>(uri, 1, 0, "QTdMessageChatDeletePhoto", "C++ class");
     qmlRegisterUncreatableType<QTdMessageChatJoinByLink>(uri, 1, 0, "QTdMessageChatJoinByLink", "C++ class");
-    qmlRegisterUncreatableType<QTdMessageChatSetTTL>(uri, 1, 0, "QTdMessageChatSetTTL", "C++ class");
+    qmlRegisterUncreatableType<QTdMessageChatSetMessageAutoDeleteTime>(uri, 1, 0, "QTdMessageChatSetMessageAutoDeleteTime", "C++ class");
     qmlRegisterUncreatableType<QTdMessageChatUpgradeFrom>(uri, 1, 0, "QTdMessageChatUpgradeFrom", "C++ class");
     qmlRegisterUncreatableType<QTdMessageChatUpgradeTo>(uri, 1, 0, "QTdMessageChatUpgradeTo", "C++ class");
     qmlRegisterUncreatableType<QTdMessageDocument>(uri, 1, 0, "QTdMessageDocument", "C++ class");

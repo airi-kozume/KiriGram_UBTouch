@@ -62,7 +62,7 @@
         <file>delegates/MessageChatChangeTitle.qml</file>
         <file>delegates/MessageChatDeleteMember.qml</file>
         <file>delegates/MessageChatDeletePhoto.qml</file>
-        <file>delegates/MessageChatSetTTL.qml</file>
+        <file>delegates/MessageChatSetMessageAutodeleteTime.qml</file>
         <file>delegates/MessageChatUpgradeFrom.qml</file>
         <file>delegates/MessageChatUpgradeTo.qml</file>
         <file>delegates/MessageContactItem.qml</file>
