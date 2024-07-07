@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-06-29 09:55+0000\n"
+"POT-Creation-Date: 2024-07-06 20:46+0000\n"
 "PO-Revision-Date: 2024-02-22 07:21+0000\n"
 "Last-Translator: Семёнов Герман <GermanAizek@yandex.ru>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/ubports/"
@@ -162,7 +162,7 @@ msgstr "Таймер самоуничтожения для сообщений в
 
 #: ../app/qml/components/SetTTLDialog.qml:67
 #: ../app/qml/components/SetTTLDialog.qml:71
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:24
+#: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:22
 msgid "%1 second"
 msgid_plural "%1 seconds"
 msgstr[0] "%1 секунда"
@@ -170,27 +170,22 @@ msgstr[1] "%1 секунды"
 msgstr[2] "%1 секунд"
 
 #: ../app/qml/components/SetTTLDialog.qml:75
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:16
 msgid "1 minute"
 msgstr "1 минута"
 
 #: ../app/qml/components/SetTTLDialog.qml:79
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:18
 msgid "1 hour"
 msgstr "1 час"
 
 #: ../app/qml/components/SetTTLDialog.qml:83
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:20
 msgid "1 day"
 msgstr "1 день"
 
 #: ../app/qml/components/SetTTLDialog.qml:87
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:22
 msgid "1 week"
 msgstr "1 неделя"
 
 #: ../app/qml/components/SetTTLDialog.qml:91
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:14
 msgid "Off"
 msgstr "Не в сети"
 
@@ -286,8 +281,33 @@ msgstr "Фотография канала удалена"
 msgid "%1 deleted the chat photo"
 msgstr "%1 удалил(а) фотографию беседы"
 
-#: ../app/qml/delegates/MessageChatSetTTL.qml:4
-msgid "Self-destruct timer was set to <b>%1</b>"
+#: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:14
+#, fuzzy
+#| msgid "1 day"
+msgid "%1 day"
+msgid_plural "%1 days"
+msgstr[0] "1 день"
+msgstr[1] "1 день"
+msgstr[2] "1 день"
+
+#: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:17
+msgid "%1 month"
+msgid_plural "%1 months"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:20
+msgid "%1 year"
+msgid_plural "%1 years"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:25
+#, fuzzy
+#| msgid "Self-destruct timer was set to <b>%1</b>"
+msgid "Auto-delete timer was set to <b>%1</b>"
 msgstr "Таймер самоуничтожения установлен на <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatUpgradeFrom.qml:4
@@ -979,7 +999,7 @@ msgstr ""
 "Для получения уведомлений, пожалуйста, подключитесь к учётной записи Ubuntu "
 "One."
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:202
+#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:195
 msgid "Deleted User"
 msgstr "Удалённый пользователь"
 
@@ -1301,7 +1321,7 @@ msgstr "удалил(а) фотографию беседы"
 msgid "joined the group via the public link"
 msgstr "присоединился(лась) к группе по публичной ссылке"
 
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:33
+#: ../libs/qtdlib/messages/content/qtdmessagechatsetmessageautodeletetime.cpp:67
 msgid "Self-destruct timer was set"
 msgstr "Таймер самоуничтожения поставлен"
 
@@ -1393,7 +1413,7 @@ msgstr "Не реализованное:"
 msgid "Unread Messages"
 msgstr "Непрочитанные сообщения"
 
-#: ../libs/qtdlib/user/qtduser.cpp:245
+#: ../libs/qtdlib/user/qtduser.cpp:238
 msgid "Bot"
 msgstr "Бот"
 

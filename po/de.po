@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-06-29 09:55+0000\n"
+"POT-Creation-Date: 2024-07-06 20:46+0000\n"
 "PO-Revision-Date: 2024-01-01 06:51+0000\n"
 "Last-Translator: Daniel Frost <one@frostinfo.de>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/ubports/teleports/"
@@ -159,34 +159,29 @@ msgstr "Selbstzerstörungs-Timer für Nachrichten in diesen Chat:"
 
 #: ../app/qml/components/SetTTLDialog.qml:67
 #: ../app/qml/components/SetTTLDialog.qml:71
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:24
+#: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:22
 msgid "%1 second"
 msgid_plural "%1 seconds"
 msgstr[0] "%1 Sekunde"
 msgstr[1] "%1 Sekunden"
 
 #: ../app/qml/components/SetTTLDialog.qml:75
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:16
 msgid "1 minute"
 msgstr "1 Minute"
 
 #: ../app/qml/components/SetTTLDialog.qml:79
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:18
 msgid "1 hour"
 msgstr "1 Stunde"
 
 #: ../app/qml/components/SetTTLDialog.qml:83
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:20
 msgid "1 day"
 msgstr "1 Tag"
 
 #: ../app/qml/components/SetTTLDialog.qml:87
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:22
 msgid "1 week"
 msgstr "1 Woche"
 
 #: ../app/qml/components/SetTTLDialog.qml:91
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:14
 msgid "Off"
 msgstr "Aus"
 
@@ -281,8 +276,30 @@ msgstr "Kanalfoto wurde entfernt"
 msgid "%1 deleted the chat photo"
 msgstr "%1 hat das Chat-Foto gelöscht"
 
-#: ../app/qml/delegates/MessageChatSetTTL.qml:4
-msgid "Self-destruct timer was set to <b>%1</b>"
+#: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:14
+#, fuzzy
+#| msgid "1 day"
+msgid "%1 day"
+msgid_plural "%1 days"
+msgstr[0] "1 Tag"
+msgstr[1] "1 Tag"
+
+#: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:17
+msgid "%1 month"
+msgid_plural "%1 months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:20
+msgid "%1 year"
+msgid_plural "%1 years"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:25
+#, fuzzy
+#| msgid "Self-destruct timer was set to <b>%1</b>"
+msgid "Auto-delete timer was set to <b>%1</b>"
 msgstr "Selbstzerstörungs-Timer wurde auf <b>%1</b> gestellt"
 
 #: ../app/qml/delegates/MessageChatUpgradeFrom.qml:4
@@ -967,7 +984,7 @@ msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr ""
 "Bitte mit Ubuntu One Konto verbinden um Push-Benachrichtigungen zu erhalten."
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:202
+#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:195
 msgid "Deleted User"
 msgstr "Gelöschter Nutzer"
 
@@ -1289,7 +1306,7 @@ msgstr "Hat das Chat-Foto gelöscht"
 msgid "joined the group via the public link"
 msgstr "ist der Gruppe beigetreten"
 
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:33
+#: ../libs/qtdlib/messages/content/qtdmessagechatsetmessageautodeletetime.cpp:67
 msgid "Self-destruct timer was set"
 msgstr "Selbstzerstörungs-Timer wurde gesetzt"
 
@@ -1381,7 +1398,7 @@ msgstr "Nicht implementiert:"
 msgid "Unread Messages"
 msgstr "Ungelesene Nachrichten"
 
-#: ../libs/qtdlib/user/qtduser.cpp:245
+#: ../libs/qtdlib/user/qtduser.cpp:238
 msgid "Bot"
 msgstr "Bot"
 

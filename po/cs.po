@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-06-29 09:55+0000\n"
+"POT-Creation-Date: 2024-07-06 20:46+0000\n"
 "PO-Revision-Date: 2024-04-30 22:01+0000\n"
 "Last-Translator: Jozef Mlich <jmlich83@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/ubports/teleports/"
@@ -157,34 +157,29 @@ msgstr "Autodestrukční časovač pro zprávy v tomto chatu:"
 
 #: ../app/qml/components/SetTTLDialog.qml:67
 #: ../app/qml/components/SetTTLDialog.qml:71
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:24
+#: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:22
 msgid "%1 second"
 msgid_plural "%1 seconds"
 msgstr[0] "%1 sekunda"
 msgstr[1] "%1 sekund"
 
 #: ../app/qml/components/SetTTLDialog.qml:75
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:16
 msgid "1 minute"
 msgstr "1 minuta"
 
 #: ../app/qml/components/SetTTLDialog.qml:79
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:18
 msgid "1 hour"
 msgstr "1 hodina"
 
 #: ../app/qml/components/SetTTLDialog.qml:83
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:20
 msgid "1 day"
 msgstr "1 den"
 
 #: ../app/qml/components/SetTTLDialog.qml:87
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:22
 msgid "1 week"
 msgstr "1 týden"
 
 #: ../app/qml/components/SetTTLDialog.qml:91
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:14
 msgid "Off"
 msgstr "Vypnuto"
 
@@ -279,8 +274,30 @@ msgstr "Fotka kanálu byla odstraněna"
 msgid "%1 deleted the chat photo"
 msgstr "%1 smazal fotku z chatu"
 
-#: ../app/qml/delegates/MessageChatSetTTL.qml:4
-msgid "Self-destruct timer was set to <b>%1</b>"
+#: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:14
+#, fuzzy
+#| msgid "1 day"
+msgid "%1 day"
+msgid_plural "%1 days"
+msgstr[0] "1 den"
+msgstr[1] "1 den"
+
+#: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:17
+msgid "%1 month"
+msgid_plural "%1 months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:20
+msgid "%1 year"
+msgid_plural "%1 years"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:25
+#, fuzzy
+#| msgid "Self-destruct timer was set to <b>%1</b>"
+msgid "Auto-delete timer was set to <b>%1</b>"
 msgstr "Časovač autodestrukce byl nastaven na <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatUpgradeFrom.qml:4
@@ -962,7 +979,7 @@ msgstr "Chybí Ubuntu One účet"
 msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr "Pro příjem oznámení se připojte k Ubuntu One účtu."
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:202
+#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:195
 msgid "Deleted User"
 msgstr "Smazat uživatele"
 
@@ -1284,7 +1301,7 @@ msgstr "odstranil(a) fotku chatu"
 msgid "joined the group via the public link"
 msgstr "se připojil(a) ke skupině prostřednictvím veřejně dostupného odkazu"
 
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:33
+#: ../libs/qtdlib/messages/content/qtdmessagechatsetmessageautodeletetime.cpp:67
 msgid "Self-destruct timer was set"
 msgstr "Byl nastaven časovač autodestrukce"
 
@@ -1376,7 +1393,7 @@ msgstr "Neimplementováno:"
 msgid "Unread Messages"
 msgstr "Nepřečtené zprávy"
 
-#: ../libs/qtdlib/user/qtduser.cpp:245
+#: ../libs/qtdlib/user/qtduser.cpp:238
 msgid "Bot"
 msgstr "Bot"
 

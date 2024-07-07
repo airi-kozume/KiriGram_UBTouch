@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-06-29 09:55+0000\n"
+"POT-Creation-Date: 2024-07-06 20:46+0000\n"
 "PO-Revision-Date: 2024-04-18 07:09+0000\n"
 "Last-Translator: 复予 <clonewith@qq.com>\n"
 "Language-Team: Chinese (Simplified) <https://hosted.weblate.org/projects/"
@@ -154,33 +154,28 @@ msgstr "此聊天中的消息自毁计时："
 
 #: ../app/qml/components/SetTTLDialog.qml:67
 #: ../app/qml/components/SetTTLDialog.qml:71
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:24
+#: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:22
 msgid "%1 second"
 msgid_plural "%1 seconds"
 msgstr[0] "%1 秒"
 
 #: ../app/qml/components/SetTTLDialog.qml:75
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:16
 msgid "1 minute"
 msgstr "1 分钟"
 
 #: ../app/qml/components/SetTTLDialog.qml:79
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:18
 msgid "1 hour"
 msgstr "1 小时"
 
 #: ../app/qml/components/SetTTLDialog.qml:83
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:20
 msgid "1 day"
 msgstr "1 天"
 
 #: ../app/qml/components/SetTTLDialog.qml:87
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:22
 msgid "1 week"
 msgstr "1 周"
 
 #: ../app/qml/components/SetTTLDialog.qml:91
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:14
 msgid "Off"
 msgstr "关闭"
 
@@ -274,8 +269,27 @@ msgstr "频道图片已被移除"
 msgid "%1 deleted the chat photo"
 msgstr "%1 移除了聊天图片"
 
-#: ../app/qml/delegates/MessageChatSetTTL.qml:4
-msgid "Self-destruct timer was set to <b>%1</b>"
+#: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:14
+#, fuzzy
+#| msgid "1 day"
+msgid "%1 day"
+msgid_plural "%1 days"
+msgstr[0] "1 天"
+
+#: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:17
+msgid "%1 month"
+msgid_plural "%1 months"
+msgstr[0] ""
+
+#: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:20
+msgid "%1 year"
+msgid_plural "%1 years"
+msgstr[0] ""
+
+#: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:25
+#, fuzzy
+#| msgid "Self-destruct timer was set to <b>%1</b>"
+msgid "Auto-delete timer was set to <b>%1</b>"
 msgstr "自毁计时器已被设置为 <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatUpgradeFrom.qml:4
@@ -948,7 +962,7 @@ msgstr "没有 Ubuntu One"
 msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr "请连接到 Ubuntu One 以接收推送通知。"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:202
+#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:195
 msgid "Deleted User"
 msgstr "已删除用户"
 
@@ -1270,7 +1284,7 @@ msgstr "删除了聊天照片"
 msgid "joined the group via the public link"
 msgstr "通过公共链接加入了群组"
 
-#: ../libs/qtdlib/messages/content/qtdmessagechatsetttl.cpp:33
+#: ../libs/qtdlib/messages/content/qtdmessagechatsetmessageautodeletetime.cpp:67
 msgid "Self-destruct timer was set"
 msgstr "已设置自毁定时器"
 
@@ -1362,7 +1376,7 @@ msgstr "未实现："
 msgid "Unread Messages"
 msgstr "未读消息"
 
-#: ../libs/qtdlib/user/qtduser.cpp:245
+#: ../libs/qtdlib/user/qtduser.cpp:238
 msgid "Bot"
 msgstr "机器人"
 
