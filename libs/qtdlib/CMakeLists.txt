@@ -252,6 +252,7 @@ set(
     settings/requests/qtdremoveproxyrequest.cpp
     stickers/qtdstickersets.cpp
     stickers/qtdstickerset.cpp
+    user/qtdemojistatus.cpp
     user/qtdprofilephoto.cpp
     user/qtduser.cpp
     user/qtdcontact.cpp
