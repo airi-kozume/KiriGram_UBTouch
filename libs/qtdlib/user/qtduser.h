@@ -10,6 +10,7 @@
 #include "qtdprofilephoto.h"
 #include "qtdusertype.h"
 #include "qtdusernames.h"
+#include "qtdemojistatus.h"
 
 /**
  * @brief The QTdUser class
@@ -38,6 +39,15 @@ class QTdUser : public QAbstractInt64Id
     Q_PROPERTY(QString statusString READ statusString NOTIFY statusChanged)
     Q_PROPERTY(QTdUserType *userType READ userType NOTIFY userTypeChanged)
     Q_PROPERTY(QString languageCode READ languageCode NOTIFY languageCodeChanged)
+    Q_PROPERTY(QTdEmojiStatus* emojiStatus READ emojiStatus NOTIFY dataChanged)
+    Q_PROPERTY(bool isContact READ isContact NOTIFY dataChanged)
+    Q_PROPERTY(bool isMutualContact READ isMutualContact NOTIFY dataChanged)
+    Q_PROPERTY(bool isPremium READ isPremium NOTIFY dataChanged)
+    Q_PROPERTY(bool isSupport READ isSupport NOTIFY dataChanged)
+    Q_PROPERTY(bool isScam READ isScam NOTIFY dataChanged)
+    Q_PROPERTY(bool isFake READ isFake NOTIFY dataChanged)
+    Q_PROPERTY(bool haveAccess READ haveAccess NOTIFY dataChanged)
+
 public:
     explicit QTdUser(QObject *parent = nullptr);
 
@@ -61,6 +71,14 @@ public:
     QString statusString() const;
     QString languageCode() const;
     QTdUserType *userType() const;
+    QTdEmojiStatus* emojiStatus() const;
+    bool isContact() const;
+    bool isMutualContact() const;
+    bool isPremium() const;
+    bool isSupport() const;
+    bool isScam() const;
+    bool isFake() const;
+    bool haveAccess() const;
 
     void unmarshalJson(const QJsonObject &json) override;
 
@@ -78,7 +96,7 @@ signals:
     void isBotChanged();
     void restrictionReasonChanged(QString restrictionReason);
     void languageCodeChanged(QString languageCode);
-
+    void dataChanged();
     void userTypeChanged(QTdUserType *userType);
 
 public slots:
@@ -102,6 +120,15 @@ private:
     QString m_restrictionReason;
     QString m_languageCode;
     QScopedPointer<QTdUserType> m_userType;
+    QScopedPointer<QTdEmojiStatus> m_emojiStatus;
+    bool m_isContact;
+    bool m_isMutualContact;
+    bool m_isPremium;
+    bool m_isSupport;
+    bool m_isScam;
+    bool m_isFake;
+    bool m_haveAccess;
+
 };
 
 #endif // QTDUSER_H

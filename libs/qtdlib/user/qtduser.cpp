@@ -14,6 +14,7 @@ QTdUser::QTdUser(QObject *parent)
     , m_isVerified(false)
     , m_userType(Q_NULLPTR)
     , m_userNames(Q_NULLPTR)
+    , m_emojiStatus(new QTdEmojiStatus)
 {
     setType(USER);
     m_my_id = QTdClient::instance()->getOption("my_id").toLongLong();
@@ -64,7 +65,19 @@ void QTdUser::unmarshalJson(const QJsonObject &json)
         m_profilePhoto->small()->downloadFile();
     }
 
+    m_emojiStatus.reset(new QTdEmojiStatus(this));
+    m_emojiStatus->unmarshalJson(json["emoji_status"].toObject());
+    m_isContact = json["is_contact"].toBool();
+    m_isMutualContact = json["is_mutual_contact"].toBool();
+    m_isPremium = json["is_premium"].toBool();
+    m_isSupport = json["is_support"].toBool();
+    m_isScam = json["is_scam"].toBool();
+    m_isFake = json["is_fake"].toBool();
+    m_haveAccess = json["have_access"].toBool();
+
     QAbstractInt64Id::unmarshalJson(json);
+
+    emit dataChanged();
 }
 
 QTdUserType *QTdUser::userType() const
@@ -243,4 +256,36 @@ QString QTdUser::statusString() const {
 QString QTdUser::avatarColor(qint64 userId)
 {
     return QTdHelpers::avatarColor(userId);
+}
+
+QTdEmojiStatus* QTdUser::emojiStatus() const {
+    return m_emojiStatus.data();
+}
+
+bool QTdUser::isContact() const {
+    return m_isContact;
+}
+
+bool QTdUser::isMutualContact() const {
+    return m_isMutualContact;
+}
+
+bool QTdUser::isPremium() const {
+    return m_isPremium;
+}
+
+bool QTdUser::isSupport() const {
+    return m_isSupport;
+}
+
+bool QTdUser::isScam() const {
+    return m_isScam;
+}
+
+bool QTdUser::isFake() const {
+    return m_isFake;
+}
+
+bool QTdUser::haveAccess() const {
+    return m_haveAccess;
 }
