@@ -7,8 +7,6 @@ from datetime import datetime
 TL_VECTOR_START = "vector<"
 TL_VECTOR_END = ">"
 
-generateFunctions = False
-
 def current_datetime():
     return datetime.now().date()
 
@@ -19,32 +17,31 @@ def lowfirst(s):
     return s[:1].lower() + s[1:]
 
 def parse_tl(tl):
-    global generateFunctions
+    generatefunctions = False
     definitions = []
 
     lines = tl.strip().split('\n')
     for line in lines:
         line = line.strip()
         if line and line.startswith('---functions---'):
-            generateFunctions = True
+            generatefunctions = True
             continue
         if line and not line.startswith('//'):  # Ignore empty lines and comments
-            definitions.append(parse_definition(line))
+            definitions.append(parse_definition(line, generatefunctions))
 
     return definitions
 
-def parse_definition(line):
-    global generateFunctions
+def parse_definition(line, generatefunctions):
     match = re.match(r'(\w+)\s*(.*)\s*=\s*(\w+);', line)
     if not match:
         return None
     name = match.group(1)
     fields = match.group(2).split()
-    if generateFunctions == False:
+    if generatefunctions == False:
         class_name = match.group(3)
     else:
-        class_name = name
-    return {'name': name, 'fields': fields, 'class_name': class_name}
+        class_name = convert_to_camel_case(name)
+    return {'name': name, 'fields': fields, 'class_name': class_name, 'function': generatefunctions}
 
 def generate_cpp_field(cpp_type, cpp_field_name):
     if cpp_type.endswith('*'):
@@ -57,7 +54,7 @@ def generate_cpp_class_or_method(definition):
     ancestor_class_name = f"QTd{generate_ancestor_class_name(name, definition['class_name'])}"
     cpp_fields = []
     init_params = ['QObject *parent']
-    init_body = []
+    init_body = ['QTdObject(parent)']
     cpp_params = []
     property_declarations = []
     getter_setter_functions = []
@@ -75,7 +72,7 @@ def generate_cpp_class_or_method(definition):
         unmarshal_json_declarations.append(json_unmarshal_type)
         cpp_fields.append(generate_cpp_field(cpp_type, cpp_field_name))
         init_params.append(f'{cpp_type} {cpp_field_name}_')
-        init_body.append(f'        m_{cpp_field_name}({cpp_field_name}_)')
+        init_body.append(f'    m_{cpp_field_name}({cpp_field_name}_)')
         cpp_params.append(f'{cpp_type} {cpp_field_name}')
         property_declarations.append(f'    Q_PROPERTY({cpp_type} {cpp_field_name} READ {cpp_field_name} WRITE set{capfirst(cpp_field_name)} NOTIFY dataChanged)')
         getter_setter_functions.append(f'{cpp_type} {class_name_with_prefix}::{cpp_field_name}() const {{\n    return m_{cpp_field_name};\n}}\n\nvoid {class_name_with_prefix}::set{capfirst(cpp_field_name)}({cpp_type} value) {{\n    if (m_{cpp_field_name} != value) {{\n        m_{cpp_field_name} = value;\n        emit dataChanged();\n    }}\n}}\n')
@@ -89,6 +86,8 @@ def generate_cpp_class_or_method(definition):
     marshal_json_declarations_str = ',\n'.join(marshal_json_declarations)
     unmarshal_json_declarations_str = '\n'.join(unmarshal_json_declarations)
 
+    h_initconstructorline = f'explicit {class_name_with_prefix}({init_params_str});'
+    cpp_initconstructorline = f'{class_name_with_prefix}::{class_name_with_prefix}({init_params_str}){chr(10)}    : {init_body_str} {{{chr(10)}}}'
     cpp_class_h = f"""#ifndef {class_name_with_prefix.upper()}_H
 #define {class_name_with_prefix.upper()}_H
 
@@ -112,11 +111,11 @@ class {class_name_with_prefix} : public {ancestor_class_name} {{
 
 public:
     explicit {class_name_with_prefix}(QObject *parent = nullptr);
-    explicit {class_name_with_prefix}({init_params_str});
+    {h_initconstructorline if len(init_params) > 1 else ""}
 
 {getter_setter_headers_str}
 
-    void unmarshalJson(const QJsonObject &json) override;
+    {"void unmarshalJson(const QJsonObject &json) override;" if not definition['function'] else ""}
     QJsonObject marshalJson() override;
 
 private:
@@ -151,9 +150,7 @@ signals:
 {{
 }}
 
-{class_name_with_prefix}::{class_name_with_prefix}({init_params_str})
-    : {init_body_str} {{
-}}
+{cpp_initconstructorline if len(init_params) > 1 else ""}
 
 {getter_setter_functions_str}
 QJsonObject {class_name_with_prefix}::marshalJson() {{
@@ -163,17 +160,17 @@ QJsonObject {class_name_with_prefix}::marshalJson() {{
     }};
 }}
 
-void {class_name_with_prefix}::unmarshalJson(const QJsonObject &json) {{
+"""
+    if not definition['function']:
+        cpp_class_cpp = cpp_class_cpp + f"""void {class_name_with_prefix}::unmarshalJson(const QJsonObject &json) {{
     QJsonObject jsonObj;
     QJsonArray jsonArray;
-
+                            
     {ancestor_class_name}::unmarshalJson(json);
-{unmarshal_json_declarations_str}
-
+    {unmarshal_json_declarations_str}
+                                    
     emit dataChanged();
-}}
-"""
-
+}}\n"""
     return cpp_class_h, cpp_class_cpp, class_name_with_prefix
 
 def generate_marshal_json_declaration(cpp_field_name, field_name, tl_field_type):
@@ -192,7 +189,7 @@ def tl_type_to_json_unmarshal_type(cpp_field_name, cpp_type, field_name, tl_fiel
         case 'double' | 'int' | 'int32' | 'int53' | 'int64' | 'string' | 'Bool' | 'bytes':
             return f'    m_{cpp_field_name} = json["{field_name}"].{unmarshal_cpp_type};'
         case _:
-            return f'    auto newValue = new {cpp_type[:-1]}(this);\n    jsonObj = json["{field_name}"].toObject();\n    newValue.unmarshalJson(jsonObj);\n    m_{cpp_field_name}.reset(newValue);'
+            return f'    m_{cpp_field_name}.reset(new {cpp_type[:-1]}(this));\n    m_{cpp_field_name}->unmarshalJson(json["{field_name}"].toObject());'
         
 def check_for_ancestor(definition, ancestor_classes):
     if definition['name'].lower() == definition['class_name'].lower():
@@ -202,7 +199,7 @@ def check_for_ancestor(definition, ancestor_classes):
     for ancestor in ancestor_classes:
         if ancestor['name'] == definition['class_name']:
             return
-    return {'name': definition['class_name'], 'fields': '', 'class_name': definition['class_name']}
+    return {'name': definition['class_name'], 'fields': '', 'class_name': definition['class_name'], 'function': False}
 
 def generate_ancestor_class_name(tl_class_name, tl_ancestor_name):
     if tl_ancestor_name == 'Ok':
