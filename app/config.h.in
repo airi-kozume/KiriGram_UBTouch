@@ -17,11 +17,17 @@
 #ifndef CONFIG_H
 #define CONFIG_H
 
+#include <QDir>
 #include <QString>
 
 inline QString I18nDirectory()
 {
-    return QStringLiteral("@CMAKE_INSTALL_FULL_LOCALEDIR@");
+    static QString appDir = QString::fromLocal8Bit(getenv("APP_DIR"));
+    QString localePath = QStringLiteral("@CMAKE_INSTALL_FULL_LOCALEDIR@");
+    if (QDir::isAbsolutePath (appDir)) {
+        localePath = QDir(appDir).filePath(QStringLiteral("share/locale"));
+    }
+    return localePath;
 }
 
 #endif // CONFIG_H
