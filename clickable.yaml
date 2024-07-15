@@ -1,4 +1,4 @@
-clickable_minimum_required: '7.7.3'
+clickable_minimum_required: '8.0.0'
 
 framework: ubuntu-sdk-20.04
 
