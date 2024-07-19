@@ -855,14 +855,28 @@ void QTdMessageListModel::requestMessageLink(const QString chatId, const QString
     req->sendAsync();
 }
 
-void QTdMessageListModel::toggleMessageSenderIsBlocked(const qint64 userId, const bool isBlocked)
+void QTdMessageListModel::toggleMessageSenderIsBlocked(const qint64 id, const bool isBlocked, const QTdMessageSender::SenderType type)
 {
-    QJsonObject messageSenderUser = QJsonObject {
-        { "@type", "messageSenderUser" },
-        { "user_id", userId }
-    };
-    QTdMessageSenderUser *sender = new QTdMessageSenderUser;
-    sender->unmarshalJson(messageSenderUser, "user_id");
+    QTdMessageSender *sender;
+    QJsonObject messageSender;
+    switch (type) {
+        case QTdMessageSender::User:
+            messageSender = QJsonObject{
+                    {"@type",   "messageSenderUser"},
+                    {"user_id", id}
+            };
+            sender = new QTdMessageSenderUser;
+            sender->unmarshalJson(messageSender, "user_id");
+            break;
+        case QTdMessageSender::Chat:
+            messageSender = QJsonObject{
+                    {"@type",   "messageSenderChat"},
+                    {"chat_id", id}
+            };
+            sender = new QTdMessageSenderChat;
+            sender->unmarshalJson(messageSender, "chat_id");
+            break;
+    }
     QScopedPointer<QTdToggleMessageSenderIsBlockedRequest> req(new QTdToggleMessageSenderIsBlockedRequest);
     req->setSenderId(sender);
     req->setIsBlocked(isBlocked);

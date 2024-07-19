@@ -156,6 +156,8 @@ void QTdLib::registerQmlTypes()
     qmlRegisterUncreatableType<QTdUserTypeDeleted>(uri, 1, 0, "QTdUserTypeDeleted", "c++ class");
     qmlRegisterUncreatableType<QTdUserTypeRegular>(uri, 1, 0, "QTdUserTypeRegular", "c++ class");
     qmlRegisterUncreatableType<QTdUserTypeUnknown>(uri, 1, 0, "QTdUserTypeUnknown", "c++ class");
+    qmlRegisterUncreatableType<QTdMessageSender>(uri, 1, 0, "QTdMessageSender", "c++ class");
+    qRegisterMetaType<QTdMessageSender::SenderType>("SenderType");
 
     // qtdlib files
     qmlRegisterUncreatableType<QTdFile>(uri, 1, 0, "QTdFile", "c++ class");

@@ -51,6 +51,7 @@ class QTdChat : public QAbstractInt64Id
     Q_PROPERTY(bool isMyself READ isMyself NOTIFY isMyselfChanged)
     Q_PROPERTY(bool isOpen READ isOpen NOTIFY isOpenChanged)
     Q_PROPERTY(bool isBot READ isBot NOTIFY isBotChanged)
+    Q_PROPERTY(bool isBlocked READ isBlocked NOTIFY isBlockedChanged)
     Q_PROPERTY(bool canBeReported READ canBeReported NOTIFY canBeReportedChanged)
     Q_PROPERTY(bool hasUnreadMessages READ hasUnreadMessages NOTIFY unreadCountChanged)
     Q_PROPERTY(QString unreadCount READ qmlUnreadCount NOTIFY unreadCountChanged)
@@ -149,6 +150,8 @@ public:
     bool isPinned() const;
 
     bool isBot() const;
+
+    bool isBlocked() const;
     /**
      * @brief True if chat is writable, i.e. messages can be sent by the user
      * This method must be overridden in child classes
@@ -349,6 +352,7 @@ signals:
     void isMutedChanged();
     void isOpenChanged();
     void isBotChanged();
+    void isBlockedChanged();
     void canBeReportedChanged();
     void unreadCountChanged();
     void lastReadInboxMessageIdChanged();
@@ -377,6 +381,7 @@ public slots:
     void updateChatReplyMarkup(const QJsonObject &json);
     void updateChatDraftMessage(const QJsonObject &json);
     void updateChatTitle(const QJsonObject &json);
+    void updateChatBlocked(const QJsonObject &json);
     void updateChatPosition(const QJsonObject &json);
     void updateChatPositions(const QJsonObject &json);
     void updateNonFilterChatListPosition(const QJsonObject &new_position);
@@ -386,6 +391,7 @@ public slots:
     void updateLastMessage(const QJsonObject &json);
     void handleUpdateChatAction(const QJsonObject &json);
     void handleUpdateChatActionBar(const QJsonObject &json);
+    void handleUpdateChatIsBlocked(const QJsonObject &data);
     void handleChatPhotoDownloaded();
     void handleFoundChatMessages(const QJsonObject &json);
 
@@ -420,6 +426,7 @@ private:
     QScopedPointer<QTdMessage> m_replyMarkupMessage;
     QScopedPointer<QTdNotificationSettings> m_notifySettings;
     bool m_chatOpen;
+    bool m_chatBlocked;
 
     struct useraction
     {

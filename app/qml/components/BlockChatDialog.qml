@@ -40,6 +40,7 @@ PopupDialog {
 
             UITK.CheckBox {
                 id: reportChatCheckBox
+                checked: true
             }
             UITK.Label {
                 id: reportLabel
@@ -59,6 +60,7 @@ PopupDialog {
 
             UITK.CheckBox {
                 id: deleteChatCheckBox
+                checked: true
             }
             UITK.Label {
                 id: deleteLabel
@@ -79,7 +81,7 @@ PopupDialog {
     }
 
     onConfirmed: {
-        AppActions.chat.reportBlockDeleteChat(chat.id, chat.user.id, blockChatCheckBox.checked, reportChatCheckBox.checked, deleteChatCheckBox.checked)
+        AppActions.chat.reportBlockDeleteChat(chat.id, chat.user.id, chat.isPrivate, blockChatCheckBox.checked, reportChatCheckBox.checked, deleteChatCheckBox.checked)
         callback()
     }
 }

@@ -43,6 +43,7 @@ QTdChat::QTdChat(QObject *parent)
     m_messages = new QQmlObjectListModel<QTdMessage>(this, "", "id");
     connect(QTdClient::instance(), &QTdClient::updateChatAction, this, &QTdChat::handleUpdateChatAction);
     connect(QTdClient::instance(), &QTdClient::updateChatActionBar, this, &QTdChat::handleUpdateChatActionBar);
+    connect(QTdClient::instance(), &QTdClient::updateChatIsBlocked, this, &QTdChat::handleUpdateChatIsBlocked);
     connect(QTdClient::instance(), &QTdClient::foundChatMessages, this, &QTdChat::handleFoundChatMessages);
     connect(m_lastMessage.data(), &QTdMessage::senderChanged, this, &QTdChat::summaryChanged);
     emit messagesChanged();
@@ -54,6 +55,7 @@ void QTdChat::unmarshalJson(const QJsonObject &json)
     updateChatReadInbox(json);
     updateChatReadOutbox(json);
     updateChatTitle(json);
+    updateChatBlocked(json);
 
     m_chatType.reset(QTdChatFactory::createType(json["type"].toObject(), this));
     emit chatTypeChanged(m_chatType.data());
@@ -183,6 +185,10 @@ bool QTdChat::isBot() const {
         }
     }
     return false;
+}
+
+bool QTdChat::isBlocked() const {
+    return m_chatBlocked;
 }
 
 bool QTdChat::canBeReported() const
@@ -559,6 +565,12 @@ void QTdChat::updateChatTitle(const QJsonObject &json)
     emit titleChanged(m_title);
 }
 
+void QTdChat::updateChatBlocked(const QJsonObject &json)
+{
+    m_chatBlocked = json["is_blocked"].toBool();
+    emit isBlockedChanged();
+}
+
 void QTdChat::updateChatUnreadMentionCount(const QJsonObject &json)
 {
     m_unreadMentionCount = json["unread_mention_count"];
@@ -607,6 +619,15 @@ void QTdChat::handleUpdateChatActionBar(const QJsonObject &json)
         return;
     }
     updateChatActionBar(json["action_bar"].toObject());
+}
+
+void QTdChat::handleUpdateChatIsBlocked(const QJsonObject &data)
+{
+    const qint64 cid = data["chat_id"].toVariant().toLongLong();
+    if (cid != id()) {
+        return;
+    }
+    updateChatBlocked(data);
 }
 
 void QTdChat::handleChatPhotoDownloaded()

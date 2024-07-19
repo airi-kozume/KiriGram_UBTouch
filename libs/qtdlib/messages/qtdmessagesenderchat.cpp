@@ -80,6 +80,7 @@ QString QTdMessageSenderChat::smallPhotoPath() const {
 QJsonObject QTdMessageSenderChat::marshalJson() const
 {
     return QJsonObject {
+        { "@type", "messageSenderChat" },
         { "chat_id", id() }
     };
 }

@@ -9,6 +9,7 @@
 #include "qtdchatstate.h"
 #include "qtdmessage.h"
 #include "qtdmessagesenderuser.h"
+#include "qtdmessagesenderchat.h"
 #include "requests/qtdinputmessagecontent.h"
 #include "requests/qtdinputmessagecontentfactory.h"
 #include "requests/content/imessageattachmentcontent.h"
@@ -107,11 +108,11 @@ public slots:
     void handleUpdateFileGenerationStart(const QJsonObject &json);
     void handleUpdateFileGenerationStop(const QJsonObject &json);
     void handleUpdateMessageInteractionInfo(const QJsonObject &json);
-    
+
     void removeChatActionBar();
     void reportChat(const QString chatId, const QTdChatReportReason::ChatReportReasonType &reason, const QString &text);
     void requestMessageLink(const QString chatId, const QString messageId);
-    void toggleMessageSenderIsBlocked(const qint64 userId, const bool isBlocked);
+    void toggleMessageSenderIsBlocked(const qint64 id, const bool isBlocked, const QTdMessageSender::SenderType type);
     void searchChatMessages(const QString chatId, const QString query, const QString fromMessageId);
 
 private slots:

@@ -23,6 +23,12 @@ class QTdMessageSender : public QAbstractInt64Id
 public:
     explicit QTdMessageSender(QObject *parent = nullptr);
 
+    enum SenderType {
+        User,
+        Chat
+    };
+    Q_ENUM(SenderType)
+
     virtual QString displayName() const = 0;
     virtual QString fullName() const = 0;
     virtual QTdPhoto *photo() const = 0;

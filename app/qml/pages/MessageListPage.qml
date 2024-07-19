@@ -542,6 +542,17 @@ Page {
     }
 
     Button {
+        id: unblockChatButton
+        anchors {
+            fill: input
+            margins: Suru.units.gu(1)
+        }
+        visible: currentChat.isBlocked
+        text: i18n.tr("Unblock")
+        onClicked: AppActions.chat.toggleMessageSenderIsBlocked(currentChat.user.id, false, currentChat.isPrivate ? QTdMessageSender.User : QTdMessageSender.Chat)
+    }
+
+    Button {
         id: joinChatButton
         anchors {
             fill: input
@@ -619,7 +630,7 @@ Page {
         }
         height: entry.height + Suru.units.gu(2)
         color: Suru.backgroundColor
-        visible: currentChat.isWritable
+        visible: currentChat.isWritable && !currentChat.isBlocked
         Rectangle {
             anchors {
                 top: parent.top

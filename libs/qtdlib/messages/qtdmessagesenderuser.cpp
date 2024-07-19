@@ -98,6 +98,7 @@ QString QTdMessageSenderUser::smallPhotoPath() const {
 QJsonObject QTdMessageSenderUser::marshalJson() const
 {
     return QJsonObject {
+        { "@type", "messageSenderUser" },
         { "user_id", id() }
     };
 }
