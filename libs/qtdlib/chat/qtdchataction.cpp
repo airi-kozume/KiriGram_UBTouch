@@ -43,7 +43,7 @@ QTdChatActionRecordingVideo::QTdChatActionRecordingVideo(QObject *parent)
     : QTdChatAction(parent)
 {
     setType(CHAT_ACTION_RECORDING_VIDEO);
-    m_personal_description = QString(gettext("Recording a video"));
+    m_personal_description = QString(gettext("Recording a video..."));
     m_singular_description = QString(gettext("is recording a video..."));
     m_plural_description = QString(gettext("are recording a video..."));
 }
