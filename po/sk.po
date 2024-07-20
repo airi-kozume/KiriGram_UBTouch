@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-07-06 20:46+0000\n"
+"POT-Creation-Date: 2024-07-19 04:14+0000\n"
 "PO-Revision-Date: 2023-01-20 19:54+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Slovak <https://hosted.weblate.org/projects/ubports/teleports/"
@@ -1017,7 +1017,7 @@ msgstr "Chýba Ubuntu One účet"
 msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr "Pre príjem oznámení sa pripojte k Ubuntu One účtu."
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:195
+#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:208
 #, fuzzy
 #| msgid "Delete"
 msgid "Deleted User"
@@ -1066,7 +1066,7 @@ msgstr "vyberajú kontakt..."
 #: ../libs/qtdlib/chat/qtdchataction.cpp:46
 #, fuzzy
 #| msgid "is recording..."
-msgid "Recording a video"
+msgid "Recording a video..."
 msgstr "nahráva..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
@@ -1491,7 +1491,7 @@ msgstr "Neimplementované:"
 msgid "Unread Messages"
 msgstr "Neprečítané správy"
 
-#: ../libs/qtdlib/user/qtduser.cpp:238
+#: ../libs/qtdlib/user/qtduser.cpp:251
 msgid "Bot"
 msgstr ""
 

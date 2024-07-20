@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-07-06 20:46+0000\n"
+"POT-Creation-Date: 2024-07-19 04:14+0000\n"
 "PO-Revision-Date: 2024-07-15 21:05+0000\n"
 "Last-Translator: Daniel Frost <one@frostinfo.de>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/ubports/teleports/"
@@ -978,7 +978,7 @@ msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr ""
 "Bitte mit Ubuntu One Konto verbinden um Push-Benachrichtigungen zu erhalten."
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:195
+#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:208
 msgid "Deleted User"
 msgstr "Gelöschter Nutzer"
 
@@ -1015,7 +1015,9 @@ msgid "are choosing a contact..."
 msgstr "wählen einen Kontakt aus..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:46
-msgid "Recording a video"
+#, fuzzy
+#| msgid "Recording a video"
+msgid "Recording a video..."
 msgstr "Ein Video aufnehmen"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
@@ -1360,7 +1362,7 @@ msgstr "Nicht implementiert:"
 msgid "Unread Messages"
 msgstr "Ungelesene Nachrichten"
 
-#: ../libs/qtdlib/user/qtduser.cpp:238
+#: ../libs/qtdlib/user/qtduser.cpp:251
 msgid "Bot"
 msgstr "Bot"
 

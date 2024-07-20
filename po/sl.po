@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-07-06 20:46+0000\n"
+"POT-Creation-Date: 2024-07-19 04:14+0000\n"
 "PO-Revision-Date: 2023-02-14 03:39+0000\n"
 "Last-Translator: HudobniVolk <hudobni.volk@tuta.io>\n"
 "Language-Team: Slovenian <https://hosted.weblate.org/projects/ubports/"
@@ -1016,7 +1016,7 @@ msgstr ""
 "Prosimo, povežite se z Ubuntu One, da boste lahko prejemali potisna "
 "obvestila."
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:195
+#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:208
 msgid "Deleted User"
 msgstr "Izbrisan uporabnik"
 
@@ -1059,7 +1059,7 @@ msgstr "izbirajo stik..."
 #: ../libs/qtdlib/chat/qtdchataction.cpp:46
 #, fuzzy
 #| msgid "is recording a video..."
-msgid "Recording a video"
+msgid "Recording a video..."
 msgstr "snema video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
@@ -1430,7 +1430,7 @@ msgstr "Ni implementirano:"
 msgid "Unread Messages"
 msgstr "Neprebrana sporočila"
 
-#: ../libs/qtdlib/user/qtduser.cpp:238
+#: ../libs/qtdlib/user/qtduser.cpp:251
 msgid "Bot"
 msgstr "Robot"
 

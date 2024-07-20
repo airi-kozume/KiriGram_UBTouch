@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-07-06 20:46+0000\n"
+"POT-Creation-Date: 2024-07-19 04:14+0000\n"
 "PO-Revision-Date: 2023-03-25 21:37+0000\n"
 "Last-Translator: Reza Almanda <rezaalmanda27@gmail.com>\n"
 "Language-Team: Indonesian <https://hosted.weblate.org/projects/ubports/"
@@ -952,7 +952,7 @@ msgstr ""
 msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr ""
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:195
+#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:208
 msgid "Deleted User"
 msgstr ""
 
@@ -989,7 +989,7 @@ msgid "are choosing a contact..."
 msgstr ""
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:46
-msgid "Recording a video"
+msgid "Recording a video..."
 msgstr ""
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
@@ -1334,7 +1334,7 @@ msgstr ""
 msgid "Unread Messages"
 msgstr ""
 
-#: ../libs/qtdlib/user/qtduser.cpp:238
+#: ../libs/qtdlib/user/qtduser.cpp:251
 msgid "Bot"
 msgstr ""
 

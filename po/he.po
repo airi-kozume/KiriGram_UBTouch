@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-07-06 20:46+0000\n"
+"POT-Creation-Date: 2024-07-19 04:14+0000\n"
 "PO-Revision-Date: 2021-10-24 12:10+0000\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <https://translate.ubports.com/projects/ubports/"
@@ -1022,7 +1022,7 @@ msgstr "אין Ubuntu One"
 msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr "אנא התחבר ל- Ubuntu One כדי לקבל התראות."
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:195
+#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:208
 #, fuzzy
 #| msgid "Delete"
 msgid "Deleted User"
@@ -1071,7 +1071,7 @@ msgstr "בוחרים איש קשר ..."
 #: ../libs/qtdlib/chat/qtdchataction.cpp:46
 #, fuzzy
 #| msgid "is recording..."
-msgid "Recording a video"
+msgid "Recording a video..."
 msgstr "מקליט ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
@@ -1488,7 +1488,7 @@ msgstr "לא מיושם:"
 msgid "Unread Messages"
 msgstr "הודעות שלא נקראו"
 
-#: ../libs/qtdlib/user/qtduser.cpp:238
+#: ../libs/qtdlib/user/qtduser.cpp:251
 msgid "Bot"
 msgstr ""
 

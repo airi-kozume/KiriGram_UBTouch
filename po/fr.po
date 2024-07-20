@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-07-06 20:46+0000\n"
+"POT-Creation-Date: 2024-07-19 04:14+0000\n"
 "PO-Revision-Date: 2024-03-27 06:53+0000\n"
 "Last-Translator: Steve <steve.kueffer.ch@gmail.com>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/ubports/teleports/"
@@ -991,7 +991,7 @@ msgstr "Aucune connexion à Ubuntu One"
 msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr "Veuillez vous connecter à Ubuntu One pour recevoir des notifications."
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:195
+#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:208
 msgid "Deleted User"
 msgstr "Utilisateur supprimé"
 
@@ -1034,7 +1034,7 @@ msgstr "choisissent un contact..."
 #: ../libs/qtdlib/chat/qtdchataction.cpp:46
 #, fuzzy
 #| msgid "is recording a video..."
-msgid "Recording a video"
+msgid "Recording a video..."
 msgstr "enregistre une vidéo..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
@@ -1405,7 +1405,7 @@ msgstr "Non implémenté :"
 msgid "Unread Messages"
 msgstr "Messages non lus"
 
-#: ../libs/qtdlib/user/qtduser.cpp:238
+#: ../libs/qtdlib/user/qtduser.cpp:251
 msgid "Bot"
 msgstr "Bot"
 

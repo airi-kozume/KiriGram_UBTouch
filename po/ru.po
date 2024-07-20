@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-07-06 20:46+0000\n"
+"POT-Creation-Date: 2024-07-19 04:14+0000\n"
 "PO-Revision-Date: 2024-02-22 07:21+0000\n"
 "Last-Translator: Семёнов Герман <GermanAizek@yandex.ru>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/ubports/"
@@ -999,7 +999,7 @@ msgstr ""
 "Для получения уведомлений, пожалуйста, подключитесь к учётной записи Ubuntu "
 "One."
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:195
+#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:208
 msgid "Deleted User"
 msgstr "Удалённый пользователь"
 
@@ -1042,7 +1042,7 @@ msgstr "выбирают контакт..."
 #: ../libs/qtdlib/chat/qtdchataction.cpp:46
 #, fuzzy
 #| msgid "is recording a video..."
-msgid "Recording a video"
+msgid "Recording a video..."
 msgstr "записывает видео..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
@@ -1413,7 +1413,7 @@ msgstr "Не реализованное:"
 msgid "Unread Messages"
 msgstr "Непрочитанные сообщения"
 
-#: ../libs/qtdlib/user/qtduser.cpp:238
+#: ../libs/qtdlib/user/qtduser.cpp:251
 msgid "Bot"
 msgstr "Бот"
 

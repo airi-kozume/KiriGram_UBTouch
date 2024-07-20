@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-07-06 20:46+0000\n"
+"POT-Creation-Date: 2024-07-19 04:14+0000\n"
 "PO-Revision-Date: 2023-10-27 09:27+0000\n"
 "Last-Translator: Lundrin <berenyi.vilmos@tutanota.com>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/ubports/"
@@ -984,7 +984,7 @@ msgstr "Nincs Ubuntu One fiók"
 msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr "Kérem csatlakozzon Ubuntu One-hoz a push-értesítések fogadásához."
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:195
+#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:208
 msgid "Deleted User"
 msgstr "Törölt felhasználó"
 
@@ -1027,7 +1027,7 @@ msgstr "választanak egy névjegyet..."
 #: ../libs/qtdlib/chat/qtdchataction.cpp:46
 #, fuzzy
 #| msgid "is recording a video..."
-msgid "Recording a video"
+msgid "Recording a video..."
 msgstr "videót rögzít..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
@@ -1398,7 +1398,7 @@ msgstr "Nem implementált:"
 msgid "Unread Messages"
 msgstr "Olvasatlan Üzenetek"
 
-#: ../libs/qtdlib/user/qtduser.cpp:238
+#: ../libs/qtdlib/user/qtduser.cpp:251
 msgid "Bot"
 msgstr "Bot"
 

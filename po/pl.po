@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-07-06 20:46+0000\n"
+"POT-Creation-Date: 2024-07-19 04:14+0000\n"
 "PO-Revision-Date: 2024-07-14 19:09+0000\n"
 "Last-Translator: Monika <adamdomenek@protonmail.com>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/ubports/teleports/"
@@ -943,8 +943,8 @@ msgid ""
 "your account via an official mobile App (Android or iOS) first and try again."
 msgstr ""
 "Niewspierana weryfikacja kodów została zażądana przez serwer. Proszę "
-"zarejestrować swoje konto przez oficjalną aplikację mobilną (Android lub iOS)"
-" najpierw oraz spróbuj ponownie."
+"zarejestrować swoje konto przez oficjalną aplikację mobilną (Android lub "
+"iOS) najpierw oraz spróbuj ponownie."
 
 #: ../app/qml/stores/AuthStateStore.qml:66
 msgid "Invalid phone number!"
@@ -996,7 +996,7 @@ msgstr "Brak Ubuntu One"
 msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr "Połącz się z Ubuntu One, aby otrzymywać powiadomienia."
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:195
+#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:208
 #, fuzzy
 #| msgid "Delete"
 msgid "Deleted User"
@@ -1041,7 +1041,7 @@ msgstr "wybierają kontakt..."
 #: ../libs/qtdlib/chat/qtdchataction.cpp:46
 #, fuzzy
 #| msgid "is recording a video..."
-msgid "Recording a video"
+msgid "Recording a video..."
 msgstr "nagrywa wideo..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
@@ -1412,7 +1412,7 @@ msgstr "Niezrealizowane:"
 msgid "Unread Messages"
 msgstr "Nieprzeczytane wiadomości"
 
-#: ../libs/qtdlib/user/qtduser.cpp:238
+#: ../libs/qtdlib/user/qtduser.cpp:251
 msgid "Bot"
 msgstr "Bot"
 

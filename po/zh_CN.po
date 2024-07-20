@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-07-06 20:46+0000\n"
+"POT-Creation-Date: 2024-07-19 04:14+0000\n"
 "PO-Revision-Date: 2024-04-18 07:09+0000\n"
 "Last-Translator: 复予 <clonewith@qq.com>\n"
 "Language-Team: Chinese (Simplified) <https://hosted.weblate.org/projects/"
@@ -962,7 +962,7 @@ msgstr "没有 Ubuntu One"
 msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr "请连接到 Ubuntu One 以接收推送通知。"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:195
+#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:208
 msgid "Deleted User"
 msgstr "已删除用户"
 
@@ -1005,7 +1005,7 @@ msgstr "在选择联系人..."
 #: ../libs/qtdlib/chat/qtdchataction.cpp:46
 #, fuzzy
 #| msgid "is recording a video..."
-msgid "Recording a video"
+msgid "Recording a video..."
 msgstr "在录制视频..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
@@ -1376,7 +1376,7 @@ msgstr "未实现："
 msgid "Unread Messages"
 msgstr "未读消息"
 
-#: ../libs/qtdlib/user/qtduser.cpp:238
+#: ../libs/qtdlib/user/qtduser.cpp:251
 msgid "Bot"
 msgstr "机器人"
 
