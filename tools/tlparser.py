@@ -7,6 +7,9 @@ from datetime import datetime
 TL_VECTOR_START = "vector<"
 TL_VECTOR_END = ">"
 
+SIGNAL_DEF = "signals:\n    void dataChanged();" 
+INCLUDE_TDREQ = "#include \"common/qtdrequest.h\""
+
 def current_datetime():
     return datetime.now().date()
 
@@ -17,31 +20,28 @@ def lowfirst(s):
     return s[:1].lower() + s[1:]
 
 def parse_tl(tl):
-    generatefunctions = False
+    generate_functions = False
     definitions = []
 
     lines = tl.strip().split('\n')
     for line in lines:
         line = line.strip()
         if line and line.startswith('---functions---'):
-            generatefunctions = True
+            generate_functions = True
             continue
         if line and not line.startswith('//'):  # Ignore empty lines and comments
-            definitions.append(parse_definition(line, generatefunctions))
+            definitions.append(parse_definition(line, generate_functions))
 
     return definitions
 
-def parse_definition(line, generatefunctions):
+def parse_definition(line, generate_functions):
     match = re.match(r'(\w+)\s*(.*)\s*=\s*(\w+);', line)
     if not match:
         return None
     name = match.group(1)
     fields = match.group(2).split()
-    if generatefunctions == False:
-        class_name = match.group(3)
-    else:
-        class_name = convert_to_camel_case(name)
-    return {'name': name, 'fields': fields, 'class_name': class_name, 'function': generatefunctions}
+    class_name = match.group(3)
+    return {'name': name, 'fields': fields, 'class_name': class_name, 'function': generate_functions}
 
 def generate_cpp_field(cpp_type, cpp_field_name):
     if cpp_type.endswith('*'):
@@ -49,9 +49,10 @@ def generate_cpp_field(cpp_type, cpp_field_name):
     return f'    {cpp_type} m_{cpp_field_name};'
 
 def generate_cpp_class_or_method(definition):
+    generate_function = definition['function']
     name = convert_to_camel_case(definition['name'])
-    class_name_with_prefix = f"QTd{name}"
-    ancestor_class_name = f"QTd{generate_ancestor_class_name(name, definition['class_name'])}"
+    class_name_with_prefix = generate_classname(name, generate_function)
+    ancestor_class_name = generate_ancestor_class_name(name, definition['class_name'], generate_function)
     cpp_fields = []
     init_params = ['QObject *parent']
     init_body = ['QTdObject(parent)']
@@ -104,10 +105,11 @@ def generate_cpp_class_or_method(definition):
 #include <QObject>
 #include <QList>
 #include "common/qabstracttdobject.h"
+{INCLUDE_TDREQ if generate_function else ""}
 
 class {class_name_with_prefix} : public {ancestor_class_name} {{
-    Q_OBJECT
-{property_declarations_str}
+    {"Q_OBJECT" if not generate_function else "Q_GADGET"}
+{property_declarations_str if not generate_function else ""}
 
 public:
     explicit {class_name_with_prefix}(QObject *parent = nullptr);
@@ -115,15 +117,14 @@ public:
 
 {getter_setter_headers_str}
 
-    {"void unmarshalJson(const QJsonObject &json) override;" if not definition['function'] else ""}
+    {"void unmarshalJson(const QJsonObject &json) override;" if not generate_function else "QFuture<QTdResponse> sendAsync() override;"}
     QJsonObject marshalJson() override;
 
 private:
     Q_DISABLE_COPY({class_name_with_prefix})
 {cpp_fields_str}
 
-signals:
-    void dataChanged();
+{SIGNAL_DEF if not generate_function else ""}
 
 }};
 
@@ -161,7 +162,7 @@ QJsonObject {class_name_with_prefix}::marshalJson() {{
 }}
 
 """
-    if not definition['function']:
+    if not generate_function:
         cpp_class_cpp = cpp_class_cpp + f"""void {class_name_with_prefix}::unmarshalJson(const QJsonObject &json) {{
     QJsonObject jsonObj;
     QJsonArray jsonArray;
@@ -170,6 +171,10 @@ QJsonObject {class_name_with_prefix}::marshalJson() {{
     {unmarshal_json_declarations_str}
                                     
     emit dataChanged();
+}}\n"""
+    else:
+        cpp_class_cpp = cpp_class_cpp + f"""void {class_name_with_prefix}::sendAsync() {{
+    return QTdClient::instance()->sendAsync(this, &QTdClient::received{definition['class_name']});
 }}\n"""
     return cpp_class_h, cpp_class_cpp, class_name_with_prefix
 
@@ -201,12 +206,20 @@ def check_for_ancestor(definition, ancestor_classes):
             return
     return {'name': definition['class_name'], 'fields': '', 'class_name': definition['class_name'], 'function': False}
 
-def generate_ancestor_class_name(tl_class_name, tl_ancestor_name):
-    if tl_ancestor_name == 'Ok':
-        return 'OkRequest'
+def generate_classname(classname, generate_function):
+    if generate_function:
+        return f"QTd{classname}Request"
+    return f"QTd{classname}"
+
+def generate_ancestor_class_name(tl_class_name, tl_ancestor_name, generate_function):
+    if generate_function:
+        if tl_ancestor_name == 'Ok':
+            return 'QTdOkRequest'
+        else:
+            return 'QTdRequest'
     if (tl_class_name != tl_ancestor_name):
-        return tl_ancestor_name
-    return 'Object'
+        return f'QTd{tl_ancestor_name}'
+    return 'QTdObject'
 
 def tl_type_to_unmarshal_type(tl_type):
     return {
