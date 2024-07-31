@@ -5,6 +5,7 @@ from datetime import datetime
 
 TL_VECTOR_START = "vector<"
 TL_VECTOR_END = ">"
+TL_BASIC_TYPES = [ 'double', 'int', 'int32', 'int53', 'int64', 'string', 'Bool', 'bytes' ]
 LINE_BREAK = '\n'
 
 SIGNAL_DEF = "signals:\n    void dataChanged();" 
@@ -239,11 +240,9 @@ QJsonObject {class_name_with_prefix}::marshalJson() {{
 def generate_marshal_json_declaration(cpp_field_name, field_name, tl_field_type):
     if tl_field_type.startswith(TL_VECTOR_START) and tl_field_type.endswith(TL_VECTOR_END):
         return f'        {{ "{field_name}", QTdObject::marshalArrayValue(m_{cpp_field_name})}}'
-    match tl_field_type:
-        case 'double' | 'int' | 'int32' | 'int53' | 'int64' | 'string' | 'Bool' | 'bytes':
-            return f'        {{ "{field_name}", m_{cpp_field_name} }}'
-        case _:
-            return f'        {{ "{field_name}", m_{cpp_field_name}->marshalJson() }}'
+    if tl_field_type in TL_BASIC_TYPES:
+        return f'        {{ "{field_name}", m_{cpp_field_name} }}'
+    return f'        {{ "{field_name}", m_{cpp_field_name}->marshalJson() }}'
 
 
 def tl_type_to_json_unmarshal_type(cpp_field_name, cpp_type, field_name, tl_field_type):
@@ -253,11 +252,9 @@ def tl_type_to_json_unmarshal_type(cpp_field_name, cpp_type, field_name, tl_fiel
         return f'    jsonArray = json["{field_name}"].toArray();\n    for (const QJsonValue &jsonValue : jsonArray) {{\n        m_{cpp_field_name} << jsonValue.{inner_type};\n    }}'
 
     unmarshal_cpp_type = tl_type_to_unmarshal_type(tl_field_type)
-    match tl_field_type:
-        case 'double' | 'int' | 'int32' | 'int53' | 'int64' | 'string' | 'Bool' | 'bytes':
-            return f'    m_{cpp_field_name} = json["{field_name}"].{unmarshal_cpp_type};'
-        case _:
-            return f'    m_{cpp_field_name}.reset(new {cpp_type[:-1]}(this));\n    m_{cpp_field_name}->unmarshalJson(json["{field_name}"].toObject());'
+    if tl_field_type in TL_BASIC_TYPES:
+        return f'    m_{cpp_field_name} = json["{field_name}"].{unmarshal_cpp_type};'
+    return f'    m_{cpp_field_name}.reset(new {cpp_type[:-1]}(this));\n    m_{cpp_field_name}->unmarshalJson(json["{field_name}"].toObject());'
         
 def check_for_ancestor(definition):
     if definition['name'].lower() == definition['class_name'].lower():
