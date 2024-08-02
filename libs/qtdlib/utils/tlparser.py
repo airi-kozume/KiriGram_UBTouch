@@ -38,6 +38,21 @@ def squeeze_empty_lines(s):
     a = re.sub(r'\n\s*\n', '\n\n', s)
     return a
 
+def camel_to_underscores(camel_case_str):
+    # Use a regular expression to insert an underscore before each uppercase letter
+    # that follows a lowercase letter or another uppercase letter (excluding the first character)
+    return re.sub(r'(?<!^)(?=[A-Z])', '_', camel_case_str)
+
+def camel_to_upper_with_underscores(camel_case_str):
+    # Convert to uppercase
+    result = camel_to_underscores(camel_case_str).upper()
+    return result
+
+def camel_to_lower_with_underscores(camel_case_str):
+    # Convert to uppercase
+    result = camel_to_underscores(camel_case_str).lower()
+    return result
+
 def parse_tl(tl):
     generate_functions = False
     definitions = []
@@ -154,14 +169,18 @@ def generate_code(definitions):
         for field in definition['fields']:
             field_description = generate_field_description(field)
             cpp_field_name = convert_fieldname(field_description['name'])
-            cpp_type, is_basic_type = tl_type_to_cpp_type(field_description['type_def'], field_description['is_vector'])
+            inner_cpp_type, is_basic_type = tl_type_to_cpp_type(field_description['type_def'])
+            if field_description['is_vector']:
+                cpp_type = f'QList<{inner_cpp_type}>'
+            else:
+                cpp_type = inner_cpp_type
             marshal_json_declarations.append(generate_marshal_json_declaration(cpp_field_name, field_description))
             json_unmarshal_type = tl_type_to_json_unmarshal_type(cpp_field_name, cpp_type, field_description)
             unmarshal_json_declarations.append(json_unmarshal_type)
             cpp_field = generate_cpp_field(cpp_type, cpp_field_name, is_basic_type)
             cpp_fields.append(cpp_field)
             if not is_basic_type:
-                foreign_class_includes.append(f'#include \"{cpp_type.lower()}.h\"')
+                foreign_class_includes.append(f'#include \"{inner_cpp_type.lower()}.h\"')
             init_params.append(f'{cpp_type} {cpp_field_name}_')
             init_body.append(f'    m_{cpp_field_name}({cpp_field_name}_)')
             cpp_params.append(f'{cpp_type} {cpp_field_name}')
@@ -181,6 +200,21 @@ def generate_code(definitions):
         h_initconstructorline = f'explicit {class_name_with_prefix}({init_params_str});'
         cpp_initconstructorline = f'{class_name_with_prefix}::{class_name_with_prefix}({init_params_str}){chr(10)}    : {init_body_str} {{{chr(10)}}}'
 
+        cpp_class_h_inner = cpp_class_h_inner + f"""
+/**
+ * @brief The {class_name_with_prefix} class
+ *
+"""
+        if name == definition['class_name']:
+            cpp_class_h_inner = cpp_class_h_inner + f"""
+ * https://core.telegram.org/tdlib/docs/classtd_1_1td__api_1_1_{camel_to_lower_with_underscores(class_name_with_prefix[3:])}.html
+ */
+"""
+        else:
+            cpp_class_h_inner = cpp_class_h_inner + f"""
+* https://core.telegram.org/tdlib/docs/classtd_1_1td__api_1_1{camel_to_lower_with_underscores(class_name_with_prefix[3:])}.html
+ */
+"""            
         cpp_class_h_inner = cpp_class_h_inner + f"""class {class_name_with_prefix} : public {ancestor_class_name} {{
     {"Q_OBJECT" if not generate_function else "Q_GADGET"}
 {property_declarations_str if not generate_function else ""}
@@ -205,6 +239,7 @@ private:
         cpp_class_cpp_inner = cpp_class_cpp_inner + f"""{class_name_with_prefix}::{class_name_with_prefix}(QObject *parent)
     : {ancestor_class_name}(parent)
 {{
+    setType({camel_to_upper_with_underscores(class_name_with_prefix[3:])});
 }}
 
 {cpp_initconstructorline if len(init_params) > 1 else ""}
@@ -237,6 +272,7 @@ QJsonObject {class_name_with_prefix}::marshalJson() {{
 
 #include <QJsonObject>
 #include <QJsonArray>
+#include <QDebug>
 
 """ + cpp_class_cpp_inner + f"""
 {class_factory_cpp_str}
@@ -248,6 +284,7 @@ QJsonObject {class_name_with_prefix}::marshalJson() {{
 
 #include <QObject>
 #include <QList>
+
 #include "common/qabstracttdobject.h"
 {INCLUDE_TDREQ if generate_function else ""}
 {INCLUDE_TDCLIENT if generate_function else ""}
@@ -298,7 +335,7 @@ def generate_ancestor_class_name(tl_class_name, tl_ancestor_name, generate_funct
             return 'QTdOkRequest'
         else:
             return 'QTdRequest'
-    if (tl_class_name != tl_ancestor_name):
+    if tl_class_name != tl_ancestor_name:
         return f'QTd{tl_ancestor_name}'
     return 'QTdObject'
 
@@ -314,7 +351,7 @@ def tl_type_to_unmarshal_type(tl_type):
         'Bool': 'toBool()'
     }.get(tl_type, 'ERROR-unknown-type')
 
-def tl_type_to_cpp_type(tl_type, is_vector):
+def tl_type_to_cpp_type(tl_type):
     is_basic_type = True
     cpp_type = {
         'int': 'qint16',
@@ -328,8 +365,6 @@ def tl_type_to_cpp_type(tl_type, is_vector):
     }.get(tl_type, f'QTd{convert_to_camel_case(tl_type)}')
     if (cpp_type.startswith('QTd')):
         is_basic_type = False
-    if is_vector:
-        return f'QList<{cpp_type}>', is_basic_type
     return cpp_type, is_basic_type
 
 def convert_fieldname(name):
