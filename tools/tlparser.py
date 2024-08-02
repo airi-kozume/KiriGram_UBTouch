@@ -3,8 +3,6 @@ import sys
 import re
 from datetime import datetime
 
-TL_VECTOR_START = "vector<"
-TL_VECTOR_END = ">"
 TL_BASIC_TYPES = [ 'double', 'int', 'int32', 'int53', 'int64', 'string', 'Bool', 'bytes' ]
 LINE_BREAK = '\n'
 
@@ -47,11 +45,17 @@ def parse_tl(tl):
     lines = tl.strip().split('\n')
     for line in lines:
         line = line.strip()
-        if line and line.startswith('---functions---'):
+        if not line:
+            continue
+        if line.startswith('---functions---'):
             generate_functions = True
             continue
-        if line and not line.startswith('//'):  # Ignore empty lines and comments
-            definitions.append(parse_definition(line, generate_functions))
+        if line.startswith('vector') | line.startswith('double') | line.startswith('string') | line.startswith('int') | line.startswith('bool') | line.startswith('bytes'):
+            continue
+        if not line.startswith('//'):  # Ignore comments
+            definition = parse_definition(line, generate_functions)
+            assert definition != None
+            definitions.append(definition)
 
     return definitions
 
@@ -64,9 +68,18 @@ def parse_definition(line, generate_functions):
     class_name = match.group(3)
     return {'name': name, 'fields': fields, 'class_name': class_name, 'function': generate_functions}
 
-def generate_cpp_field(cpp_type, cpp_field_name):
-    if cpp_type.endswith('*'):
-        return f'    QScopedPointer<{cpp_type[:-1]}> m_{cpp_field_name};'
+def generate_field_description(field_definition):
+    name, type_def = field_definition.split(':')
+    is_vector = False
+    if type_def.startswith('vector'):
+        is_vector = True
+        match = re.search(r'<(.*?)>', type_def)
+        type_def =  match.group(1)
+    return {'name': name, 'type_def': type_def, 'is_vector': is_vector }
+
+def generate_cpp_field(cpp_type, cpp_field_name, is_basic_type):
+    if not is_basic_type:
+        return f'    QScopedPointer<{cpp_type}> m_{cpp_field_name};'
     return f'    {cpp_type} m_{cpp_field_name};'
 
 def generate_class_factory(class_name_with_prefix, childtypes):
@@ -97,6 +110,16 @@ def generate_class_factory(class_name_with_prefix, childtypes):
 }"""
 
     return factory_header_str, factory_cpp_str
+
+def generate_getter_setter_function(class_name_with_prefix, cpp_field_name, cpp_type, is_basic_type):
+    result = f'{cpp_type} {class_name_with_prefix}::{cpp_field_name}() const {{'
+    if is_basic_type:
+        result = result + f'\n    return m_{cpp_field_name};\n}}\n'
+        result = result + f'\nvoid {class_name_with_prefix}::set{capfirst(cpp_field_name)}({cpp_type} value) {{\n    if (m_{cpp_field_name} != value) {{\n        m_{cpp_field_name} = value;\n        emit dataChanged();\n    }}\n}}\n'
+    else:
+        result = result + f'\n    return m_{cpp_field_name}.data();\n}}\n'
+        result = result + f'\nvoid {class_name_with_prefix}::set{capfirst(cpp_field_name)}({cpp_type} *value) {{\n    if (m_{cpp_field_name}.data() != value) {{\n        m_{cpp_field_name}.reset(value);\n        emit dataChanged();\n    }}\n}}\n'
+    return result
 
 def generate_code(definitions):
 
@@ -129,21 +152,21 @@ def generate_code(definitions):
         unmarshal_json_declarations = []
 
         for field in definition['fields']:
-            field_name, field_type = field.split(':')
-            cpp_field_name = convert_fieldname(field_name)
-            cpp_type = tl_type_to_cpp_type(field_type)
-            marshal_json_declarations.append(generate_marshal_json_declaration(cpp_field_name, field_name, field_type))
-            json_unmarshal_type = tl_type_to_json_unmarshal_type(cpp_field_name, cpp_type, field_name, field_type)
+            field_description = generate_field_description(field)
+            cpp_field_name = convert_fieldname(field_description['name'])
+            cpp_type, is_basic_type = tl_type_to_cpp_type(field_description['type_def'], field_description['is_vector'])
+            marshal_json_declarations.append(generate_marshal_json_declaration(cpp_field_name, field_description))
+            json_unmarshal_type = tl_type_to_json_unmarshal_type(cpp_field_name, cpp_type, field_description)
             unmarshal_json_declarations.append(json_unmarshal_type)
-            cpp_field = generate_cpp_field(cpp_type, cpp_field_name)
+            cpp_field = generate_cpp_field(cpp_type, cpp_field_name, is_basic_type)
             cpp_fields.append(cpp_field)
-            if cpp_type.endswith('*'):
-                foreign_class_includes.append(f'#include \"{cpp_type[:-1].lower()}.h\"')
+            if not is_basic_type:
+                foreign_class_includes.append(f'#include \"{cpp_type.lower()}.h\"')
             init_params.append(f'{cpp_type} {cpp_field_name}_')
             init_body.append(f'    m_{cpp_field_name}({cpp_field_name}_)')
             cpp_params.append(f'{cpp_type} {cpp_field_name}')
             property_declarations.append(f'    Q_PROPERTY({cpp_type} {cpp_field_name} READ {cpp_field_name} WRITE set{capfirst(cpp_field_name)} NOTIFY dataChanged)')
-            getter_setter_functions.append(f'{cpp_type} {class_name_with_prefix}::{cpp_field_name}() const {{\n    return m_{cpp_field_name};\n}}\n\nvoid {class_name_with_prefix}::set{capfirst(cpp_field_name)}({cpp_type} value) {{\n    if (m_{cpp_field_name} != value) {{\n        m_{cpp_field_name} = value;\n        emit dataChanged();\n    }}\n}}\n')
+            getter_setter_functions.append(generate_getter_setter_function(class_name_with_prefix, cpp_field_name, cpp_type, is_basic_type))
             getter_setter_headers.append(f'    {cpp_type} {cpp_field_name}() const;\n    void set{capfirst(cpp_field_name)}({cpp_type} value);')
         cpp_fields_str = LINE_BREAK.join(cpp_fields)
         init_params_str = ', '.join(init_params)
@@ -237,24 +260,25 @@ QJsonObject {class_name_with_prefix}::marshalJson() {{
 """
     return squeeze_empty_lines(cpp_class_h), squeeze_empty_lines(cpp_class_cpp), root_class_name
 
-def generate_marshal_json_declaration(cpp_field_name, field_name, tl_field_type):
-    if tl_field_type.startswith(TL_VECTOR_START) and tl_field_type.endswith(TL_VECTOR_END):
-        return f'        {{ "{field_name}", QTdObject::marshalArrayValue(m_{cpp_field_name})}}'
-    if tl_field_type in TL_BASIC_TYPES:
-        return f'        {{ "{field_name}", m_{cpp_field_name} }}'
-    return f'        {{ "{field_name}", m_{cpp_field_name}->marshalJson() }}'
+def generate_marshal_json_declaration(cpp_field_name, field_description):
+    if field_description['is_vector']:
+        return f"""        {{ "{field_description['name']}", QTdObject::marshalArrayValue(m_{cpp_field_name}) }}"""
+    if field_description['type_def'] in TL_BASIC_TYPES:
+        return f"""        {{ "{field_description['name']}", m_{cpp_field_name} }}"""
+    return f"""        {{ "{field_description['name']}", m_{cpp_field_name}->marshalJson() }}"""
 
 
-def tl_type_to_json_unmarshal_type(cpp_field_name, cpp_type, field_name, tl_field_type):
+def tl_type_to_json_unmarshal_type(cpp_field_name, cpp_type, field_description):
 
-    if tl_field_type.startswith(TL_VECTOR_START) and tl_field_type.endswith(TL_VECTOR_END):
-        inner_type = tl_type_to_unmarshal_type(tl_field_type[7:-1])
-        return f'    jsonArray = json["{field_name}"].toArray();\n    for (const QJsonValue &jsonValue : jsonArray) {{\n        m_{cpp_field_name} << jsonValue.{inner_type};\n    }}'
+    unmarshal_cpp_type = tl_type_to_unmarshal_type(field_description['type_def'])
+    if field_description['is_vector']:
+        if field_description['type_def'] in TL_BASIC_TYPES:
+            return f"""    for (const QJsonValue &jsonValue : json["{field_description['name']}"].toArray()) {{\n        m_{cpp_field_name} << jsonValue.{unmarshal_cpp_type};\n    }}"""
+        return f"""    for (const QJsonValue &jsonValue : json["{field_description['name']}"].toArray()) {{\n        m_{cpp_field_name} << ;\n    }}"""
 
-    unmarshal_cpp_type = tl_type_to_unmarshal_type(tl_field_type)
-    if tl_field_type in TL_BASIC_TYPES:
-        return f'    m_{cpp_field_name} = json["{field_name}"].{unmarshal_cpp_type};'
-    return f'    m_{cpp_field_name}.reset(new {cpp_type[:-1]}(this));\n    m_{cpp_field_name}->unmarshalJson(json["{field_name}"].toObject());'
+    if field_description['type_def'] in TL_BASIC_TYPES:
+        return f"""    m_{cpp_field_name} = json["{field_description['name']}"].{unmarshal_cpp_type};"""
+    return f"""    m_{cpp_field_name}.reset(new {cpp_type[:-1]}(this));\n    m_{cpp_field_name}->unmarshalJson(json["{field_description['name']}"].toObject());"""
         
 def check_for_ancestor(definition):
     if definition['name'].lower() == definition['class_name'].lower():
@@ -290,12 +314,9 @@ def tl_type_to_unmarshal_type(tl_type):
         'Bool': 'toBool()'
     }.get(tl_type, 'ERROR-unknown-type')
 
-def tl_type_to_cpp_type(tl_type):
-    if tl_type.startswith(TL_VECTOR_START) and tl_type.endswith(TL_VECTOR_END):
-        inner_type = tl_type[7:-1]
-        cpp_type = tl_type_to_cpp_type(inner_type)
-        return f'QList<{cpp_type}>'
-    return {
+def tl_type_to_cpp_type(tl_type, is_vector):
+    is_basic_type = True
+    cpp_type = {
         'int': 'qint16',
         'int32': 'qint32',
         'int53': 'qint64',  # Since C++ doesn't have int53, we map it to int64
@@ -304,7 +325,12 @@ def tl_type_to_cpp_type(tl_type):
         'string': 'QString',
         'bytes': 'QByteArray',
         'Bool': 'bool',
-    }.get(tl_type, f'QTd{convert_to_camel_case(tl_type)}*')
+    }.get(tl_type, f'QTd{convert_to_camel_case(tl_type)}')
+    if (cpp_type.startswith('QTd')):
+        is_basic_type = False
+    if is_vector:
+        return f'QList<{cpp_type}>', is_basic_type
+    return cpp_type, is_basic_type
 
 def convert_fieldname(name):
     components = name.split('_')
@@ -328,7 +354,7 @@ def generate_cpp_code(tl):
     for definition in definitions:
         ancestor_class = check_for_ancestor(definition)
         if ancestor_class:
-            if not ancestor_class['name'] in class_map:
+            if ancestor_class['name'] not in class_map:
                 class_map[ancestor_class['name']] = [ ancestor_class ]
             class_map[ancestor_class['name']].append(definition)
         else:
