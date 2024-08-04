@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-07-19 04:14+0000\n"
-"PO-Revision-Date: 2024-07-15 21:05+0000\n"
+"PO-Revision-Date: 2024-08-08 01:44+0000\n"
 "Last-Translator: Daniel Frost <one@frostinfo.de>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/ubports/teleports/"
 "de/>\n"
@@ -1015,10 +1015,8 @@ msgid "are choosing a contact..."
 msgstr "wählen einen Kontakt aus..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:46
-#, fuzzy
-#| msgid "Recording a video"
 msgid "Recording a video..."
-msgstr "Ein Video aufnehmen"
+msgstr "Ein Video aufnehmen..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
 msgid "is recording a video..."
