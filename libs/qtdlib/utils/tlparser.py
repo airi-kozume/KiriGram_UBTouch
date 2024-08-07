@@ -115,14 +115,14 @@ def generate_class_factory(class_name_with_prefix, childtypes):
         result = new {childtype}(parent);
     }}""")
     factory_cpp_str = factory_cpp_str + '    ' + ' else '.join(childtype_selectors)
-    factory_cpp_str = factory_cpp_str + """\n
-    if (result) {
+    factory_cpp_str = factory_cpp_str + f"""\n
+    if (result) {{
         result->unmarshalJson(data);
-    } else {
-        qWarning() << "Unknown factory type received!";
-    }
+    }} else {{
+        qWarning() << "{class_name_with_prefix}Factory: Unknown factory type" << type << "received!";
+    }}
     return result;
-}"""
+}}"""
 
     return factory_header_str, factory_cpp_str
 
