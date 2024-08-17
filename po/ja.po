@@ -8,46 +8,49 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-07-19 04:14+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2024-08-21 11:09+0000\n"
+"Last-Translator: umesaburo sagawa <atowa-notonare-yamatonare427@pm.me>\n"
+"Language-Team: Japanese <https://hosted.weblate.org/projects/ubports/"
+"teleports/ja/>\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.7\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
-msgstr ""
+msgstr "戻る"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
 msgid "Choose a country"
-msgstr ""
+msgstr "国を選択してください"
 
 #: ../app/qml/components/CountryPicker.qml:38
 msgid "Search country name..."
-msgstr ""
+msgstr "国名を検索..."
 
 #: ../app/qml/components/DeleteDialog.qml:11
 msgid "Delete Message"
-msgstr ""
+msgstr "メッセージの削除"
 
 #: ../app/qml/components/DeleteDialog.qml:13
 msgid "Do you really want to delete it?"
-msgstr ""
+msgstr "本当に削除しますか?"
 
 #: ../app/qml/components/DeleteDialog.qml:13
 msgid ""
 "The message will be deleted for all users in the chat. Do you really want to "
 "delete it?"
-msgstr ""
+msgstr "メッセージはチャット内のすべてのユーザーに対して削除されます。本当に削除しま"
+"すか?"
 
 #: ../app/qml/components/DeleteDialog.qml:14
 msgid ""
 "The message will be deleted only for you. Do you really want to delete it?"
-msgstr ""
+msgstr "メッセージはあなたにのみ削除されます。本当に削除しますか?"
 
 #: ../app/qml/components/DeleteDialog.qml:16
 #: ../app/qml/delegates/MessageBubbleItem.qml:37
@@ -56,300 +59,297 @@ msgstr ""
 #: ../app/qml/pages/SettingsPage.qml:193 ../app/qml/pages/UserListPage.qml:121
 #: ../app/qml/pages/UserListPage.qml:215
 msgid "Delete"
-msgstr ""
+msgstr "消去"
 
 #: ../app/qml/components/DeleteDialog.qml:29
 #: ../app/qml/middleware/ChatMiddleware.qml:109
 msgid "Delete for all users"
-msgstr ""
+msgstr "すべてのユーザーに対して削除"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
 #: ../app/qml/pages/MessageListPage.qml:37
 msgid "%1 member"
 msgid_plural "%1 members"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "メンバー"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:37
 msgid "%1 members, among them:"
-msgstr ""
+msgstr "%1 人のメンバー、そのうち:"
 
 #: ../app/qml/components/InputInfoBox.qml:91
 msgid "Edit message"
-msgstr ""
+msgstr "メッセージを編集する"
 
 #: ../app/qml/components/MessageStatusRow.qml:36
 msgid "Edited"
-msgstr ""
+msgstr "編集済み"
 
 #: ../app/qml/components/PopupDialog.qml:14
 msgid "Okay"
-msgstr ""
+msgstr "オーケー"
 
 #: ../app/qml/components/PopupDialog.qml:15
 #: ../app/qml/components/PopupWaitCancel.qml:13
 #: ../app/qml/pages/ChatListPage.qml:34
 msgid "Cancel"
-msgstr ""
+msgstr "キャンセル"
 
 #: ../app/qml/components/SendMediaDialog.qml:19
 msgid "Would you like to send text?"
-msgstr ""
+msgstr "テキストを送信しますか?"
 
 #: ../app/qml/components/SendMediaDialog.qml:20
 msgid "Would you like to send file?"
 msgid_plural "Would you like to send files?"
-msgstr[0] ""
+msgstr[0] "ファイルを送信しますか?"
 
 #: ../app/qml/components/SendMediaDialog.qml:22
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:529
 #: ../app/qml/pages/MessageListPage.qml:879
 msgid "Send"
-msgstr ""
+msgstr "送信"
 
 #: ../app/qml/components/SendMediaDialog.qml:91
 msgid "Send uncompressed"
-msgstr ""
+msgstr "非圧縮で送信する"
 
 #: ../app/qml/components/SendMediaDialog.qml:119
 msgid "Send as album"
-msgstr ""
+msgstr "アルバムとして送信"
 
 #: ../app/qml/components/SendMediaDialog.qml:155
 #: ../app/qml/pages/ChatListPage.qml:519 ../app/qml/pages/ChatListPage.qml:543
 msgid "Enter optional message..."
-msgstr ""
+msgstr "任意のメッセージを入力してください..."
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:20
 msgid "Send Message options"
-msgstr ""
+msgstr "メッセージ送信のオプション"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:29
 msgid "Send push notification"
-msgstr ""
+msgstr "プッシュ通知を送信する"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:36
 msgid "Schedule message:"
-msgstr ""
+msgstr "スケジュールメッセージ："
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:55
 msgid "Send immediately"
-msgstr ""
+msgstr "すぐに送信する"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:68
 msgid "Wait until specified date and time"
-msgstr ""
+msgstr "指定された日時まで待つ"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:82
 msgid "Wait until the receiver goes online"
-msgstr ""
+msgstr "受信機がオンラインになるまで待つ"
 
 #: ../app/qml/components/SetTTLDialog.qml:17
 msgid "Self-destruct timer for messages in this chat:"
-msgstr ""
+msgstr "このチャットのメッセージの自己破壊タイマー:"
 
 #: ../app/qml/components/SetTTLDialog.qml:67
 #: ../app/qml/components/SetTTLDialog.qml:71
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:22
 msgid "%1 second"
 msgid_plural "%1 seconds"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "1秒"
 
 #: ../app/qml/components/SetTTLDialog.qml:75
 msgid "1 minute"
-msgstr ""
+msgstr "1分"
 
 #: ../app/qml/components/SetTTLDialog.qml:79
 msgid "1 hour"
-msgstr ""
+msgstr "1時間"
 
 #: ../app/qml/components/SetTTLDialog.qml:83
 msgid "1 day"
-msgstr ""
+msgstr "1日"
 
 #: ../app/qml/components/SetTTLDialog.qml:87
 msgid "1 week"
-msgstr ""
+msgstr "1週間"
 
 #: ../app/qml/components/SetTTLDialog.qml:91
 msgid "Off"
-msgstr ""
+msgstr "オフ"
 
 #: ../app/qml/components/UserProfile.qml:74
 msgid "Members: %1"
-msgstr ""
+msgstr "メンバー"
 
 #: ../app/qml/delegates/MessageBasicGroupChatCreate.qml:6
 msgid "Channel called <b>%1</b> created"
-msgstr ""
+msgstr "呼び出されたチャンネル <b></b> が作成されました"
 
 #: ../app/qml/delegates/MessageBasicGroupChatCreate.qml:7
 msgid "%1 created a group called <b>%2</b>"
-msgstr ""
+msgstr "<b>%2</b>というグループが作成されました"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:49
 msgid "Copy"
-msgstr ""
+msgstr "コピー"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:59
 #: ../app/qml/pages/ChatInfoPage.qml:34
 #: ../app/qml/pages/ProxyManagementPage.qml:87
 msgid "Edit"
-msgstr ""
+msgstr "編集"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:67
 msgid "Reply"
-msgstr ""
+msgstr "返事"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:73
 msgid "Sticker Pack info"
-msgstr ""
+msgstr "Sticker Pack情報"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:80
 msgid "Copy link"
-msgstr ""
+msgstr "リンクをコピー"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:88
 #: ../app/qml/pages/ChatListPage.qml:506
 msgid "Forward"
-msgstr ""
+msgstr "フォワード"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:8
 msgid "%1 joined the group"
-msgstr ""
+msgstr "1%がグループに参加しました"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:9
 msgid "%1 added %2"
-msgstr ""
+msgstr "1 が 2 を追加しました"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:10
 msgid "Unknown joined group"
-msgstr ""
+msgstr "不明な参加グループ"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:32
 msgid "%1 user(s)"
 msgid_plural ""
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "ユーザー"
 
 #: ../app/qml/delegates/MessageChatChangePhoto.qml:32
 msgid "Channel photo has been changed:"
-msgstr ""
+msgstr "チャンネル写真が変更されました:"
 
 #: ../app/qml/delegates/MessageChatChangePhoto.qml:33
 msgid "%1 changed the chat photo:"
-msgstr ""
+msgstr "チャット写真を変更しました:"
 
 #: ../app/qml/delegates/MessageChatChangeTitle.qml:6
 msgid "Channel title has been changed to <b>%1</b>"
-msgstr ""
+msgstr "Channel title has been changed to <b></b>"
 
 #: ../app/qml/delegates/MessageChatChangeTitle.qml:7
 msgid "%1 changed the chat title to <b>%2</b>"
-msgstr ""
+msgstr "チャットのタイトルを に変更しました <b></b>"
 
 #: ../app/qml/delegates/MessageChatDeleteMember.qml:6
 msgid "%1 left the group"
-msgstr ""
+msgstr "グループを脱退しました"
 
 #. TRANSLATORS: Notification message saying: person A removed person B (from a group)
 #: ../app/qml/delegates/MessageChatDeleteMember.qml:7
 #: ../push/pushhelper.cpp:238
 msgid "%1 removed %2"
-msgstr ""
+msgstr "通知メッセージ: 人 A が人 B を (グループから) 削除しました"
 
 #: ../app/qml/delegates/MessageChatDeletePhoto.qml:6
 msgid "Channel photo has been removed"
-msgstr ""
+msgstr "チャンネル写真が削除されました"
 
 #: ../app/qml/delegates/MessageChatDeletePhoto.qml:7
 msgid "%1 deleted the chat photo"
-msgstr ""
+msgstr "チャット写真を削除しました"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:14
 msgid "%1 day"
 msgid_plural "%1 days"
-msgstr[0] ""
+msgstr[0] "日"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:17
 msgid "%1 month"
 msgid_plural "%1 months"
-msgstr[0] ""
+msgstr[0] "月"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:20
 msgid "%1 year"
 msgid_plural "%1 years"
-msgstr[0] ""
+msgstr[0] "年"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:25
 msgid "Auto-delete timer was set to <b>%1</b>"
-msgstr ""
+msgstr "自動削除タイマーが設定されました <b></b>"
 
 #: ../app/qml/delegates/MessageChatUpgradeFrom.qml:4
 #: ../app/qml/delegates/MessageChatUpgradeTo.qml:4
 msgid "Group has been upgraded to Supergroup"
-msgstr ""
+msgstr "グループはスーパーグループにアップグレードされました"
 
 #: ../app/qml/delegates/MessageContactRegistered.qml:5
 msgid "%1 has joined Telegram!"
-msgstr ""
+msgstr "%が Telegram に参加しました!"
 
 #: ../app/qml/delegates/MessageContentBase.qml:41
 msgid "Forwarded from %1"
-msgstr ""
+msgstr "%から転送されました"
 
 #. TRANSLATORS: This is the duration of a phone call in hours:minutes:seconds format
 #: ../app/qml/delegates/MessageContentCall.qml:62
 msgid "Duration: %1:%2:%3"
-msgstr ""
+msgstr "機関:"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:51
 msgid "Final result"
-msgstr ""
+msgstr "最終結果"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:53
 msgid "Anonymous Poll"
-msgstr ""
+msgstr "匿名投票"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Reset vote"
-msgstr ""
+msgstr "投票をリセットする"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Vote!"
-msgstr ""
+msgstr "投票する！"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "%1 vote"
 msgid_plural "%1 votes"
-msgstr[0] ""
+msgstr[0] "票%"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "No votes yet"
-msgstr ""
+msgstr "まだ投票はありません"
 
 #: ../app/qml/delegates/MessageContentVoiceNote.qml:56
 msgid "Voice note"
-msgstr ""
+msgstr "ボイスメモ"
 
 #: ../app/qml/delegates/MessageDateItem.qml:4
 msgid "Some date missing"
-msgstr ""
+msgstr "一部の日付が欠落しています"
 
 #: ../app/qml/delegates/MessageJoinByLink.qml:5
 msgid "%1 joined by invite link"
-msgstr ""
+msgstr "%の人が招待リンクによって参加しました"
 
 #: ../app/qml/delegates/MessagePinMessage.qml:6
 #: ../app/qml/delegates/MessagePinMessage.qml:7 ../push/pushhelper.cpp:301
 msgid "%1 pinned a message"
-msgstr ""
+msgstr "%がメッセージを固定しました"
 
 #: ../app/qml/delegates/MessageScreenshotTaken.qml:4
 msgid "A screenshot has been taken"
-msgstr ""
+msgstr "スクリーンショットが撮影されました"
 
 #: ../app/qml/delegates/MessageUnavailable.qml:11
 msgid "Message Unavailable..."
