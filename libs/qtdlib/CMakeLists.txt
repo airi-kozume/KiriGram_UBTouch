@@ -70,6 +70,7 @@ set(
     call/qtdcalldiscardreason.cpp
     chat/qtdbasicgroupchat.cpp
     chat/qtdchat.cpp
+    chat/qtdchatadministratorrights.cpp
     chat/qtdchataction.cpp
     chat/qtdchatactionbar.cpp
     chat/qtdchatactionfactory.cpp
@@ -77,6 +78,7 @@ set(
     chat/qtdchatlistsortfiltermodel.cpp
     chat/qtdchatmember.cpp
     chat/qtdchatmemberstatus.cpp
+    chat/qtdchatpermissions.cpp
     chat/qtdchattype.cpp
     chat/qtdchattypefactory.cpp
     chat/qtdchatlist.cpp

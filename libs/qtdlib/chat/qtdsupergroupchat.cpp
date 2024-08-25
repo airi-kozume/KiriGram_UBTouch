@@ -94,7 +94,10 @@ bool QTdSuperGroupChat::isWritable() const
         case QTdObject::Type::CHAT_MEMBER_STATUS_ADMIN: {
             if (m_isChannel) {
                 auto adminStatus = qobject_cast<QTdChatMemberStatusAdministrator *>(m_status.data());
-                return adminStatus->canPostMessages();
+                if (adminStatus->rights())
+                    return adminStatus->rights()->canPostMessages();
+                else
+                    return false;
             }
             return true;
         }
@@ -111,10 +114,8 @@ bool QTdSuperGroupChat::isWritable() const
         }
         case QTdObject::Type::CHAT_MEMBER_STATUS_RESTRICTED: {
             auto restrictedStatus = qobject_cast<QTdChatMemberStatusRestricted *>(m_status.data());
-            if (restrictedStatus->isMember()) {
-                // TODO implement chatPermission in QTdChatMemberStatusRestricted and read canSendMessages
-                // until them return always true as the message sending will just fail if canSendMessages == false
-                return true;
+            if (restrictedStatus->permissions()) {
+                return restrictedStatus->isMember() && restrictedStatus->permissions()->canSendMessages();
             }
             return false;
         }
