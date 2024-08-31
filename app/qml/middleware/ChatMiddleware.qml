@@ -92,7 +92,7 @@ Middleware {
             }
             for (let i = 0; i < contacts.length; i++) {
                 const contact = parseContact(contacts[i]);
-                AppActions.chat.sendContactParsed(contact['firstName'], contact['lastName'], contact['phone']);
+                AppActions.chat.sendContactParsed(contact['firstName'], contact['lastName'], contact['phone'], 0);
                 importedContactCount++;
             }
         }
