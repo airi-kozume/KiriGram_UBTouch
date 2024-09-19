@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-07-19 04:14+0000\n"
-"PO-Revision-Date: 2024-09-15 01:09+0000\n"
+"PO-Revision-Date: 2024-09-22 08:41+0000\n"
 "Last-Translator: umesaburo sagawa <atowa-notonare-yamatonare427@pm.me>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/ubports/"
 "teleports/ja/>\n"
@@ -691,7 +691,7 @@ msgstr "メッセージのリンクをクリップボードにコピーしまし
 
 #: ../app/qml/pages/PickerPage.qml:16
 msgid "Content Picker"
-msgstr ""
+msgstr "コンテンツピッカー"
 
 #: ../app/qml/pages/PreviewPage.qml:55
 msgid "Share"
@@ -700,12 +700,12 @@ msgstr "共有"
 #: ../app/qml/pages/ProxyManagementPage.qml:19
 #: ../app/qml/pages/SettingsPage.qml:101
 msgid "Proxy Management"
-msgstr ""
+msgstr "プロキシ管理"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:38
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Add proxy server"
-msgstr ""
+msgstr "プロキシサーバーを追加する"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:115
 msgid "Port: %1 Type: %2 Ping: %3ms"
@@ -719,29 +719,30 @@ msgstr ""
 
 #: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:183
 msgid "Logout"
-msgstr ""
+msgstr "ログアウト"
 
 #: ../app/qml/pages/SettingsPage.qml:85
 msgid "Delete account"
-msgstr ""
+msgstr "アカウントを削除する"
 
 #: ../app/qml/pages/SettingsPage.qml:117
 msgid "Connectivity status"
-msgstr ""
+msgstr "接続ステータス"
 
 #: ../app/qml/pages/SettingsPage.qml:134
 msgid "Toggle message status indicators"
-msgstr ""
+msgstr "メッセージステータスインジケーターを切り替えます"
 
 #: ../app/qml/pages/SettingsPage.qml:161
 msgid "Navigate through replied messages"
-msgstr ""
+msgstr "返信されたメッセージ内を移動する"
 
 #: ../app/qml/pages/SettingsPage.qml:181
 msgid ""
 "Warning: Logging out will delete all local data from this device, including "
 "secret chats. Are you still sure you want to log out?"
-msgstr ""
+msgstr "警告: ログアウトすると、秘密のチャットを含むすべてのローカル "
+"データがこのデバイスから削除されます。ログアウトしてもよろしいですか?"
 
 #: ../app/qml/pages/SettingsPage.qml:191
 msgid ""
@@ -750,42 +751,46 @@ msgid ""
 "telegram cloud. Are you really really sure you want to delete your telegram "
 "account?"
 msgstr ""
+"警告: アカウントを削除すると、Telegram "
+"クラウドの外部に明示的に保存したデータを除き、Telegram "
+"を使用してこれまでに送受信したすべてのデータが削除されます。 Telegram "
+"アカウントを削除してもよろしいですか?"
 
 #: ../app/qml/pages/UserListPage.qml:38
 msgid "Add Contact"
-msgstr ""
+msgstr "連絡先を追加"
 
 #: ../app/qml/pages/UserListPage.qml:43
 msgid "Import Contact"
-msgstr ""
+msgstr "輸入連絡先"
 
 #: ../app/qml/pages/UserListPage.qml:55
 msgid "The contact will be added. First and last name are optional"
-msgstr ""
+msgstr "連絡先が追加されます。姓名はオプションです"
 
 #: ../app/qml/pages/UserListPage.qml:57
 msgid "Add"
-msgstr ""
+msgstr "追加"
 
 #: ../app/qml/pages/UserListPage.qml:67
 msgid "Phone no"
-msgstr ""
+msgstr "電話番号"
 
 #: ../app/qml/pages/UserListPage.qml:136
 msgid "Secret Chat"
-msgstr ""
+msgstr "秘密のチャット"
 
 #: ../app/qml/pages/UserListPage.qml:213
 msgid "The contact will be deleted. Are you sure?"
-msgstr ""
+msgstr "連絡先は削除されます。よろしいですか？"
 
 #: ../app/qml/pages/WaitCodePage.qml:20
 msgid "Enter Code"
-msgstr ""
+msgstr "コードを入力してください"
 
 #: ../app/qml/pages/WaitCodePage.qml:41
 msgid "A code was sent via Telegram to your other devices."
-msgstr ""
+msgstr "コードが Telegram 経由で他のデバイスに送信されました。"
 
 #: ../app/qml/pages/WaitCodePage.qml:47
 msgid "A code was sent via text message to your phone."
