@@ -13,7 +13,21 @@ variables:
   UT_VERSION: "20.04"
   TDLIB_VERSION: "1.8.11"
 
+# https://stackoverflow.com/a/77477765
+workflow:
+  rules:
+    - if: $CI_PROJECT_NAMESPACE =~ /^ubports\//
+      variables:
+        # Use our own GitLab runner
+        RUNNER_TAG: "ubports"
+    - if: $CI_PROJECT_NAMESPACE !~ /^ubports\//
+      variables:
+        # Use shared runner if run outside our namespace
+        RUNNER_TAG: "saas-linux-small-amd64"
+
 default:
+  tags:
+     - $RUNNER_TAG
   image: "clickable/ci-$UT_VERSION-$ARCH:$CLICKABLE_VERSION"
 
 cache: &tdlib_cache
