@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-07-19 04:14+0000\n"
-"PO-Revision-Date: 2024-01-18 03:57+0000\n"
+"PO-Revision-Date: 2024-10-31 01:59+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 <bittin@reimu.nl>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/ubports/"
 "teleports/sv/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.4-dev\n"
+"X-Generator: Weblate 5.8.2-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -98,13 +98,13 @@ msgstr "Avbryt"
 
 #: ../app/qml/components/SendMediaDialog.qml:19
 msgid "Would you like to send text?"
-msgstr ""
+msgstr "Vill du skicka text?"
 
 #: ../app/qml/components/SendMediaDialog.qml:20
 msgid "Would you like to send file?"
 msgid_plural "Would you like to send files?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Skulle du vilja skicka en fil?"
+msgstr[1] "Skulle du vilja skicka flera filer?"
 
 #: ../app/qml/components/SendMediaDialog.qml:22
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
@@ -114,14 +114,12 @@ msgid "Send"
 msgstr "Skicka"
 
 #: ../app/qml/components/SendMediaDialog.qml:91
-#, fuzzy
-#| msgid "Send message"
 msgid "Send uncompressed"
-msgstr "Skicka meddelande"
+msgstr "Skicka okomprimerat"
 
 #: ../app/qml/components/SendMediaDialog.qml:119
 msgid "Send as album"
-msgstr ""
+msgstr "Skicka som album"
 
 #: ../app/qml/components/SendMediaDialog.qml:155
 #: ../app/qml/pages/ChatListPage.qml:519 ../app/qml/pages/ChatListPage.qml:543
@@ -276,30 +274,26 @@ msgid "%1 deleted the chat photo"
 msgstr "%1 tog bort chattfotot"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:14
-#, fuzzy
-#| msgid "1 day"
 msgid "%1 day"
 msgid_plural "%1 days"
-msgstr[0] "1 dag"
-msgstr[1] "1 dag"
+msgstr[0] "%1 dag"
+msgstr[1] "%1 dagar"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:17
 msgid "%1 month"
 msgid_plural "%1 months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 månad"
+msgstr[1] "%1 månader"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:20
 msgid "%1 year"
 msgid_plural "%1 years"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 år"
+msgstr[1] "%1 flera år"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:25
-#, fuzzy
-#| msgid "Self-destruct timer was set to <b>%1</b>"
 msgid "Auto-delete timer was set to <b>%1</b>"
-msgstr "Självförstöringstimern var inställd på <b>%1</b>"
+msgstr "Automatisk raderingstimern var inställd på <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatUpgradeFrom.qml:4
 #: ../app/qml/delegates/MessageChatUpgradeTo.qml:4
@@ -753,7 +747,7 @@ msgstr "Växla meddelandestatusindikatorer"
 
 #: ../app/qml/pages/SettingsPage.qml:161
 msgid "Navigate through replied messages"
-msgstr ""
+msgstr "Navigera genom besvarade meddelanden"
 
 #: ../app/qml/pages/SettingsPage.qml:181
 msgid ""
@@ -994,10 +988,8 @@ msgid "Me"
 msgstr "Mig"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:7
-#, fuzzy
-#| msgid "is doing something..."
 msgid "Doing something..."
-msgstr "gör något..."
+msgstr "Gör någonting..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:8
 msgid "is doing something..."
@@ -1008,10 +1000,8 @@ msgid "are doing something..."
 msgstr "gör något..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:37
-#, fuzzy
-#| msgid "is choosing a contact..."
 msgid "Choosing a contact..."
-msgstr "väljer en kontakt..."
+msgstr "Väljer en kontakt..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:38
 msgid "is choosing a contact..."
@@ -1022,10 +1012,8 @@ msgid "are choosing a contact..."
 msgstr "väljer en kontakt..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:46
-#, fuzzy
-#| msgid "is recording a video..."
 msgid "Recording a video..."
-msgstr "spelar in en video..."
+msgstr "Spelar in en video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
 msgid "is recording a video..."
@@ -1036,10 +1024,8 @@ msgid "are recording a video..."
 msgstr "spelar in en video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:55
-#, fuzzy
-#| msgid "is choosing a location..."
 msgid "Choosing a location..."
-msgstr "väljer en plats..."
+msgstr "Väljer en plats..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:56
 msgid "is choosing a location..."
@@ -1050,10 +1036,8 @@ msgid "are choosing a location..."
 msgstr "väljer en plats..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:64
-#, fuzzy
-#| msgid "is recording a video note..."
 msgid "Recording a video note..."
-msgstr "spelar in en videoanteckning..."
+msgstr "Spelar in en videoanteckning..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:65
 msgid "is recording a video note..."
@@ -1064,10 +1048,8 @@ msgid "are recording a video note..."
 msgstr "spelar in en videoanteckning..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:73
-#, fuzzy
-#| msgid "is recording a voice note..."
 msgid "Recording a voice note..."
-msgstr "spelar in en röstanteckning..."
+msgstr "Spelar in en röstanteckning..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:74
 msgid "is recording a voice note..."
@@ -1078,10 +1060,8 @@ msgid "are recording a voice note..."
 msgstr "spelar in en röstanteckning..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:82
-#, fuzzy
-#| msgid "is starting a game..."
 msgid "Starting a game..."
-msgstr "påbörjar ett spel..."
+msgstr "Påbörjar ett spel..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:83
 msgid "is starting a game..."
@@ -1092,10 +1072,8 @@ msgid "are starting a game..."
 msgstr "startar ett spel..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:91
-#, fuzzy
-#| msgid "is typing..."
 msgid "Typing..."
-msgstr "skriver..."
+msgstr "Skriver..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:92
 msgid "is typing..."
@@ -1106,10 +1084,8 @@ msgid "are typing..."
 msgstr "skriver..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:100
-#, fuzzy
-#| msgid "is uploading a document..."
 msgid "Uploading a document..."
-msgstr "laddar upp ett dokument..."
+msgstr "Laddar upp ett dokument..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:101
 msgid "is uploading a document..."
@@ -1120,10 +1096,8 @@ msgid "are uploading a document..."
 msgstr "laddar upp ett dokument..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:109
-#, fuzzy
-#| msgid "is uploading a photo..."
 msgid "Uploading a photo..."
-msgstr "laddar upp ett foto..."
+msgstr "Laddar upp ett foto..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:110
 msgid "is uploading a photo..."
@@ -1134,10 +1108,8 @@ msgid "are uploading a photo..."
 msgstr "laddar upp ett foto..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:118
-#, fuzzy
-#| msgid "is uploading a video..."
 msgid "Uploading a video..."
-msgstr "laddar upp en video..."
+msgstr "Laddar upp en video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:119
 msgid "is uploading a video..."
@@ -1148,10 +1120,8 @@ msgid "are uploading a video..."
 msgstr "laddar upp en video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:127
-#, fuzzy
-#| msgid "is uploading a video note..."
 msgid "Uploading a video note..."
-msgstr "laddar upp en videoanteckning..."
+msgstr "Laddar upp en videoanteckning..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:128
 msgid "is uploading a video note..."
@@ -1162,10 +1132,8 @@ msgid "are uploading a video note..."
 msgstr "laddar upp en videoanteckning..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:136
-#, fuzzy
-#| msgid "is uploading a voice note..."
 msgid "Uploading a voice note..."
-msgstr "laddar upp en röstanteckning..."
+msgstr "Laddar upp en röstanteckning..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:137
 msgid "is uploading a voice note..."
@@ -1176,10 +1144,8 @@ msgid "are uploading a voice note..."
 msgstr "laddar upp en röstanteckning..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:145
-#, fuzzy
-#| msgid "is choosing a sticker..."
 msgid "Choosing a sticker..."
-msgstr "väljer ett klistermärke..."
+msgstr "Väljer ett klistermärke..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:146
 msgid "is choosing a sticker..."
@@ -1190,10 +1156,8 @@ msgid "are choosing a sticker..."
 msgstr "väljer ett klistermärke..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:154
-#, fuzzy
-#| msgid "is recording audio..."
 msgid "Recording audio..."
-msgstr "spelar in ljud..."
+msgstr "Spelar in ljud..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:155
 msgid "is recording audio..."
@@ -1204,10 +1168,8 @@ msgid "are recording audio..."
 msgstr "spelar in ljud..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:163
-#, fuzzy
-#| msgid "is uploading audio..."
 msgid "Uploading audio..."
-msgstr "laddar upp ljud..."
+msgstr "Laddar upp ljud..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:164
 msgid "is uploading audio..."
