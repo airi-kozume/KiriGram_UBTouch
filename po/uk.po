@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-07-19 04:14+0000\n"
-"PO-Revision-Date: 2024-04-01 02:24+0000\n"
-"Last-Translator: DiL Zayd <dilzayd@gmail.com>\n"
+"PO-Revision-Date: 2024-11-02 03:31+0000\n"
+"Last-Translator: Serhii Horichenko <m@sgg.im>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/ubports/"
 "teleports/uk/>\n"
 "Language: uk\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 5.5-dev\n"
+"X-Generator: Weblate 5.8.2-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -101,14 +101,14 @@ msgstr "Скасувати"
 
 #: ../app/qml/components/SendMediaDialog.qml:19
 msgid "Would you like to send text?"
-msgstr ""
+msgstr "Бажаєте надіслати текстове повідомлення?"
 
 #: ../app/qml/components/SendMediaDialog.qml:20
 msgid "Would you like to send file?"
 msgid_plural "Would you like to send files?"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Бажаєте надіслати файл(и)?"
+msgstr[1] "Бажаєте надіслати файли?"
+msgstr[2] "Бажаєте надіслати файли?"
 
 #: ../app/qml/components/SendMediaDialog.qml:22
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
@@ -118,14 +118,12 @@ msgid "Send"
 msgstr "Надіслати"
 
 #: ../app/qml/components/SendMediaDialog.qml:91
-#, fuzzy
-#| msgid "Send message"
 msgid "Send uncompressed"
-msgstr "Надіслати повідомлення"
+msgstr "Надіслати без стискання"
 
 #: ../app/qml/components/SendMediaDialog.qml:119
 msgid "Send as album"
-msgstr ""
+msgstr "Надіслати як альбом"
 
 #: ../app/qml/components/SendMediaDialog.qml:155
 #: ../app/qml/pages/ChatListPage.qml:519 ../app/qml/pages/ChatListPage.qml:543
@@ -220,10 +218,8 @@ msgid "Sticker Pack info"
 msgstr "Інформація про набір наліпок"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:80
-#, fuzzy
-#| msgid "Copy"
 msgid "Copy link"
-msgstr "Копіювати"
+msgstr "Копіювати посилання"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:88
 #: ../app/qml/pages/ChatListPage.qml:506
@@ -284,33 +280,29 @@ msgid "%1 deleted the chat photo"
 msgstr "%1 видаляє фото чату"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:14
-#, fuzzy
-#| msgid "1 day"
 msgid "%1 day"
 msgid_plural "%1 days"
-msgstr[0] "1 день"
-msgstr[1] "1 день"
-msgstr[2] "1 день"
+msgstr[0] "%1 день"
+msgstr[1] "%1 дні"
+msgstr[2] "%1 днів"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:17
 msgid "%1 month"
 msgid_plural "%1 months"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%1 місяць"
+msgstr[1] "%1 місяці"
+msgstr[2] "%1 місяців"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:20
 msgid "%1 year"
 msgid_plural "%1 years"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%1 рік"
+msgstr[1] "%1 роки"
+msgstr[2] "%1 років"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:25
-#, fuzzy
-#| msgid "Self-destruct timer was set to <b>%1</b>"
 msgid "Auto-delete timer was set to <b>%1</b>"
-msgstr "Таймер самознищення було встановлено на <b>%1</b>"
+msgstr "Таймер автовидалення встановлено на <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatUpgradeFrom.qml:4
 #: ../app/qml/delegates/MessageChatUpgradeTo.qml:4
@@ -570,7 +562,7 @@ msgstr "Інформація"
 
 #: ../app/qml/pages/ChatListPage.qml:281
 msgid "Un/pin"
-msgstr ""
+msgstr "Від-/закріпити"
 
 #: ../app/qml/pages/ChatListPage.qml:504
 msgid "Do you want to forward the selected messages to %1?"
@@ -767,7 +759,7 @@ msgstr "Перемикання індикаторів стану повідом�
 
 #: ../app/qml/pages/SettingsPage.qml:161
 msgid "Navigate through replied messages"
-msgstr ""
+msgstr "Переглянути історію відповідей"
 
 #: ../app/qml/pages/SettingsPage.qml:181
 msgid ""
@@ -1011,10 +1003,8 @@ msgid "Me"
 msgstr "Я"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:7
-#, fuzzy
-#| msgid "is doing something..."
 msgid "Doing something..."
-msgstr "щось робить..."
+msgstr "Щось робить..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:8
 msgid "is doing something..."
@@ -1025,10 +1015,8 @@ msgid "are doing something..."
 msgstr "щось роблять..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:37
-#, fuzzy
-#| msgid "is choosing a contact..."
 msgid "Choosing a contact..."
-msgstr "вибирає контакт..."
+msgstr "Вибирає контакт..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:38
 msgid "is choosing a contact..."
@@ -1039,10 +1027,8 @@ msgid "are choosing a contact..."
 msgstr "обирають контакти..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:46
-#, fuzzy
-#| msgid "is recording a video..."
 msgid "Recording a video..."
-msgstr "записує відео..."
+msgstr "Записує відео..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
 msgid "is recording a video..."
@@ -1053,10 +1039,8 @@ msgid "are recording a video..."
 msgstr "записують відео..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:55
-#, fuzzy
-#| msgid "is choosing a location..."
 msgid "Choosing a location..."
-msgstr "обирає локацію..."
+msgstr "Обирає локацію..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:56
 msgid "is choosing a location..."
@@ -1067,10 +1051,8 @@ msgid "are choosing a location..."
 msgstr "обирають локації..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:64
-#, fuzzy
-#| msgid "is recording a video note..."
 msgid "Recording a video note..."
-msgstr "записує відеоповідомлення..."
+msgstr "Записує відеоповідомлення..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:65
 msgid "is recording a video note..."
@@ -1081,10 +1063,8 @@ msgid "are recording a video note..."
 msgstr "записують відеоповідомлення..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:73
-#, fuzzy
-#| msgid "is recording a voice note..."
 msgid "Recording a voice note..."
-msgstr "записує голосове повідомлення..."
+msgstr "Записує голосове повідомлення..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:74
 msgid "is recording a voice note..."
@@ -1095,10 +1075,8 @@ msgid "are recording a voice note..."
 msgstr "записують голосові повідомлення..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:82
-#, fuzzy
-#| msgid "is starting a game..."
 msgid "Starting a game..."
-msgstr "починає гру..."
+msgstr "Запускає гру..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:83
 msgid "is starting a game..."
@@ -1109,10 +1087,8 @@ msgid "are starting a game..."
 msgstr "починають гру..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:91
-#, fuzzy
-#| msgid "is typing..."
 msgid "Typing..."
-msgstr "пише..."
+msgstr "Пише..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:92
 msgid "is typing..."
@@ -1123,10 +1099,8 @@ msgid "are typing..."
 msgstr "пишуть..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:100
-#, fuzzy
-#| msgid "is uploading a document..."
 msgid "Uploading a document..."
-msgstr "завантажує документ..."
+msgstr "Завантажує документ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:101
 msgid "is uploading a document..."
@@ -1137,10 +1111,8 @@ msgid "are uploading a document..."
 msgstr "завантажують документи..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:109
-#, fuzzy
-#| msgid "is uploading a photo..."
 msgid "Uploading a photo..."
-msgstr "завантажує фото..."
+msgstr "Завантажує фото..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:110
 msgid "is uploading a photo..."
@@ -1151,10 +1123,8 @@ msgid "are uploading a photo..."
 msgstr "завантажують фото..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:118
-#, fuzzy
-#| msgid "is uploading a video..."
 msgid "Uploading a video..."
-msgstr "завантажує відео..."
+msgstr "Завантажує відео..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:119
 msgid "is uploading a video..."
@@ -1165,10 +1135,8 @@ msgid "are uploading a video..."
 msgstr "завантажують відео..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:127
-#, fuzzy
-#| msgid "is uploading a video note..."
 msgid "Uploading a video note..."
-msgstr "завантажує відеоповідомлення..."
+msgstr "Завантажує відеоповідомлення..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:128
 msgid "is uploading a video note..."
@@ -1179,10 +1147,8 @@ msgid "are uploading a video note..."
 msgstr "завантажують відеоповідомлення..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:136
-#, fuzzy
-#| msgid "is uploading a voice note..."
 msgid "Uploading a voice note..."
-msgstr "завантажує голосове повідомлення..."
+msgstr "Завантажує голосове повідомлення..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:137
 msgid "is uploading a voice note..."
@@ -1193,10 +1159,8 @@ msgid "are uploading a voice note..."
 msgstr "завантажують голосові повідомлення..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:145
-#, fuzzy
-#| msgid "is choosing a sticker..."
 msgid "Choosing a sticker..."
-msgstr "обирає наліпку..."
+msgstr "Обирає наліпку..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:146
 msgid "is choosing a sticker..."
@@ -1207,10 +1171,8 @@ msgid "are choosing a sticker..."
 msgstr "обирають наліпки..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:154
-#, fuzzy
-#| msgid "is recording audio..."
 msgid "Recording audio..."
-msgstr "записує аудіо..."
+msgstr "Записує аудіо..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:155
 msgid "is recording audio..."
@@ -1221,10 +1183,8 @@ msgid "are recording audio..."
 msgstr "записують аудіо..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:163
-#, fuzzy
-#| msgid "is uploading audio..."
 msgid "Uploading audio..."
-msgstr "завантажує аудіо..."
+msgstr "Завантажує аудіо..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:164
 msgid "is uploading audio..."
