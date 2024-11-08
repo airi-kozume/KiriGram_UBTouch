@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-07-19 04:14+0000\n"
 "PO-Revision-Date: 2024-11-09 16:15+0000\n"
-"Last-Translator: Jiří Podhorecký <j.podhorecky@volny.cz>\n"
+"Last-Translator: Jozef Mlich <jmlich83@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/ubports/teleports/"
 "cs/>\n"
 "Language: cs\n"
@@ -118,7 +118,7 @@ msgstr "Odeslat nekomprimované"
 
 #: ../app/qml/components/SendMediaDialog.qml:119
 msgid "Send as album"
-msgstr ""
+msgstr "Odeslat jako album"
 
 #: ../app/qml/components/SendMediaDialog.qml:155
 #: ../app/qml/pages/ChatListPage.qml:519 ../app/qml/pages/ChatListPage.qml:543
@@ -273,30 +273,26 @@ msgid "%1 deleted the chat photo"
 msgstr "%1 smazal fotku z chatu"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:14
-#, fuzzy
-#| msgid "1 day"
 msgid "%1 day"
 msgid_plural "%1 days"
-msgstr[0] "1 den"
-msgstr[1] "1 den"
+msgstr[0] "%1 den"
+msgstr[1] "%1 dny"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:17
 msgid "%1 month"
 msgid_plural "%1 months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 měsíc"
+msgstr[1] "%1 měsíce"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:20
 msgid "%1 year"
 msgid_plural "%1 years"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 rok"
+msgstr[1] "%1 roky"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:25
-#, fuzzy
-#| msgid "Self-destruct timer was set to <b>%1</b>"
 msgid "Auto-delete timer was set to <b>%1</b>"
-msgstr "Časovač autodestrukce byl nastaven na <b>%1</b>"
+msgstr "Odpočet automatického smazání byl nastaven na <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatUpgradeFrom.qml:4
 #: ../app/qml/delegates/MessageChatUpgradeTo.qml:4
