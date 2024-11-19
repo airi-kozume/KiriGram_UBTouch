@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-07-19 04:14+0000\n"
-"PO-Revision-Date: 2024-11-09 16:15+0000\n"
-"Last-Translator: Jozef Mlich <jmlich83@gmail.com>\n"
+"PO-Revision-Date: 2024-11-19 17:19+0000\n"
+"Last-Translator: Jiří Podhorecký <j.podhorecky@volny.cz>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/ubports/teleports/"
 "cs/>\n"
 "Language: cs\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Weblate 5.8.2\n"
+"X-Generator: Weblate 5.9-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -746,7 +746,7 @@ msgstr "Změnit oznámení o stavu zprávy"
 
 #: ../app/qml/pages/SettingsPage.qml:161
 msgid "Navigate through replied messages"
-msgstr ""
+msgstr "Procházet odpovězené zprávy"
 
 #: ../app/qml/pages/SettingsPage.qml:181
 msgid ""
@@ -986,8 +986,6 @@ msgid "Me"
 msgstr "Já"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:7
-#, fuzzy
-#| msgid "is doing something..."
 msgid "Doing something..."
 msgstr "něco dělá..."
 
@@ -1000,10 +998,8 @@ msgid "are doing something..."
 msgstr "něco dělají..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:37
-#, fuzzy
-#| msgid "is choosing a contact..."
 msgid "Choosing a contact..."
-msgstr "vybírá kontakt..."
+msgstr "Vybírá kontakt..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:38
 msgid "is choosing a contact..."
@@ -1014,10 +1010,8 @@ msgid "are choosing a contact..."
 msgstr "vybírají kontakt…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:46
-#, fuzzy
-#| msgid "is recording a video..."
 msgid "Recording a video..."
-msgstr "nahrává video…"
+msgstr "Nahrává video…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
 msgid "is recording a video..."
@@ -1028,10 +1022,8 @@ msgid "are recording a video..."
 msgstr "nahrávají video…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:55
-#, fuzzy
-#| msgid "is choosing a location..."
 msgid "Choosing a location..."
-msgstr "vybírá polohu…"
+msgstr "Vybírá polohu…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:56
 msgid "is choosing a location..."
@@ -1042,10 +1034,8 @@ msgid "are choosing a location..."
 msgstr "vybírají polohu…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:64
-#, fuzzy
-#| msgid "is recording a video note..."
 msgid "Recording a video note..."
-msgstr "nahrává video..."
+msgstr "Nahrává se videozáznam..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:65
 msgid "is recording a video note..."
@@ -1056,10 +1046,8 @@ msgid "are recording a video note..."
 msgstr "nahrává video poznámku..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:73
-#, fuzzy
-#| msgid "is recording a voice note..."
 msgid "Recording a voice note..."
-msgstr "nahrává hlasovou zprávu..."
+msgstr "Nahrává hlasovou zprávu..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:74
 msgid "is recording a voice note..."
@@ -1070,10 +1058,8 @@ msgid "are recording a voice note..."
 msgstr "nahrávají hlasovou poznámku..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:82
-#, fuzzy
-#| msgid "is starting a game..."
 msgid "Starting a game..."
-msgstr "začíná hru..."
+msgstr "Začíná hru..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:83
 msgid "is starting a game..."
@@ -1084,10 +1070,8 @@ msgid "are starting a game..."
 msgstr "začínají hru..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:91
-#, fuzzy
-#| msgid "is typing..."
 msgid "Typing..."
-msgstr "píše…"
+msgstr "Píše…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:92
 msgid "is typing..."
@@ -1098,10 +1082,8 @@ msgid "are typing..."
 msgstr "píší…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:100
-#, fuzzy
-#| msgid "is uploading a document..."
 msgid "Uploading a document..."
-msgstr "nahrává dokument..."
+msgstr "Nahrává dokument..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:101
 msgid "is uploading a document..."
@@ -1112,10 +1094,8 @@ msgid "are uploading a document..."
 msgstr "nahrávají dokument..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:109
-#, fuzzy
-#| msgid "is uploading a photo..."
 msgid "Uploading a photo..."
-msgstr "nahrává fotku..."
+msgstr "Nahrává fotku..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:110
 msgid "is uploading a photo..."
@@ -1126,10 +1106,8 @@ msgid "are uploading a photo..."
 msgstr "nahrávají fotku..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:118
-#, fuzzy
-#| msgid "is uploading a video..."
 msgid "Uploading a video..."
-msgstr "nahrává video..."
+msgstr "Nahrává video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:119
 msgid "is uploading a video..."
@@ -1140,10 +1118,8 @@ msgid "are uploading a video..."
 msgstr "nahrávají video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:127
-#, fuzzy
-#| msgid "is uploading a video note..."
 msgid "Uploading a video note..."
-msgstr "posílá video..."
+msgstr "Nahrává videozáznam..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:128
 msgid "is uploading a video note..."
@@ -1154,10 +1130,8 @@ msgid "are uploading a video note..."
 msgstr "posílají video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:136
-#, fuzzy
-#| msgid "is uploading a voice note..."
 msgid "Uploading a voice note..."
-msgstr "posílá hlasovou zprávu..."
+msgstr "Posílá hlasovou zprávu..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:137
 msgid "is uploading a voice note..."
@@ -1168,10 +1142,8 @@ msgid "are uploading a voice note..."
 msgstr "posílají hlasovou zprávu..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:145
-#, fuzzy
-#| msgid "is choosing a sticker..."
 msgid "Choosing a sticker..."
-msgstr "vybírá nálepku..."
+msgstr "Vybírá nálepku..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:146
 msgid "is choosing a sticker..."
@@ -1182,10 +1154,8 @@ msgid "are choosing a sticker..."
 msgstr "vybírají nálepku..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:154
-#, fuzzy
-#| msgid "is recording audio..."
 msgid "Recording audio..."
-msgstr "nahrává audio…"
+msgstr "Nahrává audio…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:155
 msgid "is recording audio..."
@@ -1196,10 +1166,8 @@ msgid "are recording audio..."
 msgstr "nahrávají audio…"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:163
-#, fuzzy
-#| msgid "is uploading audio..."
 msgid "Uploading audio..."
-msgstr "nahrává audio..."
+msgstr "Nahrává zvuk..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:164
 msgid "is uploading audio..."
