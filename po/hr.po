@@ -8,47 +8,50 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-07-19 04:14+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2024-11-30 03:42+0000\n"
+"Last-Translator: Milo Ivir <mail@milotype.de>\n"
+"Language-Team: Croatian <https://hosted.weblate.org/projects/ubports/"
+"teleports/hr/>\n"
 "Language: hr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: Weblate 5.9-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
-msgstr ""
+msgstr "Natrag"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
 msgid "Choose a country"
-msgstr ""
+msgstr "Odaberi zemlju"
 
 #: ../app/qml/components/CountryPicker.qml:38
 msgid "Search country name..."
-msgstr ""
+msgstr "Traži ime zemlje..."
 
 #: ../app/qml/components/DeleteDialog.qml:11
 msgid "Delete Message"
-msgstr ""
+msgstr "Izbriši poruku"
 
 #: ../app/qml/components/DeleteDialog.qml:13
 msgid "Do you really want to delete it?"
-msgstr ""
+msgstr "Stvarno je želiš izbrisati?"
 
 #: ../app/qml/components/DeleteDialog.qml:13
 msgid ""
 "The message will be deleted for all users in the chat. Do you really want to "
 "delete it?"
 msgstr ""
+"Poruka će se izbrisati za sve korisnike u chatu. Stvarno je želiš izbrisati?"
 
 #: ../app/qml/components/DeleteDialog.qml:14
 msgid ""
 "The message will be deleted only for you. Do you really want to delete it?"
-msgstr ""
+msgstr "Poruka će se izbrisati samo za tebe. Stvarno je želiš izbrisati?"
 
 #: ../app/qml/components/DeleteDialog.qml:16
 #: ../app/qml/delegates/MessageBubbleItem.qml:37
@@ -57,19 +60,20 @@ msgstr ""
 #: ../app/qml/pages/SettingsPage.qml:193 ../app/qml/pages/UserListPage.qml:121
 #: ../app/qml/pages/UserListPage.qml:215
 msgid "Delete"
-msgstr ""
+msgstr "Izbriši"
 
 #: ../app/qml/components/DeleteDialog.qml:29
 #: ../app/qml/middleware/ChatMiddleware.qml:109
 msgid "Delete for all users"
-msgstr ""
+msgstr "Izbriši za sve korisnike"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
 #: ../app/qml/pages/MessageListPage.qml:37
 msgid "%1 member"
 msgid_plural "%1 members"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 član"
+msgstr[1] "%1 člana"
+msgstr[2] "%1 članova"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:37
 msgid "%1 members, among them:"
@@ -77,55 +81,56 @@ msgstr ""
 
 #: ../app/qml/components/InputInfoBox.qml:91
 msgid "Edit message"
-msgstr ""
+msgstr "Uredi poruku"
 
 #: ../app/qml/components/MessageStatusRow.qml:36
 msgid "Edited"
-msgstr ""
+msgstr "Uređeno"
 
 #: ../app/qml/components/PopupDialog.qml:14
 msgid "Okay"
-msgstr ""
+msgstr "OK"
 
 #: ../app/qml/components/PopupDialog.qml:15
 #: ../app/qml/components/PopupWaitCancel.qml:13
 #: ../app/qml/pages/ChatListPage.qml:34
 msgid "Cancel"
-msgstr ""
+msgstr "Odustani"
 
 #: ../app/qml/components/SendMediaDialog.qml:19
 msgid "Would you like to send text?"
-msgstr ""
+msgstr "Želiš li poslati tekst?"
 
 #: ../app/qml/components/SendMediaDialog.qml:20
 msgid "Would you like to send file?"
 msgid_plural "Would you like to send files?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Želiš li poslati datoteku?"
+msgstr[1] "Želiš li poslati datoteke?"
+msgstr[2] "Želiš li poslati datoteke?"
 
 #: ../app/qml/components/SendMediaDialog.qml:22
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:529
 #: ../app/qml/pages/MessageListPage.qml:879
 msgid "Send"
-msgstr ""
+msgstr "Pošalji"
 
 #: ../app/qml/components/SendMediaDialog.qml:91
 msgid "Send uncompressed"
-msgstr ""
+msgstr "Pošalji nekomprimirano"
 
 #: ../app/qml/components/SendMediaDialog.qml:119
 msgid "Send as album"
-msgstr ""
+msgstr "Pošalji kao album"
 
 #: ../app/qml/components/SendMediaDialog.qml:155
 #: ../app/qml/pages/ChatListPage.qml:519 ../app/qml/pages/ChatListPage.qml:543
 msgid "Enter optional message..."
-msgstr ""
+msgstr "Upiši opcionalnu poruku..."
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:20
 msgid "Send Message options"
-msgstr ""
+msgstr "Opcije za slanje poruka"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:29
 msgid "Send push notification"
@@ -133,190 +138,195 @@ msgstr ""
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:36
 msgid "Schedule message:"
-msgstr ""
+msgstr "Planiraj slanje poruke:"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:55
 msgid "Send immediately"
-msgstr ""
+msgstr "Pošalji odmah"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:68
 msgid "Wait until specified date and time"
-msgstr ""
+msgstr "Pričekaj do zadanog datuma i vremena"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:82
 msgid "Wait until the receiver goes online"
-msgstr ""
+msgstr "Pričekaj dok se primatelj ne poveže"
 
 #: ../app/qml/components/SetTTLDialog.qml:17
 msgid "Self-destruct timer for messages in this chat:"
-msgstr ""
+msgstr "Timer samouništenja za poruke u ovom chatu:"
 
 #: ../app/qml/components/SetTTLDialog.qml:67
 #: ../app/qml/components/SetTTLDialog.qml:71
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:22
 msgid "%1 second"
 msgid_plural "%1 seconds"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 sekunda"
+msgstr[1] "%1 sekunde"
+msgstr[2] "%1 sekundi"
 
 #: ../app/qml/components/SetTTLDialog.qml:75
 msgid "1 minute"
-msgstr ""
+msgstr "1 minuta"
 
 #: ../app/qml/components/SetTTLDialog.qml:79
 msgid "1 hour"
-msgstr ""
+msgstr "1 sat"
 
 #: ../app/qml/components/SetTTLDialog.qml:83
 msgid "1 day"
-msgstr ""
+msgstr "1 dan"
 
 #: ../app/qml/components/SetTTLDialog.qml:87
 msgid "1 week"
-msgstr ""
+msgstr "1 tjedan"
 
 #: ../app/qml/components/SetTTLDialog.qml:91
 msgid "Off"
-msgstr ""
+msgstr "Isključeno"
 
 #: ../app/qml/components/UserProfile.qml:74
 msgid "Members: %1"
-msgstr ""
+msgstr "Članovi: %1"
 
 #: ../app/qml/delegates/MessageBasicGroupChatCreate.qml:6
 msgid "Channel called <b>%1</b> created"
-msgstr ""
+msgstr "Kanal s imenom <b>%1</b> stvoren"
 
 #: ../app/qml/delegates/MessageBasicGroupChatCreate.qml:7
 msgid "%1 created a group called <b>%2</b>"
-msgstr ""
+msgstr "%1 je stvorio/la grupu s imenom <b>%2</b>"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:49
 msgid "Copy"
-msgstr ""
+msgstr "Kopiraj"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:59
 #: ../app/qml/pages/ChatInfoPage.qml:34
 #: ../app/qml/pages/ProxyManagementPage.qml:87
 msgid "Edit"
-msgstr ""
+msgstr "Uredi"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:67
 msgid "Reply"
-msgstr ""
+msgstr "Odgovori"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:73
 msgid "Sticker Pack info"
-msgstr ""
+msgstr "Informacije paketa naljepnica"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:80
 msgid "Copy link"
-msgstr ""
+msgstr "Kopiraj poveznicu"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:88
 #: ../app/qml/pages/ChatListPage.qml:506
 msgid "Forward"
-msgstr ""
+msgstr "Proslijedi"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:8
 msgid "%1 joined the group"
-msgstr ""
+msgstr "%1 se pridružio/la grupi"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:9
 msgid "%1 added %2"
-msgstr ""
+msgstr "%1 je dodao/la %2"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:10
 msgid "Unknown joined group"
-msgstr ""
+msgstr "Nepoznata osoba se pridružila grupi"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:32
 msgid "%1 user(s)"
 msgid_plural ""
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 korisnik"
+msgstr[1] "%1 korisnika"
+msgstr[2] "%1 korisnika"
 
 #: ../app/qml/delegates/MessageChatChangePhoto.qml:32
 msgid "Channel photo has been changed:"
-msgstr ""
+msgstr "Slika kanala je promijenjena:"
 
 #: ../app/qml/delegates/MessageChatChangePhoto.qml:33
 msgid "%1 changed the chat photo:"
-msgstr ""
+msgstr "%1 je promijenio/la sliku chata:"
 
 #: ../app/qml/delegates/MessageChatChangeTitle.qml:6
 msgid "Channel title has been changed to <b>%1</b>"
-msgstr ""
+msgstr "Naslov kanala je promijenjen u <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatChangeTitle.qml:7
 msgid "%1 changed the chat title to <b>%2</b>"
-msgstr ""
+msgstr "%1 je promijenio/la naslov chata u <b>%2</b>"
 
 #: ../app/qml/delegates/MessageChatDeleteMember.qml:6
 msgid "%1 left the group"
-msgstr ""
+msgstr "%1 je napustio/la grupu"
 
 #. TRANSLATORS: Notification message saying: person A removed person B (from a group)
 #: ../app/qml/delegates/MessageChatDeleteMember.qml:7
 #: ../push/pushhelper.cpp:238
 msgid "%1 removed %2"
-msgstr ""
+msgstr "%1 je uklonio/la %2"
 
 #: ../app/qml/delegates/MessageChatDeletePhoto.qml:6
 msgid "Channel photo has been removed"
-msgstr ""
+msgstr "Slika kanala je uklonjena"
 
 #: ../app/qml/delegates/MessageChatDeletePhoto.qml:7
 msgid "%1 deleted the chat photo"
-msgstr ""
+msgstr "%1 je izbrisao/la sliku chata"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:14
 msgid "%1 day"
 msgid_plural "%1 days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 dan"
+msgstr[1] "%1 dana"
+msgstr[2] "%1 dana"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:17
 msgid "%1 month"
 msgid_plural "%1 months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 mjesec"
+msgstr[1] "%1 mjeseca"
+msgstr[2] "%1 mjeseci"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:20
 msgid "%1 year"
 msgid_plural "%1 years"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 godina"
+msgstr[1] "%1 godine"
+msgstr[2] "%1 godina"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:25
 msgid "Auto-delete timer was set to <b>%1</b>"
-msgstr ""
+msgstr "Timer za automatsko brisanje je postavljen na <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatUpgradeFrom.qml:4
 #: ../app/qml/delegates/MessageChatUpgradeTo.qml:4
 msgid "Group has been upgraded to Supergroup"
-msgstr ""
+msgstr "Grupa je unaprijeđena u supergrupu"
 
 #: ../app/qml/delegates/MessageContactRegistered.qml:5
 msgid "%1 has joined Telegram!"
-msgstr ""
+msgstr "%1 se pridružio/la Telegramu!"
 
 #: ../app/qml/delegates/MessageContentBase.qml:41
 msgid "Forwarded from %1"
-msgstr ""
+msgstr "Proslijeđeno od %1"
 
 #. TRANSLATORS: This is the duration of a phone call in hours:minutes:seconds format
 #: ../app/qml/delegates/MessageContentCall.qml:62
 msgid "Duration: %1:%2:%3"
-msgstr ""
+msgstr "Trajanje: %1:%2:%3"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:51
 msgid "Final result"
-msgstr ""
+msgstr "Konačni rezultat"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:53
 msgid "Anonymous Poll"
-msgstr ""
+msgstr "Anonimna anketa"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Reset vote"
@@ -338,137 +348,137 @@ msgstr ""
 
 #: ../app/qml/delegates/MessageContentVoiceNote.qml:56
 msgid "Voice note"
-msgstr ""
+msgstr "Glasovna bilješka"
 
 #: ../app/qml/delegates/MessageDateItem.qml:4
 msgid "Some date missing"
-msgstr ""
+msgstr "Nedostaje neki datum"
 
 #: ../app/qml/delegates/MessageJoinByLink.qml:5
 msgid "%1 joined by invite link"
-msgstr ""
+msgstr "%1 se pridružio/la putem pozivne poveznice"
 
 #: ../app/qml/delegates/MessagePinMessage.qml:6
 #: ../app/qml/delegates/MessagePinMessage.qml:7 ../push/pushhelper.cpp:301
 msgid "%1 pinned a message"
-msgstr ""
+msgstr "%1 je prikvačio/la poruku"
 
 #: ../app/qml/delegates/MessageScreenshotTaken.qml:4
 msgid "A screenshot has been taken"
-msgstr ""
+msgstr "Snimljena je snimka ekrana"
 
 #: ../app/qml/delegates/MessageUnavailable.qml:11
 msgid "Message Unavailable..."
-msgstr ""
+msgstr "Poruka nedostupna..."
 
 #: ../app/qml/delegates/MessageUnreadLabelItem.qml:4
 msgid "Missing label..."
-msgstr ""
+msgstr "Nedostajuća oznaka..."
 
 #: ../app/qml/delegates/MessageUnsupported.qml:4
 #: ../libs/qtdlib/messages/content/qtdmessageunsupported.cpp:13
 msgid "Unsupported message"
-msgstr ""
+msgstr "Nepodržana poruka"
 
 #: ../app/qml/delegates/NotImplementedYet.qml:12
 msgid "Unknown message type, see logfile for details..."
-msgstr ""
+msgstr "Nepoznata vrsta poruke, pogledaj datoteku zapisa za detalje..."
 
 #: ../app/qml/middleware/ChatMiddleware.qml:107
 msgid "Are you sure you want to clear the history?"
-msgstr ""
+msgstr "Stvarno želiš izbrisati povijest?"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:108
 #: ../app/qml/pages/ChatListPage.qml:265
 msgid "Clear history"
-msgstr ""
+msgstr "Izbriši povijest"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:119
 msgid "Are you sure you want to leave this chat?"
-msgstr ""
+msgstr "Stvarno želiš napustiti ovaj chat?"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:120
 msgid "Leave"
-msgstr ""
+msgstr "Napusti"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:136
 msgid "Join group"
-msgstr ""
+msgstr "Pridruži se grupi"
 
 #: ../app/qml/middleware/ErrorsMiddleware.qml:19
 msgid "Close"
-msgstr ""
+msgstr "Zatvori"
 
 #: ../app/qml/middleware/SettingsMiddleware.qml:17
 msgid "Are you sure you want to delete this proxy server?"
-msgstr ""
+msgstr "Stvarno želiš izbrisati ovaj proxy server?"
 
 #: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:182
 msgid "About"
-msgstr ""
+msgstr "O aplikaciji"
 
 #. TRANSLATORS: Application name.
 #: ../app/qml/pages/AboutPage.qml:65 ../push/pushhelper.cpp:114
 #: teleports.desktop.in.h:1
 msgid "TELEports"
-msgstr ""
+msgstr "TELEports"
 
 #: ../app/qml/pages/AboutPage.qml:71
 msgid "Version %1"
-msgstr ""
+msgstr "Verzija %1"
 
 #: ../app/qml/pages/AboutPage.qml:73
 msgid " (git# %1)"
-msgstr ""
+msgstr " (git# %1)"
 
 #: ../app/qml/pages/AboutPage.qml:92
 msgid "Get the source"
-msgstr ""
+msgstr "Nabavi izvorni kod"
 
 #: ../app/qml/pages/AboutPage.qml:93
 msgid "Report issues"
-msgstr ""
+msgstr "Prijavi probleme"
 
 #: ../app/qml/pages/AboutPage.qml:94
 msgid "Help translate"
-msgstr ""
+msgstr "Pomogni prevoditi"
 
 #: ../app/qml/pages/ChatInfoPage.qml:21
 msgid "Group Details"
-msgstr ""
+msgstr "Detalji grupe"
 
 #: ../app/qml/pages/ChatInfoPage.qml:21
 msgid "Profile"
-msgstr ""
+msgstr "Profil"
 
 #: ../app/qml/pages/ChatInfoPage.qml:40
 msgid "Send message"
-msgstr ""
+msgstr "Pošalji poruku"
 
 #: ../app/qml/pages/ChatInfoPage.qml:60
 msgid "Edit user data and press Save"
-msgstr ""
+msgstr "Uredi korisničke podatke i pritisni „Spremi”"
 
 #: ../app/qml/pages/ChatInfoPage.qml:62
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:45
 msgid "Save"
-msgstr ""
+msgstr "Spremi"
 
 #: ../app/qml/pages/ChatInfoPage.qml:70
 msgid "Hidden Number"
-msgstr ""
+msgstr "Skriveni broj"
 
 #: ../app/qml/pages/ChatInfoPage.qml:80 ../app/qml/pages/UserListPage.qml:75
 msgid "First name"
-msgstr ""
+msgstr "Ime"
 
 #: ../app/qml/pages/ChatInfoPage.qml:89 ../app/qml/pages/UserListPage.qml:83
 msgid "Last name"
-msgstr ""
+msgstr "Prezime"
 
 #: ../app/qml/pages/ChatInfoPage.qml:128
 msgid "Notifications"
-msgstr ""
+msgstr "Obavijesti"
 
 #: ../app/qml/pages/ChatInfoPage.qml:157
 msgid "%1 group in common"
@@ -479,89 +489,89 @@ msgstr[1] ""
 #: ../app/qml/pages/ChatInfoPage.qml:182
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:15
 msgid "Encryption Key"
-msgstr ""
+msgstr "Ključ za šifriranje"
 
 #: ../app/qml/pages/ChatInfoPage.qml:200
 msgid "Set self-destruct timer"
-msgstr ""
+msgstr "Postavi timer samouništenja"
 
 #: ../app/qml/pages/ChatListPage.qml:42 ../app/qml/pages/ChatListPage.qml:138
 #: ../app/qml/pages/SettingsPage.qml:22
 msgid "Settings"
-msgstr ""
+msgstr "Postavke"
 
 #: ../app/qml/pages/ChatListPage.qml:65
 msgid "Search"
-msgstr ""
+msgstr "Traži"
 
 #: ../app/qml/pages/ChatListPage.qml:114
 msgid "All"
-msgstr ""
+msgstr "Sve"
 
 #: ../app/qml/pages/ChatListPage.qml:114
 msgid "Archived"
-msgstr ""
+msgstr "Arhivirano"
 
 #: ../app/qml/pages/ChatListPage.qml:114
 msgid "Personal"
-msgstr ""
+msgstr "Osobno"
 
 #: ../app/qml/pages/ChatListPage.qml:114
 msgid "Unread"
-msgstr ""
+msgstr "Nepročitano"
 
 #: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:83
 msgid "Saved Messages"
-msgstr ""
+msgstr "Spremljene poruke"
 
 #: ../app/qml/pages/ChatListPage.qml:133 ../app/qml/pages/UserListPage.qml:19
 msgid "Contacts"
-msgstr ""
+msgstr "Kontakti"
 
 #: ../app/qml/pages/ChatListPage.qml:152
 msgid "System"
-msgstr ""
+msgstr "Sustav"
 
 #: ../app/qml/pages/ChatListPage.qml:161
 msgid "Dark"
-msgstr ""
+msgstr "Tamna"
 
 #: ../app/qml/pages/ChatListPage.qml:170
 msgid "Light"
-msgstr ""
+msgstr "Svijetla"
 
 #: ../app/qml/pages/ChatListPage.qml:207
 msgid "Select destination:"
-msgstr ""
+msgstr "Odaberi odredište:"
 
 #: ../app/qml/pages/ChatListPage.qml:208
 msgid "or cancel the operation"
-msgstr ""
+msgstr "ili prekini radnju"
 
 #: ../app/qml/pages/ChatListPage.qml:260
 msgid "Leave chat"
-msgstr ""
+msgstr "Napusti chat"
 
 #: ../app/qml/pages/ChatListPage.qml:276 ../app/qml/pages/UserListPage.qml:131
 msgid "Info"
-msgstr ""
+msgstr "Podaci"
 
 #: ../app/qml/pages/ChatListPage.qml:281
 msgid "Un/pin"
-msgstr ""
+msgstr "Otkvači/Prikvači"
 
 #: ../app/qml/pages/ChatListPage.qml:504
 msgid "Do you want to forward the selected messages to %1?"
-msgstr ""
+msgstr "Želiš li proslijediti odabrane poruke %1?"
 
 #: ../app/qml/pages/ChatListPage.qml:527
 msgid "Do you want to send the imported text to %1?"
-msgstr ""
+msgstr "Želiš li poslati uvezeni tekst %1?"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:28
 msgid "Connecting"
-msgstr ""
+msgstr "Povezivanje"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:26
@@ -576,23 +586,23 @@ msgstr ""
 
 #: ../app/qml/pages/ConnectivityPage.qml:27
 msgid "Connecting To Proxy"
-msgstr ""
+msgstr "Povezivanje s proxy serverom"
 
 #: ../app/qml/pages/ConnectivityPage.qml:29
 msgid "Updating"
-msgstr ""
+msgstr "Aktualiziranje"
 
 #: ../app/qml/pages/ConnectivityPage.qml:35
 msgid "Connectivity"
-msgstr ""
+msgstr "Povezanost"
 
 #: ../app/qml/pages/ConnectivityPage.qml:73
 msgid "Telegram connectivity status:"
-msgstr ""
+msgstr "Stanje povezanosti s Telegramom:"
 
 #: ../app/qml/pages/ConnectivityPage.qml:80
 msgid "Ubuntu Touch connectivity status:"
-msgstr ""
+msgstr "Stanje povezanosti s Ubuntu Touch:"
 
 #: ../app/qml/pages/ConnectivityPage.qml:87
 msgid "Ubuntu Touch bandwith limited"
@@ -608,7 +618,7 @@ msgstr ""
 
 #: ../app/qml/pages/LogoutPage.qml:27
 msgid "Disconnecting..."
-msgstr ""
+msgstr "Odspajanje..."
 
 #: ../app/qml/pages/LogoutPage.qml:37
 msgid ""
@@ -624,19 +634,19 @@ msgstr[1] ""
 
 #: ../app/qml/pages/MessageListPage.qml:101
 msgid "Telegram"
-msgstr ""
+msgstr "Telegram"
 
 #: ../app/qml/pages/MessageListPage.qml:226
 msgid "Unknown contact"
-msgstr ""
+msgstr "Nepoznat kontakt"
 
 #: ../app/qml/pages/MessageListPage.qml:228
 msgid "You were added to an unknown chat"
-msgstr ""
+msgstr "Dodan/a si u nepoznati chat"
 
 #: ../app/qml/pages/MessageListPage.qml:242
 msgid "Add to contacts"
-msgstr ""
+msgstr "Dodaj u kontakte"
 
 #: ../app/qml/pages/MessageListPage.qml:244
 msgid "Report spam and leave"
@@ -656,43 +666,43 @@ msgstr ""
 
 #: ../app/qml/pages/MessageListPage.qml:374
 msgid "You left this group"
-msgstr ""
+msgstr "Napustio/la si grupu"
 
 #: ../app/qml/pages/MessageListPage.qml:377
 msgid "You have been banned"
-msgstr ""
+msgstr "Isključen/a si"
 
 #: ../app/qml/pages/MessageListPage.qml:380
 msgid "You are not allowed to post in this group"
-msgstr ""
+msgstr "Ne smiješ slati poruke u ovoj grupi"
 
 #: ../app/qml/pages/MessageListPage.qml:384
 msgid "You can't write here. Reason unkown"
-msgstr ""
+msgstr "Ovdje ne smiješ pisati. Razlog je nepoznat"
 
 #: ../app/qml/pages/MessageListPage.qml:407
 msgid "Join"
-msgstr ""
+msgstr "Pridruži se"
 
 #: ../app/qml/pages/MessageListPage.qml:533
 msgid "Type a message..."
-msgstr ""
+msgstr "Upiši poruku..."
 
 #: ../app/qml/pages/MessageListPage.qml:767
 msgid "<<< Swipe to cancel"
-msgstr ""
+msgstr "<<< Povuci prstom za prekidanje"
 
 #: ../app/qml/pages/MessageListPage.qml:877
 msgid "Do you want to share your location with %1?"
-msgstr ""
+msgstr "Želiš li dijeliti tvoju lokaciju s %1?"
 
 #: ../app/qml/pages/MessageListPage.qml:890
 msgid "Requesting location from OS..."
-msgstr ""
+msgstr "Traženje lokacije od OS-a..."
 
 #: ../app/qml/pages/MessageListPage.qml:985
 msgid "Copied message link to clipboard!"
-msgstr ""
+msgstr "Poveznica poruke je kopirana u međuspremnik!"
 
 #: ../app/qml/pages/PickerPage.qml:16
 msgid "Content Picker"
@@ -700,21 +710,21 @@ msgstr ""
 
 #: ../app/qml/pages/PreviewPage.qml:55
 msgid "Share"
-msgstr ""
+msgstr "Dijeli"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:19
 #: ../app/qml/pages/SettingsPage.qml:101
 msgid "Proxy Management"
-msgstr ""
+msgstr "Upravljanje proxy serverima"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:38
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Add proxy server"
-msgstr ""
+msgstr "Dodaj proxy server"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:115
 msgid "Port: %1 Type: %2 Ping: %3ms"
-msgstr ""
+msgstr "Priključak: %1 Vrsta: %2 Ping: %3 ms"
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -724,19 +734,19 @@ msgstr ""
 
 #: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:183
 msgid "Logout"
-msgstr ""
+msgstr "Odjava"
 
 #: ../app/qml/pages/SettingsPage.qml:85
 msgid "Delete account"
-msgstr ""
+msgstr "Izbriši račun"
 
 #: ../app/qml/pages/SettingsPage.qml:117
 msgid "Connectivity status"
-msgstr ""
+msgstr "Stanje povezanosti"
 
 #: ../app/qml/pages/SettingsPage.qml:134
 msgid "Toggle message status indicators"
-msgstr ""
+msgstr "Uključi/Isključi indikatore stanja poruka"
 
 #: ../app/qml/pages/SettingsPage.qml:161
 msgid "Navigate through replied messages"
@@ -758,75 +768,79 @@ msgstr ""
 
 #: ../app/qml/pages/UserListPage.qml:38
 msgid "Add Contact"
-msgstr ""
+msgstr "Dodaj kontakt"
 
 #: ../app/qml/pages/UserListPage.qml:43
 msgid "Import Contact"
-msgstr ""
+msgstr "Uvezi kontakt"
 
 #: ../app/qml/pages/UserListPage.qml:55
 msgid "The contact will be added. First and last name are optional"
-msgstr ""
+msgstr "Kontakt će se dodati. Ime i prezime nisu obavezni"
 
 #: ../app/qml/pages/UserListPage.qml:57
 msgid "Add"
-msgstr ""
+msgstr "Dodaj"
 
 #: ../app/qml/pages/UserListPage.qml:67
 msgid "Phone no"
-msgstr ""
+msgstr "Broj telefona"
 
 #: ../app/qml/pages/UserListPage.qml:136
 msgid "Secret Chat"
-msgstr ""
+msgstr "Tajni chat"
 
 #: ../app/qml/pages/UserListPage.qml:213
 msgid "The contact will be deleted. Are you sure?"
-msgstr ""
+msgstr "Kontakt će se izbrisati. Stvarno to želiš?"
 
 #: ../app/qml/pages/WaitCodePage.qml:20
 msgid "Enter Code"
-msgstr ""
+msgstr "Upiši kod"
 
 #: ../app/qml/pages/WaitCodePage.qml:41
 msgid "A code was sent via Telegram to your other devices."
-msgstr ""
+msgstr "Kod je poslan putem Telegrama na tvoje druge uređaje."
 
 #: ../app/qml/pages/WaitCodePage.qml:47
 msgid "A code was sent via text message to your phone."
-msgstr ""
+msgstr "Kod je poslan putem tekstualne poruke na tvoj telefon."
 
 #: ../app/qml/pages/WaitCodePage.qml:53
 msgid "Please enter it here:"
-msgstr ""
+msgstr "Upiši ga ovdje:"
 
 #: ../app/qml/pages/WaitCodePage.qml:59
 msgid "Code"
-msgstr ""
+msgstr "Kod"
 
 #: ../app/qml/pages/WaitCodePage.qml:73
 msgid ""
 "If you do not receive any code after %1 seconds press retry to receive the "
 "code via an alternate method"
 msgstr ""
+"Ako nakon %1 s ne primiš kod, pritisni „Pokušaj ponovo” za primanje koda "
+"putem alternativne metode"
 
 #: ../app/qml/pages/WaitCodePage.qml:78
 msgid "Resend code..."
-msgstr ""
+msgstr "Ponovo pošalji kod..."
 
 #: ../app/qml/pages/WaitCodePage.qml:88
 msgid ""
 "Note: If this is your first signup to Telegram you must register your "
 "account via an official mobile App (Android or iOS) first."
 msgstr ""
+"Napomena: Ako je ovo tvoja prva prijava na Telegram, najprije moraš "
+"registrirati tvoj račun putem službene aplikacije (Android ili iOS)."
 
 #: ../app/qml/pages/WaitPasswordPage.qml:18
 msgid "Enter Password"
-msgstr ""
+msgstr "Upiši lozinku"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:39
 msgid "Password"
-msgstr ""
+msgstr "Lozinka"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:57
 msgid "Password hint: %1"
@@ -836,87 +850,89 @@ msgstr ""
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:98
 #: ../app/qml/pages/WaitRegistrationPage.qml:57
 msgid "Next..."
-msgstr ""
+msgstr "Dalje..."
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:17
 msgid "Enter Phone Number"
-msgstr ""
+msgstr "Upiši telefonski broj"
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:54
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:64
 msgid "Phone number"
-msgstr ""
+msgstr "Telefonski broj"
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:88
 msgid "Please confirm your country code and enter your phone number."
-msgstr ""
+msgstr "Potvrdi pozivni broj tvoje države i upiši tvoj telefonski broj."
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:92
 msgid "Manage Proxy Servers..."
-msgstr ""
+msgstr "Upravljaj proxy serverima..."
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:17
 msgid "Enter your Name"
-msgstr ""
+msgstr "Upiši tvoje ime"
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:38
 msgid "First Name"
-msgstr ""
+msgstr "Ime"
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:44
 msgid "Last Name"
-msgstr ""
+msgstr "Prezime"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Edit proxy server"
-msgstr ""
+msgstr "Uredi proxy server"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:82
 msgid "Server:"
-msgstr ""
+msgstr "Server:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:88
 msgid "Port:"
-msgstr ""
+msgstr "Priključak:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:93
 msgid "Type:"
-msgstr ""
+msgstr "Vrsta:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:99
 msgid "Username:"
-msgstr ""
+msgstr "Korisničko ime:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:105
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:171
 msgid "Password:"
-msgstr ""
+msgstr "Lozinka:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:111
 msgid "Secret:"
-msgstr ""
+msgstr "Tajna:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:117
 msgid "HTTP only:"
-msgstr ""
+msgstr "Samo HTTP:"
 
 #: ../app/qml/stores/AuthStateStore.qml:53
 msgid ""
 "Unsupported code verification was requested by the server. Please register "
 "your account via an official mobile App (Android or iOS) first and try again."
 msgstr ""
+"Server je zatražio potvrdu nepodržanog koda. Najprije registriraj tvoj račun "
+"putem službene aplikacije (Android ili iOS) i pokušaj ponovo."
 
 #: ../app/qml/stores/AuthStateStore.qml:66
 msgid "Invalid phone number!"
-msgstr ""
+msgstr "Neispravan telefonski broj!"
 
 #: ../app/qml/stores/AuthStateStore.qml:73
 msgid "Invalid code!"
-msgstr ""
+msgstr "Neispravan kod!"
 
 #: ../app/qml/stores/AuthStateStore.qml:80
 msgid "Invalid password!"
-msgstr ""
+msgstr "Neispravna lozinka!"
 
 #: ../app/qml/stores/AuthStateStore.qml:100
 msgid "Auth code not expected right now"
@@ -934,7 +950,7 @@ msgstr ""
 #: ../app/qml/stores/ChatStateStore.qml:50
 #: ../app/qml/stores/SettingsStore.qml:28
 msgid "Error"
-msgstr ""
+msgstr "Greška"
 
 #: ../app/qml/stores/ChatStateStore.qml:44
 msgid "No valid location received after 180 seconds!"
@@ -942,7 +958,7 @@ msgstr ""
 
 #: ../app/qml/stores/ChatStateStore.qml:50
 msgid "Username <b>@%1</b> not found"
-msgstr ""
+msgstr "Korisničko ime <b>@%1</b> nije pronađeno"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:12
 msgid "Push Registration Failed"
@@ -1162,15 +1178,15 @@ msgstr ""
 
 #: ../libs/qtdlib/chat/qtdchatlistmodel.cpp:443
 msgid "Maximum number of pinned chat exceeded"
-msgstr ""
+msgstr "Premašen je maksimalan broj prikvačenih chatova"
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF"
-msgstr ""
+msgstr "GIF"
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF,"
-msgstr ""
+msgstr "GIF,"
 
 #: ../libs/qtdlib/messages/content/qtdmessagebasicgroupchatcreate.cpp:24
 #: ../libs/qtdlib/messages/content/qtdmessagesupergroupchatcreate.cpp:23
@@ -1179,40 +1195,40 @@ msgstr ""
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:68
 msgid "Call Declined"
-msgstr ""
+msgstr "Poziv odbijen"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:71
 msgid "Call Disconnected"
-msgstr ""
+msgstr "Poziv odspojen"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:74
 msgid "Call Ended"
-msgstr ""
+msgstr "Poziv završen"
 
 #. TRANSLATORS: This is a duration in hours:minutes:seconds format - only arrange the order, do not translate!
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:78
 msgid "%1:%2:%3"
-msgstr ""
+msgstr "%1:%2:%3"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:79
 msgid "Outgoing Call (%1)"
-msgstr ""
+msgstr "Odlazni poziv (%1)"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:80
 msgid "Incoming Call (%1)"
-msgstr ""
+msgstr "Dolazni poziv (%1)"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:83
 msgid "Cancelled Call"
-msgstr ""
+msgstr "Prekinut poziv"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:83
 msgid "Missed Call"
-msgstr ""
+msgstr "Propušten poziv"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:86
 msgid "Call"
-msgstr ""
+msgstr "Poziv"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
 msgid "added one or more members"
@@ -1248,254 +1264,254 @@ msgstr ""
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetmessageautodeletetime.cpp:67
 msgid "Self-destruct timer was set"
-msgstr ""
+msgstr "Timer samouništenja je postavljen"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatupgradefrom.cpp:30
 #: ../libs/qtdlib/messages/content/qtdmessagechatupgradeto.cpp:30
 msgid "upgraded to supergroup"
-msgstr ""
+msgstr "je unaprijeđena u supergrupu"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecontact.cpp:19
 msgid "Contact"
-msgstr ""
+msgstr "Kontakt"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecontactregistered.cpp:9
 msgid "has joined Telegram!"
-msgstr ""
+msgstr "se pridružio/la Telegramu!"
 
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:19
 msgid "Today"
-msgstr ""
+msgstr "Danas"
 
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:21
 msgid "Yesterday"
-msgstr ""
+msgstr "Jučer"
 
 #. TRANSLATORS: String in date separator label. For messages within a week: full weekday name
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:24
 msgid "dddd"
-msgstr ""
+msgstr "dddd"
 
 #. TRANSLATORS: String in date separator label. For messages of pas years: date number, month name and year
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:27
 msgid "dd MMMM yyyy"
-msgstr ""
+msgstr "dd. MMMM yyyy."
 
 #. TRANSLATORS: String in date separator label. For messages older that a week but within the current year: date number and month name
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:30
 msgid "dd MMMM"
-msgstr ""
+msgstr "d. MMMM"
 
 #: ../libs/qtdlib/messages/content/qtdmessagelocation.cpp:20
 msgid "Location"
-msgstr ""
+msgstr "Lokacija"
 
 #: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:28
 msgid "Photo"
-msgstr ""
+msgstr "Slika"
 
 #: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:28
 msgid "Photo,"
-msgstr ""
+msgstr "Slika,"
 
 #: ../libs/qtdlib/messages/content/qtdmessagepinmessage.cpp:20
 msgid "Pinned Message"
-msgstr ""
+msgstr "Prikvačena poruka"
 
 #: ../libs/qtdlib/messages/content/qtdmessagesticker.cpp:33
 msgid "Sticker"
-msgstr ""
+msgstr "Naljepnica"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:27
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:27
 msgid "Video,"
-msgstr ""
+msgstr "Video,"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevideonote.cpp:27
 msgid "Video message"
-msgstr ""
+msgstr "Video poruka"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:32
 msgid "Voice message"
-msgstr ""
+msgstr "Glasovna poruka"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:32
 msgid "Voice message,"
-msgstr ""
+msgstr "Glasovna poruka,"
 
 #: ../libs/qtdlib/messages/forwardinfo/qtdmessageforwardinfo.cpp:61
 msgid "Unknown origin"
-msgstr ""
+msgstr "Nepoznat izvor"
 
 #: ../libs/qtdlib/messages/qtdmessagecontentfactory.cpp:134
 msgid "Unimplemented:"
-msgstr ""
+msgstr "Neimplementirano:"
 
 #: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:260
 msgid "Unread Messages"
-msgstr ""
+msgstr "Nepročitane poruke"
 
 #: ../libs/qtdlib/user/qtduser.cpp:251
 msgid "Bot"
-msgstr ""
+msgstr "Bot"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:28
 msgid "Last seen one month ago"
-msgstr ""
+msgstr "Zadnji put viđeno prije mjesec dana"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:39
 msgid "Last seen one week ago"
-msgstr ""
+msgstr "Zadnji put viđeno prije tjedan dana"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:55
 msgid "Last seen "
-msgstr ""
+msgstr "Zadnji put viđeno "
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:55
 msgid "dd.MM.yy hh:mm"
-msgstr ""
+msgstr "dd.MM.yy. hh:mm"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:96
 msgid "Seen recently"
-msgstr ""
+msgstr "Nedavno viđeno"
 
 #: ../push/pushhelper.cpp:124
 msgid "sent you a message"
-msgstr ""
+msgstr "ti je poslao/la poruku"
 
 #: ../push/pushhelper.cpp:128
 msgid "sent you a photo"
-msgstr ""
+msgstr "ti je poslao/la sliku"
 
 #: ../push/pushhelper.cpp:132
 msgid "sent you a sticker"
-msgstr ""
+msgstr "ti je poslao/la naljepnicu"
 
 #: ../push/pushhelper.cpp:136
 msgid "sent you a video"
-msgstr ""
+msgstr "ti je poslao/la video"
 
 #: ../push/pushhelper.cpp:140
 msgid "sent you a document"
-msgstr ""
+msgstr "ti je poslao/la dokument"
 
 #: ../push/pushhelper.cpp:144
 msgid "sent you an audio message"
-msgstr ""
+msgstr "ti je poslao/la audio poruku"
 
 #: ../push/pushhelper.cpp:148
 msgid "sent you a voice message"
-msgstr ""
+msgstr "ti je poslao/la glasovnu poruku"
 
 #: ../push/pushhelper.cpp:152
 msgid "shared a contact with you"
-msgstr ""
+msgstr "je s tobom dijelio/la kontakt"
 
 #: ../push/pushhelper.cpp:156
 msgid "sent you a map"
-msgstr ""
+msgstr "ti je poslao/la kartu"
 
 #: ../push/pushhelper.cpp:161
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: ../push/pushhelper.cpp:166
 msgid "%1 sent a message to the group"
-msgstr ""
+msgstr "%1 je poslao/la poruku grupi"
 
 #: ../push/pushhelper.cpp:171
 msgid "%1 sent a photo to the group"
-msgstr ""
+msgstr "%1 je poslao/la sliku grupi"
 
 #: ../push/pushhelper.cpp:176
 msgid "%1 sent a sticker to the group"
-msgstr ""
+msgstr "%1 je poslao/la naljepnicu grupi"
 
 #: ../push/pushhelper.cpp:181
 msgid "%1 sent a video to the group"
-msgstr ""
+msgstr "%1 je poslao/la video grupi"
 
 #: ../push/pushhelper.cpp:186
 msgid "%1 sent a document to the group"
-msgstr ""
+msgstr "%1 je poslao/la dokument grupi"
 
 #: ../push/pushhelper.cpp:191
 msgid "%1 sent a voice message to the group"
-msgstr ""
+msgstr "%1 je poslao/la glasovnu poruku grupi"
 
 #: ../push/pushhelper.cpp:196
 msgid "%1 sent a GIF to the group"
-msgstr ""
+msgstr "%1 je poslao/la GIF grupi"
 
 #: ../push/pushhelper.cpp:201
 msgid "%1 sent a contact to the group"
-msgstr ""
+msgstr "%1 je poslao/la kontakt grupi"
 
 #: ../push/pushhelper.cpp:206
 msgid "%1 sent a map to the group"
-msgstr ""
+msgstr "%1 je poslao/la kartu grupi"
 
 #: ../push/pushhelper.cpp:211 ../push/pushhelper.cpp:232
 msgid "%1 invited you to the group"
-msgstr ""
+msgstr "%1 te je pozvao/la u grupu"
 
 #: ../push/pushhelper.cpp:216
 msgid "%1 changed group name"
-msgstr ""
+msgstr "%1 je promijenio/la ime grupe"
 
 #: ../push/pushhelper.cpp:221
 msgid "%1 changed group photo"
-msgstr ""
+msgstr "%1 je promijenio/la sliku grupe"
 
 #. TRANSLATORS: Notification message saying: person A invited person B (to a group)
 #: ../push/pushhelper.cpp:227
 msgid "%1 invited %2"
-msgstr ""
+msgstr "%1 je pozvao/la %2"
 
 #: ../push/pushhelper.cpp:243
 msgid "%1 removed you from the group"
-msgstr ""
+msgstr "%1 te je uklonio/la iz grupe"
 
 #: ../push/pushhelper.cpp:248
 msgid "%1 has left the group"
-msgstr ""
+msgstr "%1 je napustio/la grupu"
 
 #: ../push/pushhelper.cpp:253
 msgid "%1 has returned to the group"
-msgstr ""
+msgstr "%1 se vratio/la u grupu"
 
 #. TRANSLATORS: This format string tells location, like: @ McDonals, New York
 #: ../push/pushhelper.cpp:258
 msgid "@ %1"
-msgstr ""
+msgstr "@ %1"
 
 #. TRANSLATORS: This format string tells who has checked in (in a geographical location).
 #: ../push/pushhelper.cpp:260
 msgid "%1 has checked-in"
-msgstr ""
+msgstr "%1 se prijavio/la"
 
 #. TRANSLATORS: This format string tells who has just joined Telegram.
 #: ../push/pushhelper.cpp:266
 msgid "%1 joined Telegram!"
-msgstr ""
+msgstr "%1 se pridružio/la Telegramu!"
 
 #: ../push/pushhelper.cpp:271 ../push/pushhelper.cpp:277
 msgid "New login from unrecognized device"
-msgstr ""
+msgstr "Nova prijava s neprepoznatog uređaja"
 
 #. TRANSLATORS: This format string indicates new login of: (device name) at (location).
 #: ../push/pushhelper.cpp:276
 msgid "%1 @ %2"
-msgstr ""
+msgstr "%1 @ %2"
 
 #: ../push/pushhelper.cpp:281
 msgid "updated profile photo"
-msgstr ""
+msgstr "je aktualizirao/la sliku profila"
 
 #: ../push/pushhelper.cpp:286 ../push/pushhelper.cpp:291
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
-msgstr ""
+msgstr "Imaš novu poruku"
