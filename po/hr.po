@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-07-19 04:14+0000\n"
-"PO-Revision-Date: 2024-11-30 03:42+0000\n"
+"PO-Revision-Date: 2024-12-06 16:34+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/ubports/"
 "teleports/hr/>\n"
@@ -77,7 +77,7 @@ msgstr[2] "%1 članova"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:37
 msgid "%1 members, among them:"
-msgstr ""
+msgstr "%1 članova, među ostalima:"
 
 #: ../app/qml/components/InputInfoBox.qml:91
 msgid "Edit message"
@@ -134,7 +134,7 @@ msgstr "Opcije za slanje poruka"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:29
 msgid "Send push notification"
-msgstr ""
+msgstr "Šalji obavijest servera"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:36
 msgid "Schedule message:"
@@ -330,21 +330,22 @@ msgstr "Anonimna anketa"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Reset vote"
-msgstr ""
+msgstr "Resetiraj glasanje"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Vote!"
-msgstr ""
+msgstr "Glasaj!"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "%1 vote"
 msgid_plural "%1 votes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 glas"
+msgstr[1] "%1 glasa"
+msgstr[2] "%1 glasova"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "No votes yet"
-msgstr ""
+msgstr "Još nema glasova"
 
 #: ../app/qml/delegates/MessageContentVoiceNote.qml:56
 msgid "Voice note"
@@ -483,8 +484,9 @@ msgstr "Obavijesti"
 #: ../app/qml/pages/ChatInfoPage.qml:157
 msgid "%1 group in common"
 msgid_plural "%1 groups in common"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 zajednička grupa"
+msgstr[1] "%1 zajedničke grupe"
+msgstr[2] "%1 zajedničkih grupa"
 
 #: ../app/qml/pages/ChatInfoPage.qml:182
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:15
@@ -576,13 +578,13 @@ msgstr "Povezivanje"
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:26
 msgid "Offline"
-msgstr ""
+msgstr "Nepovezan"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:30
 #: ../libs/qtdlib/user/qtduserstatus.cpp:78
 msgid "Online"
-msgstr ""
+msgstr "Povezan"
 
 #: ../app/qml/pages/ConnectivityPage.qml:27
 msgid "Connecting To Proxy"
@@ -606,15 +608,15 @@ msgstr "Stanje povezanosti s Ubuntu Touch:"
 
 #: ../app/qml/pages/ConnectivityPage.qml:87
 msgid "Ubuntu Touch bandwith limited"
-msgstr ""
+msgstr "Ubuntu Touch propusnost ograničena"
 
 #: ../app/qml/pages/ConnectivityPage.qml:87
 msgid "Ubuntu Touch bandwith not limited"
-msgstr ""
+msgstr "Ubuntu Touch propusnost nije ograničena"
 
 #: ../app/qml/pages/LogoutPage.qml:14
 msgid "Good bye!"
-msgstr ""
+msgstr "Doviđenja!"
 
 #: ../app/qml/pages/LogoutPage.qml:27
 msgid "Disconnecting..."
@@ -625,12 +627,15 @@ msgid ""
 "The app will close automatically when the logout process ends.\n"
 "Please, don't close it manually!"
 msgstr ""
+"Aplikacija će se automatski zatvoriti kada postupak odjave završi.\n"
+"Nemoj je ručno zatvarati!"
 
 #: ../app/qml/pages/MessageListPage.qml:39
 msgid ", %1 online"
 msgid_plural ", %1 online"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] ", %1 povezan"
+msgstr[1] ", %1 povezana"
+msgstr[2] ", %1 povezano"
 
 #: ../app/qml/pages/MessageListPage.qml:101
 msgid "Telegram"
@@ -650,19 +655,19 @@ msgstr "Dodaj u kontakte"
 
 #: ../app/qml/pages/MessageListPage.qml:244
 msgid "Report spam and leave"
-msgstr ""
+msgstr "Prijavi neželjenu poštu i napusti"
 
 #: ../app/qml/pages/MessageListPage.qml:360
 msgid "You are not allowed to post in this channel"
-msgstr ""
+msgstr "Ne smiješ slati poruke na ovom kanalu"
 
 #: ../app/qml/pages/MessageListPage.qml:364
 msgid "Waiting for other party to accept the secret chat..."
-msgstr ""
+msgstr "Čeka se da druga strana prihvati tajni chat..."
 
 #: ../app/qml/pages/MessageListPage.qml:366
 msgid "Secret chat has been closed"
-msgstr ""
+msgstr "Tajni chat je zatvoren"
 
 #: ../app/qml/pages/MessageListPage.qml:374
 msgid "You left this group"
@@ -706,7 +711,7 @@ msgstr "Poveznica poruke je kopirana u međuspremnik!"
 
 #: ../app/qml/pages/PickerPage.qml:16
 msgid "Content Picker"
-msgstr ""
+msgstr "Birač sadržaja"
 
 #: ../app/qml/pages/PreviewPage.qml:55
 msgid "Share"
@@ -731,6 +736,8 @@ msgid ""
 "Check the image or the text. If they match with the ones on <b>%1</b>'s "
 "device, end-to-end cryptography is granted."
 msgstr ""
+"Provjeri sliku ili tekst. Ako se podudaraju s onima na uređaju <b>%1</b>, "
+"odobrava se obostrano šifriranje."
 
 #: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:183
 msgid "Logout"
@@ -750,13 +757,15 @@ msgstr "Uključi/Isključi indikatore stanja poruka"
 
 #: ../app/qml/pages/SettingsPage.qml:161
 msgid "Navigate through replied messages"
-msgstr ""
+msgstr "Kreći se kroz odgovorene poruke"
 
 #: ../app/qml/pages/SettingsPage.qml:181
 msgid ""
 "Warning: Logging out will delete all local data from this device, including "
 "secret chats. Are you still sure you want to log out?"
 msgstr ""
+"Upozorenje: Odjava će izbrisati sve lokalne podatke s ovog uređaja, "
+"uključujući tajne razgovore. Želiš li se svejedno odjaviti?"
 
 #: ../app/qml/pages/SettingsPage.qml:191
 msgid ""
@@ -765,6 +774,9 @@ msgid ""
 "telegram cloud. Are you really really sure you want to delete your telegram "
 "account?"
 msgstr ""
+"Upozorenje: Brisanjem računa izbrisat će se svi putem Telegrama prmiljeni "
+"ili poslani podaci, osim podataka koji su izričito spremljeni izvan Telegram "
+"oblaka. Stvarno želiš izbrisati tvoj Telegram račun?"
 
 #: ../app/qml/pages/UserListPage.qml:38
 msgid "Add Contact"
@@ -844,7 +856,7 @@ msgstr "Lozinka"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:57
 msgid "Password hint: %1"
-msgstr ""
+msgstr "Natuknica za lozinku: %1"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:62
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:98
@@ -936,15 +948,15 @@ msgstr "Neispravna lozinka!"
 
 #: ../app/qml/stores/AuthStateStore.qml:100
 msgid "Auth code not expected right now"
-msgstr ""
+msgstr "Kod za autentifikaciju se trenutačno ne očekuje"
 
 #: ../app/qml/stores/AuthStateStore.qml:106
 msgid "Oops! Internal error."
-msgstr ""
+msgstr "Ups! Interna greška."
 
 #: ../app/qml/stores/AuthStateStore.qml:132
 msgid "Registration not expected right now"
-msgstr ""
+msgstr "Registracija se trenutačno ne očekuje"
 
 #: ../app/qml/stores/ChatStateStore.qml:44
 #: ../app/qml/stores/ChatStateStore.qml:50
@@ -954,7 +966,7 @@ msgstr "Greška"
 
 #: ../app/qml/stores/ChatStateStore.qml:44
 msgid "No valid location received after 180 seconds!"
-msgstr ""
+msgstr "Nije primljena nijedna valjana lokacija nakon 180 sekundi!"
 
 #: ../app/qml/stores/ChatStateStore.qml:50
 msgid "Username <b>@%1</b> not found"
@@ -962,219 +974,219 @@ msgstr "Korisničko ime <b>@%1</b> nije pronađeno"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:12
 msgid "Push Registration Failed"
-msgstr ""
+msgstr "Registriranje na obavijesti servera nije uspjelo"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:23
 msgid "No Ubuntu One"
-msgstr ""
+msgstr "Nema Ubuntu One računa"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:24
 msgid "Please connect to Ubuntu One to receive push notifications."
-msgstr ""
+msgstr "Poveži se na Ubuntu One za primanje obavijesti servera."
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:208
 msgid "Deleted User"
-msgstr ""
+msgstr "Izbrisani korisnik"
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:349
 msgid "Draft:"
-msgstr ""
+msgstr "Skica:"
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:360
 msgid "Me"
-msgstr ""
+msgstr "Ja"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:7
 msgid "Doing something..."
-msgstr ""
+msgstr "Nešto radi..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:8
 msgid "is doing something..."
-msgstr ""
+msgstr "nešto radi..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:9
 msgid "are doing something..."
-msgstr ""
+msgstr "nešto rade..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:37
 msgid "Choosing a contact..."
-msgstr ""
+msgstr "Biranje kontakta..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:38
 msgid "is choosing a contact..."
-msgstr ""
+msgstr "bira kontakt..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:39
 msgid "are choosing a contact..."
-msgstr ""
+msgstr "biraju kontakt..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:46
 msgid "Recording a video..."
-msgstr ""
+msgstr "Snimanje videa..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
 msgid "is recording a video..."
-msgstr ""
+msgstr "snima video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:48
 msgid "are recording a video..."
-msgstr ""
+msgstr "snimaju video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:55
 msgid "Choosing a location..."
-msgstr ""
+msgstr "Biranje lokacije..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:56
 msgid "is choosing a location..."
-msgstr ""
+msgstr "bira lokaciju..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:57
 msgid "are choosing a location..."
-msgstr ""
+msgstr "biraju lokaciju..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:64
 msgid "Recording a video note..."
-msgstr ""
+msgstr "Snimanje video bilješke..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:65
 msgid "is recording a video note..."
-msgstr ""
+msgstr "snima video bilješku..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:66
 msgid "are recording a video note..."
-msgstr ""
+msgstr "snimaju video bilješku..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:73
 msgid "Recording a voice note..."
-msgstr ""
+msgstr "Snimanje glasovne bilješke..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:74
 msgid "is recording a voice note..."
-msgstr ""
+msgstr "snima glasovnu bilješku..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:75
 msgid "are recording a voice note..."
-msgstr ""
+msgstr "snimaju glasovnu bilješku..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:82
 msgid "Starting a game..."
-msgstr ""
+msgstr "Pokretanje igre..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:83
 msgid "is starting a game..."
-msgstr ""
+msgstr "započinje igru..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:84
 msgid "are starting a game..."
-msgstr ""
+msgstr "započinju igru..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:91
 msgid "Typing..."
-msgstr ""
+msgstr "Tipkanje..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:92
 msgid "is typing..."
-msgstr ""
+msgstr "tipka..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:93
 msgid "are typing..."
-msgstr ""
+msgstr "tipkaju..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:100
 msgid "Uploading a document..."
-msgstr ""
+msgstr "Prijenos dokumenta..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:101
 msgid "is uploading a document..."
-msgstr ""
+msgstr "prenosi dokument..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:102
 msgid "are uploading a document..."
-msgstr ""
+msgstr "prenose dokument..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:109
 msgid "Uploading a photo..."
-msgstr ""
+msgstr "Prijenos slike..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:110
 msgid "is uploading a photo..."
-msgstr ""
+msgstr "prenosi sliku..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:111
 msgid "are uploading a photo..."
-msgstr ""
+msgstr "prenose sliku..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:118
 msgid "Uploading a video..."
-msgstr ""
+msgstr "Prijenos videa..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:119
 msgid "is uploading a video..."
-msgstr ""
+msgstr "prenosi video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:120
 msgid "are uploading a video..."
-msgstr ""
+msgstr "prenose video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:127
 msgid "Uploading a video note..."
-msgstr ""
+msgstr "Prijenos video bilješke..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:128
 msgid "is uploading a video note..."
-msgstr ""
+msgstr "prenosi video bilješku..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:129
 msgid "are uploading a video note..."
-msgstr ""
+msgstr "prenose video bilješku..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:136
 msgid "Uploading a voice note..."
-msgstr ""
+msgstr "Prijenos glasovne bilješke..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:137
 msgid "is uploading a voice note..."
-msgstr ""
+msgstr "prenosi glasovnu bilješku..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:138
 msgid "are uploading a voice note..."
-msgstr ""
+msgstr "prenose glasovnu bilješku..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:145
 msgid "Choosing a sticker..."
-msgstr ""
+msgstr "Biranje naljepnice..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:146
 msgid "is choosing a sticker..."
-msgstr ""
+msgstr "bira naljepnicu..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:147
 msgid "are choosing a sticker..."
-msgstr ""
+msgstr "biraju naljepnicu..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:154
 msgid "Recording audio..."
-msgstr ""
+msgstr "Snimanje audio snimke..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:155
 msgid "is recording audio..."
-msgstr ""
+msgstr "snima audio snimku..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:156
 msgid "are recording audio..."
-msgstr ""
+msgstr "snimaju audio snimku..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:163
 msgid "Uploading audio..."
-msgstr ""
+msgstr "Prijenos audio snimke..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:164
 msgid "is uploading audio..."
-msgstr ""
+msgstr "prenosi audio snimku..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:165
 msgid "are uploading audio..."
-msgstr ""
+msgstr "prenose audio snimku..."
 
 #: ../libs/qtdlib/chat/qtdchatlistmodel.cpp:443
 msgid "Maximum number of pinned chat exceeded"
@@ -1191,7 +1203,7 @@ msgstr "GIF,"
 #: ../libs/qtdlib/messages/content/qtdmessagebasicgroupchatcreate.cpp:24
 #: ../libs/qtdlib/messages/content/qtdmessagesupergroupchatcreate.cpp:23
 msgid "created this group"
-msgstr ""
+msgstr "je stvorio/la ovu grupu"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:68
 msgid "Call Declined"
@@ -1232,35 +1244,35 @@ msgstr "Poziv"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
 msgid "added one or more members"
-msgstr ""
+msgstr "je dodao/la jednog ili više članova"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
 msgid "joined the group"
-msgstr ""
+msgstr "se pridružio/la grupi"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatchangephoto.cpp:21
 msgid "changed the chat photo"
-msgstr ""
+msgstr "je promijenio/la sliku chata"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatchangetitle.cpp:19
 msgid "changed the chat title"
-msgstr ""
+msgstr "je promijenio/la naslov chata"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletemember.cpp:32
 msgid "left the group"
-msgstr ""
+msgstr "je napustio/la grupu"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletemember.cpp:32
 msgid "removed a member"
-msgstr ""
+msgstr "je uklonio/la člana"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletephoto.cpp:8
 msgid "deleted the chat photo"
-msgstr ""
+msgstr "je izbrisao/la sliku chata"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatjoinbylink.cpp:8
 msgid "joined the group via the public link"
-msgstr ""
+msgstr "se pridružio/la grupi putem javne poveznice"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetmessageautodeletetime.cpp:67
 msgid "Self-destruct timer was set"
@@ -1295,7 +1307,7 @@ msgstr "dddd"
 #. TRANSLATORS: String in date separator label. For messages of pas years: date number, month name and year
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:27
 msgid "dd MMMM yyyy"
-msgstr "dd. MMMM yyyy."
+msgstr "d. MMMM yyyy."
 
 #. TRANSLATORS: String in date separator label. For messages older that a week but within the current year: date number and month name
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:30
