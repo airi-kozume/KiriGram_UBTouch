@@ -1,6 +1,8 @@
-project(teleports C CXX)
 cmake_minimum_required(VERSION 3.10)
+project(teleports VERSION 1.20 LANGUAGES C CXX)
 include(FindPkgConfig)
+
+option(CLICK_MODE "Installs to a contained location" ON)
 
 # Use CCache speed up build process
 find_program(CCACHE_FOUND ccache)
@@ -38,7 +40,34 @@ set(QT_IMPORTS_DIR "lib/${ARCH_TRIPLET}")
 
 set(PROJECT_NAME "teleports")
 set(FULL_PROJECT_NAME "teleports.ubports")
-set(DATA_DIR ${CMAKE_INSTALL_PREFIX})
+set(ICON_FILE         "icon.svg")
+set(SPLASH_FILE       "splash.svg")
+
+if(CLICK_MODE)
+    set(APP_HARDCODE         "${PROJECT_NAME}")
+    set(DATA_DIR             "${CMAKE_INSTALL_PREFIX}")
+    set(ICON                 "${DATA_DIR}/assets/${ICON_FILE}")
+    set(SPLASH               "${DATA_DIR}/assets/${SPLASH_FILE}")
+    set(DESKTOP_DIR          "${DATA_DIR}")
+    set(URLS_DIR             "${DATA_DIR}")
+    set(CONTENTHUB_DIR       "${DATA_DIR}")
+    set(LOCALE_DIR           "${DATA_DIR}/share/locale")
+    set(PUSH_DIR             "${DATA_DIR}/push")
+    set(PUSH_EXEC            "push")
+else(CLICK_MODE)
+    set(APP_HARDCODE         "lomiri-teleports-app")
+    set(DATA_DIR             "${CMAKE_INSTALL_FULL_DATADIR}/${APP_HARDCODE}")
+    set(ICON                 "${DATA_DIR}/assets/${ICON_FILE}")
+    set(SPLASH               "${DATA_DIR}/assets/${SPLASH_FILE}")
+    set(DESKTOP_DIR          "${CMAKE_INSTALL_FULL_DATADIR}/applications")
+    set(URLS_DIR             "${CMAKE_INSTALL_FULL_DATADIR}/lomiri-url-dispatcher/urls")
+    set(CONTENTHUB_DIR       "${CMAKE_INSTALL_FULL_DATADIR}/lomiri-content-hub/peers/")
+    set(LOCALE_DIR           "${CMAKE_INSTALL_FULL_LOCALEDIR}")
+    set(PUSH_DIR             "${CMAKE_INSTALL_PREFIX}/lib/lomiri-push-service/legacy-helpers")
+    set(PUSH_EXEC            "${APP_HARDCODE}")
+endif(CLICK_MODE)
+
+set(EXEC "${APP_HARDCODE} %U")
 set(DESKTOP_FILE_NAME ${PROJECT_NAME}.desktop)
 set(CURRENT_LIBRARY_DIR ${CMAKE_CURRENT_BINARY_DIR}/libs)
 
@@ -71,11 +100,20 @@ message(STATUS "Build version is: ${BUILD_VERSION}")
 #Version for the app is set in app/CMakeLists.txt
 configure_file(manifest.json.in ${CMAKE_CURRENT_BINARY_DIR}/manifest.json)
 
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/manifest.json DESTINATION ${DATA_DIR})
-install(FILES ${PROJECT_NAME}.apparmor DESTINATION ${DATA_DIR})
-install(FILES ${PROJECT_NAME}.content-hub DESTINATION ${DATA_DIR})
-install(FILES ${PROJECT_NAME}.url-dispatcher DESTINATION ${DATA_DIR})
+if(CLICK_MODE)
+    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/manifest.json DESTINATION ${DATA_DIR})
+    install(FILES ${PROJECT_NAME}.apparmor DESTINATION ${DATA_DIR})
+endif(CLICK_MODE)
+install(FILES ${PROJECT_NAME}.content-hub
+        RENAME ${APP_HARDCODE}
+        DESTINATION ${CONTENTHUB_DIR})
+install(FILES ${PROJECT_NAME}.url-dispatcher
+        RENAME ${APP_HARDCODE}
+        DESTINATION ${URLS_DIR})
 install(DIRECTORY assets DESTINATION ${DATA_DIR})
+
+# Replace CMake variables in .desktop.in.in file with proper values.
+configure_file(${DESKTOP_FILE_NAME}.in.in ${CMAKE_CURRENT_BINARY_DIR}/${DESKTOP_FILE_NAME}.in)
 
 # Translations
 file(GLOB_RECURSE I18N_SRC_FILES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}/po push/*.cpp libs/qtdlib/*.cpp app/qml/*.qml app/qml/*.js)
@@ -90,13 +128,14 @@ if(NOT INTLTOOL_EXTRACT)
     message(FATAL_ERROR "Could not find intltool-extract, please install the intltool package")
 endif()
 
-add_custom_target(${DESKTOP_FILE_NAME} ALL
+add_custom_target(${DESKTOP_FILE_NAME}.in ALL
     COMMENT "Merging translations into ${DESKTOP_FILE_NAME}..."
-    COMMAND LC_ALL=C ${INTLTOOL_MERGE} -d -u ${CMAKE_SOURCE_DIR}/po ${CMAKE_SOURCE_DIR}/${DESKTOP_FILE_NAME}.in ${DESKTOP_FILE_NAME}
-    COMMAND sed -i 's/${PROJECT_NAME}-//g' ${CMAKE_CURRENT_BINARY_DIR}/${DESKTOP_FILE_NAME}
+    COMMAND LC_ALL=C ${INTLTOOL_MERGE} -d -u ${CMAKE_SOURCE_DIR}/po ${CMAKE_CURRENT_BINARY_DIR}/${DESKTOP_FILE_NAME}.in ${CMAKE_CURRENT_BINARY_DIR}/${DESKTOP_FILE_NAME}
 )
 
-install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${DESKTOP_FILE_NAME} DESTINATION ${DATA_DIR})
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${DESKTOP_FILE_NAME}
+        DESTINATION ${DESKTOP_DIR}
+        RENAME ${APP_HARDCODE}.desktop)
 
 add_subdirectory(po)
 add_subdirectory(libs)

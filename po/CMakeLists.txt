@@ -9,7 +9,7 @@ file(GLOB PO_FILES *.po)
 add_custom_target(${POT_FILE} ALL
     COMMENT "Generating translation template"
     COMMAND ${INTLTOOL_EXTRACT} --update --type=gettext/ini
-        --srcdir=${CMAKE_SOURCE_DIR} ${DESKTOP_FILE_NAME}.in
+        --srcdir=${CMAKE_BINARY_DIR} ${DESKTOP_FILE_NAME}.in
 
     COMMAND ${GETTEXT_XGETTEXT_EXECUTABLE} -o ${POT_FILE}
         -D ${CMAKE_CURRENT_SOURCE_DIR}
