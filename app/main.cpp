@@ -3,7 +3,9 @@
 #include <QJsonObject>
 #include <QDebug>
 #include <QQmlContext>
+#ifdef DO_QUICKFLUX_REGISTERTYPE
 #include <QuickFlux>
+#endif /* DO_QUICKFLUX_REGISTERTYPE */
 #include <quick/plugin.h>
 #include <QtQuickControls2/QQuickStyle>
 #include "config.h"
@@ -29,7 +31,9 @@ int main(int argc, char *argv[])
     QCoreApplication::setOrganizationDomain(QStringLiteral("teleports.ubports"));
     QGuiApplication::setApplicationDisplayName(QStringLiteral("TELEports"));
 
+#ifdef DO_QUICKFLUX_REGISTERTYPE
     registerQuickFluxQmlTypes();
+#endif /* DO_QUICKFLUX_REGISTERTYPE */
     QTdLib::registerQmlTypes();
 
     setlocale(LC_ALL, "");
