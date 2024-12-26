@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: com.ubports.teleports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-07-19 04:14+0000\n"
-"PO-Revision-Date: 2024-09-15 01:09+0000\n"
+"PO-Revision-Date: 2024-12-26 22:43+0000\n"
 "Last-Translator: OV3R02 <omarverg37@proton.me>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/ubports/"
 "teleports/it/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.8-dev\n"
+"X-Generator: Weblate 5.10-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -89,7 +89,7 @@ msgstr "Modificato"
 
 #: ../app/qml/components/PopupDialog.qml:14
 msgid "Okay"
-msgstr "Okay"
+msgstr "Va bene"
 
 #: ../app/qml/components/PopupDialog.qml:15
 #: ../app/qml/components/PopupWaitCancel.qml:13
@@ -748,7 +748,6 @@ msgid "Toggle message status indicators"
 msgstr "Mostra lo stato del messaggio con un icona"
 
 #: ../app/qml/pages/SettingsPage.qml:161
-#, fuzzy
 msgid "Navigate through replied messages"
 msgstr "Naviga tra i messaggi di risposta"
 
@@ -1029,10 +1028,8 @@ msgid "are recording a video..."
 msgstr "stanno registrando un video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:55
-#, fuzzy
-#| msgid "is choosing a location..."
 msgid "Choosing a location..."
-msgstr "sta scegliendo una posizione..."
+msgstr "Sta scegliendo la posizione..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:56
 msgid "is choosing a location..."
