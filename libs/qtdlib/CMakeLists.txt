@@ -57,7 +57,7 @@ set(
     # messages/requests/content/qtdinputmessagevideo.cpp
     # messages/requests/content/qtdinputmessagevideoNote.cpp
     # messages/requests/content/qtdinputmessagevoiceNote.cpp
-	# end todo
+    # end todo
     auth/qtdauthcode.cpp
     auth/qtdauthmanager.cpp
     auth/qtdauthparams.cpp
