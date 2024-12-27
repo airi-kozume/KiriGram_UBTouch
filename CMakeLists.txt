@@ -39,11 +39,13 @@ execute_process(
 set(QT_IMPORTS_DIR "lib/${ARCH_TRIPLET}")
 
 set(PROJECT_NAME "teleports")
+set(APP_PRETTYNAME "TELEports")
 set(FULL_PROJECT_NAME "teleports.ubports")
 set(ICON_FILE         "icon.svg")
 set(SPLASH_FILE       "splash.svg")
 
 if(CLICK_MODE)
+    set(CLICK_MODE_ENABLED   1)
     set(APP_HARDCODE         "${PROJECT_NAME}")
     set(DATA_DIR             "${CMAKE_INSTALL_PREFIX}")
     set(ICON                 "${DATA_DIR}/assets/${ICON_FILE}")
@@ -55,6 +57,7 @@ if(CLICK_MODE)
     set(PUSH_DIR             "${DATA_DIR}/push")
     set(PUSH_EXEC            "push")
 else(CLICK_MODE)
+    set(CLICK_MODE_ENABLED   0)
     set(APP_HARDCODE         "lomiri-teleports-app")
     set(DATA_DIR             "${CMAKE_INSTALL_FULL_DATADIR}/${APP_HARDCODE}")
     set(ICON                 "${DATA_DIR}/assets/${ICON_FILE}")
@@ -70,6 +73,13 @@ endif(CLICK_MODE)
 set(EXEC "${APP_HARDCODE} %U")
 set(DESKTOP_FILE_NAME ${PROJECT_NAME}.desktop)
 set(CURRENT_LIBRARY_DIR ${CMAKE_CURRENT_BINARY_DIR}/libs)
+
+# config file
+
+configure_file("${CMAKE_CURRENT_SOURCE_DIR}/config.h.in"
+               "${CMAKE_CURRENT_BINARY_DIR}/config.h"
+               IMMEDIATE @ONLY)
+
 
 # Sets BUILD_VERSION: Either tag of the current git HEAD or devel build version with git hash
 execute_process(

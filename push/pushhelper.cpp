@@ -1,5 +1,6 @@
 #include "pushhelper.h"
 #include "../common/auxdb/avatarmaptable.h"
+#include "../common/utils/utils.h"
 #include "i18n.h"
 #include <QApplication>
 #include <QDebug>
@@ -17,7 +18,7 @@ PushHelper::PushHelper(const QString appId, const QString infile, const QString 
     , mOutfile(outfile)
     , m_postalClient(new PostalClient(appId))
     , m_auxdb(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation).append("/auxdb"),
-              QGuiApplication::applicationDirPath().append("/assets"), this)
+              utilsFullDataPath(QGuiApplication::applicationDirPath(), "assets"), this)
 {
     setlocale(LC_ALL, "");
     textdomain(GETTEXT_DOMAIN.toStdString().c_str());

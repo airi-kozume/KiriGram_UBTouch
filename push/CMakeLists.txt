@@ -9,7 +9,7 @@ set(SOURCES
 
 add_executable(push ${SOURCES} )
 
-target_link_libraries(push Qt5::Core Qt5::Widgets Qt5::Network Qt5::DBus Qt5::Sql auxdb)
+target_link_libraries(push Qt5::Core Qt5::Widgets Qt5::Network Qt5::DBus Qt5::Sql auxdb utils)
 
 if(CLICK_MODE)
     install(FILES push-apparmor.json DESTINATION ${PUSH_DIR})

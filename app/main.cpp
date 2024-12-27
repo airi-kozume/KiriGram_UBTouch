@@ -3,9 +3,10 @@
 #include <QJsonObject>
 #include <QDebug>
 #include <QQmlContext>
-#ifdef DO_QUICKFLUX_REGISTERTYPE
+#if TELEPORTS_APP_CLICK_MODE
 #include <QuickFlux>
-#endif /* DO_QUICKFLUX_REGISTERTYPE */
+#define QUICK_FLUX_DISABLE_AUTO_QML_REGISTER
+#endif /* TELEPORTS_APP_CLICK_MODE */
 #include <quick/plugin.h>
 #include <QtQuickControls2/QQuickStyle>
 #include "config.h"
@@ -17,7 +18,8 @@
 #include <ui-tools/offloadingimageprovider.h>
 #include <QQuickView>
 
-#define QUICK_FLUX_DISABLE_AUTO_QML_REGISTER
+#include "../common/utils/utils.h"
+#include "../config.h"
 
 int main(int argc, char *argv[])
 {
@@ -26,14 +28,14 @@ int main(int argc, char *argv[])
     qSetMessagePattern("%{time} %{type} %{if-category}%{category}: %{endif}(%{function}) %{message}");
     QQuickStyle::setStyle("Suru");
 
-    QCoreApplication::setApplicationName(QStringLiteral("teleports.ubports"));
-    QCoreApplication::setOrganizationName(QStringLiteral("teleports.ubports"));
-    QCoreApplication::setOrganizationDomain(QStringLiteral("teleports.ubports"));
-    QGuiApplication::setApplicationDisplayName(QStringLiteral("TELEports"));
+    QCoreApplication::setApplicationName(QStringLiteral(SETTINGS_APP_NAME));
+    QCoreApplication::setOrganizationName(QStringLiteral(SETTINGS_ORGANIZATION_NAME));
+    QCoreApplication::setOrganizationDomain(QStringLiteral(SETTINGS_ORGANIZATION_DOMAIN));
+    QGuiApplication::setApplicationDisplayName(QStringLiteral(SETTINGS_APP_PRETTYNAME));
 
-#ifdef DO_QUICKFLUX_REGISTERTYPE
+#if TELEPORTS_APP_CLICK_MODE
     registerQuickFluxQmlTypes();
-#endif /* DO_QUICKFLUX_REGISTERTYPE */
+#endif /* TELEPORTS_APP_CLICK_MODE */
     QTdLib::registerQmlTypes();
 
     setlocale(LC_ALL, "");
@@ -46,6 +48,7 @@ int main(int argc, char *argv[])
 
     QQuickView *view = new QQuickView();
 
+    view->rootContext()->setContextProperty("appName", SETTINGS_APP_NAME);
     view->rootContext()->setContextProperty("applicationDirPath", QGuiApplication::applicationDirPath());
     view->rootContext()->setContextProperty(QStringLiteral("delegateMap"), &delegateMap);
     view->rootContext()->setContextProperty(QStringLiteral("contentDelegateMap"), &contentDelegateMap);

@@ -1,8 +1,8 @@
 {
-    "name": "teleports.ubports",
+    "name": "@FULL_PROJECT_NAME@",
     "description": "An Ubuntu Touch Telegram client",
     "architecture": "$ENV{ARCH}",
-    "title": "TELEports",
+    "title": "@APP_PRETTYNAME@",
     "hooks": {
         "teleports": {
             "apparmor": "teleports.apparmor",
