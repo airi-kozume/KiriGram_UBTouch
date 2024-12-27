@@ -1,5 +1,4 @@
-find_package(Qt5Sql REQUIRED)
-find_package(Qt5DBus REQUIRED)
+find_package(Qt5 COMPONENTS Core Sql DBus REQUIRED)
 
 set(SOURCES
     auxdb.cpp
