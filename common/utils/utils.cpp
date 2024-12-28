@@ -1,30 +1,30 @@
 #include <QDebug>
+#include <QDir>
 
 #include "utils.h"
 
 #include "../../config.h"
 
-bool utilsClickModeEnabled()
+static const QString SNAP = qgetenv ("SNAP");
+static const QString APP_DIR = qgetenv ("APP_DIR");
+
+bool utilsClickModeEnabled(void)
 {
     return (QString::number(TELEPORTS_APP_CLICK_MODE) == "1");
 }
 
-QString utilsFullDataPath(const QString &appPath, const QString &fileName)
+QString utilsFullDataPath(void)
 {
-    QString result;
-    if (qEnvironmentVariableIsSet(SNAP_PATH)) {
-        result = qgetenv(SNAP_PATH) + QStringLiteral("/usr/share/") + SETTINGS_APP_NAME + QStringLiteral("/") + fileName;
-    } else if (appPath.startsWith(TELEPORTS_APP_DEV_BINDIR)) {
-        result = QString(TELEPORTS_APP_DEV_DATADIR) + QStringLiteral("/") + fileName;
-    } else if (utilsClickModeEnabled()) {
-        if (appPath.endsWith("/push")) {
-            result = appPath + QStringLiteral("/../share/") + SETTINGS_APP_NAME + QStringLiteral("/") + fileName;
-        }
-        else {
-            result = appPath + QStringLiteral("/share/") + SETTINGS_APP_NAME + QStringLiteral("/") + fileName;
-        }
-    } else {
-        result = QString(TELEPORTS_APP_INSTALL_DATADIR) + QStringLiteral("/") + fileName;
+    if (!SNAP.isEmpty())
+    {
+        return QDir::cleanPath (SNAP + QStringLiteral ("/") + TELEPORTS_APP_INSTALL_DATADIR);
     }
-    return result;
+    else if (utilsClickModeEnabled() && !APP_DIR.isEmpty())
+    {
+        return QDir::cleanPath (APP_DIR + QStringLiteral ("/") + TELEPORTS_APP_INSTALL_DATADIR);
+    }
+    else
+    {
+        return QDir::cleanPath (TELEPORTS_APP_INSTALL_DATADIR);
+    }
 }

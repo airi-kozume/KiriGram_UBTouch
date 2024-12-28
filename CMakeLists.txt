@@ -74,7 +74,7 @@ else(CLICK_MODE)
     set(URLS_DIR             "${CMAKE_INSTALL_FULL_DATADIR}/lomiri-url-dispatcher/urls")
     set(CONTENTHUB_DIR       "${CMAKE_INSTALL_FULL_DATADIR}/lomiri-content-hub/peers/")
     set(LOCALE_DIR           "${CMAKE_INSTALL_FULL_LOCALEDIR}")
-    set(PUSH_DIR             "${CMAKE_INSTALL_PREFIX}/lib/lomiri-push-service/legacy-helpers")
+    set(PUSH_DIR             "${CMAKE_INSTALL_LIBDIR}/lomiri-push-service/legacy-helpers")
     set(PUSH_EXEC            "${APP_HARDCODE}")
 endif(CLICK_MODE)
 
@@ -86,8 +86,7 @@ set(CURRENT_LIBRARY_DIR ${CMAKE_CURRENT_BINARY_DIR}/libs)
 
 configure_file("${CMAKE_CURRENT_SOURCE_DIR}/config.h.in"
                "${CMAKE_CURRENT_BINARY_DIR}/config.h"
-               IMMEDIATE @ONLY)
-
+               @ONLY)
 
 # Sets BUILD_VERSION: Either tag of the current git HEAD or devel build version with git hash
 execute_process(
@@ -115,10 +114,9 @@ endif(NOT BUILD_VERSION_RAW)
 string(SUBSTRING ${BUILD_VERSION_RAW} 1 -1 BUILD_VERSION)
 message(STATUS "Build version is: ${BUILD_VERSION}")
 
-#Version for the app is set in app/CMakeLists.txt
-configure_file(manifest.json.in ${CMAKE_CURRENT_BINARY_DIR}/manifest.json)
-
 if(CLICK_MODE)
+    #Version for the app is set in app/CMakeLists.txt
+    configure_file(manifest.json.in ${CMAKE_CURRENT_BINARY_DIR}/manifest.json)
     install(FILES ${CMAKE_CURRENT_BINARY_DIR}/manifest.json DESTINATION ${DATA_DIR})
     install(FILES ${PROJECT_NAME}.apparmor DESTINATION ${DATA_DIR})
 endif(CLICK_MODE)

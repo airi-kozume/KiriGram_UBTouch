@@ -10,6 +10,6 @@ if(CLICK_MODE)
     install(FILES push-apparmor.json DESTINATION ${PUSH_DIR})
     install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/push-helper.json DESTINATION ${PUSH_DIR})
 endif(CLICK_MODE)
-install(PROGRAMS ${CMAKE_CURRENT_BINARY_DIR}/push
-        DESTINATION ${PUSH_DIR}
+install(TARGETS push
+        RUNTIME DESTINATION ${PUSH_DIR}
         RENAME ${PUSH_EXEC})

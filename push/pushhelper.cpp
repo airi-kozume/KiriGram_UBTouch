@@ -18,7 +18,7 @@ PushHelper::PushHelper(const QString appId, const QString infile, const QString 
     , mOutfile(outfile)
     , m_postalClient(new PostalClient(appId))
     , m_auxdb(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation).append("/auxdb"),
-              utilsFullDataPath(QGuiApplication::applicationDirPath(), "assets"), this)
+              utilsFullDataPath().append("/assets"), this)
 {
     setlocale(LC_ALL, "");
     textdomain(GETTEXT_DOMAIN.toStdString().c_str());

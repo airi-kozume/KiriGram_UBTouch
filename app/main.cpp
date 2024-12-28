@@ -1,3 +1,5 @@
+#include "../config.h"
+
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QJsonObject>
@@ -19,7 +21,6 @@
 #include <QQuickView>
 
 #include "../common/utils/utils.h"
-#include "../config.h"
 
 int main(int argc, char *argv[])
 {

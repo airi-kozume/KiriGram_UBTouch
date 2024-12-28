@@ -1,7 +1,7 @@
 #ifndef UTILS_H
 #define UTILS_H
 
-bool utilsClickModeEnabled();
-QString utilsFullDataPath(const QString &appPath, const QString &fileName);
+bool utilsClickModeEnabled(void);
+QString utilsFullDataPath(void);
 
 #endif // UTILS_H

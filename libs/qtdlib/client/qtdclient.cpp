@@ -47,7 +47,7 @@ QTdClient::QTdClient(QObject *parent)
     , m_connectionState(Q_NULLPTR)
     , m_tagcounter(0)
     , m_auxdb(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation).append("/auxdb"),
-              utilsFullDataPath(QGuiApplication::applicationDirPath(), "/assets"), this)
+              utilsFullDataPath().append("/assets"), this)
     , m_postalClient(SETTINGS_APP_NAME)
     , m_debug(false)
 {

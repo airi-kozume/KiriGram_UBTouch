@@ -3,14 +3,10 @@
 
 #define TELEPORTS_APP_CLICK_MODE            @CLICK_MODE_ENABLED@
 #define TELEPORTS_APP_INSTALL_DATADIR       "@DATA_DIR@"
-#define TELEPORTS_APP_DEV_DATADIR           "@teleports_SOURCE_DIR@"
-#define TELEPORTS_APP_DEV_BINDIR            "@CMAKE_BINARY_DIR@"
 
 #define SETTINGS_ORGANIZATION_NAME          "@FULL_PROJECT_NAME@"
 #define SETTINGS_ORGANIZATION_DOMAIN        "UBports"
 #define SETTINGS_APP_NAME                   "@APP_HARDCODE@"
 #define SETTINGS_APP_PRETTYNAME             "@APP_PRETTYNAME@"
-
-#define SNAP_PATH                           "PATH"
 
 #endif
