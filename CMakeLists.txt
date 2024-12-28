@@ -56,11 +56,12 @@ if(CLICK_MODE)
     set(CLICK_MODE_ENABLED   1)
     set(APP_HARDCODE         "${PROJECT_NAME}")
     set(DATA_DIR             "${CMAKE_INSTALL_PREFIX}")
-    set(ICON                 "${DATA_DIR}/assets/${ICON_FILE}")
-    set(SPLASH               "${DATA_DIR}/assets/${SPLASH_FILE}")
+    set(ICON                 "assets/${ICON_FILE}") # relative path for click
+    set(SPLASH               "assets/${SPLASH_FILE}") # relative path for click
     set(DESKTOP_DIR          "${DATA_DIR}")
     set(URLS_DIR             "${DATA_DIR}")
     set(CONTENTHUB_DIR       "${DATA_DIR}")
+    set(CONTENTHUB_NAME      "${APP_HARDCODE}.content-hub")
     set(LOCALE_DIR           "${DATA_DIR}/share/locale")
     set(PUSH_DIR             "${DATA_DIR}/push")
     set(PUSH_EXEC            "push")
@@ -73,6 +74,7 @@ else(CLICK_MODE)
     set(DESKTOP_DIR          "${CMAKE_INSTALL_FULL_DATADIR}/applications")
     set(URLS_DIR             "${CMAKE_INSTALL_FULL_DATADIR}/lomiri-url-dispatcher/urls")
     set(CONTENTHUB_DIR       "${CMAKE_INSTALL_FULL_DATADIR}/lomiri-content-hub/peers/")
+    set(CONTENTHUB_NAME      "${APP_HARDCODE}")
     set(LOCALE_DIR           "${CMAKE_INSTALL_FULL_LOCALEDIR}")
     set(PUSH_DIR             "${CMAKE_INSTALL_LIBDIR}/lomiri-push-service/legacy-helpers")
     set(PUSH_EXEC            "${APP_HARDCODE}")
@@ -121,7 +123,7 @@ if(CLICK_MODE)
     install(FILES ${PROJECT_NAME}.apparmor DESTINATION ${DATA_DIR})
 endif(CLICK_MODE)
 install(FILES ${PROJECT_NAME}.content-hub
-        RENAME ${APP_HARDCODE}
+        RENAME ${CONTENTHUB_NAME}
         DESTINATION ${CONTENTHUB_DIR})
 install(FILES ${PROJECT_NAME}.url-dispatcher
         RENAME ${APP_HARDCODE}.url-dispatcher
