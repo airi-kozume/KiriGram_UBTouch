@@ -1,8 +1,3 @@
-find_package(Qt5Gui REQUIRED)
-find_package(Qt5Sql REQUIRED)
-find_package(Qt5DBus REQUIRED)
-find_package(Qt5Widgets REQUIRED)
-
 set(SOURCES
     push.cpp
     pushhelper.cpp)

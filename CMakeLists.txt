@@ -18,7 +18,19 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include(GNUInstallDirs)
 
-find_package(Qt5 COMPONENTS Core Qml Quick Concurrent QuickControls2 REQUIRED)
+find_package(Qt5 COMPONENTS
+    Concurrent
+    Core
+    DBus
+    Gui
+    Multimedia
+    Qml
+    Quick
+    QuickControls2
+    Sql
+    Widgets
+    REQUIRED
+)
 
 # Automatically create moc files
 set(CMAKE_INCLUDE_CURRENT_DIR ON)

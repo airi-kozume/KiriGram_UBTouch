@@ -1,5 +1,3 @@
-find_package(Qt5 COMPONENTS Core Sql DBus REQUIRED)
-
 set(SOURCES
     auxdb.cpp
     avatarmaptable.cpp

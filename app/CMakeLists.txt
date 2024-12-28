@@ -1,5 +1,3 @@
-find_package(Qt5 COMPONENTS Core Quick Multimedia REQUIRED)
-
 if(CLICK_MODE)
     find_package(QuickFlux REQUIRED)
 endif(CLICK_MODE)
