@@ -124,7 +124,7 @@ install(FILES ${PROJECT_NAME}.content-hub
         RENAME ${APP_HARDCODE}
         DESTINATION ${CONTENTHUB_DIR})
 install(FILES ${PROJECT_NAME}.url-dispatcher
-        RENAME ${APP_HARDCODE}
+        RENAME ${APP_HARDCODE}.url-dispatcher
         DESTINATION ${URLS_DIR})
 install(DIRECTORY assets DESTINATION ${DATA_DIR})
 
