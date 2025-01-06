@@ -416,7 +416,7 @@ def save_to_files(cpp_headers, cpp_implementations):
         print(f'Saved {implementation_filename}')
 
 def main():
-    parser = argparse.ArgumentParser(description='Generate C++ classes from TL definitions')
+    parser = argparse.ArgumentParser(description='Generate tdlib C++ classes from TL definitions')
     parser.add_argument('file', nargs='?', type=argparse.FileType('r'), default=sys.stdin,
                         help='Input file or stdin if not specified')
 
