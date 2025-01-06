@@ -3,6 +3,7 @@
 
 #include <QObject>
 #include <QJsonObject>
+#include <QJsonArray>
 
 /**
  * @brief The QTdObject class
@@ -241,6 +242,17 @@ signals:
 
 protected:
     void setType(const Type type);
+
+    template <typename T>
+    QJsonArray marshalArrayValue(QList<T> inputValues) {
+        QJsonArray resultArray;
+
+        for (auto &inputValue : inputValues) {
+            resultArray << QJsonValue(inputValue);
+        }
+        return resultArray;
+    }
+
     Type m_type;
     QString m_typeString;
 };
