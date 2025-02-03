@@ -39,8 +39,9 @@ Item {
         Label {
             id: senderLabel
             height: Suru.units.gu(2.5)
-            width: contentWidth
+            width: maximumAvailableContentWidth
             text: messageCited.sender && messageCited.rawId > 0 ? messageCited.sender.fullName : ""
+            elide: Text.ElideRight
             font.bold: false
             color: messageCited.sender && messageCited.rawId > 0 ? messageCited.sender.avatarColor : ""
         }
