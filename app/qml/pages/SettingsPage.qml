@@ -206,6 +206,14 @@ Page {
                                 elide: Text.ElideRight
                             }
 
+                            UITK.Label {
+                                text: i18n.tr('Press & hold any flying back button to temporarily hide it.')
+                                width: parent.width
+                                wrapMode: Text.Wrap
+                                height: units.gu(6)
+                                font.italic: true
+                            }
+
                             ButtonGroup {
                                 id: childGroup
                                 exclusive: false
