@@ -207,7 +207,7 @@ Page {
                             }
 
                             UITK.Label {
-                                text: i18n.tr('Press & hold any flying back button to temporarily hide it.')
+                                text: i18n.tr('Swipe any flying back button in any direction to temporarily hide it.')
                                 width: parent.width
                                 wrapMode: Text.Wrap
                                 height: units.gu(6)

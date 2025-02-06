@@ -30,7 +30,7 @@ UITK.LomiriShape {
         anchors.fill: parent
         enabled: parent.visible
         onClicked: parent.clicked()
-        onPressAndHold: flyingBackButtonItem.visible = false
+        onPositionChanged: flyingBackButtonItem.visible = false
     }
     UITK.Icon {
         name: "toolkit_chevron-rtl_3gu"
