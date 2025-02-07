@@ -186,7 +186,7 @@ UITK.ListItem {
 
                 width: Math.min(maximumAvailableContentWidth,
                                 Math.max(mainContent.width,
-                                         message_status_comp.implicitWidth,senderLabel.width))
+                                         message_status_comp.implicitWidth,senderLabel.implicitWidth))
                 height: childrenRect.height
 
                 Item {
