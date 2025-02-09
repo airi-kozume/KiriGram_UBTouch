@@ -12,6 +12,7 @@ KeyTable {
     property string toggleBackInContactList
     property string toggleBackInChatInfo
     property string toggleBackInAbout
+    property string setBackSwipeToHideEnabled
 
     /**
      * Callback key to dispatch after prompting

@@ -12,6 +12,7 @@ ActionCreator {
     signal toggleBackInContactList(bool backInContactList)
     signal toggleBackInChatInfo(bool backInChatInfo)
     signal toggleBackInAbout(bool backInAbout)
+    signal setBackSwipeToHideEnabled(bool enabled)
 
     function viewConnectivity(connectionManager) {
         view.pushToStack("qrc:/pages/ConnectivityPage.qml", {

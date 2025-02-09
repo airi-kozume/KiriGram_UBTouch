@@ -9,6 +9,7 @@ UITK.LomiriShape {
     id: flyingBackButtonItem
     signal clicked()
     property var bgColor: Suru.color(Suru.Blue)
+    property bool hideable
 
     anchors.right: parent.right
     anchors.margins: width / 2
@@ -25,7 +26,8 @@ UITK.LomiriShape {
     z: 14
     MouseArea {
         id: mouseArea
-        property int startPos: 0
+        property int startXPos: 0
+        property int startYPos: 0
         property int diffPos: 0
 
         anchors.fill: parent
@@ -33,14 +35,16 @@ UITK.LomiriShape {
 
         onPressed: {
             parent.backgroundColor = Qt.darker(bgColor, 1.3)
-            startPos = mouse.x //register x position when tapped/clicked
+            //register x and y position when tapped/clicked
+            startXPos = mouse.x
+            startYPos = mouse.y
         }
         onReleased: parent.backgroundColor = bgColor
         onClicked: parent.clicked()
         onPositionChanged: {
-            diffPos = Math.abs(mouse.x - startPos)
-            //if moved more than the set distance of the header area to the right or left, trigger the action
-            if (diffPos > units.gu(0.4)) {
+            diffPos = Math.max(Math.abs(mouse.x - startXPos),Math.abs(mouse.y - startYPos))
+            //if moved more than the set distance in any direction, trigger the action
+            if (diffPos > 70  && hideable) {
                 flyingBackButtonItem.visible = false
             }
         }

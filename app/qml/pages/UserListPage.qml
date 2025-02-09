@@ -49,6 +49,7 @@ Page {
     FlyingBackButton {
         id: returnButton
         onClicked: AppActions.view.popFromStack()
+        hideable: Telegram.settingsStore.backSwipeToHideEnabled
         visible: !fastScroll.showing && Telegram.settingsStore.backInContactList// userListView.flicking // hide when FastScroll is active
     }
 

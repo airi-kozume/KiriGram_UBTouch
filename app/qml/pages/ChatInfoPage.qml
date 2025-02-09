@@ -58,6 +58,7 @@ Page {
     FlyingBackButton {
         id: returnButton
         visible: Telegram.settingsStore.backInChatInfo
+        hideable: Telegram.settingsStore.backSwipeToHideEnabled
         onClicked: AppActions.view.popFromStack()
     }
 

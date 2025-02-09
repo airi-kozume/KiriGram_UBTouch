@@ -17,6 +17,7 @@ Store {
     readonly property alias backInContactList: s.backInContactList
     readonly property alias backInChatInfo: s.backInChatInfo
     readonly property alias backInAbout: s.backInAbout
+    readonly property alias backSwipeToHideEnabled: s.backSwipeToHideEnabled
 
     Qtlabs.Settings {
         id: s
@@ -33,6 +34,7 @@ Store {
         property bool backInContactList: false
         property bool backInChatInfo: false
         property bool backInAbout: false
+        property bool backSwipeToHideEnabled: true
     }
 
     Settings {
@@ -184,6 +186,13 @@ Store {
                 default:
                     s.backInAbout = !s.backInAbout;
             }
+        }
+    }
+
+    Filter {
+        type: SettingsKey.setBackSwipeToHideEnabled
+        onDispatched: {
+            s.backSwipeToHideEnabled = message.enabled
         }
     }
 

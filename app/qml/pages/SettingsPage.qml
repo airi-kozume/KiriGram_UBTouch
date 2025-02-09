@@ -40,6 +40,7 @@ Page {
     FlyingBackButton {
         id: returnButton
         visible: Telegram.settingsStore.backInSettings
+        hideable: Telegram.settingsStore.backSwipeToHideEnabled
         onClicked: AppActions.view.popFromStack()
     }
 
@@ -206,14 +207,6 @@ Page {
                                 elide: Text.ElideRight
                             }
 
-                            UITK.Label {
-                                text: i18n.tr('Swipe any flying back button in any direction to temporarily hide it.')
-                                width: parent.width
-                                wrapMode: Text.Wrap
-                                height: units.gu(6)
-                                font.italic: true
-                            }
-
                             ButtonGroup {
                                 id: childGroup
                                 exclusive: false
@@ -274,6 +267,22 @@ Page {
                                 leftPadding: checkBoxColumn.leftCheckboxPadding
                                 ButtonGroup.group: childGroup
                                 onCheckedChanged: AppActions.settings.toggleBackInAbout(checked)
+                            }
+
+                            UITK.Switch {
+                                id: useSwipeToHideSwitch
+                                // anchors.verticalCenter: parent.verticalCenter
+                                checked: Telegram.settingsStore.backSwipeToHideEnabled
+                                UITK.SlotsLayout.position: UITK.SlotsLayout.Trailing
+                                onCheckedChanged: AppActions.settings.setBackSwipeToHideEnabled(checked)
+                            }
+
+                            UITK.Label {
+                                text: i18n.tr('Swipe any flying back button in any direction to temporarily hide it.')
+                                width: parent.width
+                                wrapMode: Text.Wrap
+                                height: units.gu(5)
+                                font.italic: true
                             }
                         }
                     }

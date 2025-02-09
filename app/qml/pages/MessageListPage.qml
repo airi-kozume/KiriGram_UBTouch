@@ -336,6 +336,7 @@ Page {
     FlyingBackButton {
         id: closeChatButton
         visible: Telegram.settingsStore.backInChat
+        hideable: Telegram.settingsStore.backSwipeToHideEnabled
         onClicked: {
             entry.saveDraft()
             AppActions.view.popFromStack()
