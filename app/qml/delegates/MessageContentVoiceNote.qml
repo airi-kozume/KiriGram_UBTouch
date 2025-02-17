@@ -10,8 +10,8 @@ import "../actions"
 import "../components"
 
 MessageContentBase {
-    property QTdMessageVoiceNote voiceNote: message.content
-    property QTdLocalFile voiceLocal: voiceNote.voiceNote.voice.local
+    property QTdMessageVoiceNote voiceNote: message ? message.content : null
+    property QTdLocalFile voiceLocal: voiceNote ? voiceNote.voiceNote.voice.local : null
     property url localFileSource: voiceNote && voiceLocal.path ? Qt.resolvedUrl("file://" + voiceLocal.path) : ""
 
     Item {
@@ -24,19 +24,19 @@ MessageContentBase {
             height: units.gu(7)
             anchors.rightMargin: Suru.units.gu(2)
             UITK.Icon {
-                visible: voiceLocal.isDownloadingCompleted
+                visible: voiceNote && voiceLocal.isDownloadingCompleted
                 source: "qrc:/qml/icons/play.svg"
                 anchors.fill: parent
             }
             UITK.Icon {
-                visible: !voiceLocal.isDownloadingCompleted && !voiceLocal.isDownloadingActive
+                visible: voiceNote && !voiceLocal.isDownloadingCompleted && !voiceLocal.isDownloadingActive
                 source: "qrc:/qml/icons/download.svg"
                 anchors.fill: parent
             }
             BusyPercentageIndicator {
                 visible: voiceLocal.isDownloadingActive
                 anchors.fill: parent
-                running: !voiceLocal.isDownloadingCompleted
+                running: voiceNote && !voiceLocal.isDownloadingCompleted
                 percentage: parseInt(voiceLocal.downloadedSize) / parseInt(voiceNote.voiceNote.voice.size) * 100
             }
         }
@@ -61,13 +61,13 @@ MessageContentBase {
     FormattedText {
         anchors {
             top: voiceNoteContainer.bottom
-            topMargin: message.isOutgoing ? Suru.units.dp(10) : Suru.units.dp(5)
+            topMargin: message && message.isOutgoing ? Suru.units.dp(10) : Suru.units.dp(5)
         }
 
-        formattedText: voiceNote.caption
+        formattedText: voiceNote && voiceNote.caption
         maximumWidth: maximumAvailableContentWidth
-        isPreview: message.isCollapsed
-        visible: voiceNote.caption
+        isPreview: message && message.isCollapsed
+        visible: voiceNote && voiceNote.caption
     }
 
     MouseArea {

@@ -43,6 +43,7 @@ QTdChat::QTdChat(QObject *parent)
     m_messages = new QQmlObjectListModel<QTdMessage>(this, "", "id");
     connect(QTdClient::instance(), &QTdClient::updateChatAction, this, &QTdChat::handleUpdateChatAction);
     connect(QTdClient::instance(), &QTdClient::updateChatActionBar, this, &QTdChat::handleUpdateChatActionBar);
+    connect(QTdClient::instance(), &QTdClient::foundChatMessages, this, &QTdChat::handleFoundChatMessages);
     connect(m_lastMessage.data(), &QTdMessage::senderChanged, this, &QTdChat::summaryChanged);
     emit messagesChanged();
 }
@@ -370,6 +371,16 @@ QObject *QTdChat::messages() const
     return m_messages;
 }
 
+QList<QString> QTdChat::foundMessages() const
+{
+    return m_foundMessages;
+}
+
+QString QTdChat::nextFromMessageId() const
+{
+    return m_nextFromMessageId;
+}
+
 void QTdChat::openChat()
 {
     m_chatOpen = true;
@@ -388,6 +399,10 @@ void QTdChat::closeChat()
     req->setChatId(id());
     QTdClient::instance()->send(req.data());
     m_currentMessageIndex = -1;
+    m_foundMessages = QList<QString>();
+    m_nextFromMessageId = "0";
+    emit foundMessagesChanged();
+    emit nextFromMessageIdChanged();
     emit closed();
     emit isOpenChanged();
 }
@@ -696,4 +711,38 @@ bool QTdChat::hasChatActionBar() const {
 
 QTdChatActionBar *QTdChat::chatActionBar() const {
     return m_chatActionBar.data();
+}
+
+void QTdChat::setFoundMessages(QList<QString> foundMessages) {
+    m_foundMessages = QList<QString>();
+    emit foundMessagesChanged();
+}
+
+void QTdChat::setNextFromMessageId(QString &nextFromMessageId) {
+    if (m_nextFromMessageId == nextFromMessageId) {
+        return;
+    }
+    m_nextFromMessageId = nextFromMessageId;
+    emit nextFromMessageIdChanged();
+}
+
+void QTdChat::handleFoundChatMessages(const QJsonObject &json)
+{
+    auto messages = json["messages"].toArray();
+    if (messages.isEmpty()) {
+        return;
+    }
+    for (auto message : messages) {
+        if (message.toObject()["chat_id"].toVariant().toLongLong() != id()) {
+            return;
+        }
+        m_foundMessages.append(message.toObject()["id"].toVariant().toString());
+    }
+    if (messages.size() == json["total_count"].toVariant().toInt()) {
+        m_nextFromMessageId = "0";
+    } else {
+        m_nextFromMessageId = json["next_from_message_id"].toVariant().toString();
+    }
+    emit foundMessagesChanged();
+    emit nextFromMessageIdChanged();
 }

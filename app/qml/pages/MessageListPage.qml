@@ -1,4 +1,4 @@
-import QtQuick 2.9
+import QtQuick 2.12
 import QtQuick.Layouts 1.3
 import QtQuick.Controls 2.2
 import QtQuick.Controls.Suru 2.2
@@ -23,10 +23,111 @@ Page {
     property var locationWaitDialog: null
     property bool importInProgress: false
     property var importFileStatus: new Map()
+    property int currentFoundMessageIndex: -1
+    property string currentSearchText: ""
     Suru.highlightType: Suru.PositiveHighlight
     StackView.onRemoved: AppActions.chat.closeCurrentChat()
 
-    header: UITK.PageHeader {
+    states: [
+        State {
+            name: "default"
+            PropertyChanges {
+                target: messageListPage
+                header: userHeader
+            }
+            PropertyChanges {
+                target: searchHeader
+                visible: false
+            }
+            PropertyChanges {
+                target: userHeader
+                visible: true
+            }
+        },
+        State {
+            name: "search"
+            PropertyChanges {
+                target: messageListPage
+                header: searchHeader
+            }
+            PropertyChanges {
+                target: searchHeader
+                visible: true
+            }
+            PropertyChanges {
+                target: userHeader
+                visible: false
+            }
+        }
+    ]
+    header: userHeader
+
+    UITK.PageHeader {
+        id: searchHeader
+        visible: false
+        leadingActionBar.actions: [
+            UITK.Action {
+                iconName: "back"
+                text: i18n.tr("Back")
+                shortcut: visible ? "Esc" : undefined
+                onTriggered: {
+                    searchField.text = "";
+                    messageListPage.state = "default";
+                }
+            }
+        ]
+        trailingActionBar.actions: [
+            UITK.Action {
+                objectName: "previousFoundMessage"
+                iconName: "up"
+                text: i18n.tr("Up")
+                enabled: (currentChat.foundMessages && currentFoundMessageIndex + 1 < currentChat.foundMessages.length) || (currentChat.nextFromMessageId && currentChat.nextFromMessageId !== "0")
+                onTriggered: {
+                    if (currentChat.foundMessages.length === currentFoundMessageIndex + 1) {
+                        AppActions.chat.searchChatMessages(currentChat.id, searchField.text, currentChat.nextFromMessageId);
+                    } else {
+                        currentFoundMessageIndex++;
+                        AppActions.chat.jumpToMessage(currentChat.foundMessages[currentFoundMessageIndex], true);
+                    }
+                }
+            },
+            UITK.Action {
+                objectName: "nextFoundMessage"
+                iconName: "down"
+                text: i18n.tr("Down")
+                enabled: currentChat.foundMessages && currentChat.foundMessages.length > 0 && currentFoundMessageIndex > 0
+                onTriggered: {
+                    currentFoundMessageIndex--;
+                    AppActions.chat.jumpToMessage(currentChat.foundMessages[currentFoundMessageIndex], true);
+                }
+            }
+        ]
+        title: ""
+        contents: TextField {
+            id: searchField
+            objectName: "searchField"
+            anchors {
+                top: parent.top
+                topMargin: units.gu(1)
+                left: parent.left
+                right: parent.right
+                rightMargin: units.gu(2)
+            }
+            inputMethodHints: Qt.ImhNoPredictiveText
+            placeholderText: i18n.tr("Search...")
+            onAccepted: {
+                if (text !== "" && text !== currentSearchText) {
+                    currentChat.foundMessages = [];
+                    currentFoundMessageIndex = -1;
+                    currentSearchText = text;
+                    AppActions.chat.searchChatMessages(currentChat.id, text, "0");
+                }
+            }
+        }
+    }
+
+    UITK.PageHeader {
+        id: userHeader
         title: Telegram.chats && currentChat ? currentChat.title : ""
         Suru.highlightType: Suru.PositiveHighlight
         subtitle: {
@@ -50,6 +151,18 @@ Page {
                 onTriggered: {
                     entry.saveDraft()
                     AppActions.view.popFromStack()
+                }
+            }
+        ]
+        trailingActionBar.actions: [
+            UITK.Action {
+                objectName: "searchAction"
+                iconName: "search"
+                text: i18n.tr("Search")
+                shortcut: "Ctrl+F"
+                onTriggered: {
+                    messageListPage.state = "search";
+                    searchField.forceActiveFocus()
                 }
             }
         ]
@@ -213,7 +326,7 @@ Page {
             left: parent.left
             top: parent.top
             right: parent.right
-            bottom: writableChatInfo.visible? writableChatInfo.top : input.top
+            bottom: writableChatInfo.visible ? writableChatInfo.top : input.top
         }
 
         EmbeddedNotification {
@@ -221,23 +334,23 @@ Page {
             Layout.preferredHeight: implicitHeight
             Layout.fillWidth: true
             displayText: {
-                switch(currentChat.chatActionBar.type) {
+                switch (currentChat.chatActionBar.type) {
                     case QTdObject.CHAT_ACTIONBAR_ADDCONTACT:
                         return i18n.tr("Unknown contact");
                     case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
                         return i18n.tr("You were added to an unknown chat");
                     default:
                         return "???";
-                } 
+                }
             }
-        // CHAT_ACTIONBAR_INVITEMEMBERS,
-        // CHAT_ACTIONBAR_JOINREQUEST,
-        // CHAT_ACTIONBAR_REPORTADDBLOCK,
-        // CHAT_ACTIONBAR_REPORTSPAM,
-        // CHAT_ACTIONBAR_REPORTUNRELATEDLOCATION,
-        // CHAT_ACTIONBAR_SHAREPHONENUMBER,
+            // CHAT_ACTIONBAR_INVITEMEMBERS,
+            // CHAT_ACTIONBAR_JOINREQUEST,
+            // CHAT_ACTIONBAR_REPORTADDBLOCK,
+            // CHAT_ACTIONBAR_REPORTSPAM,
+            // CHAT_ACTIONBAR_REPORTUNRELATEDLOCATION,
+            // CHAT_ACTIONBAR_SHAREPHONENUMBER,
             primaryActionText: {
-                switch(currentChat.chatActionBar.type) {
+                switch (currentChat.chatActionBar.type) {
                     case QTdObject.CHAT_ACTIONBAR_ADDCONTACT:
                         return i18n.tr("Add to contacts");
                     case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
@@ -247,7 +360,7 @@ Page {
                 }
             }
             onPrimaryActionTriggered: {
-                switch(currentChat.chatActionBar.type) {
+                switch (currentChat.chatActionBar.type) {
                     case QTdObject.CHAT_ACTIONBAR_ADDCONTACT:
                         AppActions.user.addContact("", currentChat.user.firstName, currentChat.user.lastName, currentChat.user.id)
                         break;
@@ -256,15 +369,15 @@ Page {
                         Appactions.view.popFromStack()
                         AppActions.chat.leaveChat(currentChat.id)
                         break;
-                } 
+                }
             }
             negativeAction: {
-                switch(currentChat.chatActionBar.type) {
+                switch (currentChat.chatActionBar.type) {
                     case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
                         return true;
                     default:
                         return false;
-                }    
+                }
             }
             closeable: true
             visible: false //currentChat.hasChatActionBar
@@ -330,7 +443,7 @@ Page {
         anchors {
             left: parent.left
             right: parent.right
-            bottom: writableChatInfo.visible? writableChatInfo.top : input.top
+            bottom: writableChatInfo.visible ? writableChatInfo.top : input.top
         }
         enabled: editingMessage || replyingToMessage
         editing: editingMessage
@@ -358,27 +471,25 @@ Page {
         text: {
             if (currentChat.isChannel) {
                 return i18n.tr("You are not allowed to post in this channel");
-            }
-            else if (currentChat.isSecret) {
+            } else if (currentChat.isSecret) {
                 if (currentChat.isPending) {
                     return i18n.tr("Waiting for other party to accept the secret chat...");
                 } else if (currentChat.isClosed) {
                     return i18n.tr("Secret chat has been closed");
                 }
-            }
-            else if (currentChat.isGroup) {
+            } else if (currentChat.isGroup) {
                 switch (currentChat.status.type) {
-                case QTdObject.CHAT_MEMBER_STATUS_CREATOR:
+                    case QTdObject.CHAT_MEMBER_STATUS_CREATOR:
                     // if you are the creator and isWritable == false is because you left the group
-                case QTdObject.CHAT_MEMBER_STATUS_LEFT:
-                    return i18n.tr("You left this group")
-                    break
-                case QTdObject.CHAT_MEMBER_STATUS_BANNED:
-                    return i18n.tr("You have been banned")
-                    break
-                default:
-                    return i18n.tr("You are not allowed to post in this group")
-                    break
+                    case QTdObject.CHAT_MEMBER_STATUS_LEFT:
+                        return i18n.tr("You left this group")
+                        break
+                    case QTdObject.CHAT_MEMBER_STATUS_BANNED:
+                        return i18n.tr("You have been banned")
+                        break
+                    default:
+                        return i18n.tr("You are not allowed to post in this group")
+                        break
                 }
             }
             return i18n.tr("You can't write here. Reason unkown")
@@ -394,12 +505,12 @@ Page {
         visible: {
             if (currentChat.isGroup || currentChat.isChannel) {
                 switch (currentChat.status.type) {
-                case QTdObject.CHAT_MEMBER_STATUS_CREATOR:
-                    return !currentChat.status.isMember
-                case QTdObject.CHAT_MEMBER_STATUS_LEFT:
-                    return true
-                default:
-                    return false
+                    case QTdObject.CHAT_MEMBER_STATUS_CREATOR:
+                        return !currentChat.status.isMember
+                    case QTdObject.CHAT_MEMBER_STATUS_LEFT:
+                        return true
+                    default:
+                        return false
                 }
             }
             return false
@@ -415,6 +526,7 @@ Page {
             left: parent.left
             bottom: input.top
         }
+
         function requestMedia(mediaType) {
             Qt.inputMethod.hide();
             mediaImporter.contentType = mediaType;
@@ -424,6 +536,7 @@ Page {
         function requestLocation() {
             UITK_Popups.PopupUtils.open(sendLocationConfirmationDialog)
         }
+
         onPhotoRequested: requestMedia(ContentHub.ContentType.Pictures)
         onDocumentRequested: requestMedia(ContentHub.ContentType.Documents)
         onVideoRequested: requestMedia(ContentHub.ContentType.Videos)
@@ -485,7 +598,12 @@ Page {
                     importFileStatus.set(fileName, false);
                     fileNames[i] = fileName;
                 }
-                UITK_Popups.PopupUtils.open("qrc:/components/SendMediaDialog.qml", input, {mediaType: contentType, fileNames: fileNames, incomingText: '', replyId: replyId})
+                UITK_Popups.PopupUtils.open("qrc:/components/SendMediaDialog.qml", input, {
+                    mediaType: contentType,
+                    fileNames: fileNames,
+                    incomingText: '',
+                    replyId: replyId
+                })
             }
         }
 
@@ -541,8 +659,11 @@ Page {
                     if (d.chatState === ChatState.EditingMessage) {
                         switch (d.messageOfInterest.content.type) {
                             case QTdObject.MESSAGE_TEXT:
-                                if(text.trim() == "")
-                                    UITK_Popups.PopupUtils.open("qrc:/components/DeleteDialog.qml", entry, {message:d.messageOfInterest, chat: Telegram.chats.chat})
+                                if (text.trim() == "")
+                                    UITK_Popups.PopupUtils.open("qrc:/components/DeleteDialog.qml", entry, {
+                                        message: d.messageOfInterest,
+                                        chat: Telegram.chats.chat
+                                    })
                                 else
                                     AppActions.chat.sendEditMessageText(d.messageOfInterest.id, text.trim())
                                 break;
@@ -574,6 +695,7 @@ Page {
                     text = "";
                     AppActions.chat.clearReply();
                 }
+
                 function sendIfEnter(event) {
                     if (event.modifiers & Qt.ShiftModifier) {
                         send();
@@ -581,20 +703,21 @@ Page {
                     }
                     event.accepted = false;
                 }
+
                 function saveDraft() {
                     Qt.inputMethod.commit()
                     switch (d.chatState) {
-                    case ChatState.Default:
-                        if (currentChat && currentChat.draftMessage.inputMessageText.text != entry.text || draftReplyId != 0) {
-                            AppActions.chat.setChatDraftMessage(entry.text, 0)
-                        }
-                        break
-                    case ChatState.ReplyingToMessage:
-                        var replyId = d.messageOfInterest ? d.messageOfInterest.id : 0
-                        if (currentChat && currentChat.draftMessage.inputMessageText.text != entry.text || draftReplyId != replyId) {
-                            AppActions.chat.setChatDraftMessage(entry.text, replyId)
-                        }
-                        break
+                        case ChatState.Default:
+                            if (currentChat && currentChat.draftMessage.inputMessageText.text != entry.text || draftReplyId != 0) {
+                                AppActions.chat.setChatDraftMessage(entry.text, 0)
+                            }
+                            break
+                        case ChatState.ReplyingToMessage:
+                            var replyId = d.messageOfInterest ? d.messageOfInterest.id : 0
+                            if (currentChat && currentChat.draftMessage.inputMessageText.text != entry.text || draftReplyId != replyId) {
+                                AppActions.chat.setChatDraftMessage(entry.text, replyId)
+                            }
+                            break
                     }
                 }
 
@@ -627,7 +750,9 @@ Page {
 
                 Connections {
                     target: Qt.application
-                    onStateChanged: if (Qt.application.state != Qt.ApplicationActive) {entry.saveDraft()}
+                    onStateChanged: if (Qt.application.state != Qt.ApplicationActive) {
+                        entry.saveDraft()
+                    }
                 }
             }
 
@@ -756,27 +881,39 @@ Page {
             anchors.fill: parent
             anchors.margins: Suru.units.gu(1)
             color: Suru.backgroundColor
-            property var offset: width/4
+            property var offset: width / 4
             visible: opacity > 0.0
             opacity: 0.0
-            Behavior on opacity { NumberAnimation {duration: UITK.LomiriAnimation.FastDuration} }
+            Behavior on opacity {
+                NumberAnimation {
+                    duration: UITK.LomiriAnimation.FastDuration
+                }
+            }
             Label {
                 id: voiceNoteLabel
                 anchors.verticalCenter: parent.verticalCenter
                 horizontalAlignment: Text.AlignHCenter
                 text: i18n.tr("<<< Swipe to cancel")
                 x: (parent.width - width) / 2 + parent.offset
-                Behavior on x { NumberAnimation {duration: UITK.LomiriAnimation.FastDuration} }
+                Behavior on x {
+                    NumberAnimation {
+                        duration: UITK.LomiriAnimation.FastDuration
+                    }
+                }
             }
             Rectangle {
                 id: blueCircle
-                radius: width/2
+                radius: width / 2
                 anchors.centerIn: voiceNoteWhite
                 width: 0
                 height: width
                 color: Suru.highlightColor
                 visible: voiceNoteItem.recording
-                Behavior on width { NumberAnimation {duration: UITK.LomiriAnimation.FastDuration} }
+                Behavior on width {
+                    NumberAnimation {
+                        duration: UITK.LomiriAnimation.FastDuration
+                    }
+                }
             }
             UITK.Icon {
                 id: voiceNoteWhite
@@ -792,7 +929,7 @@ Page {
                     top: parent.top
                     left: parent.left
                     bottom: parent.bottom
-                    topMargin: Suru.units.dp(1)-Suru.units.gu(1)
+                    topMargin: Suru.units.dp(1) - Suru.units.gu(1)
                     margins: -Suru.units.gu(1)
                 }
                 width: 2 * recRow.width
@@ -803,9 +940,15 @@ Page {
                     width: Math.max(parent.width, parent.height)
                     height: width
                     gradient: Gradient {
-                        GradientStop { position: 1.0; color: voiceNoteLabelRect.color }
-                        GradientStop { position: 0.4; color: voiceNoteLabelRect.color }
-                        GradientStop { position: 0.0; color: "transparent" }
+                        GradientStop {
+                            position: 1.0; color: voiceNoteLabelRect.color
+                        }
+                        GradientStop {
+                            position: 0.4; color: voiceNoteLabelRect.color
+                        }
+                        GradientStop {
+                            position: 0.0; color: "transparent"
+                        }
                     }
                 }
             }
@@ -818,7 +961,7 @@ Page {
                     id: recDot
                     height: voiceNoteStopWatch.height * 2 / 3
                     width: height
-                    radius: height/2
+                    radius: height / 2
                     anchors.verticalCenter: parent.verticalCenter
                     color: Suru.highlightColor
                     Suru.highlightType: Suru.NegativeHighlight
@@ -826,13 +969,19 @@ Page {
                     SequentialAnimation {
                         id: recAnim
                         loops: Animation.Infinite
-                        PropertyAnimation { to: 0.0; target: recDot; property: "opacity"; duration: 400 }
-                        PropertyAnimation { to: 1.0; target: recDot; property: "opacity"; duration: 400 }
+                        PropertyAnimation {
+                            to: 0.0; target: recDot; property: "opacity";
+                            duration: 400
+                        }
+                        PropertyAnimation {
+                            to: 1.0; target: recDot; property: "opacity";
+                            duration: 400
+                        }
                     }
                 }
                 Label {
                     id: voiceNoteStopWatch
-                    text: elapsedTimer.minutes+":"+(elapsedTimer.seconds < 10 ? "0" : "")+elapsedTimer.seconds
+                    text: elapsedTimer.minutes + ":" + (elapsedTimer.seconds < 10 ? "0" : "") + elapsedTimer.seconds
                     Suru.textLevel: Suru.HeadingTwo
                     Timer {
                         id: elapsedTimer
@@ -853,21 +1002,34 @@ Page {
         }
 
         states: [
-        State {
-            name: "recording"
-            when: voiceNoteItem.recording
-            PropertyChanges {target: voiceNoteLabelRect; opacity: 1.0}
-            PropertyChanges {target: voiceNoteLabelRect; offset: voiceNoteMouseArea.mouseX/3;}
-            PropertyChanges {target: voiceNoteLabel; opacity: 1+(voiceNoteMouseArea.mouseX / input.width)}
-            PropertyChanges {target: blueCircle; width: entry.implicitHeight * 2}
-        },
-        State {
-            name: "default"
-            when: !voiceNoteItem.recording
-            PropertyChanges {target: voiceNoteLabelRect; offset: voiceNoteLabelRect.width/4}
-            PropertyChanges {target: voiceNoteLabelRect; opacity: 0.0}
-            PropertyChanges {target: blueCircle; width: 0}
-        }
+            State {
+                name: "recording"
+                when: voiceNoteItem.recording
+                PropertyChanges {
+                    target: voiceNoteLabelRect; opacity: 1.0
+                }
+                PropertyChanges {
+                    target: voiceNoteLabelRect; offset: voiceNoteMouseArea.mouseX / 3; }
+                PropertyChanges {
+                    target: voiceNoteLabel; opacity: 1 + (voiceNoteMouseArea.mouseX / input.width)
+                }
+                PropertyChanges {
+                    target: blueCircle; width: entry.implicitHeight * 2
+                }
+            },
+            State {
+                name: "default"
+                when: !voiceNoteItem.recording
+                PropertyChanges {
+                    target: voiceNoteLabelRect; offset: voiceNoteLabelRect.width / 4
+                }
+                PropertyChanges {
+                    target: voiceNoteLabelRect; opacity: 0.0
+                }
+                PropertyChanges {
+                    target: blueCircle; width: 0
+                }
+            }
         ]
     }
 
@@ -992,6 +1154,17 @@ Page {
         onCurrentMessageIndexChanged: {
             msgList.currentIndex = currentChat.currentMessageIndex
             msgList.positionViewAtIndex(currentChat.currentMessageIndex, ListView.Center);
+        }
+        onFoundMessagesChanged: {
+            if (!currentChat.foundMessages || currentChat.foundMessages.length === 0) {
+                return;
+            }
+            if (currentFoundMessageIndex === -1) {
+                currentFoundMessageIndex = 0;
+            } else {
+                currentFoundMessageIndex++;
+            }
+            AppActions.chat.jumpToMessage(currentChat.foundMessages[currentFoundMessageIndex], true);
         }
     }
 }

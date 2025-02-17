@@ -621,6 +621,13 @@ Store {
         }
     }
 
+    Filter {
+        type: ChatKey.searchChatMessages
+        onDispatched: {
+            messageList.searchChatMessages(message.chatId, message.query, message.fromMessageId);
+        }
+    }
+
     Timer {
         id: enableLoadTimer
         interval: 1000

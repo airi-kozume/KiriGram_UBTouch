@@ -34,6 +34,7 @@
 #include "requests/content/imessagecaptioncontent.h"
 #include "requests/content/qtdinputmessagephoto.h"
 #include "chat/requests/qtdreportchatrequest.h"
+#include "chat/requests/qtdsearchchatmessagesrequest.h"
 
 Q_GLOBAL_STATIC(QAudioRecorder, m_voiceNoteRecorder)
 
@@ -850,5 +851,19 @@ void QTdMessageListModel::requestMessageLink(const QString chatId, const QString
     QScopedPointer<QTdGetMessageLinkRequest> req(new QTdGetMessageLinkRequest);
     req->setChatId(chatId.toLong());
     req->setMessageId(messageId.toLong());
+    req->sendAsync();
+}
+
+void QTdMessageListModel::searchChatMessages(const QString chatId, const QString query, const QString fromMessageId)
+{
+    qDebug() << "searchChatMessages: chat:" << chatId << ", query: " << query;
+    QScopedPointer<QTdSearchChatMessagesRequest> req(new QTdSearchChatMessagesRequest);
+    req->setChatId(chatId.toLong());
+    req->setQuery(query);
+    req->setFromMessageId(fromMessageId.toLong());
+    req->setLimit(100);
+    req->setOffset(0);
+    req->setMessageThreadId(0);
+    qDebug() << "searchChatMessages: sending";
     req->sendAsync();
 }
