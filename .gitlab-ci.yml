@@ -26,8 +26,6 @@ workflow:
         RUNNER_TAG: "saas-linux-small-amd64"
 
 default:
-  tags:
-     - $RUNNER_TAG
   image: "clickable/ci-$UT_VERSION-$ARCH:$CLICKABLE_VERSION"
 
 cache: &tdlib_cache
