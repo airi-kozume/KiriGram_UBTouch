@@ -65,7 +65,7 @@ MessageContentBase {
 
     MouseArea {
         anchors.fill: parent
-        enabled: user || contacct.phoneNumber != ""
+        enabled: user || contact.phoneNumber != ""
         onClicked: {
             if (user) {
                 AppActions.user.showUserInfo(user, currentChat);
