@@ -22,6 +22,7 @@ import Lomiri.Components 1.3 as UITK
 import Lomiri.Content 1.1
 import "../actions"
 import "../components"
+import "../stores"
 
 
 Page {
