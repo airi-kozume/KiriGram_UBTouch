@@ -42,6 +42,7 @@ Depends: ${misc:Depends},
          qml-module-lomiri-pushnotifications,
          qml-module-quickflux,
          qml-module-rlottie,
+         qml-module-qt-labs-platform,
 Description: Telegram Chat Client App for Lomiri Operating Environment
  This app is a much liked app for Ubuntu Touch's shell Lomiri. Ubuntu Touch is
  a mobile OS developed by the UBports Foundation. Lomiri is its operating
