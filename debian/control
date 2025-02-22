@@ -11,7 +11,7 @@ Build-Depends: cmake,
                libquazip1-qt5-dev,
                librlottie-dev,
                libssl-dev,
-               libtd-dev,
+               libtd1.8.11-dev (>= 1.8.11~git20230202.3179d35+dfsg-2~),
                pkgconf,
 # qml-module-rlottie has the CMake module, prolly needs to be split up more?
                qml-module-rlottie,
