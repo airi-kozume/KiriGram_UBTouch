@@ -856,7 +856,6 @@ void QTdMessageListModel::requestMessageLink(const QString chatId, const QString
 
 void QTdMessageListModel::searchChatMessages(const QString chatId, const QString query, const QString fromMessageId)
 {
-    qDebug() << "searchChatMessages: chat:" << chatId << ", query: " << query;
     QScopedPointer<QTdSearchChatMessagesRequest> req(new QTdSearchChatMessagesRequest);
     req->setChatId(chatId.toLong());
     req->setQuery(query);
@@ -864,6 +863,5 @@ void QTdMessageListModel::searchChatMessages(const QString chatId, const QString
     req->setLimit(100);
     req->setOffset(0);
     req->setMessageThreadId(0);
-    qDebug() << "searchChatMessages: sending";
     req->sendAsync();
 }
