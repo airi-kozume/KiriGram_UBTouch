@@ -72,6 +72,8 @@ Page {
                 shortcut: visible ? "Esc" : undefined
                 onTriggered: {
                     searchField.text = "";
+                    currentChat.foundMessages = [];
+                    currentFoundMessageIndex = -1;
                     messageListPage.state = "default";
                 }
             }
