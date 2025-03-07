@@ -74,6 +74,7 @@ Page {
                     searchField.text = "";
                     currentChat.foundMessages = [];
                     currentFoundMessageIndex = -1;
+                    currentSearchText = "";
                     messageListPage.state = "default";
                 }
             }
@@ -83,7 +84,7 @@ Page {
                 objectName: "previousFoundMessage"
                 iconName: "up"
                 text: i18n.tr("Up")
-                enabled: (currentChat.foundMessages && currentFoundMessageIndex + 1 < currentChat.foundMessages.length) || (currentChat.nextFromMessageId && currentChat.nextFromMessageId !== "0")
+                enabled: currentChat.foundMessages && currentChat.foundMessages.length > 0 && (currentFoundMessageIndex + 1 < currentChat.foundMessages.length || (currentChat.nextFromMessageId && currentChat.nextFromMessageId !== "0"))
                 onTriggered: {
                     if (currentChat.foundMessages.length === currentFoundMessageIndex + 1) {
                         AppActions.chat.searchChatMessages(currentChat.id, searchField.text, currentChat.nextFromMessageId);
