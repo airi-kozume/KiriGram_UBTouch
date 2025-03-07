@@ -245,17 +245,32 @@ UITK.ListItem {
         }
     }
 
-    ColorAnimation {
+    SequentialAnimation {
         id: highlightAnimation
-        target: base
-        property: "color"
-        easing.type: Easing.OutSine
-        from: base.highlightColor
-        to: "transparent"
-        duration: 4000
+        running: false
+
+        PropertyAnimation {
+            target: base
+            property: "color"
+            to: base.highlightColor
+            duration: 0 // Change immediately
+        }
+
+        // keep color for 1 second
+        PauseAnimation {
+            duration: 1000
+        }
+
+        // Fade back to transparent
+        PropertyAnimation {
+            target: base
+            property: "color"
+            to: "transparent"
+            duration: 3000
+        }
     }
+
     function highlight() {
-        highlightAnimation.complete()
-        highlightAnimation.start()
+        highlightAnimation.start();
     }
 }
