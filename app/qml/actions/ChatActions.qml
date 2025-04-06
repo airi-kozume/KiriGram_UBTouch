@@ -78,6 +78,7 @@ ActionCreator {
     signal pinChat(string id)
     signal unpinChat(string id)
     signal requestMessageLink(string chatId, string messageId)
+    signal positionViewAtMessageId(string messageIndex)
 
     function viewGroupInfo(chat) {
         view.pushToStack("qrc:/pages/ChatInfoPage.qml", {

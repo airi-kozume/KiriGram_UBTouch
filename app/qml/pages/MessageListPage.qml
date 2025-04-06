@@ -194,6 +194,10 @@ Page {
         }
     }
 
+    AudioPlayer {
+        id: audioPlayer
+    }
+
     WaitingBar {
         id: waitingBar
         connectionState: Telegram.connections.connectionState
@@ -296,9 +300,11 @@ Page {
                         width: parent.width
                         height: childrenRect.height
                         Component.onCompleted: setSource(delegateMap.findComponent(modelData.content.type), {
+                            index: model.index,
                             message: modelData,
                             chat: Telegram.chats.chat,
-                            indicatorsEnabled: Telegram.settingsStore.indicators
+                            indicatorsEnabled: Telegram.settingsStore.indicators,
+                            audioPlayer: audioPlayer
                         })
                         asynchronous: false
                     }
@@ -964,6 +970,14 @@ Page {
             onDispatched: {
                 d.chatState = ChatState.Default;
                 d.messageOfInterest = null;
+            }
+        }
+
+        Filter {
+            type: ChatKey.positionViewAtMessageId
+            onDispatched: {
+                msgList.currentIndex = message.messageIndex;
+                msgList.positionViewAtIndex(message.messageIndex, ListView.Center);
             }
         }
     }

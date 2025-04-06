@@ -16,9 +16,11 @@ UITK.ListItem {
     height: contentCol.height + row.anchors.topMargin + row.anchors.bottomMargin
     divider.visible: false
 
+    property int index: -1
     property QTdMessage message: null
     property QTdChat chat: null
     property bool indicatorsEnabled: false
+    property var audioPlayer
     property bool transparentBackground: false
     // multimediaLayout: this property is used to display the date/time of sending inside a photo/video/etc... instead as another row at the bottom of the message.
     property bool multimediaLayout: false
