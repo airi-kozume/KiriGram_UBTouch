@@ -132,7 +132,7 @@ MessageContentBase {
                     Rectangle {
                         // bottom spacer
                         height: poll.userHasChosen && modelData.isChosen ? units.gu(1) : units.gu(0)
-                        color: transparent
+                        color: "transparent"
                     }
                 }
                 MouseArea {
