@@ -55,7 +55,7 @@ Item {
     ]
 
     state: {
-        if (statusMessage.isOutgoing) {
+        if (statusMessage && statusMessage.isOutgoing) {
             if (statusMessage.content.type === QTdObject.MESSAGE_CALL) {
                 return "new";
             }

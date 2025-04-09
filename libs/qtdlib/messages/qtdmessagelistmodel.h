@@ -110,6 +110,7 @@ public slots:
     void removeChatActionBar();
     void reportChat(const QString chatId, const QTdChatReportReason::ChatReportReasonType &reason, const QString &text);
     void requestMessageLink(const QString chatId, const QString messageId);
+    void searchChatMessages(const QString chatId, const QString query, const QString fromMessageId);
     
 private slots:
     void cleanUp();

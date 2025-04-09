@@ -336,6 +336,9 @@ void QTdClient::init()
     m_events.insert(QStringLiteral("chatInviteLinkInfo"), [=](const QJsonObject &data) {
         emit chatInviteLinkInfo(data);
     });
+    m_events.insert(QStringLiteral("foundChatMessages"), [=](const QJsonObject &data) {
+        emit foundChatMessages(data);
+    });
 }
 
 void QTdClient::handleUpdateOption(const QJsonObject &json)

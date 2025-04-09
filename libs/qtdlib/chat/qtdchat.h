@@ -74,6 +74,8 @@ class QTdChat : public QAbstractInt64Id
     // TODO:
     // string:client_data
     Q_PROPERTY(QObject *messages READ messages NOTIFY messagesChanged)
+    Q_PROPERTY(QList<QString> foundMessages READ foundMessages WRITE setFoundMessages NOTIFY foundMessagesChanged)
+    Q_PROPERTY(QString nextFromMessageId READ nextFromMessageId WRITE setNextFromMessageId NOTIFY nextFromMessageIdChanged)
 
 public:
     explicit QTdChat(QObject *parent = nullptr);
@@ -262,6 +264,16 @@ public:
     QTdDraftMessage *draftMessage() const;
 
     /**
+     * @brief found messages of a search in the chat
+     */
+    QList<QString> foundMessages() const;
+
+    /**
+     * @brief found messages of a search in the chat
+     */
+    QString nextFromMessageId() const;
+
+    /**
      * @brief Open chat
      *
      * This method should be called if the chat is opened by the user.
@@ -316,6 +328,8 @@ public:
 
     bool hasChatActionBar() const;
     QTdChatActionBar *chatActionBar() const;
+    void setFoundMessages(QList<QString> foundMessages);
+    void setNextFromMessageId(QString &nextFromMessageId);
 
 signals:
     void chatTypeChanged(QTdChatType *chatType);
@@ -353,6 +367,8 @@ signals:
     void currentMessageIndexChanged();
     void draftMessageChanged();
     void positionChanged();
+    void foundMessagesChanged();
+    void nextFromMessageIdChanged();
 
 public slots:
     void updateChatReadInbox(const QJsonObject &json);
@@ -371,6 +387,7 @@ public slots:
     void handleUpdateChatAction(const QJsonObject &json);
     void handleUpdateChatActionBar(const QJsonObject &json);
     void handleChatPhotoDownloaded();
+    void handleFoundChatMessages(const QJsonObject &json);
 
 protected:
     virtual void onChatOpened();
@@ -380,6 +397,9 @@ protected:
     virtual void onChatDeserialized();
 
     QPointer<QQmlObjectListModel<QTdMessage>> m_messages;
+
+    QList<QString> m_foundMessages;
+    QString m_nextFromMessageId;
 
 private:
     Q_DISABLE_COPY(QTdChat)
