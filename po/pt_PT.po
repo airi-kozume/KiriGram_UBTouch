@@ -8,46 +8,49 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-07-19 04:14+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2025-04-10 16:32+0000\n"
+"Last-Translator: ssantos <ssantos@web.de>\n"
+"Language-Team: Portuguese (Portugal) <https://hosted.weblate.org/projects/"
+"ubports/teleports/pt_PT/>\n"
 "Language: pt_PT\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 5.11-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
-msgstr ""
+msgstr "Voltar"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
 msgid "Choose a country"
-msgstr ""
+msgstr "Escolha um país"
 
 #: ../app/qml/components/CountryPicker.qml:38
 msgid "Search country name..."
-msgstr ""
+msgstr "Procurar o nome do país..."
 
 #: ../app/qml/components/DeleteDialog.qml:11
 msgid "Delete Message"
-msgstr ""
+msgstr "Apagar Mensagem"
 
 #: ../app/qml/components/DeleteDialog.qml:13
 msgid "Do you really want to delete it?"
-msgstr ""
+msgstr "Deseja realmente apagar?"
 
 #: ../app/qml/components/DeleteDialog.qml:13
 msgid ""
 "The message will be deleted for all users in the chat. Do you really want to "
 "delete it?"
 msgstr ""
+"A mensagem irá ser pagada para todos os membros do chat. Deseja mesmo apagar?"
 
 #: ../app/qml/components/DeleteDialog.qml:14
 msgid ""
 "The message will be deleted only for you. Do you really want to delete it?"
-msgstr ""
+msgstr "A mensagem será apagada apenas para si. Deseja mesmo apagar?"
 
 #: ../app/qml/components/DeleteDialog.qml:16
 #: ../app/qml/delegates/MessageBubbleItem.qml:37
@@ -56,41 +59,41 @@ msgstr ""
 #: ../app/qml/pages/SettingsPage.qml:193 ../app/qml/pages/UserListPage.qml:121
 #: ../app/qml/pages/UserListPage.qml:215
 msgid "Delete"
-msgstr ""
+msgstr "Apagar"
 
 #: ../app/qml/components/DeleteDialog.qml:29
 #: ../app/qml/middleware/ChatMiddleware.qml:109
 msgid "Delete for all users"
-msgstr ""
+msgstr "Apagar para todos os membros"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
 #: ../app/qml/pages/MessageListPage.qml:37
 msgid "%1 member"
 msgid_plural "%1 members"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 membro"
+msgstr[1] "%1 membros"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:37
 msgid "%1 members, among them:"
-msgstr ""
+msgstr "%1 membros, entre eles:"
 
 #: ../app/qml/components/InputInfoBox.qml:91
 msgid "Edit message"
-msgstr ""
+msgstr "Editar mensagem"
 
 #: ../app/qml/components/MessageStatusRow.qml:36
 msgid "Edited"
-msgstr ""
+msgstr "Editado"
 
 #: ../app/qml/components/PopupDialog.qml:14
 msgid "Okay"
-msgstr ""
+msgstr "Ok"
 
 #: ../app/qml/components/PopupDialog.qml:15
 #: ../app/qml/components/PopupWaitCancel.qml:13
 #: ../app/qml/pages/ChatListPage.qml:34
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #: ../app/qml/components/SendMediaDialog.qml:19
 msgid "Would you like to send text?"
@@ -107,7 +110,7 @@ msgstr[1] ""
 #: ../app/qml/pages/ChatListPage.qml:529
 #: ../app/qml/pages/MessageListPage.qml:879
 msgid "Send"
-msgstr ""
+msgstr "Enviar"
 
 #: ../app/qml/components/SendMediaDialog.qml:91
 msgid "Send uncompressed"
@@ -120,93 +123,93 @@ msgstr ""
 #: ../app/qml/components/SendMediaDialog.qml:155
 #: ../app/qml/pages/ChatListPage.qml:519 ../app/qml/pages/ChatListPage.qml:543
 msgid "Enter optional message..."
-msgstr ""
+msgstr "Escreva uma mensagem opcional..."
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:20
 msgid "Send Message options"
-msgstr ""
+msgstr "Opções de mensagens enviadas"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:29
 msgid "Send push notification"
-msgstr ""
+msgstr "Enviar notificação push"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:36
 msgid "Schedule message:"
-msgstr ""
+msgstr "Agendar mensagem:"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:55
 msgid "Send immediately"
-msgstr ""
+msgstr "Enviar imediatamente"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:68
 msgid "Wait until specified date and time"
-msgstr ""
+msgstr "Esperar até a data e hora especificada"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:82
 msgid "Wait until the receiver goes online"
-msgstr ""
+msgstr "Enviar quando estiver online"
 
 #: ../app/qml/components/SetTTLDialog.qml:17
 msgid "Self-destruct timer for messages in this chat:"
-msgstr ""
+msgstr "Timer de autodestruição para mensagens nesta conversa:"
 
 #: ../app/qml/components/SetTTLDialog.qml:67
 #: ../app/qml/components/SetTTLDialog.qml:71
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:22
 msgid "%1 second"
 msgid_plural "%1 seconds"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 segundo"
+msgstr[1] "%1 segundos"
 
 #: ../app/qml/components/SetTTLDialog.qml:75
 msgid "1 minute"
-msgstr ""
+msgstr "1 minuto"
 
 #: ../app/qml/components/SetTTLDialog.qml:79
 msgid "1 hour"
-msgstr ""
+msgstr "1 hora"
 
 #: ../app/qml/components/SetTTLDialog.qml:83
 msgid "1 day"
-msgstr ""
+msgstr "1 dia"
 
 #: ../app/qml/components/SetTTLDialog.qml:87
 msgid "1 week"
-msgstr ""
+msgstr "1 semana"
 
 #: ../app/qml/components/SetTTLDialog.qml:91
 msgid "Off"
-msgstr ""
+msgstr "Desligado"
 
 #: ../app/qml/components/UserProfile.qml:74
 msgid "Members: %1"
-msgstr ""
+msgstr "Membros: %1"
 
 #: ../app/qml/delegates/MessageBasicGroupChatCreate.qml:6
 msgid "Channel called <b>%1</b> created"
-msgstr ""
+msgstr "Grupo chamado <b>%1</b> criado"
 
 #: ../app/qml/delegates/MessageBasicGroupChatCreate.qml:7
 msgid "%1 created a group called <b>%2</b>"
-msgstr ""
+msgstr "%1 criou um grupo chamado <b>%2</b>"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:49
 msgid "Copy"
-msgstr ""
+msgstr "Copiar"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:59
 #: ../app/qml/pages/ChatInfoPage.qml:34
 #: ../app/qml/pages/ProxyManagementPage.qml:87
 msgid "Edit"
-msgstr ""
+msgstr "Editar"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:67
 msgid "Reply"
-msgstr ""
+msgstr "Responder"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:73
 msgid "Sticker Pack info"
-msgstr ""
+msgstr "Informação do pack de figurinhas"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:80
 msgid "Copy link"
@@ -215,19 +218,19 @@ msgstr ""
 #: ../app/qml/delegates/MessageBubbleItem.qml:88
 #: ../app/qml/pages/ChatListPage.qml:506
 msgid "Forward"
-msgstr ""
+msgstr "Reencaminhar"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:8
 msgid "%1 joined the group"
-msgstr ""
+msgstr "%1 entrou no grupo"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:9
 msgid "%1 added %2"
-msgstr ""
+msgstr "%1 adicionou %2"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:10
 msgid "Unknown joined group"
-msgstr ""
+msgstr "Desconhecido entrou no grupo"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:32
 msgid "%1 user(s)"
@@ -237,37 +240,37 @@ msgstr[1] ""
 
 #: ../app/qml/delegates/MessageChatChangePhoto.qml:32
 msgid "Channel photo has been changed:"
-msgstr ""
+msgstr "Foto do grupo foi modificada:"
 
 #: ../app/qml/delegates/MessageChatChangePhoto.qml:33
 msgid "%1 changed the chat photo:"
-msgstr ""
+msgstr "%1 modificou a foto do grupo:"
 
 #: ../app/qml/delegates/MessageChatChangeTitle.qml:6
 msgid "Channel title has been changed to <b>%1</b>"
-msgstr ""
+msgstr "O nome do grupo foi modificado por <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatChangeTitle.qml:7
 msgid "%1 changed the chat title to <b>%2</b>"
-msgstr ""
+msgstr "%1 modificou o nome do grupo para <b>%2</b>"
 
 #: ../app/qml/delegates/MessageChatDeleteMember.qml:6
 msgid "%1 left the group"
-msgstr ""
+msgstr "%1 saiu do grupo"
 
 #. TRANSLATORS: Notification message saying: person A removed person B (from a group)
 #: ../app/qml/delegates/MessageChatDeleteMember.qml:7
 #: ../push/pushhelper.cpp:238
 msgid "%1 removed %2"
-msgstr ""
+msgstr "%1 removeu %2"
 
 #: ../app/qml/delegates/MessageChatDeletePhoto.qml:6
 msgid "Channel photo has been removed"
-msgstr ""
+msgstr "Foto do grupo foi removida"
 
 #: ../app/qml/delegates/MessageChatDeletePhoto.qml:7
 msgid "%1 deleted the chat photo"
-msgstr ""
+msgstr "%1 apagou a foto do grupo"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:14
 msgid "%1 day"
@@ -294,20 +297,20 @@ msgstr ""
 #: ../app/qml/delegates/MessageChatUpgradeFrom.qml:4
 #: ../app/qml/delegates/MessageChatUpgradeTo.qml:4
 msgid "Group has been upgraded to Supergroup"
-msgstr ""
+msgstr "Grupo foi atualizado para Supergrupo"
 
 #: ../app/qml/delegates/MessageContactRegistered.qml:5
 msgid "%1 has joined Telegram!"
-msgstr ""
+msgstr "%1 juntou-se ao Telegram!"
 
 #: ../app/qml/delegates/MessageContentBase.qml:41
 msgid "Forwarded from %1"
-msgstr ""
+msgstr "Encaminhado de %1"
 
 #. TRANSLATORS: This is the duration of a phone call in hours:minutes:seconds format
 #: ../app/qml/delegates/MessageContentCall.qml:62
 msgid "Duration: %1:%2:%3"
-msgstr ""
+msgstr "Duração: %1:%2:%3"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:51
 msgid "Final result"
@@ -337,185 +340,187 @@ msgstr ""
 
 #: ../app/qml/delegates/MessageContentVoiceNote.qml:56
 msgid "Voice note"
-msgstr ""
+msgstr "Nota de voz"
 
 #: ../app/qml/delegates/MessageDateItem.qml:4
 msgid "Some date missing"
-msgstr ""
+msgstr "Alguma informação não foi encontrada"
 
 #: ../app/qml/delegates/MessageJoinByLink.qml:5
 msgid "%1 joined by invite link"
-msgstr ""
+msgstr "%1 juntou-se através de convite"
 
 #: ../app/qml/delegates/MessagePinMessage.qml:6
 #: ../app/qml/delegates/MessagePinMessage.qml:7 ../push/pushhelper.cpp:301
 msgid "%1 pinned a message"
-msgstr ""
+msgstr "%1 fixou uma mensagem"
 
 #: ../app/qml/delegates/MessageScreenshotTaken.qml:4
 msgid "A screenshot has been taken"
-msgstr ""
+msgstr "Uma captura de ecrã foi feita"
 
 #: ../app/qml/delegates/MessageUnavailable.qml:11
 msgid "Message Unavailable..."
-msgstr ""
+msgstr "Mensagem indisponível..."
 
 #: ../app/qml/delegates/MessageUnreadLabelItem.qml:4
 msgid "Missing label..."
-msgstr ""
+msgstr "Etiqueta em falta..."
 
 #: ../app/qml/delegates/MessageUnsupported.qml:4
 #: ../libs/qtdlib/messages/content/qtdmessageunsupported.cpp:13
 msgid "Unsupported message"
-msgstr ""
+msgstr "Mensagem não suportada"
 
 #: ../app/qml/delegates/NotImplementedYet.qml:12
 msgid "Unknown message type, see logfile for details..."
 msgstr ""
+"Tipo de mensagem desconhecida, verifique o ficheiro de log para mais "
+"pormenores..."
 
 #: ../app/qml/middleware/ChatMiddleware.qml:107
 msgid "Are you sure you want to clear the history?"
-msgstr ""
+msgstr "Tem certeza que deseja limpar o histórico?"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:108
 #: ../app/qml/pages/ChatListPage.qml:265
 msgid "Clear history"
-msgstr ""
+msgstr "Limpar histórico"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:119
 msgid "Are you sure you want to leave this chat?"
-msgstr ""
+msgstr "Tem certeza que deseja sair deste grupo?"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:120
 msgid "Leave"
-msgstr ""
+msgstr "Sair"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:136
 msgid "Join group"
-msgstr ""
+msgstr "Entrar no grupo"
 
 #: ../app/qml/middleware/ErrorsMiddleware.qml:19
 msgid "Close"
-msgstr ""
+msgstr "Fechar"
 
 #: ../app/qml/middleware/SettingsMiddleware.qml:17
 msgid "Are you sure you want to delete this proxy server?"
-msgstr ""
+msgstr "Tem certeza de que deseja apagar este servidor proxy?"
 
 #: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:182
 msgid "About"
-msgstr ""
+msgstr "Sobre"
 
 #. TRANSLATORS: Application name.
 #: ../app/qml/pages/AboutPage.qml:65 ../push/pushhelper.cpp:114
 #: teleports.desktop.in.h:1
 msgid "TELEports"
-msgstr ""
+msgstr "TELEports"
 
 #: ../app/qml/pages/AboutPage.qml:71
 msgid "Version %1"
-msgstr ""
+msgstr "Versão %1"
 
 #: ../app/qml/pages/AboutPage.qml:73
 msgid " (git# %1)"
-msgstr ""
+msgstr " (git# %1)"
 
 #: ../app/qml/pages/AboutPage.qml:92
 msgid "Get the source"
-msgstr ""
+msgstr "Obter o código fonte"
 
 #: ../app/qml/pages/AboutPage.qml:93
 msgid "Report issues"
-msgstr ""
+msgstr "Reportar problemas"
 
 #: ../app/qml/pages/AboutPage.qml:94
 msgid "Help translate"
-msgstr ""
+msgstr "Ajudar a traduzir"
 
 #: ../app/qml/pages/ChatInfoPage.qml:21
 msgid "Group Details"
-msgstr ""
+msgstr "Pormenores do grupo"
 
 #: ../app/qml/pages/ChatInfoPage.qml:21
 msgid "Profile"
-msgstr ""
+msgstr "Perfil"
 
 #: ../app/qml/pages/ChatInfoPage.qml:40
 msgid "Send message"
-msgstr ""
+msgstr "Enviar mensagem"
 
 #: ../app/qml/pages/ChatInfoPage.qml:60
 msgid "Edit user data and press Save"
-msgstr ""
+msgstr "Edite os seus dados e selecione Gravar"
 
 #: ../app/qml/pages/ChatInfoPage.qml:62
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:45
 msgid "Save"
-msgstr ""
+msgstr "Gravar"
 
 #: ../app/qml/pages/ChatInfoPage.qml:70
 msgid "Hidden Number"
-msgstr ""
+msgstr "Número oculto"
 
 #: ../app/qml/pages/ChatInfoPage.qml:80 ../app/qml/pages/UserListPage.qml:75
 msgid "First name"
-msgstr ""
+msgstr "Primeiro nome"
 
 #: ../app/qml/pages/ChatInfoPage.qml:89 ../app/qml/pages/UserListPage.qml:83
 msgid "Last name"
-msgstr ""
+msgstr "Apelido"
 
 #: ../app/qml/pages/ChatInfoPage.qml:128
 msgid "Notifications"
-msgstr ""
+msgstr "Notificações"
 
 #: ../app/qml/pages/ChatInfoPage.qml:157
 msgid "%1 group in common"
 msgid_plural "%1 groups in common"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 grupo em comum"
+msgstr[1] "%1 grupos em comum"
 
 #: ../app/qml/pages/ChatInfoPage.qml:182
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:15
 msgid "Encryption Key"
-msgstr ""
+msgstr "Chave de encriptação"
 
 #: ../app/qml/pages/ChatInfoPage.qml:200
 msgid "Set self-destruct timer"
-msgstr ""
+msgstr "Definir timer de autodestruição"
 
 #: ../app/qml/pages/ChatListPage.qml:42 ../app/qml/pages/ChatListPage.qml:138
 #: ../app/qml/pages/SettingsPage.qml:22
 msgid "Settings"
-msgstr ""
+msgstr "Configurações"
 
 #: ../app/qml/pages/ChatListPage.qml:65
 msgid "Search"
-msgstr ""
+msgstr "Procurar"
 
 #: ../app/qml/pages/ChatListPage.qml:114
 msgid "All"
-msgstr ""
+msgstr "Todos"
 
 #: ../app/qml/pages/ChatListPage.qml:114
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #: ../app/qml/pages/ChatListPage.qml:114
 msgid "Personal"
-msgstr ""
+msgstr "Pessoal"
 
 #: ../app/qml/pages/ChatListPage.qml:114
 msgid "Unread"
-msgstr ""
+msgstr "Não lido"
 
 #: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:83
 msgid "Saved Messages"
-msgstr ""
+msgstr "Mensagens gravadas"
 
 #: ../app/qml/pages/ChatListPage.qml:133 ../app/qml/pages/UserListPage.qml:19
 msgid "Contacts"
-msgstr ""
+msgstr "Contatos"
 
 #: ../app/qml/pages/ChatListPage.qml:152
 msgid "System"
@@ -539,11 +544,11 @@ msgstr ""
 
 #: ../app/qml/pages/ChatListPage.qml:260
 msgid "Leave chat"
-msgstr ""
+msgstr "Sair da conversa"
 
 #: ../app/qml/pages/ChatListPage.qml:276 ../app/qml/pages/UserListPage.qml:131
 msgid "Info"
-msgstr ""
+msgstr "Info"
 
 #: ../app/qml/pages/ChatListPage.qml:281
 msgid "Un/pin"
@@ -551,79 +556,81 @@ msgstr ""
 
 #: ../app/qml/pages/ChatListPage.qml:504
 msgid "Do you want to forward the selected messages to %1?"
-msgstr ""
+msgstr "Deseja reencaminhar as mensagens selecionadas para %1?"
 
 #: ../app/qml/pages/ChatListPage.qml:527
 msgid "Do you want to send the imported text to %1?"
-msgstr ""
+msgstr "Deseja enviar o texto importado para %1?"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:28
 msgid "Connecting"
-msgstr ""
+msgstr "A conectar"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:26
 msgid "Offline"
-msgstr ""
+msgstr "Offline"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:30
 #: ../libs/qtdlib/user/qtduserstatus.cpp:78
 msgid "Online"
-msgstr ""
+msgstr "Online"
 
 #: ../app/qml/pages/ConnectivityPage.qml:27
 msgid "Connecting To Proxy"
-msgstr ""
+msgstr "A conectar ao prox"
 
 #: ../app/qml/pages/ConnectivityPage.qml:29
 msgid "Updating"
-msgstr ""
+msgstr "A atualizar"
 
 #: ../app/qml/pages/ConnectivityPage.qml:35
 msgid "Connectivity"
-msgstr ""
+msgstr "Conetividade"
 
 #: ../app/qml/pages/ConnectivityPage.qml:73
 msgid "Telegram connectivity status:"
-msgstr ""
+msgstr "Estado de conexão com Telegram:"
 
 #: ../app/qml/pages/ConnectivityPage.qml:80
 msgid "Ubuntu Touch connectivity status:"
-msgstr ""
+msgstr "Estado de conexão do Ubuntu Touch:"
 
 #: ../app/qml/pages/ConnectivityPage.qml:87
 msgid "Ubuntu Touch bandwith limited"
-msgstr ""
+msgstr "Banda larga limitada Ubuntu Touch"
 
 #: ../app/qml/pages/ConnectivityPage.qml:87
 msgid "Ubuntu Touch bandwith not limited"
-msgstr ""
+msgstr "Banda larga não limitada Ubuntu Touch"
 
 #: ../app/qml/pages/LogoutPage.qml:14
 msgid "Good bye!"
-msgstr ""
+msgstr "Adeus!"
 
 #: ../app/qml/pages/LogoutPage.qml:27
 msgid "Disconnecting..."
-msgstr ""
+msgstr "A desconectar..."
 
 #: ../app/qml/pages/LogoutPage.qml:37
 msgid ""
 "The app will close automatically when the logout process ends.\n"
 "Please, don't close it manually!"
 msgstr ""
+"O app vai fechar automaticamente quando o processo de terminar.\n"
+"Por favor, não mate o app manualmente!"
 
 #: ../app/qml/pages/MessageListPage.qml:39
 msgid ", %1 online"
 msgid_plural ", %1 online"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] ", %1 online"
+msgstr[1] ", %1 online"
 
 #: ../app/qml/pages/MessageListPage.qml:101
 msgid "Telegram"
-msgstr ""
+msgstr "Telegram"
 
 #: ../app/qml/pages/MessageListPage.qml:226
 msgid "Unknown contact"
@@ -643,51 +650,51 @@ msgstr ""
 
 #: ../app/qml/pages/MessageListPage.qml:360
 msgid "You are not allowed to post in this channel"
-msgstr ""
+msgstr "Não tem permissão para conversar neste grupo"
 
 #: ../app/qml/pages/MessageListPage.qml:364
 msgid "Waiting for other party to accept the secret chat..."
-msgstr ""
+msgstr "À espera de outra pessoa aceitar o chat secreto..."
 
 #: ../app/qml/pages/MessageListPage.qml:366
 msgid "Secret chat has been closed"
-msgstr ""
+msgstr "Chat secreto foi fechado"
 
 #: ../app/qml/pages/MessageListPage.qml:374
 msgid "You left this group"
-msgstr ""
+msgstr "Saiu do grupo"
 
 #: ../app/qml/pages/MessageListPage.qml:377
 msgid "You have been banned"
-msgstr ""
+msgstr "Foi banido"
 
 #: ../app/qml/pages/MessageListPage.qml:380
 msgid "You are not allowed to post in this group"
-msgstr ""
+msgstr "Não tem permissão para postar neste grupo"
 
 #: ../app/qml/pages/MessageListPage.qml:384
 msgid "You can't write here. Reason unkown"
-msgstr ""
+msgstr "Não pode escrever aqui. Motivo desconhecido"
 
 #: ../app/qml/pages/MessageListPage.qml:407
 msgid "Join"
-msgstr ""
+msgstr "Entrar"
 
 #: ../app/qml/pages/MessageListPage.qml:533
 msgid "Type a message..."
-msgstr ""
+msgstr "Mensagem..."
 
 #: ../app/qml/pages/MessageListPage.qml:767
 msgid "<<< Swipe to cancel"
-msgstr ""
+msgstr "<<< Deslize para cancelar"
 
 #: ../app/qml/pages/MessageListPage.qml:877
 msgid "Do you want to share your location with %1?"
-msgstr ""
+msgstr "Deseja partilhar a sua localização com %1?"
 
 #: ../app/qml/pages/MessageListPage.qml:890
 msgid "Requesting location from OS..."
-msgstr ""
+msgstr "A requisitar localização do SO..."
 
 #: ../app/qml/pages/MessageListPage.qml:985
 msgid "Copied message link to clipboard!"
@@ -695,47 +702,49 @@ msgstr ""
 
 #: ../app/qml/pages/PickerPage.qml:16
 msgid "Content Picker"
-msgstr ""
+msgstr "Seletor de conteúdo"
 
 #: ../app/qml/pages/PreviewPage.qml:55
 msgid "Share"
-msgstr ""
+msgstr "Partilhar"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:19
 #: ../app/qml/pages/SettingsPage.qml:101
 msgid "Proxy Management"
-msgstr ""
+msgstr "Gestor de Proxy"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:38
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Add proxy server"
-msgstr ""
+msgstr "Adicionar servidor proxy"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:115
 msgid "Port: %1 Type: %2 Ping: %3ms"
-msgstr ""
+msgstr "Porta: %1 Tipo: %2 Ping: %3ms"
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
 "Check the image or the text. If they match with the ones on <b>%1</b>'s "
 "device, end-to-end cryptography is granted."
 msgstr ""
+"Verifique a imagem ou o texto. Se corresponderem com o que estão no "
+"dispositivo <b>%1</b>, a criptografia de ponta-a-ponta está garantida."
 
 #: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:183
 msgid "Logout"
-msgstr ""
+msgstr "Sair"
 
 #: ../app/qml/pages/SettingsPage.qml:85
 msgid "Delete account"
-msgstr ""
+msgstr "Apagar conta"
 
 #: ../app/qml/pages/SettingsPage.qml:117
 msgid "Connectivity status"
-msgstr ""
+msgstr "Estado de conexão"
 
 #: ../app/qml/pages/SettingsPage.qml:134
 msgid "Toggle message status indicators"
-msgstr ""
+msgstr "Alterar indicador de estado das mensagens"
 
 #: ../app/qml/pages/SettingsPage.qml:161
 msgid "Navigate through replied messages"
@@ -746,6 +755,8 @@ msgid ""
 "Warning: Logging out will delete all local data from this device, including "
 "secret chats. Are you still sure you want to log out?"
 msgstr ""
+"Aviso: Sair significará eliminar os dados locais deste dispositivo, "
+"incluindo as conversas secretas. Tem certeza que deseja sair?"
 
 #: ../app/qml/pages/SettingsPage.qml:191
 msgid ""
@@ -754,38 +765,41 @@ msgid ""
 "telegram cloud. Are you really really sure you want to delete your telegram "
 "account?"
 msgstr ""
+"Aviso: Apagar a conta vai eliminar todos os dados recebidos ou enviados "
+"desde que começou a utilizar o Telegram, exceto aqueles que guardou fora do "
+"Telegram. Deseja mesmo apagar a sua conta?"
 
 #: ../app/qml/pages/UserListPage.qml:38
 msgid "Add Contact"
-msgstr ""
+msgstr "Adicionar contato"
 
 #: ../app/qml/pages/UserListPage.qml:43
 msgid "Import Contact"
-msgstr ""
+msgstr "Importar contato"
 
 #: ../app/qml/pages/UserListPage.qml:55
 msgid "The contact will be added. First and last name are optional"
-msgstr ""
+msgstr "O contato será adicionado. Primeiro nome e apelido são opcionais"
 
 #: ../app/qml/pages/UserListPage.qml:57
 msgid "Add"
-msgstr ""
+msgstr "Adicionar"
 
 #: ../app/qml/pages/UserListPage.qml:67
 msgid "Phone no"
-msgstr ""
+msgstr "Número telefone"
 
 #: ../app/qml/pages/UserListPage.qml:136
 msgid "Secret Chat"
-msgstr ""
+msgstr "Conversa secreta"
 
 #: ../app/qml/pages/UserListPage.qml:213
 msgid "The contact will be deleted. Are you sure?"
-msgstr ""
+msgstr "O contato será apagado. Tem certeza?"
 
 #: ../app/qml/pages/WaitCodePage.qml:20
 msgid "Enter Code"
-msgstr ""
+msgstr "Insira o código"
 
 #: ../app/qml/pages/WaitCodePage.qml:41
 msgid "A code was sent via Telegram to your other devices."
@@ -801,7 +815,7 @@ msgstr ""
 
 #: ../app/qml/pages/WaitCodePage.qml:59
 msgid "Code"
-msgstr ""
+msgstr "Código"
 
 #: ../app/qml/pages/WaitCodePage.qml:73
 msgid ""
@@ -821,83 +835,84 @@ msgstr ""
 
 #: ../app/qml/pages/WaitPasswordPage.qml:18
 msgid "Enter Password"
-msgstr ""
+msgstr "Digite a sua palavra-passe"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:39
 msgid "Password"
-msgstr ""
+msgstr "Palavra-passe"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:57
 msgid "Password hint: %1"
-msgstr ""
+msgstr "Dica de palavra-passe: %1"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:62
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:98
 #: ../app/qml/pages/WaitRegistrationPage.qml:57
 msgid "Next..."
-msgstr ""
+msgstr "Próximo.."
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:17
 msgid "Enter Phone Number"
-msgstr ""
+msgstr "Insira o número de telefone"
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:54
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:64
 msgid "Phone number"
-msgstr ""
+msgstr "Número de telefone"
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:88
 msgid "Please confirm your country code and enter your phone number."
 msgstr ""
+"Por favor, confirme o código do seus país e informe o seu número de telefone."
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:92
 msgid "Manage Proxy Servers..."
-msgstr ""
+msgstr "Gerir Servidores Proxy..."
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:17
 msgid "Enter your Name"
-msgstr ""
+msgstr "Insira o seu nome"
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:38
 msgid "First Name"
-msgstr ""
+msgstr "Primeiro nome"
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:44
 msgid "Last Name"
-msgstr ""
+msgstr "Apelido"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Edit proxy server"
-msgstr ""
+msgstr "Editar servidor proxy"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:82
 msgid "Server:"
-msgstr ""
+msgstr "Servidor:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:88
 msgid "Port:"
-msgstr ""
+msgstr "Porta:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:93
 msgid "Type:"
-msgstr ""
+msgstr "Tipo:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:99
 msgid "Username:"
-msgstr ""
+msgstr "Nome de Utilizador:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:105
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:171
 msgid "Password:"
-msgstr ""
+msgstr "Palavra-passe:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:111
 msgid "Secret:"
-msgstr ""
+msgstr "Segredo:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:117
 msgid "HTTP only:"
-msgstr ""
+msgstr "Apenas HTTP:"
 
 #: ../app/qml/stores/AuthStateStore.qml:53
 msgid ""
@@ -907,65 +922,65 @@ msgstr ""
 
 #: ../app/qml/stores/AuthStateStore.qml:66
 msgid "Invalid phone number!"
-msgstr ""
+msgstr "Número de telefone inválido!"
 
 #: ../app/qml/stores/AuthStateStore.qml:73
 msgid "Invalid code!"
-msgstr ""
+msgstr "Código inválido!"
 
 #: ../app/qml/stores/AuthStateStore.qml:80
 msgid "Invalid password!"
-msgstr ""
+msgstr "Palavra-passe inválida!"
 
 #: ../app/qml/stores/AuthStateStore.qml:100
 msgid "Auth code not expected right now"
-msgstr ""
+msgstr "Código de autenticação inesperado"
 
 #: ../app/qml/stores/AuthStateStore.qml:106
 msgid "Oops! Internal error."
-msgstr ""
+msgstr "Oops! Erro interno."
 
 #: ../app/qml/stores/AuthStateStore.qml:132
 msgid "Registration not expected right now"
-msgstr ""
+msgstr "Código de registo não esperado"
 
 #: ../app/qml/stores/ChatStateStore.qml:44
 #: ../app/qml/stores/ChatStateStore.qml:50
 #: ../app/qml/stores/SettingsStore.qml:28
 msgid "Error"
-msgstr ""
+msgstr "Erro"
 
 #: ../app/qml/stores/ChatStateStore.qml:44
 msgid "No valid location received after 180 seconds!"
-msgstr ""
+msgstr "Sem localização válida recebida após 180 segundos!"
 
 #: ../app/qml/stores/ChatStateStore.qml:50
 msgid "Username <b>@%1</b> not found"
-msgstr ""
+msgstr "Nome de utilizador <b>@%1</b> não encontrado"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:12
 msgid "Push Registration Failed"
-msgstr ""
+msgstr "O registo no servidor push falhou"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:23
 msgid "No Ubuntu One"
-msgstr ""
+msgstr "Sem Ubuntu One"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:24
 msgid "Please connect to Ubuntu One to receive push notifications."
-msgstr ""
+msgstr "Por favor, conecte-se ao Ubuntu One para receber notificações."
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:208
 msgid "Deleted User"
-msgstr ""
+msgstr "Conta apagada"
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:349
 msgid "Draft:"
-msgstr ""
+msgstr "Rascunho:"
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:360
 msgid "Me"
-msgstr ""
+msgstr "Eu"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:7
 msgid "Doing something..."
@@ -973,11 +988,11 @@ msgstr ""
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:8
 msgid "is doing something..."
-msgstr ""
+msgstr "está a fazer alguma coisa..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:9
 msgid "are doing something..."
-msgstr ""
+msgstr "estão a fazer alguma coisa..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:37
 msgid "Choosing a contact..."
@@ -985,11 +1000,11 @@ msgstr ""
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:38
 msgid "is choosing a contact..."
-msgstr ""
+msgstr "está a escolher um contato..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:39
 msgid "are choosing a contact..."
-msgstr ""
+msgstr "estão a escolher um contato..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:46
 msgid "Recording a video..."
@@ -997,11 +1012,11 @@ msgstr ""
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
 msgid "is recording a video..."
-msgstr ""
+msgstr "está a gravar um vídeo..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:48
 msgid "are recording a video..."
-msgstr ""
+msgstr "estão a gravar um vídeo..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:55
 msgid "Choosing a location..."
@@ -1009,11 +1024,11 @@ msgstr ""
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:56
 msgid "is choosing a location..."
-msgstr ""
+msgstr "está a escolher a localização..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:57
 msgid "are choosing a location..."
-msgstr ""
+msgstr "estão a escolher a localização..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:64
 msgid "Recording a video note..."
@@ -1021,11 +1036,11 @@ msgstr ""
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:65
 msgid "is recording a video note..."
-msgstr ""
+msgstr "está a gravar uma nota em vídeo..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:66
 msgid "are recording a video note..."
-msgstr ""
+msgstr "estão a gravar uma nota em vídeo..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:73
 msgid "Recording a voice note..."
@@ -1033,11 +1048,11 @@ msgstr ""
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:74
 msgid "is recording a voice note..."
-msgstr ""
+msgstr "está a gravar um áudio..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:75
 msgid "are recording a voice note..."
-msgstr ""
+msgstr "estão a gravar um áudio..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:82
 msgid "Starting a game..."
@@ -1045,11 +1060,11 @@ msgstr ""
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:83
 msgid "is starting a game..."
-msgstr ""
+msgstr "está a começar um jogo..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:84
 msgid "are starting a game..."
-msgstr ""
+msgstr "estão a começar um jogo..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:91
 msgid "Typing..."
@@ -1057,11 +1072,11 @@ msgstr ""
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:92
 msgid "is typing..."
-msgstr ""
+msgstr "está a digitar..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:93
 msgid "are typing..."
-msgstr ""
+msgstr "estão a digitar..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:100
 msgid "Uploading a document..."
@@ -1069,11 +1084,11 @@ msgstr ""
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:101
 msgid "is uploading a document..."
-msgstr ""
+msgstr "está a enviar um documento..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:102
 msgid "are uploading a document..."
-msgstr ""
+msgstr "estão a enviar um documento..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:109
 msgid "Uploading a photo..."
@@ -1081,11 +1096,11 @@ msgstr ""
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:110
 msgid "is uploading a photo..."
-msgstr ""
+msgstr "está a enviar uma imagem..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:111
 msgid "are uploading a photo..."
-msgstr ""
+msgstr "estão a enviar uma imagem..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:118
 msgid "Uploading a video..."
@@ -1093,11 +1108,11 @@ msgstr ""
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:119
 msgid "is uploading a video..."
-msgstr ""
+msgstr "está a enviar um vídeo..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:120
 msgid "are uploading a video..."
-msgstr ""
+msgstr "estão a enviar um vídeo..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:127
 msgid "Uploading a video note..."
@@ -1105,11 +1120,11 @@ msgstr ""
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:128
 msgid "is uploading a video note..."
-msgstr ""
+msgstr "estão a enviar uma nota em vídeo..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:129
 msgid "are uploading a video note..."
-msgstr ""
+msgstr "estão a enviar uma nota em vídeo..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:136
 msgid "Uploading a voice note..."
@@ -1117,11 +1132,11 @@ msgstr ""
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:137
 msgid "is uploading a voice note..."
-msgstr ""
+msgstr "está a enviar um áudio..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:138
 msgid "are uploading a voice note..."
-msgstr ""
+msgstr "estão a enviar um áudio..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:145
 msgid "Choosing a sticker..."
@@ -1129,11 +1144,11 @@ msgstr ""
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:146
 msgid "is choosing a sticker..."
-msgstr ""
+msgstr "está a escolher uma figurinha..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:147
 msgid "are choosing a sticker..."
-msgstr ""
+msgstr "estão a escolher uma figurinha..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:154
 msgid "Recording audio..."
@@ -1141,11 +1156,11 @@ msgstr ""
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:155
 msgid "is recording audio..."
-msgstr ""
+msgstr "está a gravar áudio..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:156
 msgid "are recording audio..."
-msgstr ""
+msgstr "estão a gravar áudio..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:163
 msgid "Uploading audio..."
@@ -1153,11 +1168,11 @@ msgstr ""
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:164
 msgid "is uploading audio..."
-msgstr ""
+msgstr "está a enviar áudio..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:165
 msgid "are uploading audio..."
-msgstr ""
+msgstr "estão a enviar áudio..."
 
 #: ../libs/qtdlib/chat/qtdchatlistmodel.cpp:443
 msgid "Maximum number of pinned chat exceeded"
@@ -1165,336 +1180,336 @@ msgstr ""
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF"
-msgstr ""
+msgstr "GIF"
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF,"
-msgstr ""
+msgstr "GIF,"
 
 #: ../libs/qtdlib/messages/content/qtdmessagebasicgroupchatcreate.cpp:24
 #: ../libs/qtdlib/messages/content/qtdmessagesupergroupchatcreate.cpp:23
 msgid "created this group"
-msgstr ""
+msgstr "criou este grupo"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:68
 msgid "Call Declined"
-msgstr ""
+msgstr "Chamada rejeitada"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:71
 msgid "Call Disconnected"
-msgstr ""
+msgstr "Chamada desconectada"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:74
 msgid "Call Ended"
-msgstr ""
+msgstr "Chamada encerrada"
 
 #. TRANSLATORS: This is a duration in hours:minutes:seconds format - only arrange the order, do not translate!
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:78
 msgid "%1:%2:%3"
-msgstr ""
+msgstr "%1:%2:%3"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:79
 msgid "Outgoing Call (%1)"
-msgstr ""
+msgstr "Chamada efetuada (%1)"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:80
 msgid "Incoming Call (%1)"
-msgstr ""
+msgstr "Chamada recebida (%1)"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:83
 msgid "Cancelled Call"
-msgstr ""
+msgstr "Chamada cancelada"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:83
 msgid "Missed Call"
-msgstr ""
+msgstr "Chamada perdida"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:86
 msgid "Call"
-msgstr ""
+msgstr "Chamada"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
 msgid "added one or more members"
-msgstr ""
+msgstr "adicionou um ou mais membros"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
 msgid "joined the group"
-msgstr ""
+msgstr "juntou-se ao grupo"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatchangephoto.cpp:21
 msgid "changed the chat photo"
-msgstr ""
+msgstr "alterou a foto do grupo"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatchangetitle.cpp:19
 msgid "changed the chat title"
-msgstr ""
+msgstr "alterou o título da conversa"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletemember.cpp:32
 msgid "left the group"
-msgstr ""
+msgstr "saiu do grupo"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletemember.cpp:32
 msgid "removed a member"
-msgstr ""
+msgstr "removeu um membro"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletephoto.cpp:8
 msgid "deleted the chat photo"
-msgstr ""
+msgstr "apagou a foto da conversa"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatjoinbylink.cpp:8
 msgid "joined the group via the public link"
-msgstr ""
+msgstr "juntou-se ao grupo via ligação pública"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetmessageautodeletetime.cpp:67
 msgid "Self-destruct timer was set"
-msgstr ""
+msgstr "Timer de autodestruição foi configurado"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatupgradefrom.cpp:30
 #: ../libs/qtdlib/messages/content/qtdmessagechatupgradeto.cpp:30
 msgid "upgraded to supergroup"
-msgstr ""
+msgstr "atualizado para supergrupo"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecontact.cpp:19
 msgid "Contact"
-msgstr ""
+msgstr "Contato"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecontactregistered.cpp:9
 msgid "has joined Telegram!"
-msgstr ""
+msgstr "juntou-se ao Telegram!"
 
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:19
 msgid "Today"
-msgstr ""
+msgstr "Hoje"
 
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:21
 msgid "Yesterday"
-msgstr ""
+msgstr "Ontem"
 
 #. TRANSLATORS: String in date separator label. For messages within a week: full weekday name
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:24
 msgid "dddd"
-msgstr ""
+msgstr "dddd"
 
 #. TRANSLATORS: String in date separator label. For messages of pas years: date number, month name and year
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:27
 msgid "dd MMMM yyyy"
-msgstr ""
+msgstr "dd MMMM yyyy"
 
 #. TRANSLATORS: String in date separator label. For messages older that a week but within the current year: date number and month name
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:30
 msgid "dd MMMM"
-msgstr ""
+msgstr "dd MMMM"
 
 #: ../libs/qtdlib/messages/content/qtdmessagelocation.cpp:20
 msgid "Location"
-msgstr ""
+msgstr "Localização"
 
 #: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:28
 msgid "Photo"
-msgstr ""
+msgstr "Foto"
 
 #: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:28
 msgid "Photo,"
-msgstr ""
+msgstr "Foto,"
 
 #: ../libs/qtdlib/messages/content/qtdmessagepinmessage.cpp:20
 msgid "Pinned Message"
-msgstr ""
+msgstr "Mensagem fixada"
 
 #: ../libs/qtdlib/messages/content/qtdmessagesticker.cpp:33
 msgid "Sticker"
-msgstr ""
+msgstr "Figurinha"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:27
 msgid "Video"
-msgstr ""
+msgstr "Vídeo"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:27
 msgid "Video,"
-msgstr ""
+msgstr "Vídeo,"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevideonote.cpp:27
 msgid "Video message"
-msgstr ""
+msgstr "Mensagem de vídeo"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:32
 msgid "Voice message"
-msgstr ""
+msgstr "Mensagem de voz"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:32
 msgid "Voice message,"
-msgstr ""
+msgstr "Mensagem de voz,"
 
 #: ../libs/qtdlib/messages/forwardinfo/qtdmessageforwardinfo.cpp:61
 msgid "Unknown origin"
-msgstr ""
+msgstr "Origem desconhecida"
 
 #: ../libs/qtdlib/messages/qtdmessagecontentfactory.cpp:134
 msgid "Unimplemented:"
-msgstr ""
+msgstr "Não implementado:"
 
 #: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:260
 msgid "Unread Messages"
-msgstr ""
+msgstr "Mensagens não lidas"
 
 #: ../libs/qtdlib/user/qtduser.cpp:251
 msgid "Bot"
-msgstr ""
+msgstr "Bot"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:28
 msgid "Last seen one month ago"
-msgstr ""
+msgstr "Visto por último há um mês"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:39
 msgid "Last seen one week ago"
-msgstr ""
+msgstr "Visto por último há uma semana"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:55
 msgid "Last seen "
-msgstr ""
+msgstr "Visto pela última vez "
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:55
 msgid "dd.MM.yy hh:mm"
-msgstr ""
+msgstr "dd.MM.yy hh:mm"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:96
 msgid "Seen recently"
-msgstr ""
+msgstr "Visto recentemente"
 
 #: ../push/pushhelper.cpp:124
 msgid "sent you a message"
-msgstr ""
+msgstr "enviou-lhe uma mensagem"
 
 #: ../push/pushhelper.cpp:128
 msgid "sent you a photo"
-msgstr ""
+msgstr "enviou-lhe uma foto"
 
 #: ../push/pushhelper.cpp:132
 msgid "sent you a sticker"
-msgstr ""
+msgstr "enviou-lhe uma figurinha"
 
 #: ../push/pushhelper.cpp:136
 msgid "sent you a video"
-msgstr ""
+msgstr "enviou-lhe um vídeo"
 
 #: ../push/pushhelper.cpp:140
 msgid "sent you a document"
-msgstr ""
+msgstr "enviou-lhe um documento"
 
 #: ../push/pushhelper.cpp:144
 msgid "sent you an audio message"
-msgstr ""
+msgstr "enviou-lhe um áudio"
 
 #: ../push/pushhelper.cpp:148
 msgid "sent you a voice message"
-msgstr ""
+msgstr "enviou-lhe uma mensagem de voz"
 
 #: ../push/pushhelper.cpp:152
 msgid "shared a contact with you"
-msgstr ""
+msgstr "partilhou um contato consigo"
 
 #: ../push/pushhelper.cpp:156
 msgid "sent you a map"
-msgstr ""
+msgstr "enviou-lhe  um mapa"
 
 #: ../push/pushhelper.cpp:161
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: ../push/pushhelper.cpp:166
 msgid "%1 sent a message to the group"
-msgstr ""
+msgstr "%1 enviou uma mensagem ao grupo"
 
 #: ../push/pushhelper.cpp:171
 msgid "%1 sent a photo to the group"
-msgstr ""
+msgstr "%1 enviou uma foto ao grupo"
 
 #: ../push/pushhelper.cpp:176
 msgid "%1 sent a sticker to the group"
-msgstr ""
+msgstr "%1 enviou uma figurinha ao grupo"
 
 #: ../push/pushhelper.cpp:181
 msgid "%1 sent a video to the group"
-msgstr ""
+msgstr "%1 enviou um vídeo ao grupo"
 
 #: ../push/pushhelper.cpp:186
 msgid "%1 sent a document to the group"
-msgstr ""
+msgstr "%1 enviou um documento ao grupo"
 
 #: ../push/pushhelper.cpp:191
 msgid "%1 sent a voice message to the group"
-msgstr ""
+msgstr "%1 enviou um mensagem de voz ao grupo"
 
 #: ../push/pushhelper.cpp:196
 msgid "%1 sent a GIF to the group"
-msgstr ""
+msgstr "%1 enviou um GIF ao grupo"
 
 #: ../push/pushhelper.cpp:201
 msgid "%1 sent a contact to the group"
-msgstr ""
+msgstr "%1 enviou um contato ao grupo"
 
 #: ../push/pushhelper.cpp:206
 msgid "%1 sent a map to the group"
-msgstr ""
+msgstr "%1 enviou um mapa ao grupo"
 
 #: ../push/pushhelper.cpp:211 ../push/pushhelper.cpp:232
 msgid "%1 invited you to the group"
-msgstr ""
+msgstr "%1 convidou-o para o grupo"
 
 #: ../push/pushhelper.cpp:216
 msgid "%1 changed group name"
-msgstr ""
+msgstr "%1 alterou o nome do grupo"
 
 #: ../push/pushhelper.cpp:221
 msgid "%1 changed group photo"
-msgstr ""
+msgstr "%1 alterou a foto do grupo"
 
 #. TRANSLATORS: Notification message saying: person A invited person B (to a group)
 #: ../push/pushhelper.cpp:227
 msgid "%1 invited %2"
-msgstr ""
+msgstr "%1 convidou %2"
 
 #: ../push/pushhelper.cpp:243
 msgid "%1 removed you from the group"
-msgstr ""
+msgstr "%1 removeu-o do grupo"
 
 #: ../push/pushhelper.cpp:248
 msgid "%1 has left the group"
-msgstr ""
+msgstr "%1 saiu do grupo"
 
 #: ../push/pushhelper.cpp:253
 msgid "%1 has returned to the group"
-msgstr ""
+msgstr "%1 voltou ao grupo"
 
 #. TRANSLATORS: This format string tells location, like: @ McDonals, New York
 #: ../push/pushhelper.cpp:258
 msgid "@ %1"
-msgstr ""
+msgstr "@ %1"
 
 #. TRANSLATORS: This format string tells who has checked in (in a geographical location).
 #: ../push/pushhelper.cpp:260
 msgid "%1 has checked-in"
-msgstr ""
+msgstr "%1 entrou"
 
 #. TRANSLATORS: This format string tells who has just joined Telegram.
 #: ../push/pushhelper.cpp:266
 msgid "%1 joined Telegram!"
-msgstr ""
+msgstr "%1 juntou-se ao Telegram!"
 
 #: ../push/pushhelper.cpp:271 ../push/pushhelper.cpp:277
 msgid "New login from unrecognized device"
-msgstr ""
+msgstr "Novo login através de um dispositivo desconhecido"
 
 #. TRANSLATORS: This format string indicates new login of: (device name) at (location).
 #: ../push/pushhelper.cpp:276
 msgid "%1 @ %2"
-msgstr ""
+msgstr "%1 @ %2"
 
 #: ../push/pushhelper.cpp:281
 msgid "updated profile photo"
-msgstr ""
+msgstr "atualizou a foto de perfil"
 
 #: ../push/pushhelper.cpp:286 ../push/pushhelper.cpp:291
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
-msgstr ""
+msgstr "Tem uma nova mensagem"
