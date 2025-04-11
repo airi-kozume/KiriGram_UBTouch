@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-07-19 04:14+0000\n"
+"POT-Creation-Date: 2024-12-13 12:05+0000\n"
 "PO-Revision-Date: 2024-11-30 03:42+0000\n"
 "Last-Translator: Steve <steve.kueffer.ch@gmail.com>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/ubports/teleports/"
@@ -22,6 +22,24 @@ msgstr ""
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
 msgstr "Retour"
+
+#: ../app/qml/components/BlockChatDialog.qml:9
+msgid "Handle Chat"
+msgstr ""
+
+#: ../app/qml/components/BlockChatDialog.qml:27
+msgid "Block chat"
+msgstr ""
+
+#: ../app/qml/components/BlockChatDialog.qml:47
+msgid "Report chat"
+msgstr ""
+
+#: ../app/qml/components/BlockChatDialog.qml:67
+#, fuzzy
+#| msgid "Delete account"
+msgid "Delete chat"
+msgstr "Supprimer le compte"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -111,7 +129,7 @@ msgstr[1] "Souhaitez-vous envoyer les fichiers?"
 #: ../app/qml/components/SendMediaDialog.qml:22
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:529
-#: ../app/qml/pages/MessageListPage.qml:879
+#: ../app/qml/pages/MessageListPage.qml:932
 msgid "Send"
 msgstr "Envoyer"
 
@@ -516,7 +534,7 @@ msgstr "Personnel"
 msgid "Unread"
 msgstr "Non lu"
 
-#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:83
+#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:85
 msgid "Saved Messages"
 msgstr "Messages enregistrés"
 
@@ -635,72 +653,95 @@ msgstr[1] ", %1 connecté(e)s"
 msgid "Telegram"
 msgstr "Telegram"
 
-#: ../app/qml/pages/MessageListPage.qml:226
+#: ../app/qml/pages/MessageListPage.qml:229
 msgid "Unknown contact"
 msgstr "Contact inconnu"
 
-#: ../app/qml/pages/MessageListPage.qml:228
+#: ../app/qml/pages/MessageListPage.qml:232
 msgid "You were added to an unknown chat"
 msgstr "Vous avez été ajouté à une conversation inconnue"
 
-#: ../app/qml/pages/MessageListPage.qml:242
+#: ../app/qml/pages/MessageListPage.qml:234
+#, fuzzy
+#| msgid "You were added to an unknown chat"
+msgid "You were added to a location based supergroup"
+msgstr "Vous avez été ajouté à une conversation inconnue"
+
+#: ../app/qml/pages/MessageListPage.qml:245
+#: ../app/qml/pages/MessageListPage.qml:293
 msgid "Add to contacts"
 msgstr "Ajouter aux contacts"
 
-#: ../app/qml/pages/MessageListPage.qml:244
+#: ../app/qml/pages/MessageListPage.qml:247
+#, fuzzy
+#| msgid "Report issues"
+msgid "Report/block user"
+msgstr "Signaler les problèmes"
+
+#: ../app/qml/pages/MessageListPage.qml:249
 msgid "Report spam and leave"
 msgstr "Signaler le spam et quitter"
 
-#: ../app/qml/pages/MessageListPage.qml:360
+#: ../app/qml/pages/MessageListPage.qml:251
+#, fuzzy
+#| msgid "Report spam and leave"
+msgid "Report and leave"
+msgstr "Signaler le spam et quitter"
+
+#: ../app/qml/pages/MessageListPage.qml:402
 msgid "You are not allowed to post in this channel"
 msgstr "Vous n'êtes pas autorisé à publier sur cette chaîne"
 
-#: ../app/qml/pages/MessageListPage.qml:364
+#: ../app/qml/pages/MessageListPage.qml:406
 msgid "Waiting for other party to accept the secret chat..."
 msgstr ""
 "Attente de l'acceptation de la discussion secrète par les autres membres..."
 
-#: ../app/qml/pages/MessageListPage.qml:366
+#: ../app/qml/pages/MessageListPage.qml:408
 msgid "Secret chat has been closed"
 msgstr "La discussion secrète a été fermée"
 
-#: ../app/qml/pages/MessageListPage.qml:374
+#: ../app/qml/pages/MessageListPage.qml:416
 msgid "You left this group"
 msgstr "Vous avez quitté ce groupe"
 
-#: ../app/qml/pages/MessageListPage.qml:377
+#: ../app/qml/pages/MessageListPage.qml:419
 msgid "You have been banned"
 msgstr "Vous avez été banni"
 
-#: ../app/qml/pages/MessageListPage.qml:380
+#: ../app/qml/pages/MessageListPage.qml:422
 msgid "You are not allowed to post in this group"
 msgstr "Vous n'êtes pas autorisé(e) à poster dans ce groupe"
 
-#: ../app/qml/pages/MessageListPage.qml:384
+#: ../app/qml/pages/MessageListPage.qml:426
 msgid "You can't write here. Reason unkown"
 msgstr "Vous ne pouvez pas écrire ici. Raison inconnue"
 
-#: ../app/qml/pages/MessageListPage.qml:407
+#: ../app/qml/pages/MessageListPage.qml:437
+msgid "Unblock"
+msgstr ""
+
+#: ../app/qml/pages/MessageListPage.qml:460
 msgid "Join"
 msgstr "Rejoindre"
 
-#: ../app/qml/pages/MessageListPage.qml:533
+#: ../app/qml/pages/MessageListPage.qml:586
 msgid "Type a message..."
 msgstr "Saisissez un message..."
 
-#: ../app/qml/pages/MessageListPage.qml:767
+#: ../app/qml/pages/MessageListPage.qml:820
 msgid "<<< Swipe to cancel"
 msgstr "<<< Glisser pour annuler"
 
-#: ../app/qml/pages/MessageListPage.qml:877
+#: ../app/qml/pages/MessageListPage.qml:930
 msgid "Do you want to share your location with %1?"
 msgstr "Voulez-vous partager votre position avec %1 ?"
 
-#: ../app/qml/pages/MessageListPage.qml:890
+#: ../app/qml/pages/MessageListPage.qml:943
 msgid "Requesting location from OS..."
 msgstr "Demande de la position au système d'exploitation..."
 
-#: ../app/qml/pages/MessageListPage.qml:985
+#: ../app/qml/pages/MessageListPage.qml:1038
 msgid "Copied message link to clipboard!"
 msgstr "Lien copié dans le presse-papier !"
 
@@ -985,15 +1026,15 @@ msgstr "Aucune connexion à Ubuntu One"
 msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr "Veuillez vous connecter à Ubuntu One pour recevoir des notifications."
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:208
+#: ../libs/qtdlib/chat/qtdchat.cpp:88 ../libs/qtdlib/user/qtduser.cpp:208
 msgid "Deleted User"
 msgstr "Utilisateur supprimé"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:349
+#: ../libs/qtdlib/chat/qtdchat.cpp:355
 msgid "Draft:"
 msgstr "Brouillon :"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:360
+#: ../libs/qtdlib/chat/qtdchat.cpp:366
 msgid "Me"
 msgstr "Moi"
 
@@ -1363,7 +1404,7 @@ msgstr "Origine inconnue"
 msgid "Unimplemented:"
 msgstr "Non implémenté :"
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:260
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:261
 msgid "Unread Messages"
 msgstr "Messages non lus"
 

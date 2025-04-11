@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-07-19 04:14+0000\n"
+"POT-Creation-Date: 2024-12-13 12:05+0000\n"
 "PO-Revision-Date: 2025-03-15 08:11+0000\n"
 "Last-Translator: Jozef Mlich <jmlich83@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/ubports/teleports/"
@@ -22,6 +22,24 @@ msgstr ""
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
 msgstr "Zpět"
+
+#: ../app/qml/components/BlockChatDialog.qml:9
+msgid "Handle Chat"
+msgstr ""
+
+#: ../app/qml/components/BlockChatDialog.qml:27
+msgid "Block chat"
+msgstr ""
+
+#: ../app/qml/components/BlockChatDialog.qml:47
+msgid "Report chat"
+msgstr ""
+
+#: ../app/qml/components/BlockChatDialog.qml:67
+#, fuzzy
+#| msgid "Delete account"
+msgid "Delete chat"
+msgstr "Smazat účet"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -108,7 +126,7 @@ msgstr[1] "Chcete odeslat soubory?"
 #: ../app/qml/components/SendMediaDialog.qml:22
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:529
-#: ../app/qml/pages/MessageListPage.qml:879
+#: ../app/qml/pages/MessageListPage.qml:932
 msgid "Send"
 msgstr "Odeslat"
 
@@ -512,7 +530,7 @@ msgstr "Osobní"
 msgid "Unread"
 msgstr "Nepřečtené"
 
-#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:83
+#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:85
 msgid "Saved Messages"
 msgstr "Uložené zprávy"
 
@@ -630,71 +648,94 @@ msgstr[1] ", %1 připojení"
 msgid "Telegram"
 msgstr "Telegram"
 
-#: ../app/qml/pages/MessageListPage.qml:226
+#: ../app/qml/pages/MessageListPage.qml:229
 msgid "Unknown contact"
 msgstr "Neznámý kontakt"
 
-#: ../app/qml/pages/MessageListPage.qml:228
+#: ../app/qml/pages/MessageListPage.qml:232
 msgid "You were added to an unknown chat"
 msgstr "Byli jste přidáni do neznámého chatu"
 
-#: ../app/qml/pages/MessageListPage.qml:242
+#: ../app/qml/pages/MessageListPage.qml:234
+#, fuzzy
+#| msgid "You were added to an unknown chat"
+msgid "You were added to a location based supergroup"
+msgstr "Byli jste přidáni do neznámého chatu"
+
+#: ../app/qml/pages/MessageListPage.qml:245
+#: ../app/qml/pages/MessageListPage.qml:293
 msgid "Add to contacts"
 msgstr "Přidat ke kontaktům"
 
-#: ../app/qml/pages/MessageListPage.qml:244
+#: ../app/qml/pages/MessageListPage.qml:247
+#, fuzzy
+#| msgid "Report issues"
+msgid "Report/block user"
+msgstr "Nahlásit problémy"
+
+#: ../app/qml/pages/MessageListPage.qml:249
 msgid "Report spam and leave"
 msgstr "Nahlaste spam a odejděte"
 
-#: ../app/qml/pages/MessageListPage.qml:360
+#: ../app/qml/pages/MessageListPage.qml:251
+#, fuzzy
+#| msgid "Report spam and leave"
+msgid "Report and leave"
+msgstr "Nahlaste spam a odejděte"
+
+#: ../app/qml/pages/MessageListPage.qml:402
 msgid "You are not allowed to post in this channel"
 msgstr "Nemáte oprávněni k zasílání zpráv na tomto kanále"
 
-#: ../app/qml/pages/MessageListPage.qml:364
+#: ../app/qml/pages/MessageListPage.qml:406
 msgid "Waiting for other party to accept the secret chat..."
 msgstr "Čeká se na přijetí skrytého chatování příjemcem…"
 
-#: ../app/qml/pages/MessageListPage.qml:366
+#: ../app/qml/pages/MessageListPage.qml:408
 msgid "Secret chat has been closed"
 msgstr "Skrytý chat byl ukončen"
 
-#: ../app/qml/pages/MessageListPage.qml:374
+#: ../app/qml/pages/MessageListPage.qml:416
 msgid "You left this group"
 msgstr "Tuto skupinu jste opustili"
 
-#: ../app/qml/pages/MessageListPage.qml:377
+#: ../app/qml/pages/MessageListPage.qml:419
 msgid "You have been banned"
 msgstr "Byl jste zablokován"
 
-#: ../app/qml/pages/MessageListPage.qml:380
+#: ../app/qml/pages/MessageListPage.qml:422
 msgid "You are not allowed to post in this group"
 msgstr "Nemáte oprávněni k zasílání zpráv v této skupině"
 
-#: ../app/qml/pages/MessageListPage.qml:384
+#: ../app/qml/pages/MessageListPage.qml:426
 msgid "You can't write here. Reason unkown"
 msgstr "Nemáte oprávnění sem psát. Důvod neznámý"
 
-#: ../app/qml/pages/MessageListPage.qml:407
+#: ../app/qml/pages/MessageListPage.qml:437
+msgid "Unblock"
+msgstr ""
+
+#: ../app/qml/pages/MessageListPage.qml:460
 msgid "Join"
 msgstr "Připojit se"
 
-#: ../app/qml/pages/MessageListPage.qml:533
+#: ../app/qml/pages/MessageListPage.qml:586
 msgid "Type a message..."
 msgstr "Napište zprávu…"
 
-#: ../app/qml/pages/MessageListPage.qml:767
+#: ../app/qml/pages/MessageListPage.qml:820
 msgid "<<< Swipe to cancel"
 msgstr "<<< Pro zrušení přetáhněte"
 
-#: ../app/qml/pages/MessageListPage.qml:877
+#: ../app/qml/pages/MessageListPage.qml:930
 msgid "Do you want to share your location with %1?"
 msgstr "Přejete si sdílet vaši polohu s %1?"
 
-#: ../app/qml/pages/MessageListPage.qml:890
+#: ../app/qml/pages/MessageListPage.qml:943
 msgid "Requesting location from OS..."
 msgstr "Vyžadována poloha od operačního systému…"
 
-#: ../app/qml/pages/MessageListPage.qml:985
+#: ../app/qml/pages/MessageListPage.qml:1038
 msgid "Copied message link to clipboard!"
 msgstr "Odkaz na zprávu byl zkopírovaný do schránky!"
 
@@ -973,15 +1014,15 @@ msgstr "Chybí Ubuntu One účet"
 msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr "Pro příjem oznámení se připojte k Ubuntu One účtu."
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:208
+#: ../libs/qtdlib/chat/qtdchat.cpp:88 ../libs/qtdlib/user/qtduser.cpp:208
 msgid "Deleted User"
 msgstr "Smazaný uživatel"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:349
+#: ../libs/qtdlib/chat/qtdchat.cpp:355
 msgid "Draft:"
 msgstr "Koncept:"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:360
+#: ../libs/qtdlib/chat/qtdchat.cpp:366
 msgid "Me"
 msgstr "Já"
 
@@ -1351,7 +1392,7 @@ msgstr "Neznámý původ"
 msgid "Unimplemented:"
 msgstr "Neimplementováno:"
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:260
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:261
 msgid "Unread Messages"
 msgstr "Nepřečtené zprávy"
 

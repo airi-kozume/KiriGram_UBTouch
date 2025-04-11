@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-07-19 04:14+0000\n"
+"POT-Creation-Date: 2024-12-13 12:05+0000\n"
 "PO-Revision-Date: 2023-10-27 09:27+0000\n"
 "Last-Translator: Lundrin <berenyi.vilmos@tutanota.com>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/ubports/"
@@ -22,6 +22,24 @@ msgstr ""
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
 msgstr "Vissza"
+
+#: ../app/qml/components/BlockChatDialog.qml:9
+msgid "Handle Chat"
+msgstr ""
+
+#: ../app/qml/components/BlockChatDialog.qml:27
+msgid "Block chat"
+msgstr ""
+
+#: ../app/qml/components/BlockChatDialog.qml:47
+msgid "Report chat"
+msgstr ""
+
+#: ../app/qml/components/BlockChatDialog.qml:67
+#, fuzzy
+#| msgid "Delete account"
+msgid "Delete chat"
+msgstr "Fiók törlése"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -108,7 +126,7 @@ msgstr[1] ""
 #: ../app/qml/components/SendMediaDialog.qml:22
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:529
-#: ../app/qml/pages/MessageListPage.qml:879
+#: ../app/qml/pages/MessageListPage.qml:932
 msgid "Send"
 msgstr "Küldés"
 
@@ -520,7 +538,7 @@ msgstr "Személyes"
 msgid "Unread"
 msgstr "Olvasatlan"
 
-#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:83
+#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:85
 msgid "Saved Messages"
 msgstr "Mentett üzenetek"
 
@@ -638,71 +656,94 @@ msgstr[1] ", %1 elérhető"
 msgid "Telegram"
 msgstr "Telegram"
 
-#: ../app/qml/pages/MessageListPage.qml:226
+#: ../app/qml/pages/MessageListPage.qml:229
 msgid "Unknown contact"
 msgstr "Ismeretlen névjegy"
 
-#: ../app/qml/pages/MessageListPage.qml:228
+#: ../app/qml/pages/MessageListPage.qml:232
 msgid "You were added to an unknown chat"
 msgstr "Hozzáadtak egy ismeretlen csevegéshez"
 
-#: ../app/qml/pages/MessageListPage.qml:242
+#: ../app/qml/pages/MessageListPage.qml:234
+#, fuzzy
+#| msgid "You were added to an unknown chat"
+msgid "You were added to a location based supergroup"
+msgstr "Hozzáadtak egy ismeretlen csevegéshez"
+
+#: ../app/qml/pages/MessageListPage.qml:245
+#: ../app/qml/pages/MessageListPage.qml:293
 msgid "Add to contacts"
 msgstr "Hozzáadás a névjegyekhez"
 
-#: ../app/qml/pages/MessageListPage.qml:244
+#: ../app/qml/pages/MessageListPage.qml:247
+#, fuzzy
+#| msgid "Report issues"
+msgid "Report/block user"
+msgstr "Hiba jelentése"
+
+#: ../app/qml/pages/MessageListPage.qml:249
 msgid "Report spam and leave"
 msgstr "Spam jelentése és kilépés"
 
-#: ../app/qml/pages/MessageListPage.qml:360
+#: ../app/qml/pages/MessageListPage.qml:251
+#, fuzzy
+#| msgid "Report spam and leave"
+msgid "Report and leave"
+msgstr "Spam jelentése és kilépés"
+
+#: ../app/qml/pages/MessageListPage.qml:402
 msgid "You are not allowed to post in this channel"
 msgstr "Ezen a csatornán nem írhat"
 
-#: ../app/qml/pages/MessageListPage.qml:364
+#: ../app/qml/pages/MessageListPage.qml:406
 msgid "Waiting for other party to accept the secret chat..."
 msgstr "Várakozás, amíg a másik fél elfogadja a titkos chatet..."
 
-#: ../app/qml/pages/MessageListPage.qml:366
+#: ../app/qml/pages/MessageListPage.qml:408
 msgid "Secret chat has been closed"
 msgstr "A titkos chat bezárult"
 
-#: ../app/qml/pages/MessageListPage.qml:374
+#: ../app/qml/pages/MessageListPage.qml:416
 msgid "You left this group"
 msgstr "Elhagyta ezt a csoportot"
 
-#: ../app/qml/pages/MessageListPage.qml:377
+#: ../app/qml/pages/MessageListPage.qml:419
 msgid "You have been banned"
 msgstr "Letiltották"
 
-#: ../app/qml/pages/MessageListPage.qml:380
+#: ../app/qml/pages/MessageListPage.qml:422
 msgid "You are not allowed to post in this group"
 msgstr "Ebben a csoportban nem írhat"
 
-#: ../app/qml/pages/MessageListPage.qml:384
+#: ../app/qml/pages/MessageListPage.qml:426
 msgid "You can't write here. Reason unkown"
 msgstr "Ide nem írhat. Oka ismeretlen"
 
-#: ../app/qml/pages/MessageListPage.qml:407
+#: ../app/qml/pages/MessageListPage.qml:437
+msgid "Unblock"
+msgstr ""
+
+#: ../app/qml/pages/MessageListPage.qml:460
 msgid "Join"
 msgstr "Csatlakozás"
 
-#: ../app/qml/pages/MessageListPage.qml:533
+#: ../app/qml/pages/MessageListPage.qml:586
 msgid "Type a message..."
 msgstr "Üzenet írása..."
 
-#: ../app/qml/pages/MessageListPage.qml:767
+#: ../app/qml/pages/MessageListPage.qml:820
 msgid "<<< Swipe to cancel"
 msgstr "<<< Csúsztasson a megszakításhoz"
 
-#: ../app/qml/pages/MessageListPage.qml:877
+#: ../app/qml/pages/MessageListPage.qml:930
 msgid "Do you want to share your location with %1?"
 msgstr "Meg akarja osztani a tartózkodási helyét %1 -vel?"
 
-#: ../app/qml/pages/MessageListPage.qml:890
+#: ../app/qml/pages/MessageListPage.qml:943
 msgid "Requesting location from OS..."
 msgstr "Tartózkodási hely lekérése op. rendszertől..."
 
-#: ../app/qml/pages/MessageListPage.qml:985
+#: ../app/qml/pages/MessageListPage.qml:1038
 msgid "Copied message link to clipboard!"
 msgstr ""
 
@@ -984,15 +1025,15 @@ msgstr "Nincs Ubuntu One fiók"
 msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr "Kérem csatlakozzon Ubuntu One-hoz a push-értesítések fogadásához."
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:208
+#: ../libs/qtdlib/chat/qtdchat.cpp:88 ../libs/qtdlib/user/qtduser.cpp:208
 msgid "Deleted User"
 msgstr "Törölt felhasználó"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:349
+#: ../libs/qtdlib/chat/qtdchat.cpp:355
 msgid "Draft:"
 msgstr "Piszkozat:"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:360
+#: ../libs/qtdlib/chat/qtdchat.cpp:366
 msgid "Me"
 msgstr "Én"
 
@@ -1394,7 +1435,7 @@ msgstr "Ismeretlen forrás"
 msgid "Unimplemented:"
 msgstr "Nem implementált:"
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:260
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:261
 msgid "Unread Messages"
 msgstr "Olvasatlan Üzenetek"
 

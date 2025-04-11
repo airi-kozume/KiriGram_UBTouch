@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-07-19 04:14+0000\n"
+"POT-Creation-Date: 2024-12-13 12:05+0000\n"
 "PO-Revision-Date: 2024-10-31 01:59+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 <bittin@reimu.nl>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/ubports/"
@@ -22,6 +22,24 @@ msgstr ""
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
 msgstr "Tillbaka"
+
+#: ../app/qml/components/BlockChatDialog.qml:9
+msgid "Handle Chat"
+msgstr ""
+
+#: ../app/qml/components/BlockChatDialog.qml:27
+msgid "Block chat"
+msgstr ""
+
+#: ../app/qml/components/BlockChatDialog.qml:47
+msgid "Report chat"
+msgstr ""
+
+#: ../app/qml/components/BlockChatDialog.qml:67
+#, fuzzy
+#| msgid "Delete account"
+msgid "Delete chat"
+msgstr "Ta bort konto"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -109,7 +127,7 @@ msgstr[1] "Skulle du vilja skicka flera filer?"
 #: ../app/qml/components/SendMediaDialog.qml:22
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:529
-#: ../app/qml/pages/MessageListPage.qml:879
+#: ../app/qml/pages/MessageListPage.qml:932
 msgid "Send"
 msgstr "Skicka"
 
@@ -513,7 +531,7 @@ msgstr "Personlig"
 msgid "Unread"
 msgstr "Oläst"
 
-#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:83
+#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:85
 msgid "Saved Messages"
 msgstr "Sparade meddelanden"
 
@@ -631,71 +649,94 @@ msgstr[1] ", %1 direktuppkopplade"
 msgid "Telegram"
 msgstr "Telegram"
 
-#: ../app/qml/pages/MessageListPage.qml:226
+#: ../app/qml/pages/MessageListPage.qml:229
 msgid "Unknown contact"
 msgstr "Okänd kontakt"
 
-#: ../app/qml/pages/MessageListPage.qml:228
+#: ../app/qml/pages/MessageListPage.qml:232
 msgid "You were added to an unknown chat"
 msgstr "Du lades till i en okänd chatt"
 
-#: ../app/qml/pages/MessageListPage.qml:242
+#: ../app/qml/pages/MessageListPage.qml:234
+#, fuzzy
+#| msgid "You were added to an unknown chat"
+msgid "You were added to a location based supergroup"
+msgstr "Du lades till i en okänd chatt"
+
+#: ../app/qml/pages/MessageListPage.qml:245
+#: ../app/qml/pages/MessageListPage.qml:293
 msgid "Add to contacts"
 msgstr "Lägg till i kontakter"
 
-#: ../app/qml/pages/MessageListPage.qml:244
+#: ../app/qml/pages/MessageListPage.qml:247
+#, fuzzy
+#| msgid "Report issues"
+msgid "Report/block user"
+msgstr "Rapportera problem"
+
+#: ../app/qml/pages/MessageListPage.qml:249
 msgid "Report spam and leave"
 msgstr "Rapportera skräp och lämna"
 
-#: ../app/qml/pages/MessageListPage.qml:360
+#: ../app/qml/pages/MessageListPage.qml:251
+#, fuzzy
+#| msgid "Report spam and leave"
+msgid "Report and leave"
+msgstr "Rapportera skräp och lämna"
+
+#: ../app/qml/pages/MessageListPage.qml:402
 msgid "You are not allowed to post in this channel"
 msgstr "Du är inte tillåten att posta i den här kanalen"
 
-#: ../app/qml/pages/MessageListPage.qml:364
+#: ../app/qml/pages/MessageListPage.qml:406
 msgid "Waiting for other party to accept the secret chat..."
 msgstr "Väntar på att den andra parten ska acceptera den hemliga chatten..."
 
-#: ../app/qml/pages/MessageListPage.qml:366
+#: ../app/qml/pages/MessageListPage.qml:408
 msgid "Secret chat has been closed"
 msgstr "Den hemliga chatten har stängts"
 
-#: ../app/qml/pages/MessageListPage.qml:374
+#: ../app/qml/pages/MessageListPage.qml:416
 msgid "You left this group"
 msgstr "Du lämnade den här gruppen"
 
-#: ../app/qml/pages/MessageListPage.qml:377
+#: ../app/qml/pages/MessageListPage.qml:419
 msgid "You have been banned"
 msgstr "Du har blivit bannad"
 
-#: ../app/qml/pages/MessageListPage.qml:380
+#: ../app/qml/pages/MessageListPage.qml:422
 msgid "You are not allowed to post in this group"
 msgstr "Du har inte tillåtelse att posta i den här gruppen"
 
-#: ../app/qml/pages/MessageListPage.qml:384
+#: ../app/qml/pages/MessageListPage.qml:426
 msgid "You can't write here. Reason unkown"
 msgstr "Du kan inte skriva här. Orsak okänd"
 
-#: ../app/qml/pages/MessageListPage.qml:407
+#: ../app/qml/pages/MessageListPage.qml:437
+msgid "Unblock"
+msgstr ""
+
+#: ../app/qml/pages/MessageListPage.qml:460
 msgid "Join"
 msgstr "Gå med"
 
-#: ../app/qml/pages/MessageListPage.qml:533
+#: ../app/qml/pages/MessageListPage.qml:586
 msgid "Type a message..."
 msgstr "Skriv ett meddelande..."
 
-#: ../app/qml/pages/MessageListPage.qml:767
+#: ../app/qml/pages/MessageListPage.qml:820
 msgid "<<< Swipe to cancel"
 msgstr "<<< Svep för att avbryta"
 
-#: ../app/qml/pages/MessageListPage.qml:877
+#: ../app/qml/pages/MessageListPage.qml:930
 msgid "Do you want to share your location with %1?"
 msgstr "Vill du dela din plats med %1?"
 
-#: ../app/qml/pages/MessageListPage.qml:890
+#: ../app/qml/pages/MessageListPage.qml:943
 msgid "Requesting location from OS..."
 msgstr "Begär plats från OS..."
 
-#: ../app/qml/pages/MessageListPage.qml:985
+#: ../app/qml/pages/MessageListPage.qml:1038
 msgid "Copied message link to clipboard!"
 msgstr "Kopierade meddelande länk till urklipp!"
 
@@ -975,15 +1016,15 @@ msgstr "Ingen Ubuntu One"
 msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr "Vänligen anslut till Ubuntu One för att få push-meddelanden."
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:208
+#: ../libs/qtdlib/chat/qtdchat.cpp:88 ../libs/qtdlib/user/qtduser.cpp:208
 msgid "Deleted User"
 msgstr "Borttagen användare"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:349
+#: ../libs/qtdlib/chat/qtdchat.cpp:355
 msgid "Draft:"
 msgstr "Utkast:"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:360
+#: ../libs/qtdlib/chat/qtdchat.cpp:366
 msgid "Me"
 msgstr "Mig"
 
@@ -1353,7 +1394,7 @@ msgstr "Okänt ursprung"
 msgid "Unimplemented:"
 msgstr "Oimplementerat:"
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:260
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:261
 msgid "Unread Messages"
 msgstr "Olästa meddelanden"
 

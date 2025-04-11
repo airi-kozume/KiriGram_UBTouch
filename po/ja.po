@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-07-19 04:14+0000\n"
+"POT-Creation-Date: 2024-12-13 12:05+0000\n"
 "PO-Revision-Date: 2024-09-22 08:41+0000\n"
 "Last-Translator: umesaburo sagawa <atowa-notonare-yamatonare427@pm.me>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/ubports/"
@@ -22,6 +22,24 @@ msgstr ""
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
 msgstr "戻る"
+
+#: ../app/qml/components/BlockChatDialog.qml:9
+msgid "Handle Chat"
+msgstr ""
+
+#: ../app/qml/components/BlockChatDialog.qml:27
+msgid "Block chat"
+msgstr ""
+
+#: ../app/qml/components/BlockChatDialog.qml:47
+msgid "Report chat"
+msgstr ""
+
+#: ../app/qml/components/BlockChatDialog.qml:67
+#, fuzzy
+#| msgid "Delete account"
+msgid "Delete chat"
+msgstr "アカウントを削除する"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -44,7 +62,8 @@ msgstr "本当に削除しますか?"
 msgid ""
 "The message will be deleted for all users in the chat. Do you really want to "
 "delete it?"
-msgstr "メッセージはチャット内のすべてのユーザーに対して削除されます。本当に削除しま"
+msgstr ""
+"メッセージはチャット内のすべてのユーザーに対して削除されます。本当に削除しま"
 "すか?"
 
 #: ../app/qml/components/DeleteDialog.qml:14
@@ -106,7 +125,7 @@ msgstr[0] "ファイルを送信しますか?"
 #: ../app/qml/components/SendMediaDialog.qml:22
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:529
-#: ../app/qml/pages/MessageListPage.qml:879
+#: ../app/qml/pages/MessageListPage.qml:932
 msgid "Send"
 msgstr "送信"
 
@@ -366,7 +385,8 @@ msgstr "サポートされていないメッセージ"
 
 #: ../app/qml/delegates/NotImplementedYet.qml:12
 msgid "Unknown message type, see logfile for details..."
-msgstr "不明なメッセージ タイプです。詳細についてはログファイルを参照してください..."
+msgstr ""
+"不明なメッセージ タイプです。詳細についてはログファイルを参照してください..."
 
 #: ../app/qml/middleware/ChatMiddleware.qml:107
 msgid "Are you sure you want to clear the history?"
@@ -503,7 +523,7 @@ msgstr "個人的"
 msgid "Unread"
 msgstr "未読"
 
-#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:83
+#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:85
 msgid "Saved Messages"
 msgstr "保存されたメッセージ"
 
@@ -621,71 +641,94 @@ msgstr[1] ""
 msgid "Telegram"
 msgstr "テレグラム"
 
-#: ../app/qml/pages/MessageListPage.qml:226
+#: ../app/qml/pages/MessageListPage.qml:229
 msgid "Unknown contact"
 msgstr "不明な連絡先"
 
-#: ../app/qml/pages/MessageListPage.qml:228
+#: ../app/qml/pages/MessageListPage.qml:232
 msgid "You were added to an unknown chat"
 msgstr "不明なチャットに追加されました"
 
-#: ../app/qml/pages/MessageListPage.qml:242
+#: ../app/qml/pages/MessageListPage.qml:234
+#, fuzzy
+#| msgid "You were added to an unknown chat"
+msgid "You were added to a location based supergroup"
+msgstr "不明なチャットに追加されました"
+
+#: ../app/qml/pages/MessageListPage.qml:245
+#: ../app/qml/pages/MessageListPage.qml:293
 msgid "Add to contacts"
 msgstr "連絡先に追加"
 
-#: ../app/qml/pages/MessageListPage.qml:244
+#: ../app/qml/pages/MessageListPage.qml:247
+#, fuzzy
+#| msgid "Report issues"
+msgid "Report/block user"
+msgstr "問題を報告する"
+
+#: ../app/qml/pages/MessageListPage.qml:249
 msgid "Report spam and leave"
 msgstr "スパムを報告して退出する"
 
-#: ../app/qml/pages/MessageListPage.qml:360
+#: ../app/qml/pages/MessageListPage.qml:251
+#, fuzzy
+#| msgid "Report spam and leave"
+msgid "Report and leave"
+msgstr "スパムを報告して退出する"
+
+#: ../app/qml/pages/MessageListPage.qml:402
 msgid "You are not allowed to post in this channel"
 msgstr "このチャンネルに投稿することは許可されていません"
 
-#: ../app/qml/pages/MessageListPage.qml:364
+#: ../app/qml/pages/MessageListPage.qml:406
 msgid "Waiting for other party to accept the secret chat..."
 msgstr "相手が秘密チャットを受け入れるのを待っています..."
 
-#: ../app/qml/pages/MessageListPage.qml:366
+#: ../app/qml/pages/MessageListPage.qml:408
 msgid "Secret chat has been closed"
 msgstr "秘密チャットは閉鎖されました"
 
-#: ../app/qml/pages/MessageListPage.qml:374
+#: ../app/qml/pages/MessageListPage.qml:416
 msgid "You left this group"
 msgstr "あなたはこのグループを離れました"
 
-#: ../app/qml/pages/MessageListPage.qml:377
+#: ../app/qml/pages/MessageListPage.qml:419
 msgid "You have been banned"
 msgstr "あなたは禁止されました"
 
-#: ../app/qml/pages/MessageListPage.qml:380
+#: ../app/qml/pages/MessageListPage.qml:422
 msgid "You are not allowed to post in this group"
 msgstr "このグループに投稿することはできません"
 
-#: ../app/qml/pages/MessageListPage.qml:384
+#: ../app/qml/pages/MessageListPage.qml:426
 msgid "You can't write here. Reason unkown"
 msgstr "ここには書き込めません。理由不明"
 
-#: ../app/qml/pages/MessageListPage.qml:407
+#: ../app/qml/pages/MessageListPage.qml:437
+msgid "Unblock"
+msgstr ""
+
+#: ../app/qml/pages/MessageListPage.qml:460
 msgid "Join"
 msgstr "参加する"
 
-#: ../app/qml/pages/MessageListPage.qml:533
+#: ../app/qml/pages/MessageListPage.qml:586
 msgid "Type a message..."
 msgstr "メッセージを入力してください..."
 
-#: ../app/qml/pages/MessageListPage.qml:767
+#: ../app/qml/pages/MessageListPage.qml:820
 msgid "<<< Swipe to cancel"
 msgstr "<<< スワイプしてキャンセルします"
 
-#: ../app/qml/pages/MessageListPage.qml:877
+#: ../app/qml/pages/MessageListPage.qml:930
 msgid "Do you want to share your location with %1?"
 msgstr "現在地を %共有しますか?"
 
-#: ../app/qml/pages/MessageListPage.qml:890
+#: ../app/qml/pages/MessageListPage.qml:943
 msgid "Requesting location from OS..."
 msgstr "OS に位置情報を要求しています..."
 
-#: ../app/qml/pages/MessageListPage.qml:985
+#: ../app/qml/pages/MessageListPage.qml:1038
 msgid "Copied message link to clipboard!"
 msgstr "メッセージのリンクをクリップボードにコピーしました!"
 
@@ -741,8 +784,9 @@ msgstr "返信されたメッセージ内を移動する"
 msgid ""
 "Warning: Logging out will delete all local data from this device, including "
 "secret chats. Are you still sure you want to log out?"
-msgstr "警告: ログアウトすると、秘密のチャットを含むすべてのローカル "
-"データがこのデバイスから削除されます。ログアウトしてもよろしいですか?"
+msgstr ""
+"警告: ログアウトすると、秘密のチャットを含むすべてのローカル データがこのデバ"
+"イスから削除されます。ログアウトしてもよろしいですか?"
 
 #: ../app/qml/pages/SettingsPage.qml:191
 msgid ""
@@ -751,10 +795,9 @@ msgid ""
 "telegram cloud. Are you really really sure you want to delete your telegram "
 "account?"
 msgstr ""
-"警告: アカウントを削除すると、Telegram "
-"クラウドの外部に明示的に保存したデータを除き、Telegram "
-"を使用してこれまでに送受信したすべてのデータが削除されます。 Telegram "
-"アカウントを削除してもよろしいですか?"
+"警告: アカウントを削除すると、Telegram クラウドの外部に明示的に保存したデータ"
+"を除き、Telegram を使用してこれまでに送受信したすべてのデータが削除されま"
+"す。 Telegram アカウントを削除してもよろしいですか?"
 
 #: ../app/qml/pages/UserListPage.qml:38
 msgid "Add Contact"
@@ -956,15 +999,15 @@ msgstr ""
 msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr ""
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:86 ../libs/qtdlib/user/qtduser.cpp:208
+#: ../libs/qtdlib/chat/qtdchat.cpp:88 ../libs/qtdlib/user/qtduser.cpp:208
 msgid "Deleted User"
 msgstr ""
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:349
+#: ../libs/qtdlib/chat/qtdchat.cpp:355
 msgid "Draft:"
 msgstr ""
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:360
+#: ../libs/qtdlib/chat/qtdchat.cpp:366
 msgid "Me"
 msgstr ""
 
@@ -1334,7 +1377,7 @@ msgstr ""
 msgid "Unimplemented:"
 msgstr ""
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:260
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:261
 msgid "Unread Messages"
 msgstr ""
 
