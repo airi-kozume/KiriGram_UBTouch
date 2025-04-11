@@ -94,3 +94,11 @@ QString QTdMessageSenderUser::initials() const
 QString QTdMessageSenderUser::smallPhotoPath() const {
     return m_user->smallPhotoPath();
 }
+
+QJsonObject QTdMessageSenderUser::marshalJson() const
+{
+    return QJsonObject {
+        { "@type", "messageSenderUser" },
+        { "user_id", id() }
+    };
+}

@@ -337,53 +337,95 @@ Page {
             Layout.preferredHeight: implicitHeight
             Layout.fillWidth: true
             displayText: {
-                switch (currentChat.chatActionBar.type) {
+                if (!currentChat.chatActionBar || !currentChat.chatActionBar.type) {
+                    return "";
+                }
+                switch(currentChat.chatActionBar.type) {
                     case QTdObject.CHAT_ACTIONBAR_ADDCONTACT:
                         return i18n.tr("Unknown contact");
+                    case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
                     case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
                         return i18n.tr("You were added to an unknown chat");
+                    case QTdObject.CHAT_ACTIONBAR_REPORTUNRELATEDLOCATION:
+                        return i18n.tr("You were added to a location based supergroup");
                     default:
-                        return "???";
+                        return "";
                 }
             }
-            // CHAT_ACTIONBAR_INVITEMEMBERS,
-            // CHAT_ACTIONBAR_JOINREQUEST,
-            // CHAT_ACTIONBAR_REPORTADDBLOCK,
-            // CHAT_ACTIONBAR_REPORTSPAM,
-            // CHAT_ACTIONBAR_REPORTUNRELATEDLOCATION,
-            // CHAT_ACTIONBAR_SHAREPHONENUMBER,
             primaryActionText: {
-                switch (currentChat.chatActionBar.type) {
+                if (!currentChat.chatActionBar || !currentChat.chatActionBar.type) {
+                    return "";
+                }
+                switch(currentChat.chatActionBar.type) {
                     case QTdObject.CHAT_ACTIONBAR_ADDCONTACT:
                         return i18n.tr("Add to contacts");
+                    case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
+                        return i18n.tr("Report/block user");
                     case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
                         return i18n.tr("Report spam and leave");
+                    case QTdObject.CHAT_ACTIONBAR_REPORTUNRELATEDLOCATION:
+                        return i18n.tr("Report and leave");
                     default:
                         return "???";
                 }
             }
             onPrimaryActionTriggered: {
-                switch (currentChat.chatActionBar.type) {
+                if (!currentChat.chatActionBar || !currentChat.chatActionBar.type) {
+                    return;
+                }
+                let reason;
+                switch(currentChat.chatActionBar.type) {
                     case QTdObject.CHAT_ACTIONBAR_ADDCONTACT:
                         AppActions.user.addContact("", currentChat.user.firstName, currentChat.user.lastName, currentChat.user.id)
-                        break;
+                        return dismissed();
+                    case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
+                        return UITK_Popups.PopupUtils.open("qrc:/components/BlockChatDialog.qml", chatActionBar, {chat: Telegram.chats.chat, callback: function() {dismissed();}})
                     case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
-                        AppActions.chat.reportChat(currentChat.id, QTdChatReportReason.ChatReportReasonSpam, "")
-                        Appactions.view.popFromStack()
-                        AppActions.chat.leaveChat(currentChat.id)
+                        reason = QTdChatReportReason.ChatReportReasonSpam
                         break;
+                    case QTdObject.CHAT_ACTIONBAR_REPORTUNRELATEDLOCATION:
+                        reason = QTdChatReportReason.chatReportReasonUnrelatedLocation
                 }
+                AppActions.chat.reportChat(currentChat.id, reason, "")
+                AppActions.view.popFromStack()
+                AppActions.chat.leaveChat(currentChat.id)
             }
             negativeAction: {
-                switch (currentChat.chatActionBar.type) {
+                switch(currentChat.chatActionBar.type) {
                     case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
+                    case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
+                    case QTdObject.CHAT_ACTIONBAR_REPORTUNRELATEDLOCATION:
                         return true;
                     default:
                         return false;
                 }
             }
+            secondaryActionText: {
+                if (!currentChat.chatActionBar || !currentChat.chatActionBar.type) {
+                    return "";
+                }
+                switch(currentChat.chatActionBar.type) {
+                    case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
+                        return i18n.tr("Add to contacts");
+                    default:
+                        return "";
+                }
+            }
+            onSecondaryActionTriggered: {
+                if (!currentChat.chatActionBar || !currentChat.chatActionBar.type) {
+                    return;
+                }
+                switch(currentChat.chatActionBar.type) {
+                    case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
+                        AppActions.user.addContact("", currentChat.user.firstName, currentChat.user.lastName, currentChat.user.id)
+                        return dismissed();
+                }
+            }
             closeable: true
-            visible: false //currentChat.hasChatActionBar
+            visible: currentChat.hasChatActionBar && currentChat.chatActionBar &&
+                    currentChat.chatActionBar.type != QTdObject.CHAT_ACTIONBAR_INVITEMEMBERS &&
+                    currentChat.chatActionBar.type != QTdObject.CHAT_ACTIONBAR_JOINREQUEST &&
+                    currentChat.chatActionBar.type != QTdObject.CHAT_ACTIONBAR_SHAREPHONENUMBER
             onDismissed: AppActions.chat.removeChatActionBar()
         }
 
@@ -500,6 +542,17 @@ Page {
     }
 
     Button {
+        id: unblockChatButton
+        anchors {
+            fill: input
+            margins: Suru.units.gu(1)
+        }
+        visible: currentChat.isBlocked
+        text: i18n.tr("Unblock")
+        onClicked: AppActions.chat.toggleMessageSenderIsBlocked(currentChat.user.id, false, currentChat.isPrivate ? QTdMessageSender.User : QTdMessageSender.Chat)
+    }
+
+    Button {
         id: joinChatButton
         anchors {
             fill: input
@@ -577,7 +630,7 @@ Page {
         }
         height: entry.height + Suru.units.gu(2)
         color: Suru.backgroundColor
-        visible: currentChat.isWritable
+        visible: currentChat.isWritable && !currentChat.isBlocked
         Rectangle {
             anchors {
                 top: parent.top

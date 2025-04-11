@@ -601,6 +601,13 @@ Store {
     }
 
     Filter {
+        type: ChatKey.toggleMessageSenderIsBlocked
+        onDispatched: {
+            messageList.toggleMessageSenderIsBlocked(message.userId, message.block, message.type);
+        }
+    }
+
+    Filter {
         type: ChatKey.unpinChat
         onDispatched: {
             chatList.togglePinChat(message.id, false);
@@ -618,6 +625,23 @@ Store {
         type: ChatKey.requestMessageLink
         onDispatched: {
             messageList.requestMessageLink(message.chatId, message.messageId);
+        }
+    }
+
+    Filter {
+        type: ChatKey.reportBlockDeleteChat
+        onDispatched: {
+          if (message.toBlock) {
+            AppActions.chat.toggleMessageSenderIsBlocked(message.userId, true, message.isPrivateChat ? QTdMessageSender.User : QTdMessageSender.Chat);
+          }
+          if (message.toReport) {
+            AppActions.chat.reportChat(message.chatId, QTdChatReportReason.ChatReportReasonSpam, "");
+          }
+          if (message.toDelete) {
+            AppActions.chat.deleteChatHistory(message.chatId, true);
+            AppActions.chat.leaveChat(message.chatId);
+            AppActions.view.popFromStack();
+          }
         }
     }
 

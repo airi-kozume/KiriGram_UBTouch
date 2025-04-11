@@ -23,6 +23,7 @@ public:
     QTdPhoto *photo() const;
     QString smallPhotoPath() const;
     QString initials() const;
+    QJsonObject marshalJson() const;
 
     void unmarshalJson(const QJsonObject &json, const QString &id_key) override;
 signals:

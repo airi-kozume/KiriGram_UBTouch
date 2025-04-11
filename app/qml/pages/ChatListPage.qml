@@ -258,13 +258,13 @@ Page {
                             UITK.Action {
                                 iconName: "system-log-out"
                                 text: i18n.tr("Leave chat")
-                                onTriggered: AppActions.chat.leaveChat(chat.id)
+                                onTriggered: AppActions.chat.leaveChatWithDialog(chat.id)
                             },
                             UITK.Action {
                                 iconName: "edit-clear"
                                 text: i18n.tr("Clear history")
                                 visible: chat.isPrivate
-                                onTriggered: AppActions.chat.deleteChatHistory(chat.id)
+                                onTriggered: AppActions.chat.deleteChatHistoryWithDialog(chat.id)
                             }
                         ]
                     }

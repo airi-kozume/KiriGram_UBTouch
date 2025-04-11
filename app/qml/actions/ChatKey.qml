@@ -32,7 +32,9 @@ KeyTable {
     property string sendChatAction
     property string sendVoiceNote
     property string leaveChat
+    property string leaveChatWithDialog
     property string deleteChatHistory
+    property string deleteChatHistoryWithDialog
     property string deleteMessage
     property string replyToMessage
     property string requestEditMessage
@@ -76,5 +78,7 @@ KeyTable {
     property string unpinChat
     property string setPollAnswer
     property string requestMessageLink
+    property string toggleMessageSenderIsBlocked
+    property string reportBlockDeleteChat
     property string searchChatMessages
 }

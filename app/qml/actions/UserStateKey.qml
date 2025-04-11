@@ -7,5 +7,6 @@ KeyTable {
     property string addUser
     property string addContact
     property string deleteUser
-    
+    property string blockUser
+
 }

@@ -37,7 +37,9 @@ ActionCreator {
     signal sendChatAction();
 
     signal leaveChat(string chatId);
+    signal leaveChatWithDialog(string chatId);
     signal deleteChatHistory(string chatId);
+    signal deleteChatHistoryWithDialog(string chatId);
 
     signal deleteMessage(string id, bool forAllUsers)
     signal forwardMessage(string id)
@@ -78,6 +80,8 @@ ActionCreator {
     signal pinChat(string id)
     signal unpinChat(string id)
     signal requestMessageLink(string chatId, string messageId)
+    signal toggleMessageSenderIsBlocked(string userId, bool block, var type)
+    signal reportBlockDeleteChat(string chatId, string userId, bool isPrivateChat, bool toBlock, bool toReport, bool toDelete)
     signal searchChatMessages(string chatId, string query, string fromMessageId)
 
     function viewGroupInfo(chat) {

@@ -49,13 +49,14 @@ Rectangle {
             }
             Row {
                 id: buttonRow
+                spacing: units.gu(1)
                 Lomiri.Button {
                     text: primaryActionText
                     color: negativeAction ? theme.palette.normal.negative : theme.palette.normal.positive
                     onClicked: {
                         root.primaryActionTriggered()
                     }
-                    visible: primaryActionText !== ""  
+                    visible: primaryActionText !== ""
                 }
                 Lomiri.Button {
                     text: secondaryActionText

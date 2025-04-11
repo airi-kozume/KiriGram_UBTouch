@@ -154,6 +154,7 @@ signals:
     void updateChatOnlineMemberCount(const QJsonObject &data);
     void updateFileGenerationStart(const QJsonObject &data);
     void updateFileGenerationStop(const QJsonObject &data);
+    void updateChatIsBlocked(const QJsonObject &data);
 
     // Response signals
     void error(QJsonObject error);
@@ -180,8 +181,9 @@ signals:
     void proxies(QJsonObject);
     void proxy(QJsonObject);
     void seconds(QJsonObject);
+    void toggleMessageSenderIsBlocked(QJsonObject);
     void foundChatMessages(QJsonObject);
-    
+
 private slots:
     void handleRecv(const QJsonObject &data);
 

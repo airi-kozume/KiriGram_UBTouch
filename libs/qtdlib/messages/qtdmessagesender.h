@@ -23,11 +23,18 @@ class QTdMessageSender : public QAbstractInt64Id
 public:
     explicit QTdMessageSender(QObject *parent = nullptr);
 
+    enum SenderType {
+        User,
+        Chat
+    };
+    Q_ENUM(SenderType)
+
     virtual QString displayName() const = 0;
     virtual QString fullName() const = 0;
     virtual QTdPhoto *photo() const = 0;
     virtual QString avatarColor() const;
     virtual QString initials() const = 0;
+    virtual QJsonObject marshalJson() const = 0;
 
 signals:
     void dataChanged();
@@ -48,6 +55,7 @@ public:
     QString fullName() const;
     QTdPhoto *photo() const;
     QString initials() const;
+    QJsonObject marshalJson() const;
 
 private:
     Q_DISABLE_COPY(QTdMessageSenderUnimplemented)
