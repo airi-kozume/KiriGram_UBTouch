@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-12-13 12:05+0000\n"
-"PO-Revision-Date: 2024-08-08 01:44+0000\n"
-"Last-Translator: Daniel Frost <one@frostinfo.de>\n"
+"PO-Revision-Date: 2025-04-12 09:50+0000\n"
+"Last-Translator: Ettore Atalan <atalanttore@googlemail.com>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/ubports/teleports/"
 "de/>\n"
 "Language: de\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.7-dev\n"
+"X-Generator: Weblate 5.11-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -29,17 +29,15 @@ msgstr ""
 
 #: ../app/qml/components/BlockChatDialog.qml:27
 msgid "Block chat"
-msgstr ""
+msgstr "Chat blockieren"
 
 #: ../app/qml/components/BlockChatDialog.qml:47
 msgid "Report chat"
-msgstr ""
+msgstr "Chat melden"
 
 #: ../app/qml/components/BlockChatDialog.qml:67
-#, fuzzy
-#| msgid "Delete account"
 msgid "Delete chat"
-msgstr "Account löschen"
+msgstr "Chat löschen"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -670,20 +668,16 @@ msgid "Add to contacts"
 msgstr "Zu Kontakten hinzufügen"
 
 #: ../app/qml/pages/MessageListPage.qml:247
-#, fuzzy
-#| msgid "Report issues"
 msgid "Report/block user"
-msgstr "Probleme melden"
+msgstr "Benutzer melden/blockieren"
 
 #: ../app/qml/pages/MessageListPage.qml:249
 msgid "Report spam and leave"
 msgstr "Spam melden und verlassen"
 
 #: ../app/qml/pages/MessageListPage.qml:251
-#, fuzzy
-#| msgid "Report spam and leave"
 msgid "Report and leave"
-msgstr "Spam melden und verlassen"
+msgstr "Melden und verlassen"
 
 #: ../app/qml/pages/MessageListPage.qml:402
 msgid "You are not allowed to post in this channel"
