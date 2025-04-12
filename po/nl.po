@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-12-13 12:05+0000\n"
-"PO-Revision-Date: 2024-07-22 12:04+0000\n"
+"PO-Revision-Date: 2025-04-12 09:50+0000\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/ubports/teleports/"
 "nl/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.7-dev\n"
+"X-Generator: Weblate 5.11-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10
 msgid "Back"
@@ -25,21 +25,19 @@ msgstr "Terug"
 
 #: ../app/qml/components/BlockChatDialog.qml:9
 msgid "Handle Chat"
-msgstr ""
+msgstr "Gespreksafhandeling"
 
 #: ../app/qml/components/BlockChatDialog.qml:27
 msgid "Block chat"
-msgstr ""
+msgstr "Gesprek blokkeren"
 
 #: ../app/qml/components/BlockChatDialog.qml:47
 msgid "Report chat"
-msgstr ""
+msgstr "Gesprek melden"
 
 #: ../app/qml/components/BlockChatDialog.qml:67
-#, fuzzy
-#| msgid "Delete account"
 msgid "Delete chat"
-msgstr "Account verwijderen"
+msgstr "Gesprek verwijderen"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -660,10 +658,8 @@ msgid "You were added to an unknown chat"
 msgstr "Je bent toegevoegd aan een onbekend gesprek"
 
 #: ../app/qml/pages/MessageListPage.qml:234
-#, fuzzy
-#| msgid "You were added to an unknown chat"
 msgid "You were added to a location based supergroup"
-msgstr "Je bent toegevoegd aan een onbekend gesprek"
+msgstr "Je bent toegevoegd aan een locatie op basis van een supergroep"
 
 #: ../app/qml/pages/MessageListPage.qml:245
 #: ../app/qml/pages/MessageListPage.qml:293
@@ -671,20 +667,16 @@ msgid "Add to contacts"
 msgstr "Toevoegen aan contactpersonen"
 
 #: ../app/qml/pages/MessageListPage.qml:247
-#, fuzzy
-#| msgid "Report issues"
 msgid "Report/block user"
-msgstr "Problemen melden"
+msgstr "Gebruiker melden/blokkeren"
 
 #: ../app/qml/pages/MessageListPage.qml:249
 msgid "Report spam and leave"
 msgstr "Melden als spam en verlaten"
 
 #: ../app/qml/pages/MessageListPage.qml:251
-#, fuzzy
-#| msgid "Report spam and leave"
 msgid "Report and leave"
-msgstr "Melden als spam en verlaten"
+msgstr "Melden en verlaten"
 
 #: ../app/qml/pages/MessageListPage.qml:402
 msgid "You are not allowed to post in this channel"
@@ -716,7 +708,7 @@ msgstr "Om onbekende reden kun je hier niks schrijven"
 
 #: ../app/qml/pages/MessageListPage.qml:437
 msgid "Unblock"
-msgstr ""
+msgstr "Deblokkeren"
 
 #: ../app/qml/pages/MessageListPage.qml:460
 msgid "Join"
