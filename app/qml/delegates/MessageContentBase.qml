@@ -44,7 +44,7 @@ Item {
                 wrapMode: Text.WrapAnywhere
                 elide: Text.ElideRight
                 maximumLineCount: 2
-                width: multimediaLayout || mcMargins == 0 ? mainContent.width-2*parent.anchors.leftMargin : implicitWidth
+                width: multimediaLayout || mcMargins == 0 ? mainContent.width-2*parent.anchors.leftMargin : Math.min(maximumAvailableContentWidth, implicitWidth)
                 height: implicitHeight
             }
         }
