@@ -200,6 +200,35 @@ Page {
                         title.text: i18n.tr("Set self-destruct timer")
                     }
                 }
+                UITK.ListItem {
+                    width: parent.width
+                    height: blockUser.height
+                    visible: chat && chat.isPrivate && !chat.isMyself
+                    onClicked: AppActions.chat.toggleMessageSenderIsBlocked(user.id, !chat.isBlocked, QTdMessageSender.User)
+                    UITK.ListItemLayout {
+                        id: blockUser
+                        UITK.Icon {
+                            height: parent.title.font.pixelSize * 2
+                            visible: parent.width > Suru.units.gu(20)
+                            width: height
+                            name: "stop"
+                            UITK.SlotsLayout.position: UITK.SlotsLayout.Leading
+                        }
+                        title {
+                            text: i18n.tr("Block user")
+                            wrapMode: Text.Wrap
+                            maximumLineCount: 2
+                            elide: Text.ElideRight
+                        }
+                        Switch {
+                            id: blockUserSwitchDelegate
+                            checked: chat.isBlocked
+                            UITK.SlotsLayout.position: UITK.SlotsLayout.Trailing
+                            Suru.highlightType: Suru.PositiveHighlight
+                            onToggled: AppActions.chat.toggleMessageSenderIsBlocked(user.id, !chat.isBlocked, QTdMessageSender.User)
+                        }
+                    }
+                }
             }
         }
     }
