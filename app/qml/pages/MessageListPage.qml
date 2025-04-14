@@ -106,7 +106,7 @@ Page {
             }
         ]
         title: ""
-        contents: TextField {
+        contents: UITK.TextField {
             id: searchField
             objectName: "searchField"
             anchors {
@@ -118,12 +118,21 @@ Page {
             }
             inputMethodHints: Qt.ImhNoPredictiveText
             placeholderText: i18n.tr("Search...")
+            hasClearButton: true
             onAccepted: {
                 if (text !== "" && text !== currentSearchText) {
                     currentChat.foundMessages = [];
                     currentFoundMessageIndex = -1;
                     currentSearchText = text;
                     AppActions.chat.searchChatMessages(currentChat.id, text, "0");
+                }
+            }
+            onTextChanged: {
+                if (text === "") {
+                    // Clear search results when clear button is pressed
+                    currentChat.foundMessages = [];
+                    currentFoundMessageIndex = -1;
+                    currentSearchText = "";
                 }
             }
         }
