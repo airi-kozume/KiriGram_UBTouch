@@ -13,7 +13,7 @@ Item {
     id: content
 
     default property alias content: mainContent.data
-    property real contentLoaderWidth: Math.max(citationLoader.width, forwardLoader.width) 
+    property real contentLoaderWidth: Math.max(citationLoader.width, forwardLoader.width)
     property QTdMessage message: null
     property bool contentBeforeMain: forwardLoader.active || citationLoader.active
 

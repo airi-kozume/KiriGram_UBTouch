@@ -39,7 +39,7 @@ Item {
         Label {
             id: senderLabel
             height: Suru.units.gu(2.5)
-            width: maximumAvailableContentWidth
+            width: maximumAvailableContentWidth - units.gu(1) // for right margin, use same as left margin width
             text: messageCited.sender && messageCited.rawId > 0 ? messageCited.sender.fullName : ""
             elide: Text.ElideRight
             font.bold: false
