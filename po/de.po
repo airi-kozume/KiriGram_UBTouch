@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2024-12-13 12:05+0000\n"
-"PO-Revision-Date: 2025-04-12 09:50+0000\n"
-"Last-Translator: Ettore Atalan <atalanttore@googlemail.com>\n"
+"PO-Revision-Date: 2025-04-15 21:15+0000\n"
+"Last-Translator: Daniel Frost <one@frostinfo.de>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/ubports/teleports/"
 "de/>\n"
 "Language: de\n"
@@ -25,7 +25,7 @@ msgstr "Zurück"
 
 #: ../app/qml/components/BlockChatDialog.qml:9
 msgid "Handle Chat"
-msgstr ""
+msgstr "Verfahrensweise mit dem Chat"
 
 #: ../app/qml/components/BlockChatDialog.qml:27
 msgid "Block chat"
@@ -657,10 +657,8 @@ msgid "You were added to an unknown chat"
 msgstr "Du wurdest zu einem unbekannten Chat hinzugefügt"
 
 #: ../app/qml/pages/MessageListPage.qml:234
-#, fuzzy
-#| msgid "You were added to an unknown chat"
 msgid "You were added to a location based supergroup"
-msgstr "Du wurdest zu einem unbekannten Chat hinzugefügt"
+msgstr "Du wurdest zu einer standortbasierten Supergruppe hinzugefügt"
 
 #: ../app/qml/pages/MessageListPage.qml:245
 #: ../app/qml/pages/MessageListPage.qml:293
@@ -709,7 +707,7 @@ msgstr "Du kannst hier nicht schreiben. Grund unbekannt"
 
 #: ../app/qml/pages/MessageListPage.qml:437
 msgid "Unblock"
-msgstr ""
+msgstr "Freigeben"
 
 #: ../app/qml/pages/MessageListPage.qml:460
 msgid "Join"
