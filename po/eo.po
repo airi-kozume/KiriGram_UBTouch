@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-12-13 12:05+0000\n"
+"POT-Creation-Date: 2025-04-17 21:44+0000\n"
 "PO-Revision-Date: 2023-02-17 04:45+0000\n"
 "Last-Translator: phlostically <phlostically@mailinator.com>\n"
 "Language-Team: Esperanto <https://hosted.weblate.org/projects/ubports/"
@@ -19,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 4.16-dev\n"
 
-#: ../app/qml/actions/BackAction.qml:10
+#: ../app/qml/actions/BackAction.qml:10 ../app/qml/pages/MessageListPage.qml:71
 msgid "Back"
 msgstr "Reen"
 
@@ -84,7 +84,7 @@ msgid "Delete for all users"
 msgstr "Forviŝi por ĉiuj uzantoj"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
-#: ../app/qml/pages/MessageListPage.qml:37
+#: ../app/qml/pages/MessageListPage.qml:150
 msgid "%1 member"
 msgid_plural "%1 members"
 msgstr[0] "%1 ano"
@@ -125,7 +125,7 @@ msgstr[1] ""
 #: ../app/qml/components/SendMediaDialog.qml:22
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:529
-#: ../app/qml/pages/MessageListPage.qml:932
+#: ../app/qml/pages/MessageListPage.qml:1106
 msgid "Send"
 msgstr "Sendi"
 
@@ -510,12 +510,19 @@ msgstr ""
 msgid "Set self-destruct timer"
 msgstr ""
 
+#: ../app/qml/pages/ChatInfoPage.qml:218
+#, fuzzy
+#| msgid "Report issues"
+msgid "Block user"
+msgstr "Raporti problemojn"
+
 #: ../app/qml/pages/ChatListPage.qml:42 ../app/qml/pages/ChatListPage.qml:138
 #: ../app/qml/pages/SettingsPage.qml:22
 msgid "Settings"
 msgstr "Agordoj"
 
 #: ../app/qml/pages/ChatListPage.qml:65
+#: ../app/qml/pages/MessageListPage.qml:173
 msgid "Search"
 msgstr "Serĉi"
 
@@ -535,7 +542,7 @@ msgstr ""
 msgid "Unread"
 msgstr ""
 
-#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:85
+#: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:86
 msgid "Saved Messages"
 msgstr "Konservitaj mesaĝoj"
 
@@ -641,102 +648,116 @@ msgid ""
 "Please, don't close it manually!"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:39
+#: ../app/qml/pages/MessageListPage.qml:86
+msgid "Up"
+msgstr ""
+
+#: ../app/qml/pages/MessageListPage.qml:100
+msgid "Down"
+msgstr ""
+
+#: ../app/qml/pages/MessageListPage.qml:120
+#, fuzzy
+#| msgid "Search"
+msgid "Search..."
+msgstr "Serĉi"
+
+#: ../app/qml/pages/MessageListPage.qml:152
 msgid ", %1 online"
 msgid_plural ", %1 online"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../app/qml/pages/MessageListPage.qml:101
+#: ../app/qml/pages/MessageListPage.qml:226
 msgid "Telegram"
 msgstr "Telegram"
 
-#: ../app/qml/pages/MessageListPage.qml:229
+#: ../app/qml/pages/MessageListPage.qml:354
 msgid "Unknown contact"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:232
+#: ../app/qml/pages/MessageListPage.qml:357
 msgid "You were added to an unknown chat"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:234
+#: ../app/qml/pages/MessageListPage.qml:359
 msgid "You were added to a location based supergroup"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:245
-#: ../app/qml/pages/MessageListPage.qml:293
+#: ../app/qml/pages/MessageListPage.qml:370
+#: ../app/qml/pages/MessageListPage.qml:418
 #, fuzzy
 #| msgid "Contacts"
 msgid "Add to contacts"
 msgstr "Kontaktoj"
 
-#: ../app/qml/pages/MessageListPage.qml:247
+#: ../app/qml/pages/MessageListPage.qml:372
 #, fuzzy
 #| msgid "Report issues"
 msgid "Report/block user"
 msgstr "Raporti problemojn"
 
-#: ../app/qml/pages/MessageListPage.qml:249
+#: ../app/qml/pages/MessageListPage.qml:374
 msgid "Report spam and leave"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:251
+#: ../app/qml/pages/MessageListPage.qml:376
 msgid "Report and leave"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:402
+#: ../app/qml/pages/MessageListPage.qml:527
 msgid "You are not allowed to post in this channel"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:406
+#: ../app/qml/pages/MessageListPage.qml:530
 msgid "Waiting for other party to accept the secret chat..."
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:408
+#: ../app/qml/pages/MessageListPage.qml:532
 msgid "Secret chat has been closed"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:416
+#: ../app/qml/pages/MessageListPage.qml:539
 msgid "You left this group"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:419
+#: ../app/qml/pages/MessageListPage.qml:542
 msgid "You have been banned"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:422
+#: ../app/qml/pages/MessageListPage.qml:545
 msgid "You are not allowed to post in this group"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:426
+#: ../app/qml/pages/MessageListPage.qml:549
 msgid "You can't write here. Reason unkown"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:437
+#: ../app/qml/pages/MessageListPage.qml:560
 msgid "Unblock"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:460
+#: ../app/qml/pages/MessageListPage.qml:583
 msgid "Join"
 msgstr "Aliĝi"
 
-#: ../app/qml/pages/MessageListPage.qml:586
+#: ../app/qml/pages/MessageListPage.qml:716
 msgid "Type a message..."
 msgstr "Tajpu mesaĝon…"
 
-#: ../app/qml/pages/MessageListPage.qml:820
+#: ../app/qml/pages/MessageListPage.qml:961
 msgid "<<< Swipe to cancel"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:930
+#: ../app/qml/pages/MessageListPage.qml:1104
 msgid "Do you want to share your location with %1?"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:943
+#: ../app/qml/pages/MessageListPage.qml:1117
 msgid "Requesting location from OS..."
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:1038
+#: ../app/qml/pages/MessageListPage.qml:1212
 msgid "Copied message link to clipboard!"
 msgstr ""
 
@@ -1002,17 +1023,17 @@ msgstr ""
 msgid "Please connect to Ubuntu One to receive push notifications."
 msgstr ""
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:88 ../libs/qtdlib/user/qtduser.cpp:208
+#: ../libs/qtdlib/chat/qtdchat.cpp:89 ../libs/qtdlib/user/qtduser.cpp:208
 #, fuzzy
 #| msgid "Delete"
 msgid "Deleted User"
 msgstr "Forigi"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:355
+#: ../libs/qtdlib/chat/qtdchat.cpp:356
 msgid "Draft:"
 msgstr "Malneto:"
 
-#: ../libs/qtdlib/chat/qtdchat.cpp:366
+#: ../libs/qtdlib/chat/qtdchat.cpp:367
 msgid "Me"
 msgstr "Mi"
 
@@ -1410,7 +1431,7 @@ msgstr ""
 msgid "Unimplemented:"
 msgstr ""
 
-#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:261
+#: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:262
 msgid "Unread Messages"
 msgstr ""
 
