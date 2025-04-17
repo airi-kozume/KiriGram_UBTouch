@@ -387,6 +387,11 @@ QString QTdChat::nextFromMessageId() const
     return m_nextFromMessageId;
 }
 
+qint32 QTdChat::foundMessagesTotalCount() const
+{
+    return m_foundMessagesTotalCount;
+}
+
 void QTdChat::openChat()
 {
     m_chatOpen = true;
@@ -407,8 +412,10 @@ void QTdChat::closeChat()
     m_currentMessageIndex = -1;
     m_foundMessages = QList<QString>();
     m_nextFromMessageId = "0";
+    m_foundMessagesTotalCount = 0;
     emit foundMessagesChanged();
     emit nextFromMessageIdChanged();
+    emit foundMessagesTotalCountChanged();
     emit closed();
     emit isOpenChanged();
 }
@@ -759,11 +766,13 @@ void QTdChat::handleFoundChatMessages(const QJsonObject &json)
         }
         m_foundMessages.append(message.toObject()["id"].toVariant().toString());
     }
-    if (messages.size() == json["total_count"].toVariant().toInt()) {
+    m_foundMessagesTotalCount = json["total_count"].toVariant().toInt();
+    if (messages.size() == m_foundMessagesTotalCount) {
         m_nextFromMessageId = "0";
     } else {
         m_nextFromMessageId = json["next_from_message_id"].toVariant().toString();
     }
     emit foundMessagesChanged();
     emit nextFromMessageIdChanged();
+    emit foundMessagesTotalCountChanged();
 }

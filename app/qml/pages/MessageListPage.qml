@@ -25,6 +25,7 @@ Page {
     property var importFileStatus: new Map()
     property int currentFoundMessageIndex: -1
     property string currentSearchText: ""
+    property bool movingToNextSearchResult: false
     Suru.highlightType: Suru.PositiveHighlight
     StackView.onRemoved: AppActions.chat.closeCurrentChat()
 
@@ -75,6 +76,7 @@ Page {
                     currentChat.foundMessages = [];
                     currentFoundMessageIndex = -1;
                     currentSearchText = "";
+                    searchCounter.updateCounter();
                     messageListPage.state = "default";
                 }
             }
@@ -84,12 +86,16 @@ Page {
                 objectName: "previousFoundMessage"
                 iconName: "up"
                 text: i18n.tr("Up")
-                enabled: currentChat.foundMessages && currentChat.foundMessages.length > 0 && (currentFoundMessageIndex + 1 < currentChat.foundMessages.length || (currentChat.nextFromMessageId && currentChat.nextFromMessageId !== "0"))
+                enabled: !movingToNextSearchResult && currentChat.foundMessages && currentChat.foundMessages.length > 0
+                    && (currentFoundMessageIndex + 1 < currentChat.foundMessages.length ||
+                        (currentChat.nextFromMessageId && currentChat.nextFromMessageId !== "0"))
                 onTriggered: {
+                    movingToNextSearchResult = true;
                     if (currentChat.foundMessages.length === currentFoundMessageIndex + 1) {
                         AppActions.chat.searchChatMessages(currentChat.id, searchField.text, currentChat.nextFromMessageId);
                     } else {
                         currentFoundMessageIndex++;
+                        searchCounter.updateCounter();
                         AppActions.chat.jumpToMessage(currentChat.foundMessages[currentFoundMessageIndex], true);
                     }
                 }
@@ -98,9 +104,12 @@ Page {
                 objectName: "nextFoundMessage"
                 iconName: "down"
                 text: i18n.tr("Down")
-                enabled: currentChat.foundMessages && currentChat.foundMessages.length > 0 && currentFoundMessageIndex > 0
+                enabled: !movingToNextSearchResult && currentChat.foundMessages &&
+                    currentChat.foundMessages.length > 0 && currentFoundMessageIndex > 0
                 onTriggered: {
+                    movingToNextSearchResult = true;
                     currentFoundMessageIndex--;
+                    searchCounter.updateCounter();
                     AppActions.chat.jumpToMessage(currentChat.foundMessages[currentFoundMessageIndex], true);
                 }
             }
@@ -124,6 +133,7 @@ Page {
                     currentChat.foundMessages = [];
                     currentFoundMessageIndex = -1;
                     currentSearchText = text;
+                    searchCounter.updateCounter();
                     AppActions.chat.searchChatMessages(currentChat.id, text, "0");
                 }
             }
@@ -133,6 +143,25 @@ Page {
                     currentChat.foundMessages = [];
                     currentFoundMessageIndex = -1;
                     currentSearchText = "";
+                    searchCounter.updateCounter();
+                }
+            }
+
+            UITK.Label {
+                id: searchCounter
+                anchors {
+                    right: parent.right
+                    rightMargin: units.gu(4)
+                    verticalCenter: parent.verticalCenter
+                }
+                z: 10
+
+                function updateCounter() {
+                    if (currentFoundMessageIndex < 0) {
+                        searchCounter.text = "";
+                    } else {
+                        searchCounter.text = currentFoundMessageIndex + 1 + "/" + currentChat.foundMessagesTotalCount;
+                    }
                 }
             }
         }
@@ -1219,16 +1248,15 @@ Page {
         onCurrentMessageIndexChanged: {
             msgList.currentIndex = currentChat.currentMessageIndex
             msgList.positionViewAtIndex(currentChat.currentMessageIndex, ListView.Center);
+            movingToNextSearchResult = false;
         }
         onFoundMessagesChanged: {
             if (!currentChat.foundMessages || currentChat.foundMessages.length === 0) {
+                searchCounter.updateCounter();
                 return;
             }
-            if (currentFoundMessageIndex === -1) {
-                currentFoundMessageIndex = 0;
-            } else {
-                currentFoundMessageIndex++;
-            }
+            currentFoundMessageIndex++;
+            searchCounter.updateCounter();
             AppActions.chat.jumpToMessage(currentChat.foundMessages[currentFoundMessageIndex], true);
         }
     }
