@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-04-17 21:44+0000\n"
-"PO-Revision-Date: 2025-04-12 09:50+0000\n"
+"PO-Revision-Date: 2025-04-18 12:16+0000\n"
 "Last-Translator: Heimen Stoffels <vistausss@fastmail.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/ubports/teleports/"
 "nl/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.11-dev\n"
+"X-Generator: Weblate 5.11.1-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10 ../app/qml/pages/MessageListPage.qml:71
 msgid "Back"
@@ -507,10 +507,8 @@ msgid "Set self-destruct timer"
 msgstr "Zelfvernietingsklok instellen"
 
 #: ../app/qml/pages/ChatInfoPage.qml:218
-#, fuzzy
-#| msgid "Report/block user"
 msgid "Block user"
-msgstr "Gebruiker melden/blokkeren"
+msgstr "Gebruiker blokkeren"
 
 #: ../app/qml/pages/ChatListPage.qml:42 ../app/qml/pages/ChatListPage.qml:138
 #: ../app/qml/pages/SettingsPage.qml:22
@@ -648,17 +646,15 @@ msgstr ""
 
 #: ../app/qml/pages/MessageListPage.qml:86
 msgid "Up"
-msgstr ""
+msgstr "Omhoog"
 
 #: ../app/qml/pages/MessageListPage.qml:100
 msgid "Down"
-msgstr ""
+msgstr "Omlaag"
 
 #: ../app/qml/pages/MessageListPage.qml:120
-#, fuzzy
-#| msgid "Search"
 msgid "Search..."
-msgstr "Zoeken"
+msgstr "Zoeken…"
 
 #: ../app/qml/pages/MessageListPage.qml:152
 msgid ", %1 online"
