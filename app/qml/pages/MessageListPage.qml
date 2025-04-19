@@ -123,7 +123,7 @@ Page {
                 topMargin: units.gu(1)
                 left: parent.left
                 right: parent.right
-                rightMargin: units.gu(2)
+                rightMargin: units.gu(1)
             }
             inputMethodHints: Qt.ImhNoPredictiveText
             placeholderText: i18n.tr("Search...")
@@ -146,22 +146,33 @@ Page {
                     searchCounter.updateCounter();
                 }
             }
+        }
 
-            UITK.Label {
-                id: searchCounter
-                anchors {
-                    right: parent.right
-                    rightMargin: units.gu(4)
-                    verticalCenter: parent.verticalCenter
-                }
-                z: 10
+        Rectangle {
+            // helper item to position the search counter label since trailing action bar width can't be used directly
+            id: positionAnchor
+            color: "transparent"
+            width: (parent.width - (searchField.x + searchField.width))/2 + units.gu(2.4)
+            anchors.right: parent.right
+        }
 
-                function updateCounter() {
-                    if (currentFoundMessageIndex < 0) {
-                        searchCounter.text = "";
-                    } else {
-                        searchCounter.text = currentFoundMessageIndex + 1 + "/" + currentChat.foundMessagesTotalCount;
-                    }
+        UITK.Label {
+            id: searchCounter
+            height: parent.height * 0.3
+            width: positionAnchor.width
+            anchors {
+                horizontalCenter: positionAnchor.horizontalCenter
+                bottom: parent.bottom
+                bottomMargin: units.gu(0.4)
+            }
+            fontSizeMode: Text.VerticalFit
+            horizontalAlignment: Text.AlignHCenter
+
+            function updateCounter() {
+                if (currentFoundMessageIndex < 0) {
+                    searchCounter.text = "";
+                } else {
+                    searchCounter.text = currentFoundMessageIndex + 1 + "/" + currentChat.foundMessagesTotalCount;
                 }
             }
         }
@@ -209,6 +220,7 @@ Page {
         ]
         contents: Item {
             anchors.fill: parent
+            anchors.leftMargin: units.gu(2)
 
             GenericPhoto {
                 id: avatar
@@ -359,6 +371,16 @@ Page {
         iconName: "toolkit_chevron-down_3gu"
         anchors.bottom: infoBox.enabled ? infoBox.top : msgListLayout.bottom
         visibleState: (msgList.visibleArea.yPosition < 1.0 - msgList.visibleArea.heightRatio - 0.01 && !attach_panel_object.visible) || Telegram.chats.citationStack.length > 0
+    }
+
+    FlyingBackButton {
+        id: closeChatButton
+        visible: Telegram.settingsStore.backInChat
+        hideable: Telegram.settingsStore.backSwipeToHideEnabled
+        onClicked: {
+            entry.saveDraft()
+            AppActions.view.popFromStack()
+        }
     }
 
     ColumnLayout {
