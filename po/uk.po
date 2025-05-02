@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-04-17 21:44+0000\n"
-"PO-Revision-Date: 2025-03-04 00:32+0000\n"
+"PO-Revision-Date: 2025-05-02 19:24+0000\n"
 "Last-Translator: Serhii Horichenko <serhii@horichenko.com>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/ubports/"
 "teleports/uk/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 5.10.3-dev\n"
+"X-Generator: Weblate 5.12-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10 ../app/qml/pages/MessageListPage.qml:71
 msgid "Back"
@@ -26,21 +26,19 @@ msgstr "Назад"
 
 #: ../app/qml/components/BlockChatDialog.qml:9
 msgid "Handle Chat"
-msgstr ""
+msgstr "Утримати чат"
 
 #: ../app/qml/components/BlockChatDialog.qml:27
 msgid "Block chat"
-msgstr ""
+msgstr "Блокувати чат"
 
 #: ../app/qml/components/BlockChatDialog.qml:47
 msgid "Report chat"
-msgstr ""
+msgstr "Повідомити про чат"
 
 #: ../app/qml/components/BlockChatDialog.qml:67
-#, fuzzy
-#| msgid "Delete account"
 msgid "Delete chat"
-msgstr "Видалити обліковий запис"
+msgstr "Видалити чат"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -518,10 +516,8 @@ msgid "Set self-destruct timer"
 msgstr "Встановіть таймер самознищення"
 
 #: ../app/qml/pages/ChatInfoPage.qml:218
-#, fuzzy
-#| msgid "Report issues"
 msgid "Block user"
-msgstr "Повідомити про проблему"
+msgstr "Блокувати користувача"
 
 #: ../app/qml/pages/ChatListPage.qml:42 ../app/qml/pages/ChatListPage.qml:138
 #: ../app/qml/pages/SettingsPage.qml:22
@@ -659,17 +655,15 @@ msgstr ""
 
 #: ../app/qml/pages/MessageListPage.qml:86
 msgid "Up"
-msgstr ""
+msgstr "Вгору"
 
 #: ../app/qml/pages/MessageListPage.qml:100
 msgid "Down"
-msgstr ""
+msgstr "Вниз"
 
 #: ../app/qml/pages/MessageListPage.qml:120
-#, fuzzy
-#| msgid "Search"
 msgid "Search..."
-msgstr "Пошук"
+msgstr "Шукати..."
 
 #: ../app/qml/pages/MessageListPage.qml:152
 msgid ", %1 online"
@@ -691,10 +685,8 @@ msgid "You were added to an unknown chat"
 msgstr "Вас додали до невідомого чату"
 
 #: ../app/qml/pages/MessageListPage.qml:359
-#, fuzzy
-#| msgid "You were added to an unknown chat"
 msgid "You were added to a location based supergroup"
-msgstr "Вас додали до невідомого чату"
+msgstr "Вас додали до місцевої супергрупи"
 
 #: ../app/qml/pages/MessageListPage.qml:370
 #: ../app/qml/pages/MessageListPage.qml:418
@@ -702,20 +694,16 @@ msgid "Add to contacts"
 msgstr "Додати до контактів"
 
 #: ../app/qml/pages/MessageListPage.qml:372
-#, fuzzy
-#| msgid "Report issues"
 msgid "Report/block user"
-msgstr "Повідомити про проблему"
+msgstr "Повідомити про користувача або заблокувати його"
 
 #: ../app/qml/pages/MessageListPage.qml:374
 msgid "Report spam and leave"
 msgstr "Повідомити про спам та вийти"
 
 #: ../app/qml/pages/MessageListPage.qml:376
-#, fuzzy
-#| msgid "Report spam and leave"
 msgid "Report and leave"
-msgstr "Повідомити про спам та вийти"
+msgstr "Повідомити та вийти"
 
 #: ../app/qml/pages/MessageListPage.qml:527
 msgid "You are not allowed to post in this channel"
@@ -747,7 +735,7 @@ msgstr "Ви не можете писати тут. Причина невідо�
 
 #: ../app/qml/pages/MessageListPage.qml:560
 msgid "Unblock"
-msgstr ""
+msgstr "Розблокувати"
 
 #: ../app/qml/pages/MessageListPage.qml:583
 msgid "Join"
