@@ -440,6 +440,9 @@ Page {
                 AppActions.chat.leaveChat(currentChat.id)
             }
             negativeAction: {
+                if (!currentChat.chatActionBar || !currentChat.chatActionBar.type) {
+                    return false;
+                }
                 switch(currentChat.chatActionBar.type) {
                     case QTdObject.CHAT_ACTIONBAR_REPORTSPAM:
                     case QTdObject.CHAT_ACTIONBAR_REPORTADDBLOCK:
