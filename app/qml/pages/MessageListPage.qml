@@ -66,6 +66,14 @@ Page {
     UITK.PageHeader {
         id: searchHeader
         visible: false
+
+        function clearSearchResult(searchText) {
+            currentChat.foundMessages = [];
+            currentFoundMessageIndex = -1;
+            currentSearchText = searchText;
+            searchCounter.updateCounter();
+        }
+
         leadingActionBar.actions: [
             UITK.Action {
                 iconName: "back"
@@ -73,10 +81,7 @@ Page {
                 shortcut: visible ? "Esc" : undefined
                 onTriggered: {
                     searchField.text = "";
-                    currentChat.foundMessages = [];
-                    currentFoundMessageIndex = -1;
-                    currentSearchText = "";
-                    searchCounter.updateCounter();
+                    searchHeader.clearSearchResult("");
                     messageListPage.state = "default";
                 }
             }
@@ -130,20 +135,14 @@ Page {
             hasClearButton: true
             onAccepted: {
                 if (text !== "" && text !== currentSearchText) {
-                    currentChat.foundMessages = [];
-                    currentFoundMessageIndex = -1;
-                    currentSearchText = text;
-                    searchCounter.updateCounter();
+                    searchHeader.clearSearchResult(text);
                     AppActions.chat.searchChatMessages(currentChat.id, text, "0");
                 }
             }
             onTextChanged: {
                 if (text === "") {
                     // Clear search results when clear button is pressed
-                    currentChat.foundMessages = [];
-                    currentFoundMessageIndex = -1;
-                    currentSearchText = "";
-                    searchCounter.updateCounter();
+                    searchHeader.clearSearchResult("");
                 }
             }
         }
@@ -169,7 +168,7 @@ Page {
             horizontalAlignment: Text.AlignHCenter
 
             function updateCounter() {
-                if (currentFoundMessageIndex < 0) {
+                if (currentFoundMessageIndex < 0 || currentChat.foundMessagesTotalCount < 1) {
                     searchCounter.text = "";
                 } else {
                     searchCounter.text = currentFoundMessageIndex + 1 + "/" + currentChat.foundMessagesTotalCount;
