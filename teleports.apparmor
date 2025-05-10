@@ -5,6 +5,7 @@
         "connectivity",
         "content_exchange",
         "content_exchange_source",
+        "keep-display-on",
         "location",
         "networking",
         "push-notification-client",

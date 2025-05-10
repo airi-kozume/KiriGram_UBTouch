@@ -9,6 +9,7 @@ import QuickFlux 1.1
 import QTelegram 1.0
 import QtFeedback 5.0
 import Qt.labs.platform 1.1
+import QtSystemInfo 5.0
 import "../components"
 import "../actions"
 import "../delegates"
@@ -905,6 +906,11 @@ Page {
                         }
                     }
                 }
+            }
+
+            ScreenSaver {
+                id: screen_saver
+                screenSaverEnabled: !voiceNoteItem.recording
             }
 
             UITK.StyledItem {
