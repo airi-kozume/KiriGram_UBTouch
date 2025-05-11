@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-04-17 21:44+0000\n"
-"PO-Revision-Date: 2024-11-30 03:42+0000\n"
+"PO-Revision-Date: 2025-05-16 16:17+0000\n"
 "Last-Translator: Steve <steve.kueffer.ch@gmail.com>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/ubports/teleports/"
 "fr/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.9-dev\n"
+"X-Generator: Weblate 5.12-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10 ../app/qml/pages/MessageListPage.qml:71
 msgid "Back"
@@ -25,21 +25,19 @@ msgstr "Retour"
 
 #: ../app/qml/components/BlockChatDialog.qml:9
 msgid "Handle Chat"
-msgstr ""
+msgstr "Gérer le Chat"
 
 #: ../app/qml/components/BlockChatDialog.qml:27
 msgid "Block chat"
-msgstr ""
+msgstr "Bloquer le chat"
 
 #: ../app/qml/components/BlockChatDialog.qml:47
 msgid "Report chat"
-msgstr ""
+msgstr "Signaler le chat"
 
 #: ../app/qml/components/BlockChatDialog.qml:67
-#, fuzzy
-#| msgid "Delete account"
 msgid "Delete chat"
-msgstr "Supprimer le compte"
+msgstr "Supprimer le chat"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -510,10 +508,8 @@ msgid "Set self-destruct timer"
 msgstr "Définir la durée de vie des messages"
 
 #: ../app/qml/pages/ChatInfoPage.qml:218
-#, fuzzy
-#| msgid "Report issues"
 msgid "Block user"
-msgstr "Signaler les problèmes"
+msgstr "Bloquer l'utilisateur"
 
 #: ../app/qml/pages/ChatListPage.qml:42 ../app/qml/pages/ChatListPage.qml:138
 #: ../app/qml/pages/SettingsPage.qml:22
@@ -652,17 +648,15 @@ msgstr ""
 
 #: ../app/qml/pages/MessageListPage.qml:86
 msgid "Up"
-msgstr ""
+msgstr "Haut"
 
 #: ../app/qml/pages/MessageListPage.qml:100
 msgid "Down"
-msgstr ""
+msgstr "Bas"
 
 #: ../app/qml/pages/MessageListPage.qml:120
-#, fuzzy
-#| msgid "Search"
 msgid "Search..."
-msgstr "Rechercher"
+msgstr "Rechercher..."
 
 #: ../app/qml/pages/MessageListPage.qml:152
 msgid ", %1 online"
@@ -683,10 +677,8 @@ msgid "You were added to an unknown chat"
 msgstr "Vous avez été ajouté à une conversation inconnue"
 
 #: ../app/qml/pages/MessageListPage.qml:359
-#, fuzzy
-#| msgid "You were added to an unknown chat"
 msgid "You were added to a location based supergroup"
-msgstr "Vous avez été ajouté à une conversation inconnue"
+msgstr "Vous avez été ajouté à un supergroupe basé sur la localisation"
 
 #: ../app/qml/pages/MessageListPage.qml:370
 #: ../app/qml/pages/MessageListPage.qml:418
@@ -694,20 +686,16 @@ msgid "Add to contacts"
 msgstr "Ajouter aux contacts"
 
 #: ../app/qml/pages/MessageListPage.qml:372
-#, fuzzy
-#| msgid "Report issues"
 msgid "Report/block user"
-msgstr "Signaler les problèmes"
+msgstr "Signaler/bloquer l'utilisateur"
 
 #: ../app/qml/pages/MessageListPage.qml:374
 msgid "Report spam and leave"
 msgstr "Signaler le spam et quitter"
 
 #: ../app/qml/pages/MessageListPage.qml:376
-#, fuzzy
-#| msgid "Report spam and leave"
 msgid "Report and leave"
-msgstr "Signaler le spam et quitter"
+msgstr "Signaler et quitter"
 
 #: ../app/qml/pages/MessageListPage.qml:527
 msgid "You are not allowed to post in this channel"
@@ -740,7 +728,7 @@ msgstr "Vous ne pouvez pas écrire ici. Raison inconnue"
 
 #: ../app/qml/pages/MessageListPage.qml:560
 msgid "Unblock"
-msgstr ""
+msgstr "Débloquer"
 
 #: ../app/qml/pages/MessageListPage.qml:583
 msgid "Join"
