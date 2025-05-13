@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-04-17 21:44+0000\n"
-"PO-Revision-Date: 2025-04-03 20:56+0000\n"
+"PO-Revision-Date: 2025-05-16 16:17+0000\n"
 "Last-Translator: Ida Brenna <ida@larald.no>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/ubports/"
 "teleports/nb_NO/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.11-dev\n"
+"X-Generator: Weblate 5.12-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10 ../app/qml/pages/MessageListPage.qml:71
 msgid "Back"
@@ -25,21 +25,19 @@ msgstr "Tilbake"
 
 #: ../app/qml/components/BlockChatDialog.qml:9
 msgid "Handle Chat"
-msgstr ""
+msgstr "Administrer samtale"
 
 #: ../app/qml/components/BlockChatDialog.qml:27
 msgid "Block chat"
-msgstr ""
+msgstr "Blokker samtale"
 
 #: ../app/qml/components/BlockChatDialog.qml:47
 msgid "Report chat"
-msgstr ""
+msgstr "Rapporter samtale"
 
 #: ../app/qml/components/BlockChatDialog.qml:67
-#, fuzzy
-#| msgid "Delete account"
 msgid "Delete chat"
-msgstr "Slett konto"
+msgstr "Slett samtale"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -55,8 +53,6 @@ msgid "Delete Message"
 msgstr "Slett melding"
 
 #: ../app/qml/components/DeleteDialog.qml:13
-#, fuzzy
-#| msgid "Are you sure you want to clear the history?"
 msgid "Do you really want to delete it?"
 msgstr "Vil du virkelig slette den?"
 
@@ -147,8 +143,6 @@ msgid "Enter optional message..."
 msgstr "Angi valgfri melding..."
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:20
-#, fuzzy
-#| msgid "Saved Messages"
 msgid "Send Message options"
 msgstr "Send meldingsinnstillinger"
 
@@ -173,9 +167,8 @@ msgid "Wait until the receiver goes online"
 msgstr "Vent til mottageren logger på"
 
 #: ../app/qml/components/SetTTLDialog.qml:17
-#, fuzzy
 msgid "Self-destruct timer for messages in this chat:"
-msgstr "Slett meldinger i sludringer etter:"
+msgstr "Slett meldinger i samtalen etter:"
 
 #: ../app/qml/components/SetTTLDialog.qml:67
 #: ../app/qml/components/SetTTLDialog.qml:71
@@ -315,8 +308,6 @@ msgstr[0] "%1 år"
 msgstr[1] "%1 år"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:25
-#, fuzzy
-#| msgid "Self-destruct timer was set to <b>%1</b>"
 msgid "Auto-delete timer was set to <b>%1</b>"
 msgstr "Automatisk sletting satt til <b>%1</b>"
 
@@ -428,8 +419,6 @@ msgid "Close"
 msgstr "Lukk"
 
 #: ../app/qml/middleware/SettingsMiddleware.qml:17
-#, fuzzy
-#| msgid "Are you sure you want to clear the history?"
 msgid "Are you sure you want to delete this proxy server?"
 msgstr "Er du sikker på at du vil slette denne mellomtjeneren?"
 
@@ -516,10 +505,8 @@ msgid "Set self-destruct timer"
 msgstr "Still inn automatisk sletting"
 
 #: ../app/qml/pages/ChatInfoPage.qml:218
-#, fuzzy
-#| msgid "Report issues"
 msgid "Block user"
-msgstr "Rapportere feil"
+msgstr "Rapporter bruker"
 
 #: ../app/qml/pages/ChatListPage.qml:42 ../app/qml/pages/ChatListPage.qml:138
 #: ../app/qml/pages/SettingsPage.qml:22
@@ -657,17 +644,15 @@ msgstr ""
 
 #: ../app/qml/pages/MessageListPage.qml:86
 msgid "Up"
-msgstr ""
+msgstr "Opp"
 
 #: ../app/qml/pages/MessageListPage.qml:100
 msgid "Down"
-msgstr ""
+msgstr "Ned"
 
 #: ../app/qml/pages/MessageListPage.qml:120
-#, fuzzy
-#| msgid "Search"
 msgid "Search..."
-msgstr "Søk"
+msgstr "Søk..."
 
 #: ../app/qml/pages/MessageListPage.qml:152
 msgid ", %1 online"
@@ -688,10 +673,8 @@ msgid "You were added to an unknown chat"
 msgstr "Du ble lagt til i en ukjent sludring"
 
 #: ../app/qml/pages/MessageListPage.qml:359
-#, fuzzy
-#| msgid "You were added to an unknown chat"
 msgid "You were added to a location based supergroup"
-msgstr "Du ble lagt til i en ukjent sludring"
+msgstr "Du ble lagt til i en stedsbasert samtale"
 
 #: ../app/qml/pages/MessageListPage.qml:370
 #: ../app/qml/pages/MessageListPage.qml:418
@@ -699,20 +682,16 @@ msgid "Add to contacts"
 msgstr "Legg til kontakt"
 
 #: ../app/qml/pages/MessageListPage.qml:372
-#, fuzzy
-#| msgid "Report issues"
 msgid "Report/block user"
-msgstr "Rapportere feil"
+msgstr "Rapporter/blokker bruker"
 
 #: ../app/qml/pages/MessageListPage.qml:374
-#, fuzzy
 msgid "Report spam and leave"
 msgstr "Rapporter søppelpost og forlat"
 
 #: ../app/qml/pages/MessageListPage.qml:376
-#, fuzzy
 msgid "Report and leave"
-msgstr "Rapporter søppelpost og forlat"
+msgstr "Rapporter og forlat"
 
 #: ../app/qml/pages/MessageListPage.qml:527
 msgid "You are not allowed to post in this channel"
@@ -744,7 +723,7 @@ msgstr "Du kan ikke skrive her. Ukjent årsak"
 
 #: ../app/qml/pages/MessageListPage.qml:560
 msgid "Unblock"
-msgstr ""
+msgstr "Avblokker"
 
 #: ../app/qml/pages/MessageListPage.qml:583
 msgid "Join"
@@ -821,13 +800,12 @@ msgid "Navigate through replied messages"
 msgstr "Naviger gjennom besvarte meldinger"
 
 #: ../app/qml/pages/SettingsPage.qml:181
-#, fuzzy
 msgid ""
 "Warning: Logging out will delete all local data from this device, including "
 "secret chats. Are you still sure you want to log out?"
 msgstr ""
 "Advarsel: Å logge ut vil slette alle lokale data fra denne enheten, "
-"inkludert hemmelige sludringer. Er du sikker på at du vil logge ut?"
+"inkludert hemmelige samtaler. Er du sikker på at du vil logge ut?"
 
 #: ../app/qml/pages/SettingsPage.qml:191
 msgid ""
@@ -901,7 +879,6 @@ msgid "Resend code..."
 msgstr "Send kode igjen …"
 
 #: ../app/qml/pages/WaitCodePage.qml:88
-#, fuzzy
 msgid ""
 "Note: If this is your first signup to Telegram you must register your "
 "account via an official mobile App (Android or iOS) first."
@@ -991,7 +968,6 @@ msgid "HTTP only:"
 msgstr "Kun HTTP:"
 
 #: ../app/qml/stores/AuthStateStore.qml:53
-#, fuzzy
 msgid ""
 "Unsupported code verification was requested by the server. Please register "
 "your account via an official mobile App (Android or iOS) first and try again."
@@ -1086,8 +1062,6 @@ msgid "are choosing a contact..."
 msgstr "velger en kontakt …"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:46
-#, fuzzy
-#| msgid "Recording a video"
 msgid "Recording a video..."
 msgstr "Tar opp video …"
 
