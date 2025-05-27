@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-04-17 21:44+0000\n"
-"PO-Revision-Date: 2025-05-16 16:17+0000\n"
+"PO-Revision-Date: 2025-06-03 15:04+0000\n"
 "Last-Translator: Ida Brenna <ida@larald.no>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/ubports/"
 "teleports/nb_NO/>\n"
@@ -343,7 +343,7 @@ msgstr "Tilbakestill avstemming"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Vote!"
-msgstr "Stem."
+msgstr "Stem!"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "%1 vote"
