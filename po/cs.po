@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-04-17 21:44+0000\n"
-"PO-Revision-Date: 2025-03-15 08:11+0000\n"
+"PO-Revision-Date: 2025-06-03 15:04+0000\n"
 "Last-Translator: Jozef Mlich <jmlich83@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/ubports/teleports/"
 "cs/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Weblate 5.11-dev\n"
+"X-Generator: Weblate 5.12-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10 ../app/qml/pages/MessageListPage.qml:71
 msgid "Back"
@@ -25,21 +25,19 @@ msgstr "Zpět"
 
 #: ../app/qml/components/BlockChatDialog.qml:9
 msgid "Handle Chat"
-msgstr ""
+msgstr "Spravovat chat"
 
 #: ../app/qml/components/BlockChatDialog.qml:27
 msgid "Block chat"
-msgstr ""
+msgstr "Blokovat chat"
 
 #: ../app/qml/components/BlockChatDialog.qml:47
 msgid "Report chat"
-msgstr ""
+msgstr "Nahlásit chat"
 
 #: ../app/qml/components/BlockChatDialog.qml:67
-#, fuzzy
-#| msgid "Delete account"
 msgid "Delete chat"
-msgstr "Smazat účet"
+msgstr "Smazat chat"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -506,10 +504,8 @@ msgid "Set self-destruct timer"
 msgstr "Nastavte časovač autodestrukce"
 
 #: ../app/qml/pages/ChatInfoPage.qml:218
-#, fuzzy
-#| msgid "Report issues"
 msgid "Block user"
-msgstr "Nahlásit problémy"
+msgstr "Zablokovat uživatele"
 
 #: ../app/qml/pages/ChatListPage.qml:42 ../app/qml/pages/ChatListPage.qml:138
 #: ../app/qml/pages/SettingsPage.qml:22
@@ -647,17 +643,15 @@ msgstr ""
 
 #: ../app/qml/pages/MessageListPage.qml:86
 msgid "Up"
-msgstr ""
+msgstr "Nahoru"
 
 #: ../app/qml/pages/MessageListPage.qml:100
 msgid "Down"
-msgstr ""
+msgstr "Dolů"
 
 #: ../app/qml/pages/MessageListPage.qml:120
-#, fuzzy
-#| msgid "Search"
 msgid "Search..."
-msgstr "Hledat"
+msgstr "Hledat..."
 
 #: ../app/qml/pages/MessageListPage.qml:152
 msgid ", %1 online"
@@ -678,10 +672,8 @@ msgid "You were added to an unknown chat"
 msgstr "Byli jste přidáni do neznámého chatu"
 
 #: ../app/qml/pages/MessageListPage.qml:359
-#, fuzzy
-#| msgid "You were added to an unknown chat"
 msgid "You were added to a location based supergroup"
-msgstr "Byli jste přidáni do neznámého chatu"
+msgstr "Byli jste přidáni do superskupiny založené na poloze"
 
 #: ../app/qml/pages/MessageListPage.qml:370
 #: ../app/qml/pages/MessageListPage.qml:418
@@ -689,20 +681,16 @@ msgid "Add to contacts"
 msgstr "Přidat ke kontaktům"
 
 #: ../app/qml/pages/MessageListPage.qml:372
-#, fuzzy
-#| msgid "Report issues"
 msgid "Report/block user"
-msgstr "Nahlásit problémy"
+msgstr "Nahlásit/Zablokovat uživatele"
 
 #: ../app/qml/pages/MessageListPage.qml:374
 msgid "Report spam and leave"
 msgstr "Nahlaste spam a odejděte"
 
 #: ../app/qml/pages/MessageListPage.qml:376
-#, fuzzy
-#| msgid "Report spam and leave"
 msgid "Report and leave"
-msgstr "Nahlaste spam a odejděte"
+msgstr "Nahlasit a odejít"
 
 #: ../app/qml/pages/MessageListPage.qml:527
 msgid "You are not allowed to post in this channel"
@@ -734,7 +722,7 @@ msgstr "Nemáte oprávnění sem psát. Důvod neznámý"
 
 #: ../app/qml/pages/MessageListPage.qml:560
 msgid "Unblock"
-msgstr ""
+msgstr "Odblokovat"
 
 #: ../app/qml/pages/MessageListPage.qml:583
 msgid "Join"
