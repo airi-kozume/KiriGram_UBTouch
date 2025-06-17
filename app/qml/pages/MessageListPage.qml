@@ -25,6 +25,7 @@ Page {
     property var importFileStatus: new Map()
     property int currentFoundMessageIndex: -1
     property string currentSearchText: ""
+    property bool movingToNextSearchResult: false
     Suru.highlightType: Suru.PositiveHighlight
     StackView.onRemoved: AppActions.chat.closeCurrentChat()
 
@@ -65,6 +66,14 @@ Page {
     UITK.PageHeader {
         id: searchHeader
         visible: false
+
+        function clearSearchResult(searchText) {
+            currentChat.foundMessages = [];
+            currentFoundMessageIndex = -1;
+            currentSearchText = searchText;
+            searchCounter.updateCounter();
+        }
+
         leadingActionBar.actions: [
             UITK.Action {
                 iconName: "back"
@@ -72,9 +81,7 @@ Page {
                 shortcut: visible ? "Esc" : undefined
                 onTriggered: {
                     searchField.text = "";
-                    currentChat.foundMessages = [];
-                    currentFoundMessageIndex = -1;
-                    currentSearchText = "";
+                    searchHeader.clearSearchResult("");
                     messageListPage.state = "default";
                 }
             }
@@ -84,12 +91,16 @@ Page {
                 objectName: "previousFoundMessage"
                 iconName: "up"
                 text: i18n.tr("Up")
-                enabled: currentChat.foundMessages && currentChat.foundMessages.length > 0 && (currentFoundMessageIndex + 1 < currentChat.foundMessages.length || (currentChat.nextFromMessageId && currentChat.nextFromMessageId !== "0"))
+                enabled: !movingToNextSearchResult && currentChat.foundMessages && currentChat.foundMessages.length > 0
+                    && (currentFoundMessageIndex + 1 < currentChat.foundMessages.length ||
+                        (currentChat.nextFromMessageId && currentChat.nextFromMessageId !== "0"))
                 onTriggered: {
+                    movingToNextSearchResult = true;
                     if (currentChat.foundMessages.length === currentFoundMessageIndex + 1) {
                         AppActions.chat.searchChatMessages(currentChat.id, searchField.text, currentChat.nextFromMessageId);
                     } else {
                         currentFoundMessageIndex++;
+                        searchCounter.updateCounter();
                         AppActions.chat.jumpToMessage(currentChat.foundMessages[currentFoundMessageIndex], true);
                     }
                 }
@@ -98,9 +109,12 @@ Page {
                 objectName: "nextFoundMessage"
                 iconName: "down"
                 text: i18n.tr("Down")
-                enabled: currentChat.foundMessages && currentChat.foundMessages.length > 0 && currentFoundMessageIndex > 0
+                enabled: !movingToNextSearchResult && currentChat.foundMessages &&
+                    currentChat.foundMessages.length > 0 && currentFoundMessageIndex > 0
                 onTriggered: {
+                    movingToNextSearchResult = true;
                     currentFoundMessageIndex--;
+                    searchCounter.updateCounter();
                     AppActions.chat.jumpToMessage(currentChat.foundMessages[currentFoundMessageIndex], true);
                 }
             }
@@ -114,25 +128,50 @@ Page {
                 topMargin: units.gu(1)
                 left: parent.left
                 right: parent.right
-                rightMargin: units.gu(2)
+                rightMargin: units.gu(1)
             }
             inputMethodHints: Qt.ImhNoPredictiveText
             placeholderText: i18n.tr("Search...")
             hasClearButton: true
             onAccepted: {
                 if (text !== "" && text !== currentSearchText) {
-                    currentChat.foundMessages = [];
-                    currentFoundMessageIndex = -1;
-                    currentSearchText = text;
+                    searchHeader.clearSearchResult(text);
                     AppActions.chat.searchChatMessages(currentChat.id, text, "0");
                 }
             }
             onTextChanged: {
                 if (text === "") {
                     // Clear search results when clear button is pressed
-                    currentChat.foundMessages = [];
-                    currentFoundMessageIndex = -1;
-                    currentSearchText = "";
+                    searchHeader.clearSearchResult("");
+                }
+            }
+        }
+
+        Rectangle {
+            // helper item to position the search counter label since trailing action bar width can't be used directly
+            id: positionAnchor
+            color: "transparent"
+            width: (parent.width - (searchField.x + searchField.width))/2 + units.gu(2.4)
+            anchors.right: parent.right
+        }
+
+        UITK.Label {
+            id: searchCounter
+            height: parent.height * 0.3
+            width: positionAnchor.width
+            anchors {
+                horizontalCenter: positionAnchor.horizontalCenter
+                bottom: parent.bottom
+                bottomMargin: units.gu(0.4)
+            }
+            fontSizeMode: Text.VerticalFit
+            horizontalAlignment: Text.AlignHCenter
+
+            function updateCounter() {
+                if (currentFoundMessageIndex < 0 || currentChat.foundMessagesTotalCount < 1) {
+                    searchCounter.text = "";
+                } else {
+                    searchCounter.text = currentFoundMessageIndex + 1 + "/" + currentChat.foundMessagesTotalCount;
                 }
             }
         }
@@ -1219,16 +1258,15 @@ Page {
         onCurrentMessageIndexChanged: {
             msgList.currentIndex = currentChat.currentMessageIndex
             msgList.positionViewAtIndex(currentChat.currentMessageIndex, ListView.Center);
+            movingToNextSearchResult = false;
         }
         onFoundMessagesChanged: {
             if (!currentChat.foundMessages || currentChat.foundMessages.length === 0) {
+                searchCounter.updateCounter();
                 return;
             }
-            if (currentFoundMessageIndex === -1) {
-                currentFoundMessageIndex = 0;
-            } else {
-                currentFoundMessageIndex++;
-            }
+            currentFoundMessageIndex++;
+            searchCounter.updateCounter();
             AppActions.chat.jumpToMessage(currentChat.foundMessages[currentFoundMessageIndex], true);
         }
     }

@@ -77,6 +77,7 @@ class QTdChat : public QAbstractInt64Id
     Q_PROPERTY(QObject *messages READ messages NOTIFY messagesChanged)
     Q_PROPERTY(QList<QString> foundMessages READ foundMessages WRITE setFoundMessages NOTIFY foundMessagesChanged)
     Q_PROPERTY(QString nextFromMessageId READ nextFromMessageId WRITE setNextFromMessageId NOTIFY nextFromMessageIdChanged)
+    Q_PROPERTY(qint32 foundMessagesTotalCount READ foundMessagesTotalCount NOTIFY foundMessagesTotalCountChanged)
 
 public:
     explicit QTdChat(QObject *parent = nullptr);
@@ -272,9 +273,14 @@ public:
     QList<QString> foundMessages() const;
 
     /**
-     * @brief found messages of a search in the chat
+     * @brief next message id to get next search page
      */
     QString nextFromMessageId() const;
+
+    /**
+     * @brief total found messages of a search in the chat
+     */
+    qint32 foundMessagesTotalCount() const;
 
     /**
      * @brief Open chat
@@ -373,6 +379,7 @@ signals:
     void positionChanged();
     void foundMessagesChanged();
     void nextFromMessageIdChanged();
+    void foundMessagesTotalCountChanged();
 
 public slots:
     void updateChatReadInbox(const QJsonObject &json);
@@ -406,6 +413,7 @@ protected:
 
     QList<QString> m_foundMessages;
     QString m_nextFromMessageId;
+    qint32 m_foundMessagesTotalCount;
 
 private:
     Q_DISABLE_COPY(QTdChat)
