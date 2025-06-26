@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-04-17 21:44+0000\n"
+"POT-Creation-Date: 2025-06-26 10:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: ../app/qml/actions/BackAction.qml:10 ../app/qml/pages/MessageListPage.qml:71
+#: ../app/qml/actions/BackAction.qml:10 ../app/qml/pages/MessageListPage.qml:81
 msgid "Back"
 msgstr ""
 
@@ -81,7 +81,7 @@ msgid "Delete for all users"
 msgstr ""
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
-#: ../app/qml/pages/MessageListPage.qml:150
+#: ../app/qml/pages/MessageListPage.qml:184
 msgid "%1 member"
 msgid_plural "%1 members"
 msgstr[0] ""
@@ -122,7 +122,7 @@ msgstr[1] ""
 #: ../app/qml/components/SendMediaDialog.qml:22
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:529
-#: ../app/qml/pages/MessageListPage.qml:1106
+#: ../app/qml/pages/MessageListPage.qml:1148
 msgid "Send"
 msgstr ""
 
@@ -511,7 +511,7 @@ msgid "Settings"
 msgstr ""
 
 #: ../app/qml/pages/ChatListPage.qml:65
-#: ../app/qml/pages/MessageListPage.qml:173
+#: ../app/qml/pages/MessageListPage.qml:207
 msgid "Search"
 msgstr ""
 
@@ -637,110 +637,110 @@ msgid ""
 "Please, don't close it manually!"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:86
+#: ../app/qml/pages/MessageListPage.qml:94
 msgid "Up"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:100
+#: ../app/qml/pages/MessageListPage.qml:112
 msgid "Down"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:120
+#: ../app/qml/pages/MessageListPage.qml:135
 msgid "Search..."
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:152
+#: ../app/qml/pages/MessageListPage.qml:186
 msgid ", %1 online"
 msgid_plural ", %1 online"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../app/qml/pages/MessageListPage.qml:226
+#: ../app/qml/pages/MessageListPage.qml:260
 msgid "Telegram"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:354
+#: ../app/qml/pages/MessageListPage.qml:388
 msgid "Unknown contact"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:357
+#: ../app/qml/pages/MessageListPage.qml:391
 msgid "You were added to an unknown chat"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:359
+#: ../app/qml/pages/MessageListPage.qml:393
 msgid "You were added to a location based supergroup"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:370
-#: ../app/qml/pages/MessageListPage.qml:418
+#: ../app/qml/pages/MessageListPage.qml:404
+#: ../app/qml/pages/MessageListPage.qml:455
 msgid "Add to contacts"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:372
+#: ../app/qml/pages/MessageListPage.qml:406
 msgid "Report/block user"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:374
+#: ../app/qml/pages/MessageListPage.qml:408
 msgid "Report spam and leave"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:376
+#: ../app/qml/pages/MessageListPage.qml:410
 msgid "Report and leave"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:527
+#: ../app/qml/pages/MessageListPage.qml:564
 msgid "You are not allowed to post in this channel"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:530
+#: ../app/qml/pages/MessageListPage.qml:567
 msgid "Waiting for other party to accept the secret chat..."
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:532
+#: ../app/qml/pages/MessageListPage.qml:569
 msgid "Secret chat has been closed"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:539
+#: ../app/qml/pages/MessageListPage.qml:576
 msgid "You left this group"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:542
+#: ../app/qml/pages/MessageListPage.qml:579
 msgid "You have been banned"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:545
+#: ../app/qml/pages/MessageListPage.qml:582
 msgid "You are not allowed to post in this group"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:549
+#: ../app/qml/pages/MessageListPage.qml:586
 msgid "You can't write here. Reason unkown"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:560
+#: ../app/qml/pages/MessageListPage.qml:597
 msgid "Unblock"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:583
+#: ../app/qml/pages/MessageListPage.qml:620
 msgid "Join"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:716
+#: ../app/qml/pages/MessageListPage.qml:753
 msgid "Type a message..."
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:961
+#: ../app/qml/pages/MessageListPage.qml:1003
 msgid "<<< Swipe to cancel"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:1104
+#: ../app/qml/pages/MessageListPage.qml:1146
 msgid "Do you want to share your location with %1?"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:1117
+#: ../app/qml/pages/MessageListPage.qml:1159
 msgid "Requesting location from OS..."
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:1212
+#: ../app/qml/pages/MessageListPage.qml:1254
 msgid "Copied message link to clipboard!"
 msgstr ""
 
