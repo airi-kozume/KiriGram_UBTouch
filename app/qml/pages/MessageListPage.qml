@@ -146,6 +146,21 @@ Page {
                     searchHeader.clearSearchResult("");
                 }
             }
+            secondaryItem: [
+                UITK.Label {
+                    id: searchCounter
+                    fontSizeMode: Text.VerticalFit
+                    horizontalAlignment: Text.AlignHCenter
+
+                    function updateCounter() {
+                        if (currentFoundMessageIndex < 0 || currentChat.foundMessagesTotalCount < 1) {
+                            searchCounter.text = "";
+                        } else {
+                            searchCounter.text = currentFoundMessageIndex + 1 + "/" + currentChat.foundMessagesTotalCount;
+                        }
+                    }
+                }
+            ]
         }
 
         Rectangle {
@@ -154,27 +169,6 @@ Page {
             color: "transparent"
             width: (parent.width - (searchField.x + searchField.width))/2 + units.gu(2.4)
             anchors.right: parent.right
-        }
-
-        UITK.Label {
-            id: searchCounter
-            height: parent.height * 0.3
-            width: positionAnchor.width
-            anchors {
-                horizontalCenter: positionAnchor.horizontalCenter
-                bottom: parent.bottom
-                bottomMargin: units.gu(0.4)
-            }
-            fontSizeMode: Text.VerticalFit
-            horizontalAlignment: Text.AlignHCenter
-
-            function updateCounter() {
-                if (currentFoundMessageIndex < 0 || currentChat.foundMessagesTotalCount < 1) {
-                    searchCounter.text = "";
-                } else {
-                    searchCounter.text = currentFoundMessageIndex + 1 + "/" + currentChat.foundMessagesTotalCount;
-                }
-            }
         }
     }
 
