@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-04-17 21:44+0000\n"
+"POT-Creation-Date: 2025-06-26 10:36+0000\n"
 "PO-Revision-Date: 2023-02-14 03:39+0000\n"
 "Last-Translator: HudobniVolk <hudobni.volk@tuta.io>\n"
 "Language-Team: Slovenian <https://hosted.weblate.org/projects/ubports/"
@@ -20,7 +20,7 @@ msgstr ""
 "n%100==4 ? 2 : 3;\n"
 "X-Generator: Weblate 4.16-dev\n"
 
-#: ../app/qml/actions/BackAction.qml:10 ../app/qml/pages/MessageListPage.qml:71
+#: ../app/qml/actions/BackAction.qml:10 ../app/qml/pages/MessageListPage.qml:81
 msgid "Back"
 msgstr "Nazaj"
 
@@ -87,7 +87,7 @@ msgid "Delete for all users"
 msgstr "Izbriši za vse uporabnike"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
-#: ../app/qml/pages/MessageListPage.qml:150
+#: ../app/qml/pages/MessageListPage.qml:184
 msgid "%1 member"
 msgid_plural "%1 members"
 msgstr[0] "%1 član"
@@ -132,7 +132,7 @@ msgstr[3] ""
 #: ../app/qml/components/SendMediaDialog.qml:22
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:529
-#: ../app/qml/pages/MessageListPage.qml:1106
+#: ../app/qml/pages/MessageListPage.qml:1148
 msgid "Send"
 msgstr "Pošlji"
 
@@ -545,7 +545,7 @@ msgid "Settings"
 msgstr "Nastavitve"
 
 #: ../app/qml/pages/ChatListPage.qml:65
-#: ../app/qml/pages/MessageListPage.qml:173
+#: ../app/qml/pages/MessageListPage.qml:207
 msgid "Search"
 msgstr "Išči"
 
@@ -675,21 +675,21 @@ msgstr ""
 "Ko se postopek odjave konča, se aplikacija samodejno zapre.\n"
 "Prosim, ne zapirajte aplikacije ročno!"
 
-#: ../app/qml/pages/MessageListPage.qml:86
+#: ../app/qml/pages/MessageListPage.qml:94
 msgid "Up"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:100
+#: ../app/qml/pages/MessageListPage.qml:112
 msgid "Down"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:120
+#: ../app/qml/pages/MessageListPage.qml:135
 #, fuzzy
 #| msgid "Search"
 msgid "Search..."
 msgstr "Išči"
 
-#: ../app/qml/pages/MessageListPage.qml:152
+#: ../app/qml/pages/MessageListPage.qml:186
 msgid ", %1 online"
 msgid_plural ", %1 online"
 msgstr[0] ", %1 na spletu"
@@ -697,100 +697,100 @@ msgstr[1] ", %1 sta na spletu"
 msgstr[2] ", %1 so na spletu"
 msgstr[3] ", %1 jih je na spletu"
 
-#: ../app/qml/pages/MessageListPage.qml:226
+#: ../app/qml/pages/MessageListPage.qml:260
 msgid "Telegram"
 msgstr "Telegram"
 
-#: ../app/qml/pages/MessageListPage.qml:354
+#: ../app/qml/pages/MessageListPage.qml:388
 #, fuzzy
 #| msgid "Unknown origin"
 msgid "Unknown contact"
 msgstr "Neznan izvor"
 
-#: ../app/qml/pages/MessageListPage.qml:357
+#: ../app/qml/pages/MessageListPage.qml:391
 msgid "You were added to an unknown chat"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:359
+#: ../app/qml/pages/MessageListPage.qml:393
 #, fuzzy
 #| msgid "You are not allowed to post in this group"
 msgid "You were added to a location based supergroup"
 msgstr "Nimate dovoljenja za objavljanje v tej skupini"
 
-#: ../app/qml/pages/MessageListPage.qml:370
-#: ../app/qml/pages/MessageListPage.qml:418
+#: ../app/qml/pages/MessageListPage.qml:404
+#: ../app/qml/pages/MessageListPage.qml:455
 #, fuzzy
 #| msgid "Add Contact"
 msgid "Add to contacts"
 msgstr "Dodaj stik"
 
-#: ../app/qml/pages/MessageListPage.qml:372
+#: ../app/qml/pages/MessageListPage.qml:406
 #, fuzzy
 #| msgid "Report issues"
 msgid "Report/block user"
 msgstr "Prijavite težave"
 
-#: ../app/qml/pages/MessageListPage.qml:374
+#: ../app/qml/pages/MessageListPage.qml:408
 msgid "Report spam and leave"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:376
+#: ../app/qml/pages/MessageListPage.qml:410
 msgid "Report and leave"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:527
+#: ../app/qml/pages/MessageListPage.qml:564
 msgid "You are not allowed to post in this channel"
 msgstr "V tem kanalu ne smete objavljati"
 
-#: ../app/qml/pages/MessageListPage.qml:530
+#: ../app/qml/pages/MessageListPage.qml:567
 msgid "Waiting for other party to accept the secret chat..."
 msgstr "Čakam, da druga stran sprejme tajni klepet..."
 
-#: ../app/qml/pages/MessageListPage.qml:532
+#: ../app/qml/pages/MessageListPage.qml:569
 msgid "Secret chat has been closed"
 msgstr "Tajni klepet je bil zaprt"
 
-#: ../app/qml/pages/MessageListPage.qml:539
+#: ../app/qml/pages/MessageListPage.qml:576
 msgid "You left this group"
 msgstr "Zapustili ste to skupino"
 
-#: ../app/qml/pages/MessageListPage.qml:542
+#: ../app/qml/pages/MessageListPage.qml:579
 msgid "You have been banned"
 msgstr "You have been banned"
 
-#: ../app/qml/pages/MessageListPage.qml:545
+#: ../app/qml/pages/MessageListPage.qml:582
 msgid "You are not allowed to post in this group"
 msgstr "Nimate dovoljenja za objavljanje v tej skupini"
 
-#: ../app/qml/pages/MessageListPage.qml:549
+#: ../app/qml/pages/MessageListPage.qml:586
 msgid "You can't write here. Reason unkown"
 msgstr "Tukaj ne moreš pisati. Razlog neznan"
 
-#: ../app/qml/pages/MessageListPage.qml:560
+#: ../app/qml/pages/MessageListPage.qml:597
 msgid "Unblock"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:583
+#: ../app/qml/pages/MessageListPage.qml:620
 msgid "Join"
 msgstr "Pridruži se"
 
-#: ../app/qml/pages/MessageListPage.qml:716
+#: ../app/qml/pages/MessageListPage.qml:753
 msgid "Type a message..."
 msgstr "Vnesite sporočilo..."
 
-#: ../app/qml/pages/MessageListPage.qml:961
+#: ../app/qml/pages/MessageListPage.qml:1003
 msgid "<<< Swipe to cancel"
 msgstr "<<< Povlecite za preklic"
 
-#: ../app/qml/pages/MessageListPage.qml:1104
+#: ../app/qml/pages/MessageListPage.qml:1146
 msgid "Do you want to share your location with %1?"
 msgstr "Ali želite deliti svojo lokacijo s %1?"
 
-#: ../app/qml/pages/MessageListPage.qml:1117
+#: ../app/qml/pages/MessageListPage.qml:1159
 msgid "Requesting location from OS..."
 msgstr "Zahteva lokacije od operacijskega sistema..."
 
-#: ../app/qml/pages/MessageListPage.qml:1212
+#: ../app/qml/pages/MessageListPage.qml:1254
 msgid "Copied message link to clipboard!"
 msgstr ""
 

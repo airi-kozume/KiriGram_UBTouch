@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-04-17 21:44+0000\n"
+"POT-Creation-Date: 2025-06-26 10:36+0000\n"
 "PO-Revision-Date: 2023-01-20 19:54+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/ubports/"
@@ -19,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 4.15.1\n"
 
-#: ../app/qml/actions/BackAction.qml:10 ../app/qml/pages/MessageListPage.qml:71
+#: ../app/qml/actions/BackAction.qml:10 ../app/qml/pages/MessageListPage.qml:81
 msgid "Back"
 msgstr "Enrere"
 
@@ -91,7 +91,7 @@ msgid "Delete for all users"
 msgstr ""
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
-#: ../app/qml/pages/MessageListPage.qml:150
+#: ../app/qml/pages/MessageListPage.qml:184
 msgid "%1 member"
 msgid_plural "%1 members"
 msgstr[0] "%1 membre"
@@ -132,7 +132,7 @@ msgstr[1] ""
 #: ../app/qml/components/SendMediaDialog.qml:22
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:529
-#: ../app/qml/pages/MessageListPage.qml:1106
+#: ../app/qml/pages/MessageListPage.qml:1148
 msgid "Send"
 msgstr "Envia"
 
@@ -541,7 +541,7 @@ msgid "Settings"
 msgstr "Configuració"
 
 #: ../app/qml/pages/ChatListPage.qml:65
-#: ../app/qml/pages/MessageListPage.qml:173
+#: ../app/qml/pages/MessageListPage.qml:207
 msgid "Search"
 msgstr "Cerca"
 
@@ -671,120 +671,120 @@ msgstr ""
 "L'aplicació es tancarà automàticament quan el procés d'inici de \n"
 "sessió acabi. No la tanqueu manualment."
 
-#: ../app/qml/pages/MessageListPage.qml:86
+#: ../app/qml/pages/MessageListPage.qml:94
 msgid "Up"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:100
+#: ../app/qml/pages/MessageListPage.qml:112
 msgid "Down"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:120
+#: ../app/qml/pages/MessageListPage.qml:135
 #, fuzzy
 #| msgid "Search"
 msgid "Search..."
 msgstr "Cerca"
 
-#: ../app/qml/pages/MessageListPage.qml:152
+#: ../app/qml/pages/MessageListPage.qml:186
 msgid ", %1 online"
 msgid_plural ", %1 online"
 msgstr[0] ", %1 en línia"
 msgstr[1] ", %1 en línia"
 
-#: ../app/qml/pages/MessageListPage.qml:226
+#: ../app/qml/pages/MessageListPage.qml:260
 msgid "Telegram"
 msgstr "Telegram"
 
-#: ../app/qml/pages/MessageListPage.qml:354
+#: ../app/qml/pages/MessageListPage.qml:388
 #, fuzzy
 #| msgid "Unknown origin"
 msgid "Unknown contact"
 msgstr "Origen desconegut"
 
-#: ../app/qml/pages/MessageListPage.qml:357
+#: ../app/qml/pages/MessageListPage.qml:391
 msgid "You were added to an unknown chat"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:359
+#: ../app/qml/pages/MessageListPage.qml:393
 #, fuzzy
 #| msgid "You are not allowed to post in this group"
 msgid "You were added to a location based supergroup"
 msgstr "No podeu publicar a aquest grup"
 
-#: ../app/qml/pages/MessageListPage.qml:370
-#: ../app/qml/pages/MessageListPage.qml:418
+#: ../app/qml/pages/MessageListPage.qml:404
+#: ../app/qml/pages/MessageListPage.qml:455
 #, fuzzy
 #| msgid "Add Contact"
 msgid "Add to contacts"
 msgstr "Afegeix contacte"
 
-#: ../app/qml/pages/MessageListPage.qml:372
+#: ../app/qml/pages/MessageListPage.qml:406
 #, fuzzy
 #| msgid "Report issues"
 msgid "Report/block user"
 msgstr "Informeu d'un error"
 
-#: ../app/qml/pages/MessageListPage.qml:374
+#: ../app/qml/pages/MessageListPage.qml:408
 msgid "Report spam and leave"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:376
+#: ../app/qml/pages/MessageListPage.qml:410
 msgid "Report and leave"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:527
+#: ../app/qml/pages/MessageListPage.qml:564
 msgid "You are not allowed to post in this channel"
 msgstr "No podeu publicar a aquest canal"
 
-#: ../app/qml/pages/MessageListPage.qml:530
+#: ../app/qml/pages/MessageListPage.qml:567
 msgid "Waiting for other party to accept the secret chat..."
 msgstr "S'està esperant que l'altra part accepti el xat secret…"
 
-#: ../app/qml/pages/MessageListPage.qml:532
+#: ../app/qml/pages/MessageListPage.qml:569
 msgid "Secret chat has been closed"
 msgstr "S'ha tancat el xat secret"
 
-#: ../app/qml/pages/MessageListPage.qml:539
+#: ../app/qml/pages/MessageListPage.qml:576
 msgid "You left this group"
 msgstr "Heu marxat d'aquest grup"
 
-#: ../app/qml/pages/MessageListPage.qml:542
+#: ../app/qml/pages/MessageListPage.qml:579
 msgid "You have been banned"
 msgstr "Heu estat bloquejat"
 
-#: ../app/qml/pages/MessageListPage.qml:545
+#: ../app/qml/pages/MessageListPage.qml:582
 msgid "You are not allowed to post in this group"
 msgstr "No podeu publicar a aquest grup"
 
-#: ../app/qml/pages/MessageListPage.qml:549
+#: ../app/qml/pages/MessageListPage.qml:586
 msgid "You can't write here. Reason unkown"
 msgstr "No podeu escriure aquí. Per una raó desconeguda"
 
-#: ../app/qml/pages/MessageListPage.qml:560
+#: ../app/qml/pages/MessageListPage.qml:597
 msgid "Unblock"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:583
+#: ../app/qml/pages/MessageListPage.qml:620
 msgid "Join"
 msgstr "Uneix-me"
 
-#: ../app/qml/pages/MessageListPage.qml:716
+#: ../app/qml/pages/MessageListPage.qml:753
 msgid "Type a message..."
 msgstr "Escriviu un missatge…"
 
-#: ../app/qml/pages/MessageListPage.qml:961
+#: ../app/qml/pages/MessageListPage.qml:1003
 msgid "<<< Swipe to cancel"
 msgstr "<<< Llisqueu per cancel·lar"
 
-#: ../app/qml/pages/MessageListPage.qml:1104
+#: ../app/qml/pages/MessageListPage.qml:1146
 msgid "Do you want to share your location with %1?"
 msgstr "Voleu compartir la vostra posició amb %1?"
 
-#: ../app/qml/pages/MessageListPage.qml:1117
+#: ../app/qml/pages/MessageListPage.qml:1159
 msgid "Requesting location from OS..."
 msgstr "S'està demanant la vostra posició al SO..."
 
-#: ../app/qml/pages/MessageListPage.qml:1212
+#: ../app/qml/pages/MessageListPage.qml:1254
 msgid "Copied message link to clipboard!"
 msgstr ""
 

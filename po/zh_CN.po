@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-04-17 21:44+0000\n"
+"POT-Creation-Date: 2025-06-26 10:36+0000\n"
 "PO-Revision-Date: 2025-02-24 19:58+0000\n"
 "Last-Translator: Cassian <prismarine@epicraft.top>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -19,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 5.10.2-dev\n"
 
-#: ../app/qml/actions/BackAction.qml:10 ../app/qml/pages/MessageListPage.qml:71
+#: ../app/qml/actions/BackAction.qml:10 ../app/qml/pages/MessageListPage.qml:81
 msgid "Back"
 msgstr "返回"
 
@@ -84,7 +84,7 @@ msgid "Delete for all users"
 msgstr "为所有用户删除"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
-#: ../app/qml/pages/MessageListPage.qml:150
+#: ../app/qml/pages/MessageListPage.qml:184
 msgid "%1 member"
 msgid_plural "%1 members"
 msgstr[0] "%1 位成员"
@@ -123,7 +123,7 @@ msgstr[0] "您要发送文件吗？"
 #: ../app/qml/components/SendMediaDialog.qml:22
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:529
-#: ../app/qml/pages/MessageListPage.qml:1106
+#: ../app/qml/pages/MessageListPage.qml:1148
 msgid "Send"
 msgstr "发送"
 
@@ -507,7 +507,7 @@ msgid "Settings"
 msgstr "设置"
 
 #: ../app/qml/pages/ChatListPage.qml:65
-#: ../app/qml/pages/MessageListPage.qml:173
+#: ../app/qml/pages/MessageListPage.qml:207
 msgid "Search"
 msgstr "搜索"
 
@@ -635,117 +635,117 @@ msgstr ""
 "当登出进程结束时，应用会自动关闭。\n"
 "请不要手动关闭它！"
 
-#: ../app/qml/pages/MessageListPage.qml:86
+#: ../app/qml/pages/MessageListPage.qml:94
 msgid "Up"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:100
+#: ../app/qml/pages/MessageListPage.qml:112
 msgid "Down"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:120
+#: ../app/qml/pages/MessageListPage.qml:135
 #, fuzzy
 #| msgid "Search"
 msgid "Search..."
 msgstr "搜索"
 
-#: ../app/qml/pages/MessageListPage.qml:152
+#: ../app/qml/pages/MessageListPage.qml:186
 msgid ", %1 online"
 msgid_plural ", %1 online"
 msgstr[0] "，%1 人在线"
 
-#: ../app/qml/pages/MessageListPage.qml:226
+#: ../app/qml/pages/MessageListPage.qml:260
 msgid "Telegram"
 msgstr "Telegram"
 
-#: ../app/qml/pages/MessageListPage.qml:354
+#: ../app/qml/pages/MessageListPage.qml:388
 msgid "Unknown contact"
 msgstr "未知联系人"
 
-#: ../app/qml/pages/MessageListPage.qml:357
+#: ../app/qml/pages/MessageListPage.qml:391
 msgid "You were added to an unknown chat"
 msgstr "您已被添加到未知聊天"
 
-#: ../app/qml/pages/MessageListPage.qml:359
+#: ../app/qml/pages/MessageListPage.qml:393
 #, fuzzy
 #| msgid "You were added to an unknown chat"
 msgid "You were added to a location based supergroup"
 msgstr "您已被添加到未知聊天"
 
-#: ../app/qml/pages/MessageListPage.qml:370
-#: ../app/qml/pages/MessageListPage.qml:418
+#: ../app/qml/pages/MessageListPage.qml:404
+#: ../app/qml/pages/MessageListPage.qml:455
 msgid "Add to contacts"
 msgstr "添加到联系人"
 
-#: ../app/qml/pages/MessageListPage.qml:372
+#: ../app/qml/pages/MessageListPage.qml:406
 #, fuzzy
 #| msgid "Report issues"
 msgid "Report/block user"
 msgstr "报告问题"
 
-#: ../app/qml/pages/MessageListPage.qml:374
+#: ../app/qml/pages/MessageListPage.qml:408
 msgid "Report spam and leave"
 msgstr "举报垃圾消息并离开"
 
-#: ../app/qml/pages/MessageListPage.qml:376
+#: ../app/qml/pages/MessageListPage.qml:410
 #, fuzzy
 #| msgid "Report spam and leave"
 msgid "Report and leave"
 msgstr "举报垃圾消息并离开"
 
-#: ../app/qml/pages/MessageListPage.qml:527
+#: ../app/qml/pages/MessageListPage.qml:564
 msgid "You are not allowed to post in this channel"
 msgstr "您无权在此频道中发帖"
 
-#: ../app/qml/pages/MessageListPage.qml:530
+#: ../app/qml/pages/MessageListPage.qml:567
 msgid "Waiting for other party to accept the secret chat..."
 msgstr "正在等待对方接受私密聊天..."
 
-#: ../app/qml/pages/MessageListPage.qml:532
+#: ../app/qml/pages/MessageListPage.qml:569
 msgid "Secret chat has been closed"
 msgstr "私密聊天已被关闭"
 
-#: ../app/qml/pages/MessageListPage.qml:539
+#: ../app/qml/pages/MessageListPage.qml:576
 msgid "You left this group"
 msgstr "您离开了此群组"
 
-#: ../app/qml/pages/MessageListPage.qml:542
+#: ../app/qml/pages/MessageListPage.qml:579
 msgid "You have been banned"
 msgstr "您已被封禁"
 
-#: ../app/qml/pages/MessageListPage.qml:545
+#: ../app/qml/pages/MessageListPage.qml:582
 msgid "You are not allowed to post in this group"
 msgstr "您无权在此群组发帖"
 
-#: ../app/qml/pages/MessageListPage.qml:549
+#: ../app/qml/pages/MessageListPage.qml:586
 msgid "You can't write here. Reason unkown"
 msgstr "您无法在此处输入。原因未知"
 
-#: ../app/qml/pages/MessageListPage.qml:560
+#: ../app/qml/pages/MessageListPage.qml:597
 msgid "Unblock"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:583
+#: ../app/qml/pages/MessageListPage.qml:620
 msgid "Join"
 msgstr "加入"
 
-#: ../app/qml/pages/MessageListPage.qml:716
+#: ../app/qml/pages/MessageListPage.qml:753
 msgid "Type a message..."
 msgstr "输入消息..."
 
-#: ../app/qml/pages/MessageListPage.qml:961
+#: ../app/qml/pages/MessageListPage.qml:1003
 msgid "<<< Swipe to cancel"
 msgstr "<<< 滑动以取消"
 
-#: ../app/qml/pages/MessageListPage.qml:1104
+#: ../app/qml/pages/MessageListPage.qml:1146
 msgid "Do you want to share your location with %1?"
 msgstr "您要与 %1 共享您的位置吗？"
 
-#: ../app/qml/pages/MessageListPage.qml:1117
+#: ../app/qml/pages/MessageListPage.qml:1159
 msgid "Requesting location from OS..."
 msgstr "正在向系统请求位置..."
 
-#: ../app/qml/pages/MessageListPage.qml:1212
+#: ../app/qml/pages/MessageListPage.qml:1254
 msgid "Copied message link to clipboard!"
 msgstr "消息链接已复制到剪贴板！"
 
