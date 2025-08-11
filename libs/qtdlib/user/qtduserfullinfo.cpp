@@ -20,7 +20,7 @@ void QTdUserFullInfo::unmarshalJson(const QJsonObject &json)
     m_isBlocked = json["is_blocked"].toBool();
     m_canBeCalled = json["can_be_called"].toBool();
     m_hasPrivateCalls = json["has_private_calls"].toBool();
-    m_bio = json["bio"].toString();
+    m_bio = json["bio"]["text"].toString();
     m_shareText = json["share_text"].toString();
     m_groupInCommonCount = json["group_in_common_count"].toInt();
 
