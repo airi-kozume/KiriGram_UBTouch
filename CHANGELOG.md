@@ -1,6 +1,15 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 1.21
+### Added
+- Searcheable chats are finally working!
+
+### Bugfix
+- fix sender name of reply overlapping the bubble
+- A ton of small layout and UI fixes
+- Recording a voice note will keep the display on as long as it takes
+
 ## 1.20
 ### Added
 - Jump to original messages from a reply message
