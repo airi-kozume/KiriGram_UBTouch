@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-26 10:36+0000\n"
-"PO-Revision-Date: 2024-07-29 13:18+0000\n"
-"Last-Translator: gallegonovato <fran-carro@hotmail.es>\n"
+"PO-Revision-Date: 2025-08-25 11:01+0000\n"
+"Last-Translator: Alejandro Martínez <alemartinezman@gmail.com>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/ubports/"
 "teleports/es/>\n"
 "Language: es\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.7-dev\n"
+"X-Generator: Weblate 5.13\n"
 
 #: ../app/qml/actions/BackAction.qml:10 ../app/qml/pages/MessageListPage.qml:81
 msgid "Back"
@@ -29,11 +29,11 @@ msgstr ""
 
 #: ../app/qml/components/BlockChatDialog.qml:27
 msgid "Block chat"
-msgstr ""
+msgstr "Bloquear chat"
 
 #: ../app/qml/components/BlockChatDialog.qml:47
 msgid "Report chat"
-msgstr ""
+msgstr "Reportar chat"
 
 #: ../app/qml/components/BlockChatDialog.qml:67
 #, fuzzy
@@ -722,7 +722,7 @@ msgstr "El chat secreto se ha cerrado"
 
 #: ../app/qml/pages/MessageListPage.qml:576
 msgid "You left this group"
-msgstr "Ha dejado este grupo"
+msgstr "Has dejado este grupo"
 
 #: ../app/qml/pages/MessageListPage.qml:579
 msgid "You have been banned"
