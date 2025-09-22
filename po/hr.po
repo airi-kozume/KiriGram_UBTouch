@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-26 10:36+0000\n"
-"PO-Revision-Date: 2024-12-06 16:34+0000\n"
+"PO-Revision-Date: 2025-09-29 18:02+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/ubports/"
 "teleports/hr/>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 5.9-dev\n"
+"X-Generator: Weblate 5.14-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10 ../app/qml/pages/MessageListPage.qml:81
 msgid "Back"
@@ -26,21 +26,19 @@ msgstr "Natrag"
 
 #: ../app/qml/components/BlockChatDialog.qml:9
 msgid "Handle Chat"
-msgstr ""
+msgstr "Barataj chatom"
 
 #: ../app/qml/components/BlockChatDialog.qml:27
 msgid "Block chat"
-msgstr ""
+msgstr "Blokiraj chat"
 
 #: ../app/qml/components/BlockChatDialog.qml:47
 msgid "Report chat"
-msgstr ""
+msgstr "Prijavi chat"
 
 #: ../app/qml/components/BlockChatDialog.qml:67
-#, fuzzy
-#| msgid "Delete account"
 msgid "Delete chat"
-msgstr "Izbriši račun"
+msgstr "Izbriši chat"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -107,7 +105,7 @@ msgstr "Uređeno"
 
 #: ../app/qml/components/PopupDialog.qml:14
 msgid "Okay"
-msgstr "OK"
+msgstr "U redu"
 
 #: ../app/qml/components/PopupDialog.qml:15
 #: ../app/qml/components/PopupWaitCancel.qml:13
@@ -516,10 +514,8 @@ msgid "Set self-destruct timer"
 msgstr "Postavi timer samouništenja"
 
 #: ../app/qml/pages/ChatInfoPage.qml:218
-#, fuzzy
-#| msgid "Report issues"
 msgid "Block user"
-msgstr "Prijavi probleme"
+msgstr "Blokiraj korisnika"
 
 #: ../app/qml/pages/ChatListPage.qml:42 ../app/qml/pages/ChatListPage.qml:138
 #: ../app/qml/pages/SettingsPage.qml:22
@@ -657,17 +653,15 @@ msgstr ""
 
 #: ../app/qml/pages/MessageListPage.qml:94
 msgid "Up"
-msgstr ""
+msgstr "Gore"
 
 #: ../app/qml/pages/MessageListPage.qml:112
 msgid "Down"
-msgstr ""
+msgstr "Dolje"
 
 #: ../app/qml/pages/MessageListPage.qml:135
-#, fuzzy
-#| msgid "Search"
 msgid "Search..."
-msgstr "Traži"
+msgstr "Traži …"
 
 #: ../app/qml/pages/MessageListPage.qml:186
 msgid ", %1 online"
@@ -689,10 +683,8 @@ msgid "You were added to an unknown chat"
 msgstr "Dodan/a si u nepoznati chat"
 
 #: ../app/qml/pages/MessageListPage.qml:393
-#, fuzzy
-#| msgid "You were added to an unknown chat"
 msgid "You were added to a location based supergroup"
-msgstr "Dodan/a si u nepoznati chat"
+msgstr "Dodan/a si u supergrupu na temelju lokacije"
 
 #: ../app/qml/pages/MessageListPage.qml:404
 #: ../app/qml/pages/MessageListPage.qml:455
@@ -700,20 +692,16 @@ msgid "Add to contacts"
 msgstr "Dodaj u kontakte"
 
 #: ../app/qml/pages/MessageListPage.qml:406
-#, fuzzy
-#| msgid "Report issues"
 msgid "Report/block user"
-msgstr "Prijavi probleme"
+msgstr "Prijavi/blokiraj korisnika"
 
 #: ../app/qml/pages/MessageListPage.qml:408
 msgid "Report spam and leave"
 msgstr "Prijavi neželjenu poštu i napusti"
 
 #: ../app/qml/pages/MessageListPage.qml:410
-#, fuzzy
-#| msgid "Report spam and leave"
 msgid "Report and leave"
-msgstr "Prijavi neželjenu poštu i napusti"
+msgstr "Prijavi i napusti"
 
 #: ../app/qml/pages/MessageListPage.qml:564
 msgid "You are not allowed to post in this channel"
@@ -745,7 +733,7 @@ msgstr "Ovdje ne smiješ pisati. Razlog je nepoznat"
 
 #: ../app/qml/pages/MessageListPage.qml:597
 msgid "Unblock"
-msgstr ""
+msgstr "Deblokiraj"
 
 #: ../app/qml/pages/MessageListPage.qml:620
 msgid "Join"
@@ -827,7 +815,7 @@ msgid ""
 "secret chats. Are you still sure you want to log out?"
 msgstr ""
 "Upozorenje: Odjava će izbrisati sve lokalne podatke s ovog uređaja, "
-"uključujući tajne razgovore. Želiš li se svejedno odjaviti?"
+"uključujući tajne chatove. Želiš li se svejedno odjaviti?"
 
 #: ../app/qml/pages/SettingsPage.qml:191
 msgid ""
