@@ -1,5 +1,5 @@
 project(qtdlib C CXX)
-cmake_minimum_required(VERSION 3.0.0)
+cmake_minimum_required(VERSION 3.10)
 
 set(DEVICE_MODEL "Ubuntu Touch")
 set(SYSTEM_VERSION "unknown")
