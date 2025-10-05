@@ -1,7 +1,6 @@
 if(CLICK_MODE)
     find_package(QuickFlux REQUIRED)
 endif(CLICK_MODE)
-find_package(rlottie REQUIRED)
 find_package(rLottieQml REQUIRED)
 
 configure_file(config.h.in ${CMAKE_CURRENT_BINARY_DIR}/config.h @ONLY)
