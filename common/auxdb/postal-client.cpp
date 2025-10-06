@@ -35,24 +35,113 @@ PostalClient::PostalClient(QString appId)
 
 void PostalClient::clearPersistent(const QStringList &tags)
 {
+    // 24.04-1.1 and later: `ClearPersistentList` accepts a list
+    //                      `ClearPersistent` accepts single argument only (godbus/dbus limitation)
+    // 24.04.1.0:           `ClearPersistentList` doesn't exists
+    //                      `ClearPersistent` accepts a list (broken interim state)
+    // 20.04:               `ClearPersistent` accepts multiple arguments
+
+    switch (m_clearPersistentMode) {
+        case ClearPersistentList_List:
+            return call_clearPersistentList_list(tags);
+        case ClearPersistent_MultiArgs:
+            return call_clearPersistent_multiArgs(tags);
+        case ClearPersistent_List:
+            return call_clearPersistent_list(tags);
+    }
+}
+
+void PostalClient::call_clearPersistentList_list(const QStringList &tags)
+{
+    QDBusConnection bus = QDBusConnection::sessionBus();
+    QString path(POSTAL_PATH);
+    path += "/" + m_pkgName;
+    QDBusMessage message = QDBusMessage::createMethodCall(
+            POSTAL_SERVICE, path, POSTAL_IFACE, "ClearPersistentList"); // no-i18n
+    message << m_appId;
+    message << tags;
+
+    QDBusPendingCall pcall = bus.asyncCall(message);
+    QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(pcall, this);
+
+    connect(watcher, &QDBusPendingCallWatcher::finished,
+            this, [this, tags] (QDBusPendingCallWatcher *watcher) {
+                this->clearPersistentList_list_finished(watcher, tags);
+            });
+}
+
+void PostalClient::clearPersistentList_list_finished(QDBusPendingCallWatcher *watcher, const QStringList & tags)
+{
+    QDBusPendingReply<void> reply = *watcher;
+
+    if (reply.isError()) {
+        if (reply.error().name() ==
+                QStringLiteral("org.freedesktop.DBus.Error.UnknownMethod")) // no-i18n
+        {
+            m_clearPersistentMode = ClearPersistent_MultiArgs;
+            call_clearPersistent_multiArgs(tags);
+        } else {
+            //qWarning() << reply.error().message();
+        }
+    }
+    watcher->deleteLater();
+}
+
+void PostalClient::call_clearPersistent_multiArgs(const QStringList &tags)
+{
     QDBusConnection bus = QDBusConnection::sessionBus();
     QString path(POSTAL_PATH);
     path += "/" + m_pkgName;
     QDBusMessage message = QDBusMessage::createMethodCall(
             POSTAL_SERVICE, path, POSTAL_IFACE, "ClearPersistent"); // no-i18n
     message << m_appId;
-    for (int i = 0; i < tags.size(); ++i) {
-        message << tags.at(i);
+    for (const QString & tag : tags) {
+        message << tag;
     }
-    bus.send(message);
 
     QDBusPendingCall pcall = bus.asyncCall(message);
     QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(pcall, this);
-    connect(watcher, SIGNAL(finished(QDBusPendingCallWatcher *)),
-            this, SLOT(clearPersistentFinished(QDBusPendingCallWatcher *)));
+        connect(watcher, &QDBusPendingCallWatcher::finished,
+            this, [this, tags] (QDBusPendingCallWatcher *watcher) {
+                this->clearPersistent_multiArgs_finished(watcher, tags);
+            });
 }
 
-void PostalClient::clearPersistentFinished(QDBusPendingCallWatcher *watcher)
+void PostalClient::clearPersistent_multiArgs_finished(QDBusPendingCallWatcher *watcher, const QStringList & tags)
+{
+    QDBusPendingReply<void> reply = *watcher;
+
+    if (reply.isError()) {
+        if (reply.error().name() ==
+                QStringLiteral("org.freedesktop.DBus.Error.InvalidArgs")) // no-i18n
+        {
+            m_clearPersistentMode = ClearPersistent_List;
+            call_clearPersistent_list(tags);
+        } else {
+            //qWarning() << reply.error().message();
+        }
+    }
+    watcher->deleteLater();
+}
+
+void PostalClient::call_clearPersistent_list(const QStringList &tags)
+{
+    QDBusConnection bus = QDBusConnection::sessionBus();
+    QString path(POSTAL_PATH);
+    path += "/" + m_pkgName;
+    QDBusMessage message = QDBusMessage::createMethodCall(
+            POSTAL_SERVICE, path, POSTAL_IFACE, "ClearPersistent"); // no-i18n
+    message << m_appId;
+    message << tags;
+
+    QDBusPendingCall pcall = bus.asyncCall(message);
+    QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(pcall, this);
+
+    connect(watcher, &QDBusPendingCallWatcher::finished,
+            this, &PostalClient::clearPersistent_list_finished);
+}
+
+void PostalClient::clearPersistent_list_finished(QDBusPendingCallWatcher *watcher)
 {
     QDBusPendingReply<void> reply = *watcher;
 
