@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-26 10:36+0000\n"
-"PO-Revision-Date: 2023-01-20 19:54+0000\n"
-"Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
+"PO-Revision-Date: 2025-11-04 10:51+0000\n"
+"Last-Translator: Joan CiberSheep <cibersheep@gmail.com>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/ubports/"
 "teleports/ca/>\n"
 "Language: ca\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.15.1\n"
+"X-Generator: Weblate 5.14.1-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10 ../app/qml/pages/MessageListPage.qml:81
 msgid "Back"
@@ -29,17 +29,15 @@ msgstr ""
 
 #: ../app/qml/components/BlockChatDialog.qml:27
 msgid "Block chat"
-msgstr ""
+msgstr "Bloqueja el xat"
 
 #: ../app/qml/components/BlockChatDialog.qml:47
 msgid "Report chat"
-msgstr ""
+msgstr "Denuncia el xat"
 
 #: ../app/qml/components/BlockChatDialog.qml:67
-#, fuzzy
-#| msgid "Delete account"
 msgid "Delete chat"
-msgstr "Elimina el compte"
+msgstr "Elimina el xat"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -88,7 +86,7 @@ msgstr "Elimina"
 #: ../app/qml/components/DeleteDialog.qml:29
 #: ../app/qml/middleware/ChatMiddleware.qml:109
 msgid "Delete for all users"
-msgstr ""
+msgstr "Elimina-ho per a tothom"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
 #: ../app/qml/pages/MessageListPage.qml:184
@@ -121,13 +119,13 @@ msgstr "Cancel·la"
 
 #: ../app/qml/components/SendMediaDialog.qml:19
 msgid "Would you like to send text?"
-msgstr ""
+msgstr "Voleu enviar el text?"
 
 #: ../app/qml/components/SendMediaDialog.qml:20
 msgid "Would you like to send file?"
 msgid_plural "Would you like to send files?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Voleu enviar el fitxer?"
+msgstr[1] "Voleu enviar els fitxers"
 
 #: ../app/qml/components/SendMediaDialog.qml:22
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
@@ -144,7 +142,7 @@ msgstr "Envia el missatge"
 
 #: ../app/qml/components/SendMediaDialog.qml:119
 msgid "Send as album"
-msgstr ""
+msgstr "Envia com a àlbum"
 
 #: ../app/qml/components/SendMediaDialog.qml:155
 #: ../app/qml/pages/ChatListPage.qml:519 ../app/qml/pages/ChatListPage.qml:543
@@ -177,11 +175,11 @@ msgstr "Envia el missatge"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:68
 msgid "Wait until specified date and time"
-msgstr ""
+msgstr "Envia-ho a una data i hora específics"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:82
 msgid "Wait until the receiver goes online"
-msgstr ""
+msgstr "Envia-ho quan es connecti"
 
 #: ../app/qml/components/SetTTLDialog.qml:17
 msgid "Self-destruct timer for messages in this chat:"
@@ -319,14 +317,14 @@ msgstr[1] "1 dia"
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:17
 msgid "%1 month"
 msgid_plural "%1 months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "mes"
+msgstr[1] "mesos"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:20
 msgid "%1 year"
 msgid_plural "%1 years"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "any"
+msgstr[1] "anys"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:25
 #, fuzzy
@@ -354,29 +352,29 @@ msgstr "Durada: %1:%2:%3"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:51
 msgid "Final result"
-msgstr ""
+msgstr "Resultat final"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:53
 msgid "Anonymous Poll"
-msgstr ""
+msgstr "Enquesta anònima"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Reset vote"
-msgstr ""
+msgstr "Reinicia la votació"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Vote!"
-msgstr ""
+msgstr "Vota"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "%1 vote"
 msgid_plural "%1 votes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "vot"
+msgstr[1] "vots"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "No votes yet"
-msgstr ""
+msgstr "No hi ha cap vot"
 
 #: ../app/qml/delegates/MessageContentVoiceNote.qml:56
 msgid "Voice note"
@@ -500,7 +498,7 @@ msgstr "Desa"
 
 #: ../app/qml/pages/ChatInfoPage.qml:70
 msgid "Hidden Number"
-msgstr ""
+msgstr "Nombre ocult"
 
 #: ../app/qml/pages/ChatInfoPage.qml:80 ../app/qml/pages/UserListPage.qml:75
 msgid "First name"
@@ -571,15 +569,15 @@ msgstr "Contactes"
 
 #: ../app/qml/pages/ChatListPage.qml:152
 msgid "System"
-msgstr ""
+msgstr "Sistema"
 
 #: ../app/qml/pages/ChatListPage.qml:161
 msgid "Dark"
-msgstr ""
+msgstr "Fosc"
 
 #: ../app/qml/pages/ChatListPage.qml:170
 msgid "Light"
-msgstr ""
+msgstr "Clar"
 
 #: ../app/qml/pages/ChatListPage.qml:207
 #, fuzzy
@@ -589,7 +587,7 @@ msgstr "Selecciona una destinació o cancel·la..."
 
 #: ../app/qml/pages/ChatListPage.qml:208
 msgid "or cancel the operation"
-msgstr ""
+msgstr "o cancel·la l'operació"
 
 #: ../app/qml/pages/ChatListPage.qml:260
 msgid "Leave chat"
@@ -601,7 +599,7 @@ msgstr "Informació"
 
 #: ../app/qml/pages/ChatListPage.qml:281
 msgid "Un/pin"
-msgstr ""
+msgstr "Fixa'l"
 
 #: ../app/qml/pages/ChatListPage.qml:504
 msgid "Do you want to forward the selected messages to %1?"
@@ -673,11 +671,11 @@ msgstr ""
 
 #: ../app/qml/pages/MessageListPage.qml:94
 msgid "Up"
-msgstr ""
+msgstr "Adalt"
 
 #: ../app/qml/pages/MessageListPage.qml:112
 msgid "Down"
-msgstr ""
+msgstr "Abaix"
 
 #: ../app/qml/pages/MessageListPage.qml:135
 #, fuzzy
@@ -703,7 +701,7 @@ msgstr "Origen desconegut"
 
 #: ../app/qml/pages/MessageListPage.qml:391
 msgid "You were added to an unknown chat"
-msgstr ""
+msgstr "Vos han afegit a un xat desconegut"
 
 #: ../app/qml/pages/MessageListPage.qml:393
 #, fuzzy
@@ -726,11 +724,11 @@ msgstr "Informeu d'un error"
 
 #: ../app/qml/pages/MessageListPage.qml:408
 msgid "Report spam and leave"
-msgstr ""
+msgstr "Denuncia-ho com a brossa i marxa"
 
 #: ../app/qml/pages/MessageListPage.qml:410
 msgid "Report and leave"
-msgstr ""
+msgstr "Denuncia i marxa"
 
 #: ../app/qml/pages/MessageListPage.qml:564
 msgid "You are not allowed to post in this channel"
@@ -762,7 +760,7 @@ msgstr "No podeu escriure aquí. Per una raó desconeguda"
 
 #: ../app/qml/pages/MessageListPage.qml:597
 msgid "Unblock"
-msgstr ""
+msgstr "Desbloqueja'l"
 
 #: ../app/qml/pages/MessageListPage.qml:620
 msgid "Join"
@@ -786,7 +784,7 @@ msgstr "S'està demanant la vostra posició al SO..."
 
 #: ../app/qml/pages/MessageListPage.qml:1254
 msgid "Copied message link to clipboard!"
-msgstr ""
+msgstr "L'enllaç al missatge s'ha copiat al porta-retalls"
 
 #: ../app/qml/pages/PickerPage.qml:16
 msgid "Content Picker"
@@ -799,16 +797,16 @@ msgstr "Comparteix"
 #: ../app/qml/pages/ProxyManagementPage.qml:19
 #: ../app/qml/pages/SettingsPage.qml:101
 msgid "Proxy Management"
-msgstr ""
+msgstr "Configuració del servidor intermediari"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:38
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Add proxy server"
-msgstr ""
+msgstr "Afegeix un servidor intermediari"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:115
 msgid "Port: %1 Type: %2 Ping: %3ms"
-msgstr ""
+msgstr "Port: %1 Tipus: %2 Ping: %3ms"
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -836,7 +834,7 @@ msgstr "Des/activa els indicadors d'estat dels missatges"
 
 #: ../app/qml/pages/SettingsPage.qml:161
 msgid "Navigate through replied messages"
-msgstr ""
+msgstr "Navega per les respostes"
 
 #: ../app/qml/pages/SettingsPage.qml:181
 msgid ""
@@ -910,7 +908,7 @@ msgstr ""
 
 #: ../app/qml/pages/WaitCodePage.qml:53
 msgid "Please enter it here:"
-msgstr ""
+msgstr "Fent referència al codi mencionat abans."
 
 #: ../app/qml/pages/WaitCodePage.qml:59
 msgid "Code"
@@ -921,16 +919,20 @@ msgid ""
 "If you do not receive any code after %1 seconds press retry to receive the "
 "code via an alternate method"
 msgstr ""
+"Si no heu rebut cap codi després de %1 segons, pitgeu reintentar per rebre'l "
+"per una altra via"
 
 #: ../app/qml/pages/WaitCodePage.qml:78
 msgid "Resend code..."
-msgstr ""
+msgstr "Reenvia el codi..."
 
 #: ../app/qml/pages/WaitCodePage.qml:88
 msgid ""
 "Note: If this is your first signup to Telegram you must register your "
 "account via an official mobile App (Android or iOS) first."
 msgstr ""
+"Nota: Si vos estau donant d'alta per primera vegada al Telegram, abans heu "
+"de registrar-vos usant una aplicació oficial (d'Android o iOS)."
 
 #: ../app/qml/pages/WaitPasswordPage.qml:18
 msgid "Enter Password"
@@ -965,7 +967,7 @@ msgstr "Confirmeu el prefix de país i introduïu-hi el número de telèfon."
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:92
 msgid "Manage Proxy Servers..."
-msgstr ""
+msgstr "Configura els servidors intermediaris..."
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:17
 msgid "Enter your Name"
@@ -981,23 +983,23 @@ msgstr "Llinatges"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Edit proxy server"
-msgstr ""
+msgstr "Edita el servidor intermediari"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:82
 msgid "Server:"
-msgstr ""
+msgstr "Servidor:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:88
 msgid "Port:"
-msgstr ""
+msgstr "Port:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:93
 msgid "Type:"
-msgstr ""
+msgstr "Tipus:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:99
 msgid "Username:"
-msgstr ""
+msgstr "Nom d'usuari:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:105
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:171
@@ -1014,13 +1016,15 @@ msgstr "Xat secret"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:117
 msgid "HTTP only:"
-msgstr ""
+msgstr "Només HTTP:"
 
 #: ../app/qml/stores/AuthStateStore.qml:53
 msgid ""
 "Unsupported code verification was requested by the server. Please register "
 "your account via an official mobile App (Android or iOS) first and try again."
 msgstr ""
+"S'ha demanat un codi de verificació no suportat. Registrau-vos primer des "
+"d'una de les aplicacions oficial (d'Android o iOS) i tornau-ho a provar."
 
 #: ../app/qml/stores/AuthStateStore.qml:66
 msgid "Invalid phone number!"
@@ -1312,7 +1316,7 @@ msgstr "estan pujant un àudio…"
 
 #: ../libs/qtdlib/chat/qtdchatlistmodel.cpp:443
 msgid "Maximum number of pinned chat exceeded"
-msgstr ""
+msgstr "S'ha superat el nombre màxim de xats fixats"
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF"
@@ -1490,7 +1494,7 @@ msgstr "Missatges sense llegir"
 
 #: ../libs/qtdlib/user/qtduser.cpp:251
 msgid "Bot"
-msgstr ""
+msgstr "Bot"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:28
 msgid "Last seen one month ago"
