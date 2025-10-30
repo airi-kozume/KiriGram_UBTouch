@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-26 10:36+0000\n"
-"PO-Revision-Date: 2025-10-11 14:07+0000\n"
+"PO-Revision-Date: 2025-11-04 10:51+0000\n"
 "Last-Translator: Serhii Horichenko <serhii@horichenko.com>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/ubports/"
 "teleports/uk/>\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural="
 "(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? "
 "1 : 2);\n"
-"X-Generator: Weblate 5.14-dev\n"
+"X-Generator: Weblate 5.14.1-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10 ../app/qml/pages/MessageListPage.qml:81
 msgid "Back"
@@ -435,7 +435,7 @@ msgstr "Ви впевнені, що хочете видалити цей про�
 
 #: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:182
 msgid "About"
-msgstr "Про програму"
+msgstr "Інфо"
 
 #. TRANSLATORS: Application name.
 #: ../app/qml/pages/AboutPage.qml:65 ../push/pushhelper.cpp:114
