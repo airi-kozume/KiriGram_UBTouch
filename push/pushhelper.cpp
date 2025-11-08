@@ -1,4 +1,5 @@
 #include "pushhelper.h"
+#include "../config.h"
 #include "../common/auxdb/avatarmaptable.h"
 #include "../common/utils/utils.h"
 #include "i18n.h"
@@ -21,7 +22,7 @@ PushHelper::PushHelper(const QString appId, const QString infile, const QString 
               utilsFullDataPath().append("/assets"), this)
 {
     setlocale(LC_ALL, "");
-    textdomain(GETTEXT_DOMAIN.toStdString().c_str());
+    textdomain(TELEPORTS_APP_GETTEXT_DOMAIN);
 
 }
 

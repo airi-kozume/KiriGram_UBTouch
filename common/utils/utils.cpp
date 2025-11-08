@@ -28,3 +28,19 @@ QString utilsFullDataPath(void)
         return QDir::cleanPath (TELEPORTS_APP_INSTALL_DATADIR);
     }
 }
+
+QString utilsFullLocalePath(void)
+{
+    if (!SNAP.isEmpty())
+    {
+        return QDir::cleanPath (SNAP + QStringLiteral ("/") + TELEPORTS_APP_INSTALL_LOCALEDIR);
+    }
+    else if (utilsClickModeEnabled() && !APP_DIR.isEmpty())
+    {
+        return QDir::cleanPath (APP_DIR + QStringLiteral ("/") + TELEPORTS_APP_INSTALL_LOCALEDIR);
+    }
+    else
+    {
+        return QDir::cleanPath (TELEPORTS_APP_INSTALL_LOCALEDIR);
+    }
+}

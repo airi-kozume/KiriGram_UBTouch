@@ -16,7 +16,6 @@
 #include "messagecontentdelegatemap.h"
 #include <libintl.h>
 #include <locale.h>
-#include <utils/i18n.h>
 #include <ui-tools/offloadingimageprovider.h>
 #include <QQuickView>
 
@@ -40,9 +39,9 @@ int main(int argc, char *argv[])
     QTdLib::registerQmlTypes();
 
     setlocale(LC_ALL, "");
-    bindtextdomain("teleports.ubports", I18nDirectory().toStdString().c_str());
-    bind_textdomain_codeset("teleports.ubports", "UTF-8");
-    textdomain(GETTEXT_DOMAIN.toStdString().c_str());
+    bindtextdomain(TELEPORTS_APP_GETTEXT_DOMAIN, I18nDirectory().toStdString().c_str());
+    bind_textdomain_codeset(TELEPORTS_APP_GETTEXT_DOMAIN, "UTF-8");
+    textdomain(TELEPORTS_APP_GETTEXT_DOMAIN);
 
     MessageDelegateMap delegateMap;
     MessageContentDelegateMap contentDelegateMap;
