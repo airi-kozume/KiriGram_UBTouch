@@ -6,7 +6,7 @@
 
 #define SETTINGS_ORGANIZATION_NAME          "@FULL_PROJECT_NAME@"
 #define SETTINGS_ORGANIZATION_DOMAIN        "UBports"
-#define SETTINGS_APP_NAME                   "@APP_HARDCODE@"
+#define SETTINGS_APP_NAME                   "@APP_NAME@"
 #define SETTINGS_APP_PRETTYNAME             "@APP_PRETTYNAME@"
 
 #endif
