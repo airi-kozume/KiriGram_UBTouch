@@ -83,6 +83,7 @@ ActionCreator {
     signal toggleMessageSenderIsBlocked(string userId, bool block, var type)
     signal reportBlockDeleteChat(string chatId, string userId, bool isPrivateChat, bool toBlock, bool toReport, bool toDelete)
     signal searchChatMessages(string chatId, string query, string fromMessageId)
+    signal getSupergroupMembers(string chatId, var filter, string query, int offset, int limit)
 
     function viewGroupInfo(chat) {
         view.pushToStack("qrc:/pages/ChatInfoPage.qml", {

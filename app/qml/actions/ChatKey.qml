@@ -81,4 +81,5 @@ KeyTable {
     property string toggleMessageSenderIsBlocked
     property string reportBlockDeleteChat
     property string searchChatMessages
+    property string getSupergroupMembers
 }

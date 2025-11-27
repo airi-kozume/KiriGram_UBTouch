@@ -278,6 +278,7 @@ void QTdClient::init()
     
     m_events.insert(QStringLiteral("updateChatNotificationSettings"), [=](const QJsonObject &data) { emit updateChatNotificationSettings(data); });
     m_events.insert(QStringLiteral("updateChatOnlineMemberCount"), [=](const QJsonObject &data) { emit updateChatOnlineMemberCount(data); });
+    m_events.insert(QStringLiteral("chatMembers"), [=](const QJsonObject &data) { emit chatMembers(data); });
 
     m_events.insert(QStringLiteral("updateFileGenerationStart"), [=](const QJsonObject &data) { emit updateFileGenerationStart(data); });
     m_events.insert(QStringLiteral("updateFileGenerationStop"), [=](const QJsonObject &data) { emit updateFileGenerationStop(data); });

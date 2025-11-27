@@ -652,6 +652,13 @@ Store {
         }
     }
 
+    Filter {
+        type: ChatKey.getSupergroupMembers
+        onDispatched: {
+            chatList.getSupergroupMembers(message.chatId, message.filter, message.query, message.offset, message.limit);
+        }
+    }
+
     Timer {
         id: enableLoadTimer
         interval: 1000

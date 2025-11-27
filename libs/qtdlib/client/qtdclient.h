@@ -152,6 +152,7 @@ signals:
     void updateNewMessage(const QJsonObject &message);
     void updateMessageInteractionInfo(const QJsonObject &message);
     void updateChatOnlineMemberCount(const QJsonObject &data);
+    void chatMembers(const QJsonObject &data);
     void updateFileGenerationStart(const QJsonObject &data);
     void updateFileGenerationStop(const QJsonObject &data);
     void updateChatIsBlocked(const QJsonObject &data);

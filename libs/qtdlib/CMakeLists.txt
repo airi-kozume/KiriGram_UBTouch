@@ -97,6 +97,7 @@ set(
     chat/requests/qtdgetchatsrequest.cpp
     chat/requests/qtdgetsecretchatrequest.cpp
     chat/requests/qtdgetsupergroupfullinforequest.cpp
+    chat/requests/qtdgetsupergroupmembersrequest.cpp
     chat/requests/qtdgetsupergrouprequest.cpp
     chat/requests/qtdleavechatrequest.cpp
     chat/requests/qtdloadchatsrequest.cpp
@@ -115,6 +116,7 @@ set(
     chat/requests/qtdcheckchatinvitelinkrequest.cpp
     chat/requests/qtdjoinchatbyinvitelinkrequest.cpp
     chat/requests/qtdsetchatmessagettlrequest.cpp
+    chat/requests/qtdsupergroupmembersfilter.cpp
     chat/requests/qtdchatreportreason.cpp
     client/qtdclient.cpp
     client/qtdhandle.cpp

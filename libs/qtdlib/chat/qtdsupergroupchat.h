@@ -6,6 +6,7 @@
 #include "qtdchat.h"
 #include "qtdchatmemberstatus.h"
 #include "user/qtdusernames.h"
+#include "qtdchatmember.h"
 
 class QTdSuperGroupChat : public QTdChat
 {
@@ -31,6 +32,8 @@ class QTdSuperGroupChat : public QTdChat
     Q_PROPERTY(QString pinnedMessageId READ qmlPinnedMessageId NOTIFY superGroupInfoChanged)
     Q_PROPERTY(QString upgradedFromBasicGroupId READ qmlUpgradedFromBasicGroupId NOTIFY superGroupInfoChanged)
     Q_PROPERTY(QString upgradedFromMaxMessageId READ qmlUpgradedFromMaxMessageId NOTIFY superGroupInfoChanged)
+    Q_PROPERTY(bool canGetMembers READ canGetMembers NOTIFY superGroupInfoChanged)
+    Q_PROPERTY(QObject *members READ qmlMembers NOTIFY superGroupMembersChanged)
 public:
     explicit QTdSuperGroupChat(QObject *parent = nullptr);
 
@@ -64,10 +67,15 @@ public:
     qint64 upgradedFromBasicGroupId() const;
     QString qmlUpgradedFromMaxMessageId() const;
     qint64 upgradedFromMaxMessageId() const;
+    bool canGetMembers() const;
+	QObject *qmlMembers() const;
+    QQmlObjectListModel<QTdChatMember> *members() const;
+    Q_INVOKABLE void openChat() override;
 
 signals:
     void superGroupChanged();
     void superGroupInfoChanged();
+    void superGroupMembersChanged();
 
 protected:
     virtual void onChatDeserialized() override;
@@ -78,6 +86,7 @@ private slots:
     void getSuperGroupFullInfo();
     void updateSuperGroupFullInfo(const QJsonObject &json);
     void superGroupFullInfo(const QJsonObject &info);
+    void handleChatMembers(const QJsonObject &data);
 
 private:
     void parseSuperGroupId();
@@ -104,6 +113,7 @@ private:
     QTdInt64 m_pinnedMessageId;
     QTdInt32 m_upgradeGroupId;
     QTdInt64 m_upgradeMaxMsgId;
+    QPointer<QQmlObjectListModel<QTdChatMember>> m_members;
 };
 
 #endif // QTDSUPERGROUPCHAT_H

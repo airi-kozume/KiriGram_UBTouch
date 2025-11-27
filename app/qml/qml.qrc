@@ -35,6 +35,7 @@
         <file>components/InputInfoBox.qml</file>
         <file>components/MediaImport.qml</file>
         <file>components/MediaViewer.qml</file>
+        <file>components/MembersList.qml</file>
         <file>components/MenuPanelItem.qml</file>
         <file>components/MessageStatusIndicator.qml</file>
         <file>components/MessageStatusRow.qml</file>
