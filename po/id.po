@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-26 10:36+0000\n"
-"PO-Revision-Date: 2023-03-25 21:37+0000\n"
-"Last-Translator: Reza Almanda <rezaalmanda27@gmail.com>\n"
+"PO-Revision-Date: 2026-02-23 03:09+0000\n"
+"Last-Translator: Arif Budiman <arifpedia@gmail.com>\n"
 "Language-Team: Indonesian <https://hosted.weblate.org/projects/ubports/"
 "teleports/id/>\n"
 "Language: id\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 4.17-dev\n"
+"X-Generator: Weblate 5.16.1-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10 ../app/qml/pages/MessageListPage.qml:81
 msgid "Back"
@@ -25,47 +25,51 @@ msgstr "Kembali"
 
 #: ../app/qml/components/BlockChatDialog.qml:9
 msgid "Handle Chat"
-msgstr ""
+msgstr "Kelola Obrolan"
 
 #: ../app/qml/components/BlockChatDialog.qml:27
 msgid "Block chat"
-msgstr ""
+msgstr "Blokir obrolan"
 
 #: ../app/qml/components/BlockChatDialog.qml:47
 msgid "Report chat"
-msgstr ""
+msgstr "Laporkan obrolan"
 
 #: ../app/qml/components/BlockChatDialog.qml:67
 msgid "Delete chat"
-msgstr ""
+msgstr "Hapus obrolan"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
 msgid "Choose a country"
-msgstr ""
+msgstr "Pilih negara"
 
 #: ../app/qml/components/CountryPicker.qml:38
 msgid "Search country name..."
-msgstr ""
+msgstr "Cari nama negara..."
 
 #: ../app/qml/components/DeleteDialog.qml:11
 msgid "Delete Message"
-msgstr ""
+msgstr "Hapus Pesan"
 
 #: ../app/qml/components/DeleteDialog.qml:13
 msgid "Do you really want to delete it?"
-msgstr ""
+msgstr "Apakah Anda benar-benar ingin menghapusnya?"
 
 #: ../app/qml/components/DeleteDialog.qml:13
 msgid ""
 "The message will be deleted for all users in the chat. Do you really want to "
 "delete it?"
 msgstr ""
+"Pesan akan dihapus untuk semua pengguna dalam obrolan. Apakah Anda benar-"
+"benar ingin menghapusnya?"
 
 #: ../app/qml/components/DeleteDialog.qml:14
 msgid ""
 "The message will be deleted only for you. Do you really want to delete it?"
 msgstr ""
+"Pesan hanya akan dihapus untuk Anda. Apakah Anda benar-benar ingin "
+"menghapusnya?"
 
 #: ../app/qml/components/DeleteDialog.qml:16
 #: ../app/qml/delegates/MessageBubbleItem.qml:37
@@ -74,346 +78,343 @@ msgstr ""
 #: ../app/qml/pages/SettingsPage.qml:193 ../app/qml/pages/UserListPage.qml:121
 #: ../app/qml/pages/UserListPage.qml:215
 msgid "Delete"
-msgstr ""
+msgstr "Hapus"
 
 #: ../app/qml/components/DeleteDialog.qml:29
 #: ../app/qml/middleware/ChatMiddleware.qml:109
 msgid "Delete for all users"
-msgstr ""
+msgstr "Hapus untuk semua pengguna"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:35
 #: ../app/qml/pages/MessageListPage.qml:184
 msgid "%1 member"
 msgid_plural "%1 members"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 anggota"
 
 #: ../app/qml/components/GroupPreviewDialog.qml:37
 msgid "%1 members, among them:"
-msgstr ""
+msgstr "%1 anggota, di antaranya:"
 
 #: ../app/qml/components/InputInfoBox.qml:91
 msgid "Edit message"
-msgstr ""
+msgstr "Edit pesan"
 
 #: ../app/qml/components/MessageStatusRow.qml:36
 msgid "Edited"
-msgstr ""
+msgstr "Diedit"
 
 #: ../app/qml/components/PopupDialog.qml:14
 msgid "Okay"
-msgstr ""
+msgstr "Oke"
 
 #: ../app/qml/components/PopupDialog.qml:15
 #: ../app/qml/components/PopupWaitCancel.qml:13
 #: ../app/qml/pages/ChatListPage.qml:34
 msgid "Cancel"
-msgstr ""
+msgstr "Batal"
 
 #: ../app/qml/components/SendMediaDialog.qml:19
 msgid "Would you like to send text?"
-msgstr ""
+msgstr "Apakah Anda ingin mengirim teks?"
 
 #: ../app/qml/components/SendMediaDialog.qml:20
 msgid "Would you like to send file?"
 msgid_plural "Would you like to send files?"
-msgstr[0] ""
+msgstr[0] "Apakah Anda ingin mengirim file?"
 
 #: ../app/qml/components/SendMediaDialog.qml:22
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:529
 #: ../app/qml/pages/MessageListPage.qml:1148
 msgid "Send"
-msgstr ""
+msgstr "Kirim"
 
 #: ../app/qml/components/SendMediaDialog.qml:91
 msgid "Send uncompressed"
-msgstr ""
+msgstr "Kirim tanpa kompresi"
 
 #: ../app/qml/components/SendMediaDialog.qml:119
 msgid "Send as album"
-msgstr ""
+msgstr "Kirim sebagai album"
 
 #: ../app/qml/components/SendMediaDialog.qml:155
 #: ../app/qml/pages/ChatListPage.qml:519 ../app/qml/pages/ChatListPage.qml:543
 msgid "Enter optional message..."
-msgstr ""
+msgstr "Masukkan pesan opsional..."
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:20
 msgid "Send Message options"
-msgstr ""
+msgstr "Opsi Kirim Pesan"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:29
 msgid "Send push notification"
-msgstr ""
+msgstr "Kirim notifikasi push"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:36
 msgid "Schedule message:"
-msgstr ""
+msgstr "Jadwalkan pesan:"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:55
 msgid "Send immediately"
-msgstr ""
+msgstr "Kirim segera"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:68
 msgid "Wait until specified date and time"
-msgstr ""
+msgstr "Tunggu hingga tanggal dan waktu yang ditentukan"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:82
 msgid "Wait until the receiver goes online"
-msgstr ""
+msgstr "Tunggu hingga penerima online"
 
 #: ../app/qml/components/SetTTLDialog.qml:17
 msgid "Self-destruct timer for messages in this chat:"
-msgstr ""
+msgstr "Timer hapus otomatis untuk pesan di obrolan ini:"
 
 #: ../app/qml/components/SetTTLDialog.qml:67
 #: ../app/qml/components/SetTTLDialog.qml:71
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:22
 msgid "%1 second"
 msgid_plural "%1 seconds"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 detik"
 
 #: ../app/qml/components/SetTTLDialog.qml:75
 msgid "1 minute"
-msgstr ""
+msgstr "1 menit"
 
 #: ../app/qml/components/SetTTLDialog.qml:79
 msgid "1 hour"
-msgstr ""
+msgstr "1 jam"
 
 #: ../app/qml/components/SetTTLDialog.qml:83
 msgid "1 day"
-msgstr ""
+msgstr "1 hari"
 
 #: ../app/qml/components/SetTTLDialog.qml:87
 msgid "1 week"
-msgstr ""
+msgstr "1 minggu"
 
 #: ../app/qml/components/SetTTLDialog.qml:91
 msgid "Off"
-msgstr ""
+msgstr "Mati"
 
 #: ../app/qml/components/UserProfile.qml:74
 msgid "Members: %1"
-msgstr ""
+msgstr "Anggota: %1"
 
 #: ../app/qml/delegates/MessageBasicGroupChatCreate.qml:6
 msgid "Channel called <b>%1</b> created"
-msgstr ""
+msgstr "Saluran bernama <b>%1</b> telah dibuat"
 
 #: ../app/qml/delegates/MessageBasicGroupChatCreate.qml:7
 msgid "%1 created a group called <b>%2</b>"
-msgstr ""
+msgstr "%1 membuat grup bernama <b>%2</b>"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:49
 msgid "Copy"
-msgstr ""
+msgstr "Salin"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:59
 #: ../app/qml/pages/ChatInfoPage.qml:34
 #: ../app/qml/pages/ProxyManagementPage.qml:87
 msgid "Edit"
-msgstr ""
+msgstr "Edit"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:67
 msgid "Reply"
-msgstr ""
+msgstr "Balas"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:73
 msgid "Sticker Pack info"
-msgstr ""
+msgstr "Info Paket Stiker"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:80
 msgid "Copy link"
-msgstr ""
+msgstr "Salin tautan"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:88
 #: ../app/qml/pages/ChatListPage.qml:506
 msgid "Forward"
-msgstr ""
+msgstr "Teruskan"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:8
 msgid "%1 joined the group"
-msgstr ""
+msgstr "%1 bergabung ke grup"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:9
 msgid "%1 added %2"
-msgstr ""
+msgstr "%1 menambahkan %2"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:10
 msgid "Unknown joined group"
-msgstr ""
+msgstr "Pengguna tidak dikenal bergabung ke grup"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:32
 msgid "%1 user(s)"
 msgid_plural ""
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 pengguna"
 
 #: ../app/qml/delegates/MessageChatChangePhoto.qml:32
 msgid "Channel photo has been changed:"
-msgstr ""
+msgstr "Foto saluran telah diubah:"
 
 #: ../app/qml/delegates/MessageChatChangePhoto.qml:33
 msgid "%1 changed the chat photo:"
-msgstr ""
+msgstr "%1 mengubah foto obrolan:"
 
 #: ../app/qml/delegates/MessageChatChangeTitle.qml:6
 msgid "Channel title has been changed to <b>%1</b>"
-msgstr ""
+msgstr "Judul saluran telah diubah menjadi <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatChangeTitle.qml:7
 msgid "%1 changed the chat title to <b>%2</b>"
-msgstr ""
+msgstr "%1 mengubah judul obrolan menjadi <b>%2</b>"
 
 #: ../app/qml/delegates/MessageChatDeleteMember.qml:6
 msgid "%1 left the group"
-msgstr ""
+msgstr "%1 meninggalkan grup"
 
 #. TRANSLATORS: Notification message saying: person A removed person B (from a group)
 #: ../app/qml/delegates/MessageChatDeleteMember.qml:7
 #: ../push/pushhelper.cpp:238
 msgid "%1 removed %2"
-msgstr ""
+msgstr "%1 mengeluarkan %2"
 
 #: ../app/qml/delegates/MessageChatDeletePhoto.qml:6
 msgid "Channel photo has been removed"
-msgstr ""
+msgstr "Foto saluran telah dihapus"
 
 #: ../app/qml/delegates/MessageChatDeletePhoto.qml:7
 msgid "%1 deleted the chat photo"
-msgstr ""
+msgstr "%1 menghapus foto obrolan"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:14
 msgid "%1 day"
 msgid_plural "%1 days"
-msgstr[0] ""
+msgstr[0] "%1 hari"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:17
 msgid "%1 month"
 msgid_plural "%1 months"
-msgstr[0] ""
+msgstr[0] "%1 bulan"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:20
 msgid "%1 year"
 msgid_plural "%1 years"
-msgstr[0] ""
+msgstr[0] "%1 tahun"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:25
 msgid "Auto-delete timer was set to <b>%1</b>"
-msgstr ""
+msgstr "Timer hapus otomatis diatur ke <b>%1</b>"
 
 #: ../app/qml/delegates/MessageChatUpgradeFrom.qml:4
 #: ../app/qml/delegates/MessageChatUpgradeTo.qml:4
 msgid "Group has been upgraded to Supergroup"
-msgstr ""
+msgstr "Grup telah ditingkatkan menjadi Supergroup"
 
 #: ../app/qml/delegates/MessageContactRegistered.qml:5
 msgid "%1 has joined Telegram!"
-msgstr ""
+msgstr "%1 telah bergabung di Telegram!"
 
 #: ../app/qml/delegates/MessageContentBase.qml:41
 msgid "Forwarded from %1"
-msgstr ""
+msgstr "Diteruskan dari %1"
 
 #. TRANSLATORS: This is the duration of a phone call in hours:minutes:seconds format
 #: ../app/qml/delegates/MessageContentCall.qml:62
 msgid "Duration: %1:%2:%3"
-msgstr ""
+msgstr "Durasi: %1:%2:%3"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:51
 msgid "Final result"
-msgstr ""
+msgstr "Hasil akhir"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:53
 msgid "Anonymous Poll"
-msgstr ""
+msgstr "Jajak Pendapat Anonim"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Reset vote"
-msgstr ""
+msgstr "Atur ulang pilihan"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Vote!"
-msgstr ""
+msgstr "Pilih!"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "%1 vote"
 msgid_plural "%1 votes"
-msgstr[0] ""
+msgstr[0] "%1 suara"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "No votes yet"
-msgstr ""
+msgstr "Belum ada suara"
 
 #: ../app/qml/delegates/MessageContentVoiceNote.qml:56
 msgid "Voice note"
-msgstr ""
+msgstr "Pesan suara"
 
 #: ../app/qml/delegates/MessageDateItem.qml:4
 msgid "Some date missing"
-msgstr ""
+msgstr "Beberapa data hilang"
 
 #: ../app/qml/delegates/MessageJoinByLink.qml:5
 msgid "%1 joined by invite link"
-msgstr ""
+msgstr "%1 bergabung melalui tautan undangan"
 
 #: ../app/qml/delegates/MessagePinMessage.qml:6
 #: ../app/qml/delegates/MessagePinMessage.qml:7 ../push/pushhelper.cpp:301
 msgid "%1 pinned a message"
-msgstr ""
+msgstr "%1 menyematkan pesan"
 
 #: ../app/qml/delegates/MessageScreenshotTaken.qml:4
 msgid "A screenshot has been taken"
-msgstr ""
+msgstr "Tangkapan layar telah diambil"
 
 #: ../app/qml/delegates/MessageUnavailable.qml:11
 msgid "Message Unavailable..."
-msgstr ""
+msgstr "Pesan Tidak Tersedia..."
 
 #: ../app/qml/delegates/MessageUnreadLabelItem.qml:4
 msgid "Missing label..."
-msgstr ""
+msgstr "Label hilang..."
 
 #: ../app/qml/delegates/MessageUnsupported.qml:4
 #: ../libs/qtdlib/messages/content/qtdmessageunsupported.cpp:13
 msgid "Unsupported message"
-msgstr ""
+msgstr "Pesan tidak didukung"
 
 #: ../app/qml/delegates/NotImplementedYet.qml:12
 msgid "Unknown message type, see logfile for details..."
-msgstr ""
+msgstr "Tipe pesan tidak dikenal, lihat logfile untuk detailnya..."
 
 #: ../app/qml/middleware/ChatMiddleware.qml:107
 msgid "Are you sure you want to clear the history?"
-msgstr ""
+msgstr "Apakah Anda yakin ingin menghapus riwayat?"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:108
 #: ../app/qml/pages/ChatListPage.qml:265
 msgid "Clear history"
-msgstr ""
+msgstr "Hapus riwayat"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:119
 msgid "Are you sure you want to leave this chat?"
-msgstr ""
+msgstr "Apakah Anda yakin ingin meninggalkan obrolan ini?"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:120
 msgid "Leave"
-msgstr ""
+msgstr "Keluar"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:136
 msgid "Join group"
-msgstr ""
+msgstr "Gabung grup"
 
 #: ../app/qml/middleware/ErrorsMiddleware.qml:19
 msgid "Close"
-msgstr ""
+msgstr "Tutup"
 
 #: ../app/qml/middleware/SettingsMiddleware.qml:17
 msgid "Are you sure you want to delete this proxy server?"
-msgstr ""
+msgstr "Apakah Anda yakin ingin menghapus server proksi ini?"
 
 #: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:182
 msgid "About"
@@ -423,376 +424,380 @@ msgstr "Tentang"
 #: ../app/qml/pages/AboutPage.qml:65 ../push/pushhelper.cpp:114
 #: teleports.desktop.in.h:1
 msgid "TELEports"
-msgstr ""
+msgstr "TELEports"
 
 #: ../app/qml/pages/AboutPage.qml:71
 msgid "Version %1"
-msgstr ""
+msgstr "Versi %1"
 
 #: ../app/qml/pages/AboutPage.qml:73
 msgid " (git# %1)"
-msgstr ""
+msgstr " (git# %1)"
 
 #: ../app/qml/pages/AboutPage.qml:92
 msgid "Get the source"
-msgstr ""
+msgstr "Dapatkan kode sumber"
 
 #: ../app/qml/pages/AboutPage.qml:93
 msgid "Report issues"
-msgstr ""
+msgstr "Laporkan masalah"
 
 #: ../app/qml/pages/AboutPage.qml:94
 msgid "Help translate"
-msgstr ""
+msgstr "Bantu menerjemahkan"
 
 #: ../app/qml/pages/ChatInfoPage.qml:21
 msgid "Group Details"
-msgstr ""
+msgstr "Detail Grup"
 
 #: ../app/qml/pages/ChatInfoPage.qml:21
 msgid "Profile"
-msgstr ""
+msgstr "Profil"
 
 #: ../app/qml/pages/ChatInfoPage.qml:40
 msgid "Send message"
-msgstr ""
+msgstr "Kirim pesan"
 
 #: ../app/qml/pages/ChatInfoPage.qml:60
 msgid "Edit user data and press Save"
-msgstr ""
+msgstr "Edit data pengguna dan tekan Simpan"
 
 #: ../app/qml/pages/ChatInfoPage.qml:62
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:45
 msgid "Save"
-msgstr ""
+msgstr "Simpan"
 
 #: ../app/qml/pages/ChatInfoPage.qml:70
 msgid "Hidden Number"
-msgstr ""
+msgstr "Nomor Tersembunyi"
 
 #: ../app/qml/pages/ChatInfoPage.qml:80 ../app/qml/pages/UserListPage.qml:75
 msgid "First name"
-msgstr ""
+msgstr "Nama depan"
 
 #: ../app/qml/pages/ChatInfoPage.qml:89 ../app/qml/pages/UserListPage.qml:83
 msgid "Last name"
-msgstr ""
+msgstr "Nama belakang"
 
 #: ../app/qml/pages/ChatInfoPage.qml:128
 msgid "Notifications"
-msgstr ""
+msgstr "Notifikasi"
 
 #: ../app/qml/pages/ChatInfoPage.qml:157
 msgid "%1 group in common"
 msgid_plural "%1 groups in common"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 grup yang sama"
 
 #: ../app/qml/pages/ChatInfoPage.qml:182
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:15
 msgid "Encryption Key"
-msgstr ""
+msgstr "Kunci Enkripsi"
 
 #: ../app/qml/pages/ChatInfoPage.qml:200
 msgid "Set self-destruct timer"
-msgstr ""
+msgstr "Atur timer hapus otomatis"
 
 #: ../app/qml/pages/ChatInfoPage.qml:218
 msgid "Block user"
-msgstr ""
+msgstr "Blokir pengguna"
 
 #: ../app/qml/pages/ChatListPage.qml:42 ../app/qml/pages/ChatListPage.qml:138
 #: ../app/qml/pages/SettingsPage.qml:22
 msgid "Settings"
-msgstr ""
+msgstr "Pengaturan"
 
 #: ../app/qml/pages/ChatListPage.qml:65
 #: ../app/qml/pages/MessageListPage.qml:207
 msgid "Search"
-msgstr ""
+msgstr "Cari"
 
 #: ../app/qml/pages/ChatListPage.qml:114
 msgid "All"
-msgstr ""
+msgstr "Semua"
 
 #: ../app/qml/pages/ChatListPage.qml:114
 msgid "Archived"
-msgstr ""
+msgstr "Diarsipkan"
 
 #: ../app/qml/pages/ChatListPage.qml:114
 msgid "Personal"
-msgstr ""
+msgstr "Pribadi"
 
 #: ../app/qml/pages/ChatListPage.qml:114
 msgid "Unread"
-msgstr ""
+msgstr "Belum dibaca"
 
 #: ../app/qml/pages/ChatListPage.qml:128 ../libs/qtdlib/chat/qtdchat.cpp:86
 msgid "Saved Messages"
-msgstr ""
+msgstr "Pesan Tersimpan"
 
 #: ../app/qml/pages/ChatListPage.qml:133 ../app/qml/pages/UserListPage.qml:19
 msgid "Contacts"
-msgstr ""
+msgstr "Kontak"
 
 #: ../app/qml/pages/ChatListPage.qml:152
 msgid "System"
-msgstr ""
+msgstr "Sistem"
 
 #: ../app/qml/pages/ChatListPage.qml:161
 msgid "Dark"
-msgstr ""
+msgstr "Gelap"
 
 #: ../app/qml/pages/ChatListPage.qml:170
 msgid "Light"
-msgstr ""
+msgstr "Terang"
 
 #: ../app/qml/pages/ChatListPage.qml:207
 msgid "Select destination:"
-msgstr ""
+msgstr "Pilih tujuan:"
 
 #: ../app/qml/pages/ChatListPage.qml:208
 msgid "or cancel the operation"
-msgstr ""
+msgstr "atau batalkan operasi"
 
 #: ../app/qml/pages/ChatListPage.qml:260
 msgid "Leave chat"
-msgstr ""
+msgstr "Tinggalkan obrolan"
 
 #: ../app/qml/pages/ChatListPage.qml:276 ../app/qml/pages/UserListPage.qml:131
 msgid "Info"
-msgstr ""
+msgstr "Info"
 
 #: ../app/qml/pages/ChatListPage.qml:281
 msgid "Un/pin"
-msgstr ""
+msgstr "Sematkan/Lepas"
 
 #: ../app/qml/pages/ChatListPage.qml:504
 msgid "Do you want to forward the selected messages to %1?"
-msgstr ""
+msgstr "Apakah Anda ingin meneruskan pesan yang dipilih ke %1?"
 
 #: ../app/qml/pages/ChatListPage.qml:527
 msgid "Do you want to send the imported text to %1?"
-msgstr ""
+msgstr "Apakah Anda ingin mengirim teks yang diimpor ke %1?"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:28
 msgid "Connecting"
-msgstr ""
+msgstr "Menghubungkan"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:26
 msgid "Offline"
-msgstr ""
+msgstr "Luring"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:30
 #: ../libs/qtdlib/user/qtduserstatus.cpp:78
 msgid "Online"
-msgstr ""
+msgstr "Daring"
 
 #: ../app/qml/pages/ConnectivityPage.qml:27
 msgid "Connecting To Proxy"
-msgstr ""
+msgstr "Menghubungkan Ke Proksi"
 
 #: ../app/qml/pages/ConnectivityPage.qml:29
 msgid "Updating"
-msgstr ""
+msgstr "Memperbarui"
 
 #: ../app/qml/pages/ConnectivityPage.qml:35
 msgid "Connectivity"
-msgstr ""
+msgstr "Konektivitas"
 
 #: ../app/qml/pages/ConnectivityPage.qml:73
 msgid "Telegram connectivity status:"
-msgstr ""
+msgstr "Status konektivitas Telegram:"
 
 #: ../app/qml/pages/ConnectivityPage.qml:80
 msgid "Ubuntu Touch connectivity status:"
-msgstr ""
+msgstr "Status konektivitas Ubuntu Touch:"
 
 #: ../app/qml/pages/ConnectivityPage.qml:87
 msgid "Ubuntu Touch bandwith limited"
-msgstr ""
+msgstr "Bandwidth Ubuntu Touch terbatas"
 
 #: ../app/qml/pages/ConnectivityPage.qml:87
 msgid "Ubuntu Touch bandwith not limited"
-msgstr ""
+msgstr "Bandwidth Ubuntu Touch tidak terbatas"
 
 #: ../app/qml/pages/LogoutPage.qml:14
 msgid "Good bye!"
-msgstr ""
+msgstr "Sampai jumpa!"
 
 #: ../app/qml/pages/LogoutPage.qml:27
 msgid "Disconnecting..."
-msgstr ""
+msgstr "Memutuskan koneksi..."
 
 #: ../app/qml/pages/LogoutPage.qml:37
 msgid ""
 "The app will close automatically when the logout process ends.\n"
 "Please, don't close it manually!"
 msgstr ""
+"Aplikasi akan tertutup secara otomatis saat proses logout selesai.\n"
+"Mohon jangan menutupnya secara manual!"
 
 #: ../app/qml/pages/MessageListPage.qml:94
 msgid "Up"
-msgstr ""
+msgstr "Naik"
 
 #: ../app/qml/pages/MessageListPage.qml:112
 msgid "Down"
-msgstr ""
+msgstr "Turun"
 
 #: ../app/qml/pages/MessageListPage.qml:135
 msgid "Search..."
-msgstr ""
+msgstr "Cari..."
 
 #: ../app/qml/pages/MessageListPage.qml:186
 msgid ", %1 online"
 msgid_plural ", %1 online"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] ", %1 daring"
 
 #: ../app/qml/pages/MessageListPage.qml:260
 msgid "Telegram"
-msgstr ""
+msgstr "Telegram"
 
 #: ../app/qml/pages/MessageListPage.qml:388
 msgid "Unknown contact"
-msgstr ""
+msgstr "Kontak tidak dikenal"
 
 #: ../app/qml/pages/MessageListPage.qml:391
 msgid "You were added to an unknown chat"
-msgstr ""
+msgstr "Anda ditambahkan ke obrolan yang tidak dikenal"
 
 #: ../app/qml/pages/MessageListPage.qml:393
 msgid "You were added to a location based supergroup"
-msgstr ""
+msgstr "Anda ditambahkan ke supergroup berbasis lokasi"
 
 #: ../app/qml/pages/MessageListPage.qml:404
 #: ../app/qml/pages/MessageListPage.qml:455
 msgid "Add to contacts"
-msgstr ""
+msgstr "Tambah ke kontak"
 
 #: ../app/qml/pages/MessageListPage.qml:406
 msgid "Report/block user"
-msgstr ""
+msgstr "Laporkan/blokir pengguna"
 
 #: ../app/qml/pages/MessageListPage.qml:408
 msgid "Report spam and leave"
-msgstr ""
+msgstr "Laporkan spam dan keluar"
 
 #: ../app/qml/pages/MessageListPage.qml:410
 msgid "Report and leave"
-msgstr ""
+msgstr "Laporkan dan keluar"
 
 #: ../app/qml/pages/MessageListPage.qml:564
 msgid "You are not allowed to post in this channel"
-msgstr ""
+msgstr "Anda tidak diizinkan untuk mengirim pesan di saluran ini"
 
 #: ../app/qml/pages/MessageListPage.qml:567
 msgid "Waiting for other party to accept the secret chat..."
-msgstr ""
+msgstr "Menunggu pihak lain untuk menerima obrolan rahasia..."
 
 #: ../app/qml/pages/MessageListPage.qml:569
 msgid "Secret chat has been closed"
-msgstr ""
+msgstr "Obrolan rahasia telah ditutup"
 
 #: ../app/qml/pages/MessageListPage.qml:576
 msgid "You left this group"
-msgstr ""
+msgstr "Anda meninggalkan grup ini"
 
 #: ../app/qml/pages/MessageListPage.qml:579
 msgid "You have been banned"
-msgstr ""
+msgstr "Anda telah diblokir"
 
 #: ../app/qml/pages/MessageListPage.qml:582
 msgid "You are not allowed to post in this group"
-msgstr ""
+msgstr "Anda tidak diizinkan untuk mengirim pesan di grup ini"
 
 #: ../app/qml/pages/MessageListPage.qml:586
 msgid "You can't write here. Reason unkown"
-msgstr ""
+msgstr "Anda tidak dapat menulis di sini. Alasan tidak diketahui"
 
 #: ../app/qml/pages/MessageListPage.qml:597
 msgid "Unblock"
-msgstr ""
+msgstr "Buka blokir"
 
 #: ../app/qml/pages/MessageListPage.qml:620
 msgid "Join"
-msgstr ""
+msgstr "Gabung"
 
 #: ../app/qml/pages/MessageListPage.qml:753
 msgid "Type a message..."
-msgstr ""
+msgstr "Ketik pesan..."
 
 #: ../app/qml/pages/MessageListPage.qml:1003
 msgid "<<< Swipe to cancel"
-msgstr ""
+msgstr "<<< Geser untuk batal"
 
 #: ../app/qml/pages/MessageListPage.qml:1146
 msgid "Do you want to share your location with %1?"
-msgstr ""
+msgstr "Apakah Anda ingin membagikan lokasi Anda dengan %1?"
 
 #: ../app/qml/pages/MessageListPage.qml:1159
 msgid "Requesting location from OS..."
-msgstr ""
+msgstr "Meminta lokasi dari OS..."
 
 #: ../app/qml/pages/MessageListPage.qml:1254
 msgid "Copied message link to clipboard!"
-msgstr ""
+msgstr "Tautan pesan disalin ke papan klip!"
 
 #: ../app/qml/pages/PickerPage.qml:16
 msgid "Content Picker"
-msgstr ""
+msgstr "Pemilih Konten"
 
 #: ../app/qml/pages/PreviewPage.qml:55
 msgid "Share"
-msgstr ""
+msgstr "Bagikan"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:19
 #: ../app/qml/pages/SettingsPage.qml:101
 msgid "Proxy Management"
-msgstr ""
+msgstr "Manajemen Proksi"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:38
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Add proxy server"
-msgstr ""
+msgstr "Tambah server proksi"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:115
 msgid "Port: %1 Type: %2 Ping: %3ms"
-msgstr ""
+msgstr "Port: %1 Tipe: %2 Ping: %3ms"
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
 "Check the image or the text. If they match with the ones on <b>%1</b>'s "
 "device, end-to-end cryptography is granted."
 msgstr ""
+"Periksa gambar atau teksnya. Jika cocok dengan yang ada di perangkat <b>%1</"
+"b>, maka kriptografi ujung-ke-ujung terjamin."
 
 #: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:183
 msgid "Logout"
-msgstr ""
+msgstr "Keluar"
 
 #: ../app/qml/pages/SettingsPage.qml:85
 msgid "Delete account"
-msgstr ""
+msgstr "Hapus akun"
 
 #: ../app/qml/pages/SettingsPage.qml:117
 msgid "Connectivity status"
-msgstr ""
+msgstr "Status konektivitas"
 
 #: ../app/qml/pages/SettingsPage.qml:134
 msgid "Toggle message status indicators"
-msgstr ""
+msgstr "Alihkan indikator status pesan"
 
 #: ../app/qml/pages/SettingsPage.qml:161
 msgid "Navigate through replied messages"
-msgstr ""
+msgstr "Navigasi melalui pesan balasan"
 
 #: ../app/qml/pages/SettingsPage.qml:181
 msgid ""
 "Warning: Logging out will delete all local data from this device, including "
 "secret chats. Are you still sure you want to log out?"
 msgstr ""
+"Peringatan: Keluar akan menghapus semua data lokal dari perangkat ini, "
+"termasuk obrolan rahasia. Apakah Anda tetap yakin ingin keluar?"
 
 #: ../app/qml/pages/SettingsPage.qml:191
 msgid ""
@@ -801,747 +806,759 @@ msgid ""
 "telegram cloud. Are you really really sure you want to delete your telegram "
 "account?"
 msgstr ""
+"Peringatan: Menghapus akun akan menghapus semua data yang pernah Anda terima "
+"atau kirim menggunakan Telegram kecuali data yang telah Anda simpan secara "
+"eksplisit di luar cloud Telegram. Apakah Anda benar-benar yakin ingin "
+"menghapus akun Telegram Anda?"
 
 #: ../app/qml/pages/UserListPage.qml:38
 msgid "Add Contact"
-msgstr ""
+msgstr "Tambah Kontak"
 
 #: ../app/qml/pages/UserListPage.qml:43
 msgid "Import Contact"
-msgstr ""
+msgstr "Impor Kontak"
 
 #: ../app/qml/pages/UserListPage.qml:55
 msgid "The contact will be added. First and last name are optional"
-msgstr ""
+msgstr "Kontak akan ditambahkan. Nama depan dan belakang bersifat opsional"
 
 #: ../app/qml/pages/UserListPage.qml:57
 msgid "Add"
-msgstr ""
+msgstr "Tambah"
 
 #: ../app/qml/pages/UserListPage.qml:67
 msgid "Phone no"
-msgstr ""
+msgstr "No telepon"
 
 #: ../app/qml/pages/UserListPage.qml:136
 msgid "Secret Chat"
-msgstr ""
+msgstr "Obrolan Rahasia"
 
 #: ../app/qml/pages/UserListPage.qml:213
 msgid "The contact will be deleted. Are you sure?"
-msgstr ""
+msgstr "Kontak akan dihapus. Apakah Anda yakin?"
 
 #: ../app/qml/pages/WaitCodePage.qml:20
 msgid "Enter Code"
-msgstr ""
+msgstr "Masukkan Kode"
 
 #: ../app/qml/pages/WaitCodePage.qml:41
 msgid "A code was sent via Telegram to your other devices."
-msgstr ""
+msgstr "Kode telah dikirim melalui Telegram ke perangkat Anda yang lain."
 
 #: ../app/qml/pages/WaitCodePage.qml:47
 msgid "A code was sent via text message to your phone."
-msgstr ""
+msgstr "Kode telah dikirim melalui pesan teks ke ponsel Anda."
 
 #: ../app/qml/pages/WaitCodePage.qml:53
 msgid "Please enter it here:"
-msgstr ""
+msgstr "Silakan masukkan di sini:"
 
 #: ../app/qml/pages/WaitCodePage.qml:59
 msgid "Code"
-msgstr ""
+msgstr "Kode"
 
 #: ../app/qml/pages/WaitCodePage.qml:73
 msgid ""
 "If you do not receive any code after %1 seconds press retry to receive the "
 "code via an alternate method"
 msgstr ""
+"Jika Anda tidak menerima kode apa pun setelah %1 detik, tekan coba lagi "
+"untuk menerima kode melalui metode alternatif"
 
 #: ../app/qml/pages/WaitCodePage.qml:78
 msgid "Resend code..."
-msgstr ""
+msgstr "Kirim ulang kode..."
 
 #: ../app/qml/pages/WaitCodePage.qml:88
 msgid ""
 "Note: If this is your first signup to Telegram you must register your "
 "account via an official mobile App (Android or iOS) first."
 msgstr ""
+"Catatan: Jika ini adalah pendaftaran pertama Anda di Telegram, Anda harus "
+"mendaftarkan akun Anda melalui Aplikasi seluler resmi (Android atau iOS) "
+"terlebih dahulu."
 
 #: ../app/qml/pages/WaitPasswordPage.qml:18
 msgid "Enter Password"
-msgstr ""
+msgstr "Masukkan Kata Sandi"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:39
 msgid "Password"
-msgstr ""
+msgstr "Kata Sandi"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:57
 msgid "Password hint: %1"
-msgstr ""
+msgstr "Petunjuk kata sandi: %1"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:62
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:98
 #: ../app/qml/pages/WaitRegistrationPage.qml:57
 msgid "Next..."
-msgstr ""
+msgstr "Berikutnya..."
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:17
 msgid "Enter Phone Number"
-msgstr ""
+msgstr "Masukkan Nomor Telepon"
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:54
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:64
 msgid "Phone number"
-msgstr ""
+msgstr "Nomor telepon"
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:88
 msgid "Please confirm your country code and enter your phone number."
-msgstr ""
+msgstr "Silakan konfirmasi kode negara Anda dan masukkan nomor telepon Anda."
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:92
 msgid "Manage Proxy Servers..."
-msgstr ""
+msgstr "Kelola Server Proksi..."
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:17
 msgid "Enter your Name"
-msgstr ""
+msgstr "Masukkan Nama Anda"
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:38
 msgid "First Name"
-msgstr ""
+msgstr "Nama Depan"
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:44
 msgid "Last Name"
-msgstr ""
+msgstr "Nama Belakang"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Edit proxy server"
-msgstr ""
+msgstr "Edit server proksi"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:82
 msgid "Server:"
-msgstr ""
+msgstr "Server:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:88
 msgid "Port:"
-msgstr ""
+msgstr "Port:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:93
 msgid "Type:"
-msgstr ""
+msgstr "Tipe:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:99
 msgid "Username:"
-msgstr ""
+msgstr "Nama Pengguna:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:105
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:171
 msgid "Password:"
-msgstr ""
+msgstr "Kata Sandi:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:111
 msgid "Secret:"
-msgstr ""
+msgstr "Rahasia (Secret):"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:117
 msgid "HTTP only:"
-msgstr ""
+msgstr "Hanya HTTP:"
 
 #: ../app/qml/stores/AuthStateStore.qml:53
 msgid ""
 "Unsupported code verification was requested by the server. Please register "
 "your account via an official mobile App (Android or iOS) first and try again."
 msgstr ""
+"Verifikasi kode yang tidak didukung diminta oleh server. Silakan daftarkan "
+"akun Anda melalui Aplikasi seluler resmi (Android atau iOS) terlebih dahulu "
+"dan coba lagi."
 
 #: ../app/qml/stores/AuthStateStore.qml:66
 msgid "Invalid phone number!"
-msgstr ""
+msgstr "Nomor telepon tidak valid!"
 
 #: ../app/qml/stores/AuthStateStore.qml:73
 msgid "Invalid code!"
-msgstr ""
+msgstr "Kode tidak valid!"
 
 #: ../app/qml/stores/AuthStateStore.qml:80
 msgid "Invalid password!"
-msgstr ""
+msgstr "Kata sandi tidak valid!"
 
 #: ../app/qml/stores/AuthStateStore.qml:100
 msgid "Auth code not expected right now"
-msgstr ""
+msgstr "Kode autentikasi tidak diharapkan saat ini"
 
 #: ../app/qml/stores/AuthStateStore.qml:106
 msgid "Oops! Internal error."
-msgstr ""
+msgstr "Ups! Terjadi kesalahan internal."
 
 #: ../app/qml/stores/AuthStateStore.qml:132
 msgid "Registration not expected right now"
-msgstr ""
+msgstr "Pendaftaran tidak diharapkan saat ini"
 
 #: ../app/qml/stores/ChatStateStore.qml:44
 #: ../app/qml/stores/ChatStateStore.qml:50
 #: ../app/qml/stores/SettingsStore.qml:28
 msgid "Error"
-msgstr ""
+msgstr "Kesalahan"
 
 #: ../app/qml/stores/ChatStateStore.qml:44
 msgid "No valid location received after 180 seconds!"
-msgstr ""
+msgstr "Tidak ada lokasi valid yang diterima setelah 180 detik!"
 
 #: ../app/qml/stores/ChatStateStore.qml:50
 msgid "Username <b>@%1</b> not found"
-msgstr ""
+msgstr "Nama pengguna <b>@%1</b> tidak ditemukan"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:12
 msgid "Push Registration Failed"
-msgstr ""
+msgstr "Pendaftaran Push Gagal"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:23
 msgid "No Ubuntu One"
-msgstr ""
+msgstr "Tidak ada Ubuntu One"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:24
 msgid "Please connect to Ubuntu One to receive push notifications."
-msgstr ""
+msgstr "Silakan hubungkan ke Ubuntu One untuk menerima notifikasi push."
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:89 ../libs/qtdlib/user/qtduser.cpp:208
 msgid "Deleted User"
-msgstr ""
+msgstr "Pengguna Terhapus"
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:356
 msgid "Draft:"
-msgstr ""
+msgstr "Draf:"
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:367
 msgid "Me"
-msgstr ""
+msgstr "Saya"
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:7
 msgid "Doing something..."
-msgstr ""
+msgstr "Sedang melakukan sesuatu..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:8
 msgid "is doing something..."
-msgstr ""
+msgstr "sedang melakukan sesuatu..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:9
 msgid "are doing something..."
-msgstr ""
+msgstr "sedang melakukan sesuatu..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:37
 msgid "Choosing a contact..."
-msgstr ""
+msgstr "Sedang memilih kontak..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:38
 msgid "is choosing a contact..."
-msgstr ""
+msgstr "sedang memilih kontak..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:39
 msgid "are choosing a contact..."
-msgstr ""
+msgstr "sedang memilih kontak..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:46
 msgid "Recording a video..."
-msgstr ""
+msgstr "Sedang merekam video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
 msgid "is recording a video..."
-msgstr ""
+msgstr "sedang merekam video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:48
 msgid "are recording a video..."
-msgstr ""
+msgstr "sedang merekam video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:55
 msgid "Choosing a location..."
-msgstr ""
+msgstr "Sedang memilih lokasi..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:56
 msgid "is choosing a location..."
-msgstr ""
+msgstr "sedang memilih lokasi..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:57
 msgid "are choosing a location..."
-msgstr ""
+msgstr "sedang memilih lokasi..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:64
 msgid "Recording a video note..."
-msgstr ""
+msgstr "Sedang merekam pesan video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:65
 msgid "is recording a video note..."
-msgstr ""
+msgstr "sedang merekam pesan video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:66
 msgid "are recording a video note..."
-msgstr ""
+msgstr "sedang merekam pesan video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:73
 msgid "Recording a voice note..."
-msgstr ""
+msgstr "Sedang merekam pesan suara..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:74
 msgid "is recording a voice note..."
-msgstr ""
+msgstr "sedang merekam pesan suara..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:75
 msgid "are recording a voice note..."
-msgstr ""
+msgstr "sedang merekam pesan suara..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:82
 msgid "Starting a game..."
-msgstr ""
+msgstr "Sedang memulai permainan..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:83
 msgid "is starting a game..."
-msgstr ""
+msgstr "sedang memulai permainan..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:84
 msgid "are starting a game..."
-msgstr ""
+msgstr "sedang memulai permainan..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:91
 msgid "Typing..."
-msgstr ""
+msgstr "Sedang mengetik..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:92
 msgid "is typing..."
-msgstr ""
+msgstr "sedang mengetik..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:93
 msgid "are typing..."
-msgstr ""
+msgstr "sedang mengetik..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:100
 msgid "Uploading a document..."
-msgstr ""
+msgstr "Sedang mengunggah dokumen..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:101
 msgid "is uploading a document..."
-msgstr ""
+msgstr "sedang mengunggah dokumen..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:102
 msgid "are uploading a document..."
-msgstr ""
+msgstr "sedang mengunggah dokumen..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:109
 msgid "Uploading a photo..."
-msgstr ""
+msgstr "Sedang mengunggah foto..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:110
 msgid "is uploading a photo..."
-msgstr ""
+msgstr "sedang mengunggah foto..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:111
 msgid "are uploading a photo..."
-msgstr ""
+msgstr "sedang mengunggah foto..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:118
 msgid "Uploading a video..."
-msgstr ""
+msgstr "Sedang mengunggah video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:119
 msgid "is uploading a video..."
-msgstr ""
+msgstr "sedang mengunggah video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:120
 msgid "are uploading a video..."
-msgstr ""
+msgstr "sedang mengunggah video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:127
 msgid "Uploading a video note..."
-msgstr ""
+msgstr "Sedang mengunggah pesan video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:128
 msgid "is uploading a video note..."
-msgstr ""
+msgstr "sedang mengunggah pesan video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:129
 msgid "are uploading a video note..."
-msgstr ""
+msgstr "sedang mengunggah pesan video..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:136
 msgid "Uploading a voice note..."
-msgstr ""
+msgstr "Sedang mengunggah pesan suara..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:137
 msgid "is uploading a voice note..."
-msgstr ""
+msgstr "sedang mengunggah pesan suara..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:138
 msgid "are uploading a voice note..."
-msgstr ""
+msgstr "sedang mengunggah pesan suara..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:145
 msgid "Choosing a sticker..."
-msgstr ""
+msgstr "Sedang memilih stiker..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:146
 msgid "is choosing a sticker..."
-msgstr ""
+msgstr "sedang memilih stiker..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:147
 msgid "are choosing a sticker..."
-msgstr ""
+msgstr "sedang memilih stiker..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:154
 msgid "Recording audio..."
-msgstr ""
+msgstr "Sedang merekam audio..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:155
 msgid "is recording audio..."
-msgstr ""
+msgstr "sedang merekam audio..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:156
 msgid "are recording audio..."
-msgstr ""
+msgstr "sedang merekam audio..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:163
 msgid "Uploading audio..."
-msgstr ""
+msgstr "Sedang mengunggah audio..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:164
 msgid "is uploading audio..."
-msgstr ""
+msgstr "sedang mengunggah audio..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:165
 msgid "are uploading audio..."
-msgstr ""
+msgstr "sedang mengunggah audio..."
 
 #: ../libs/qtdlib/chat/qtdchatlistmodel.cpp:443
 msgid "Maximum number of pinned chat exceeded"
-msgstr ""
+msgstr "Jumlah maksimum obrolan yang disematkan telah terlampaui"
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF"
-msgstr ""
+msgstr "GIF"
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF,"
-msgstr ""
+msgstr "GIF,"
 
 #: ../libs/qtdlib/messages/content/qtdmessagebasicgroupchatcreate.cpp:24
 #: ../libs/qtdlib/messages/content/qtdmessagesupergroupchatcreate.cpp:23
 msgid "created this group"
-msgstr ""
+msgstr "membuat grup ini"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:68
 msgid "Call Declined"
-msgstr ""
+msgstr "Panggilan Ditolak"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:71
 msgid "Call Disconnected"
-msgstr ""
+msgstr "Panggilan Terputus"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:74
 msgid "Call Ended"
-msgstr ""
+msgstr "Panggilan Berakhir"
 
 #. TRANSLATORS: This is a duration in hours:minutes:seconds format - only arrange the order, do not translate!
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:78
 msgid "%1:%2:%3"
-msgstr ""
+msgstr "%1:%2:%3"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:79
 msgid "Outgoing Call (%1)"
-msgstr ""
+msgstr "Panggilan Keluar (%1)"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:80
 msgid "Incoming Call (%1)"
-msgstr ""
+msgstr "Panggilan Masuk (%1)"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:83
 msgid "Cancelled Call"
-msgstr ""
+msgstr "Panggilan Dibatalkan"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:83
 msgid "Missed Call"
-msgstr ""
+msgstr "Panggilan Tak Terjawab"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:86
 msgid "Call"
-msgstr ""
+msgstr "Panggil"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
 msgid "added one or more members"
-msgstr ""
+msgstr "menambahkan satu atau lebih anggota"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
 msgid "joined the group"
-msgstr ""
+msgstr "bergabung ke grup"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatchangephoto.cpp:21
 msgid "changed the chat photo"
-msgstr ""
+msgstr "mengubah foto obrolan"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatchangetitle.cpp:19
 msgid "changed the chat title"
-msgstr ""
+msgstr "mengubah judul obrolan"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletemember.cpp:32
 msgid "left the group"
-msgstr ""
+msgstr "meninggalkan grup"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletemember.cpp:32
 msgid "removed a member"
-msgstr ""
+msgstr "mengeluarkan seorang anggota"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletephoto.cpp:8
 msgid "deleted the chat photo"
-msgstr ""
+msgstr "menghapus foto obrolan"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatjoinbylink.cpp:8
 msgid "joined the group via the public link"
-msgstr ""
+msgstr "bergabung ke grup melalui tautan publik"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetmessageautodeletetime.cpp:67
 msgid "Self-destruct timer was set"
-msgstr ""
+msgstr "Timer hapus otomatis telah diatur"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatupgradefrom.cpp:30
 #: ../libs/qtdlib/messages/content/qtdmessagechatupgradeto.cpp:30
 msgid "upgraded to supergroup"
-msgstr ""
+msgstr "ditingkatkan menjadi supergroup"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecontact.cpp:19
 msgid "Contact"
-msgstr ""
+msgstr "Kontak"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecontactregistered.cpp:9
 msgid "has joined Telegram!"
-msgstr ""
+msgstr "telah bergabung di Telegram!"
 
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:19
 msgid "Today"
-msgstr ""
+msgstr "Hari ini"
 
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:21
 msgid "Yesterday"
-msgstr ""
+msgstr "Kemarin"
 
 #. TRANSLATORS: String in date separator label. For messages within a week: full weekday name
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:24
 msgid "dddd"
-msgstr ""
+msgstr "dddd"
 
 #. TRANSLATORS: String in date separator label. For messages of pas years: date number, month name and year
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:27
 msgid "dd MMMM yyyy"
-msgstr ""
+msgstr "dd MMMM yyyy"
 
 #. TRANSLATORS: String in date separator label. For messages older that a week but within the current year: date number and month name
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:30
 msgid "dd MMMM"
-msgstr ""
+msgstr "dd MMMM"
 
 #: ../libs/qtdlib/messages/content/qtdmessagelocation.cpp:20
 msgid "Location"
-msgstr ""
+msgstr "Lokasi"
 
 #: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:28
 msgid "Photo"
-msgstr ""
+msgstr "Foto"
 
 #: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:28
 msgid "Photo,"
-msgstr ""
+msgstr "Foto,"
 
 #: ../libs/qtdlib/messages/content/qtdmessagepinmessage.cpp:20
 msgid "Pinned Message"
-msgstr ""
+msgstr "Pesan Tersemat"
 
 #: ../libs/qtdlib/messages/content/qtdmessagesticker.cpp:33
 msgid "Sticker"
-msgstr ""
+msgstr "Stiker"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:27
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:27
 msgid "Video,"
-msgstr ""
+msgstr "Video,"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevideonote.cpp:27
 msgid "Video message"
-msgstr ""
+msgstr "Pesan video"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:32
 msgid "Voice message"
-msgstr ""
+msgstr "Pesan suara"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:32
 msgid "Voice message,"
-msgstr ""
+msgstr "Pesan suara,"
 
 #: ../libs/qtdlib/messages/forwardinfo/qtdmessageforwardinfo.cpp:61
 msgid "Unknown origin"
-msgstr ""
+msgstr "Asal tidak diketahui"
 
 #: ../libs/qtdlib/messages/qtdmessagecontentfactory.cpp:134
 msgid "Unimplemented:"
-msgstr ""
+msgstr "Belum diimplementasikan:"
 
 #: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:262
 msgid "Unread Messages"
-msgstr ""
+msgstr "Pesan Belum Dibaca"
 
 #: ../libs/qtdlib/user/qtduser.cpp:251
 msgid "Bot"
-msgstr ""
+msgstr "Bot"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:28
 msgid "Last seen one month ago"
-msgstr ""
+msgstr "Terlihat sebulan yang lalu"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:39
 msgid "Last seen one week ago"
-msgstr ""
+msgstr "Terlihat seminggu yang lalu"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:55
 msgid "Last seen "
-msgstr ""
+msgstr "Terakhir terlihat "
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:55
 msgid "dd.MM.yy hh:mm"
-msgstr ""
+msgstr "dd.MM.yy hh:mm"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:96
 msgid "Seen recently"
-msgstr ""
+msgstr "Terlihat baru-baru ini"
 
 #: ../push/pushhelper.cpp:124
 msgid "sent you a message"
-msgstr ""
+msgstr "mengirimkan Anda pesan"
 
 #: ../push/pushhelper.cpp:128
 msgid "sent you a photo"
-msgstr ""
+msgstr "mengirimkan Anda foto"
 
 #: ../push/pushhelper.cpp:132
 msgid "sent you a sticker"
-msgstr ""
+msgstr "mengirimkan Anda stiker"
 
 #: ../push/pushhelper.cpp:136
 msgid "sent you a video"
-msgstr ""
+msgstr "mengirimkan Anda video"
 
 #: ../push/pushhelper.cpp:140
 msgid "sent you a document"
-msgstr ""
+msgstr "mengirimkan Anda dokumen"
 
 #: ../push/pushhelper.cpp:144
 msgid "sent you an audio message"
-msgstr ""
+msgstr "mengirimkan Anda pesan audio"
 
 #: ../push/pushhelper.cpp:148
 msgid "sent you a voice message"
-msgstr ""
+msgstr "mengirimkan Anda pesan suara"
 
 #: ../push/pushhelper.cpp:152
 msgid "shared a contact with you"
-msgstr ""
+msgstr "membagikan kontak dengan Anda"
 
 #: ../push/pushhelper.cpp:156
 msgid "sent you a map"
-msgstr ""
+msgstr "mengirimkan Anda peta"
 
 #: ../push/pushhelper.cpp:161
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: ../push/pushhelper.cpp:166
 msgid "%1 sent a message to the group"
-msgstr ""
+msgstr "%1 mengirim pesan ke grup"
 
 #: ../push/pushhelper.cpp:171
 msgid "%1 sent a photo to the group"
-msgstr ""
+msgstr "%1 mengirim foto ke grup"
 
 #: ../push/pushhelper.cpp:176
 msgid "%1 sent a sticker to the group"
-msgstr ""
+msgstr "%1 mengirim stiker ke grup"
 
 #: ../push/pushhelper.cpp:181
 msgid "%1 sent a video to the group"
-msgstr ""
+msgstr "%1 mengirim video ke grup"
 
 #: ../push/pushhelper.cpp:186
 msgid "%1 sent a document to the group"
-msgstr ""
+msgstr "%1 mengirim dokumen ke grup"
 
 #: ../push/pushhelper.cpp:191
 msgid "%1 sent a voice message to the group"
-msgstr ""
+msgstr "%1 mengirim pesan suara ke grup"
 
 #: ../push/pushhelper.cpp:196
 msgid "%1 sent a GIF to the group"
-msgstr ""
+msgstr "%1 mengirim GIF ke grup"
 
 #: ../push/pushhelper.cpp:201
 msgid "%1 sent a contact to the group"
-msgstr ""
+msgstr "%1 mengirim kontak ke grup"
 
 #: ../push/pushhelper.cpp:206
 msgid "%1 sent a map to the group"
-msgstr ""
+msgstr "%1 mengirim peta ke grup"
 
 #: ../push/pushhelper.cpp:211 ../push/pushhelper.cpp:232
 msgid "%1 invited you to the group"
-msgstr ""
+msgstr "%1 mengundang Anda ke grup"
 
 #: ../push/pushhelper.cpp:216
 msgid "%1 changed group name"
-msgstr ""
+msgstr "%1 mengubah nama grup"
 
 #: ../push/pushhelper.cpp:221
 msgid "%1 changed group photo"
-msgstr ""
+msgstr "%1 mengubah foto grup"
 
 #. TRANSLATORS: Notification message saying: person A invited person B (to a group)
 #: ../push/pushhelper.cpp:227
 msgid "%1 invited %2"
-msgstr ""
+msgstr "%1 mengundang %2"
 
 #: ../push/pushhelper.cpp:243
 msgid "%1 removed you from the group"
-msgstr ""
+msgstr "%1 mengeluarkan Anda dari grup"
 
 #: ../push/pushhelper.cpp:248
 msgid "%1 has left the group"
-msgstr ""
+msgstr "%1 telah meninggalkan grup"
 
 #: ../push/pushhelper.cpp:253
 msgid "%1 has returned to the group"
-msgstr ""
+msgstr "%1 telah kembali ke grup"
 
 #. TRANSLATORS: This format string tells location, like: @ McDonals, New York
 #: ../push/pushhelper.cpp:258
 msgid "@ %1"
-msgstr ""
+msgstr "@ %1"
 
 #. TRANSLATORS: This format string tells who has checked in (in a geographical location).
 #: ../push/pushhelper.cpp:260
 msgid "%1 has checked-in"
-msgstr ""
+msgstr "%1 telah check-in"
 
 #. TRANSLATORS: This format string tells who has just joined Telegram.
 #: ../push/pushhelper.cpp:266
 msgid "%1 joined Telegram!"
-msgstr ""
+msgstr "%1 bergabung di Telegram!"
 
 #: ../push/pushhelper.cpp:271 ../push/pushhelper.cpp:277
 msgid "New login from unrecognized device"
-msgstr ""
+msgstr "Login baru dari perangkat yang tidak dikenal"
 
 #. TRANSLATORS: This format string indicates new login of: (device name) at (location).
 #: ../push/pushhelper.cpp:276
 msgid "%1 @ %2"
-msgstr ""
+msgstr "%1 @ %2"
 
 #: ../push/pushhelper.cpp:281
 msgid "updated profile photo"
-msgstr ""
+msgstr "memperbarui foto profil"
 
 #: ../push/pushhelper.cpp:286 ../push/pushhelper.cpp:291
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
-msgstr ""
+msgstr "Anda memiliki pesan baru"
