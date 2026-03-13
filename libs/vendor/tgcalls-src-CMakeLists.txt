@@ -1,12 +1,13 @@
 add_library(
   tgcalls
   AudioDeviceHelper.cpp
-  CMakeLists.txt
+  ChannelManager.cpp
   CodecSelectHelper.cpp
   CryptoHelper.cpp
   EncryptedConnection.cpp
   FakeAudioDeviceModule.cpp
   FakeVideoTrackSource.cpp
+  FieldTrialsConfig.cpp
   Instance.cpp
   InstanceImpl.cpp
   LogSinkImpl.cpp
