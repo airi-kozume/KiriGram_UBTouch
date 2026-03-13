@@ -77,21 +77,6 @@ libraries:
     src_dir: libs/vendor/absl
     builder: cmake
 
-  pipewire:
-    src_dir: libs/vendor/pipewire
-    builder: custom
-    build:
-    - cd ${SRC_DIR} && meson setup ${BUILD_DIR}
-    - meson compile -C ${BUILD_DIR}
-    - DESTDIR=${INSTALL_DIR} meson install
-
-    dependencies_ppa:
-    - ppa:ubuntu-support-team/meson
-    dependencies_host:
-    - meson
-    dependencies_target:
-    - libdbus-1-dev
-
   libtgowt:
     src_dir: libs/vendor/libtgowt
     builder: cmake
@@ -118,13 +103,25 @@ libraries:
     - libxrender-dev
     - libxrandr-dev
     - libxtst-dev
+    - libopenh264-dev
+    - libpipewire-0.3-dev
+    - libasound2-dev
+    - libpulse-dev
+
+    build_args:
+    - -DTG_OWT_USE_X11=ON
+    - -DTG_OWT_USE_PIPEWIRE=ON
+    - -DTG_OWT_DLOPEN_PIPEWIRE=ON
+    - -DTG_OWT_BUILD_AUDIO_BACKENDS=ON
 
   libtgvoip:
     src_dir: libs/vendor/libtgvoip
     builder: cmake
-    build_args: # TODO revisit build args
-    - -DTG_OWT_USE_PIPEWIRE=OFF
-    - -DTG_OWT_DLOPEN_PIPEWIRE=OFF
+
+    dependencies_target:
+    - libasound2-dev
+    - libpulse-dev
+    - libopus-dev
 
   tgcalls:
     src_dir: libs/vendor/tgcalls
@@ -132,3 +129,6 @@ libraries:
     - cp ${ROOT}/libs/vendor/tgcalls-CMakeLists.txt ${SRC_DIR}/CMakeLists.txt
     - cp ${ROOT}/libs/vendor/tgcalls-src-CMakeLists.txt ${SRC_DIR}/tgcalls/CMakeLists.txt
     builder: cmake
+
+    build_args:
+    - -DCMAKE_CXX_FLAGS="-I${ABSL_LIB_INSTALL_DIR}/include"
