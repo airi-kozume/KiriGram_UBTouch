@@ -10,9 +10,6 @@
 [submodule "libs/rlottie-qml"]
 	path = libs/rlottie-qml
 	url = https://gitlab.com/mymike00/rlottie-qml
-[submodule "libs/vendor/libtgowt"]
-	path = libs/vendor/libtgowt
-	url = https://github.com/desktop-app/tg_owt.git
 [submodule "libs/vendor/libtgvoip"]
 	path = libs/vendor/libtgvoip
 	url = https://github.com/telegramdesktop/libtgvoip.git
