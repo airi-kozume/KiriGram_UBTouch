@@ -19,3 +19,6 @@
 [submodule "libs/vendor/absl"]
 	path = libs/vendor/absl
 	url = https://github.com/abseil/abseil-cpp.git
+[submodule "libs/vendor/webrtc"]
+	path = libs/vendor/webrtc
+	url = git@github.com:desktop-app/lib_webrtc.git

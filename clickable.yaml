@@ -86,6 +86,10 @@ libraries:
     - libpulse-dev
     - libopus-dev
 
+  webrtc:
+    src_dir: libs/vendor/webrtc
+    builder: cmake
+
   tgcalls:
     src_dir: libs/vendor/tgcalls
     prebuild:
