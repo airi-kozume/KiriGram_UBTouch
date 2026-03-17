@@ -90,6 +90,9 @@ libraries:
     src_dir: libs/vendor/webrtc
     builder: cmake
 
+    dependencies_host:
+    - gobject-introspection-bin
+
   tgcalls:
     src_dir: libs/vendor/tgcalls
     prebuild:
