@@ -7,9 +7,5 @@ ActionCreator {
     signal addContact(string phoneNumber, string firstName, string lastName, string userId)
     signal deleteUser(int userId)
     signal blockUser(int id)
-
-    function showUserInfo(user, chat) {
-        view.pushToStack("qrc:/pages/ChatInfoPage.qml", {user: user, chat: chat})
-    }
-
+    signal showUserInfo(var user, var chat)
 }

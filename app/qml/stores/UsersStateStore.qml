@@ -44,4 +44,14 @@ Store {
             usersStore.blockUser(message.id);
         }
     }
+
+    Filter {
+        type: UserStateKey.showUserInfo
+        onDispatched: {
+            AppActions.view.pushToStack("qrc:/pages/ChatInfoPage.qml", {
+                user: message.user,
+                chat: message.chat
+            });
+        }
+    }
 }
