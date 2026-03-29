@@ -1,6 +1,16 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 1.22
+### Added
+- Project can be built with CMake 4
+
+### Bugfix
+- User´s biography in the user profile did not show
+
+### Changed
+- Push messages clearing updated for 24.04
+
 ## 1.21
 ### Added
 - Searcheable chats are finally working!
