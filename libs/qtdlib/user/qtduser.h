@@ -79,6 +79,7 @@ public:
     bool isScam() const;
     bool isFake() const;
     bool haveAccess() const;
+    Q_INVOKABLE void loadFullInfo() const;
 
     void unmarshalJson(const QJsonObject &json) override;
 

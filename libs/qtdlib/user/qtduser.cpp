@@ -289,3 +289,9 @@ bool QTdUser::isFake() const {
 bool QTdUser::haveAccess() const {
     return m_haveAccess;
 }
+
+void QTdUser::loadFullInfo() const {
+	QScopedPointer<QTdGetUserFullInfoRequest> req(new QTdGetUserFullInfoRequest);
+	req->setUserId(id());
+	req->sendAsync();
+}
