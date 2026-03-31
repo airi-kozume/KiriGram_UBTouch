@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-26 10:36+0000\n"
-"PO-Revision-Date: 2026-03-29 14:38+0000\n"
+"PO-Revision-Date: 2026-04-06 16:09+0000\n"
 "Last-Translator: Jarlaxle Baenre <drow@gmx.es>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/ubports/"
 "teleports/es/>\n"
@@ -36,10 +36,8 @@ msgid "Report chat"
 msgstr "Reportar chat"
 
 #: ../app/qml/components/BlockChatDialog.qml:67
-#, fuzzy
-#| msgid "Delete account"
 msgid "Delete chat"
-msgstr "Eliminar cuenta"
+msgstr "Eliminar chat"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
