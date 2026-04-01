@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: telegram-plus.dpniel\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-26 10:36+0000\n"
-"PO-Revision-Date: 2022-02-25 22:25+0000\n"
-"Last-Translator: Stefan Kalb <stefan.kalb@gmx.ch>\n"
-"Language-Team: English (United Kingdom) <https://translate.ubports.com/"
-"projects/ubports/teleports/en_GB/>\n"
+"PO-Revision-Date: 2026-04-06 16:09+0000\n"
+"Last-Translator: Andi Chandler <andi@gowling.com>\n"
+"Language-Team: English (United Kingdom) <https://hosted.weblate.org/projects/"
+"ubports/teleports/en_GB/>\n"
 "Language: en_GB\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 3.11.3\n"
+"X-Generator: Weblate 5.17-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10 ../app/qml/pages/MessageListPage.qml:81
 msgid "Back"
@@ -36,10 +36,8 @@ msgid "Report chat"
 msgstr ""
 
 #: ../app/qml/components/BlockChatDialog.qml:67
-#, fuzzy
-#| msgid "Delete account"
 msgid "Delete chat"
-msgstr "Delete account"
+msgstr "Delete chat"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -51,16 +49,12 @@ msgid "Search country name..."
 msgstr ""
 
 #: ../app/qml/components/DeleteDialog.qml:11
-#, fuzzy
-#| msgid "Delete"
 msgid "Delete Message"
-msgstr "Delete"
+msgstr "Delete Message"
 
 #: ../app/qml/components/DeleteDialog.qml:13
-#, fuzzy
-#| msgid "Are you sure you want to clear the history?"
 msgid "Do you really want to delete it?"
-msgstr "Are you sure you want to clear the history?"
+msgstr "Do you really want to delete it?"
 
 #: ../app/qml/components/DeleteDialog.qml:13
 msgid ""
@@ -965,9 +959,8 @@ msgstr ""
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:105
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:171
-#, fuzzy
 msgid "Password:"
-msgstr "Enter Code"
+msgstr "Password:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:111
 msgid "Secret:"
@@ -984,9 +977,8 @@ msgid ""
 msgstr ""
 
 #: ../app/qml/stores/AuthStateStore.qml:66
-#, fuzzy
 msgid "Invalid phone number!"
-msgstr "Enter Phone Number"
+msgstr "Invalid phone number!"
 
 #: ../app/qml/stores/AuthStateStore.qml:73
 msgid "Invalid code!"
@@ -1437,9 +1429,8 @@ msgid "Last seen one week ago"
 msgstr "Last Name"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:55
-#, fuzzy
 msgid "Last seen "
-msgstr "Last Name"
+msgstr "Last seen "
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:55
 msgid "dd.MM.yy hh:mm"
