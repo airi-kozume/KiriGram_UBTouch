@@ -56,7 +56,7 @@ ScrollView {
                     }
                     color: Suru.foregroundColor
                     text: modelData.displayName
-                    font.pixelSize: FontUtils.sizeToPixels("medium")
+                    textSize: Label.Medium
                 }
             }
             MouseArea {
