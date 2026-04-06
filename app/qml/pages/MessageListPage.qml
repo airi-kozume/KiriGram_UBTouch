@@ -680,8 +680,15 @@ Page {
         }
 
         onMemberSelected: {
-            entry.text = entry.text.substring(0, entry.text.lastIndexOf("@") + 1) + username + " ";
-            entry.cursorPosition = entry.text.length;
+            const cursor = entry.cursorPosition;
+            const indexOfAt = entry.text.lastIndexOf("@", cursor > 0 ? cursor - 1 : 0);
+            if (indexOfAt > -1) {
+                entry.text = entry.text.substring(0, indexOfAt + 1) + username + " " + entry.text.substring(cursor);
+                entry.cursorPosition = indexOfAt + 1 + username.length + 1;
+            } else {
+                entry.text = entry.text.substring(0, entry.text.lastIndexOf("@") + 1) + username + " ";
+                entry.cursorPosition = entry.text.length;
+            }
         }
 
         function setMembers(userNameQuery) {
@@ -887,9 +894,10 @@ Page {
                         return;
                     }
                     membersList.members = [];
-                    const indexOfAt = entry.text.lastIndexOf('@');
+                    const cursor = entry.cursorPosition;
+                    const indexOfAt = entry.text.lastIndexOf('@', cursor > 0 ? cursor - 1 : 0);
                     if (indexOfAt > -1) {
-                        const atText = entry.text.substring(indexOfAt + 1).split(' ');
+                        const atText = entry.text.substring(indexOfAt + 1, cursor).split(' ');
                         if (atText.length === 1) {
                             const members = currentChat.members;
                             if (currentChat.isSuperGroup && (!members || members.count === 0)) {
