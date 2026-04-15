@@ -1,0 +1,807 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: TELEports
+Source: https://gitlab.com/ubports/development/apps/teleports
+
+Files: .clang-format
+ .gitignore
+ .gitlab-ci.yml
+ .gitmodules
+ CHANGELOG.md
+ CMakeLists.txt
+ README.md
+ app/CMakeLists.txt
+ app/main.cpp
+ app/messagecontentdelegatemap.cpp
+ app/messagecontentdelegatemap.h
+ app/messagedelegatemap.cpp
+ app/messagedelegatemap.h
+ app/qml/Main.qml
+ app/qml/actions/AppActions.qml
+ app/qml/actions/AuthAction.qml
+ app/qml/actions/AuthKey.qml
+ app/qml/actions/BackAction.qml
+ app/qml/actions/ChatActions.qml
+ app/qml/actions/ChatKey.qml
+ app/qml/actions/SettingsActions.qml
+ app/qml/actions/SettingsKey.qml
+ app/qml/actions/StickerActions.qml
+ app/qml/actions/StickerKey.qml
+ app/qml/actions/UserStateActions.qml
+ app/qml/actions/UserStateKey.qml
+ app/qml/actions/ViewActions.qml
+ app/qml/actions/ViewKeys.qml
+ app/qml/actions/qmldir
+ app/qml/components/AttachPanel.qml
+ app/qml/components/AttachPanelItem.qml
+ app/qml/components/BusyPercentageIndicator.qml
+ app/qml/components/Citation.qml
+ app/qml/components/CountryCodes.js
+ app/qml/components/CountryPicker.qml
+ app/qml/components/DeleteDialog.qml
+ app/qml/components/EmbeddedNotification.qml
+ app/qml/components/FlyingButton.qml
+ app/qml/components/FormattedText.qml
+ app/qml/components/GenericPhoto.qml
+ app/qml/components/GroupPreviewDialog.qml
+ app/qml/components/InputInfoBox.qml
+ app/qml/components/MenuPanelItem.qml
+ app/qml/components/MessageStatusIndicator.qml
+ app/qml/components/MessageStatusRow.qml
+ app/qml/components/PopupDialog.qml
+ app/qml/components/PopupWaitCancel.qml
+ app/qml/components/ReplyMarkupShowKeyboard.qml
+ app/qml/components/SendMediaDialog.qml
+ app/qml/components/SendMessageOptionsDialog.qml
+ app/qml/components/SetTTLDialog.qml
+ app/qml/components/StickerPanel.qml
+ app/qml/components/StickerSetsBox.qml
+ app/qml/components/UserProfile.qml
+ app/qml/components/WaitingBar.qml
+ app/qml/components/WebPagePreview.qml
+ app/qml/delegates/MessageActionItem.qml
+ app/qml/delegates/MessageAnimationItem.qml
+ app/qml/delegates/MessageAudioItem.qml
+ app/qml/delegates/MessageBarItem.qml
+ app/qml/delegates/MessageBasicGroupChatCreate.qml
+ app/qml/delegates/MessageBubbleItem.qml
+ app/qml/delegates/MessageCallItem.qml
+ app/qml/delegates/MessageChatAddMembersItem.qml
+ app/qml/delegates/MessageChatChangePhoto.qml
+ app/qml/delegates/MessageChatChangeTitle.qml
+ app/qml/delegates/MessageChatDeleteMember.qml
+ app/qml/delegates/MessageChatDeletePhoto.qml
+ app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml
+ app/qml/delegates/MessageChatUpgradeFrom.qml
+ app/qml/delegates/MessageChatUpgradeTo.qml
+ app/qml/delegates/MessageContactItem.qml
+ app/qml/delegates/MessageContactRegistered.qml
+ app/qml/delegates/MessageContentAnimation.qml
+ app/qml/delegates/MessageContentAudio.qml
+ app/qml/delegates/MessageContentBase.qml
+ app/qml/delegates/MessageContentCall.qml
+ app/qml/delegates/MessageContentContact.qml
+ app/qml/delegates/MessageContentDocument.qml
+ app/qml/delegates/MessageContentLocation.qml
+ app/qml/delegates/MessageContentPhoto.qml
+ app/qml/delegates/MessageContentPoll.qml
+ app/qml/delegates/MessageContentSticker.qml
+ app/qml/delegates/MessageContentText.qml
+ app/qml/delegates/MessageContentVideo.qml
+ app/qml/delegates/MessageContentVideoNote.qml
+ app/qml/delegates/MessageContentVoiceNote.qml
+ app/qml/delegates/MessageCustomServiceAction.qml
+ app/qml/delegates/MessageDateItem.qml
+ app/qml/delegates/MessageDocumentItem.qml
+ app/qml/delegates/MessageHiddenItem.qml
+ app/qml/delegates/MessageJoinByLink.qml
+ app/qml/delegates/MessageLocationItem.qml
+ app/qml/delegates/MessagePhotoItem.qml
+ app/qml/delegates/MessagePinMessage.qml
+ app/qml/delegates/MessagePollItem.qml
+ app/qml/delegates/MessageScreenshotTaken.qml
+ app/qml/delegates/MessageStickerItem.qml
+ app/qml/delegates/MessageTextItem.qml
+ app/qml/delegates/MessageUnavailable.qml
+ app/qml/delegates/MessageUnreadLabelItem.qml
+ app/qml/delegates/MessageUnsupported.qml
+ app/qml/delegates/MessageVideoItem.qml
+ app/qml/delegates/MessageVideoNote.qml
+ app/qml/delegates/MessageVoiceNote.qml
+ app/qml/delegates/NotImplementedYet.qml
+ app/qml/icons/attach.png
+ app/qml/icons/attach.svg
+ app/qml/icons/attach_audio.png
+ app/qml/icons/attach_contact.png
+ app/qml/icons/attach_document.png
+ app/qml/icons/attach_gallery.png
+ app/qml/icons/attach_hide1.png
+ app/qml/icons/attach_hide2.png
+ app/qml/icons/attach_video.png
+ app/qml/icons/bookmark.svg
+ app/qml/icons/bot.svg
+ app/qml/icons/broadcast.svg
+ app/qml/icons/clock.svg
+ app/qml/icons/clock_green.svg
+ app/qml/icons/clock_white.svg
+ app/qml/icons/download.svg
+ app/qml/icons/eye.svg
+ app/qml/icons/eyeWhite.svg
+ app/qml/icons/icons.qrc
+ app/qml/icons/msg_panel_stickers.svg
+ app/qml/icons/play.svg
+ app/qml/icons/send.png
+ app/qml/icons/send_disabled.png
+ app/qml/icons/status/check-double-white.svg
+ app/qml/icons/status/check-single-white.svg
+ app/qml/icons/status/clock-white.svg
+ app/qml/middleware/ChatMiddleware.qml
+ app/qml/middleware/ErrorsMiddleware.qml
+ app/qml/middleware/SettingsMiddleware.qml
+ app/qml/middleware/StackMiddleware.qml
+ app/qml/pages/AboutPage.qml
+ app/qml/pages/ChatInfoPage.qml
+ app/qml/pages/ChatListPage.qml
+ app/qml/pages/ConnectivityPage.qml
+ app/qml/pages/LogoutPage.qml
+ app/qml/pages/MessageListPage.qml
+ app/qml/pages/PickerPage.qml
+ app/qml/pages/ProxyManagementPage.qml
+ app/qml/pages/SecretChatKeyHashPage.qml
+ app/qml/pages/SettingsPage.qml
+ app/qml/pages/UserListPage.qml
+ app/qml/pages/WaitCodePage.qml
+ app/qml/pages/WaitPasswordPage.qml
+ app/qml/pages/WaitPhoneNumberPage.qml
+ app/qml/pages/WaitRegistrationPage.qml
+ app/qml/pages/pageutils.js
+ app/qml/pages/settings/AddOrEditProxyPage.qml
+ app/qml/qml.qrc
+ app/qml/stores/AuthStateStore.qml
+ app/qml/stores/ChatStateStore.qml
+ app/qml/stores/ConnectionsStore.qml
+ app/qml/stores/MainStore.qml
+ app/qml/stores/NotificationsStateStore.qml
+ app/qml/stores/RootStore.qml
+ app/qml/stores/SettingsStore.qml
+ app/qml/stores/StickersStore.qml
+ app/qml/stores/UsersStateStore.qml
+ app/qml/stores/ViewStore.qml
+ app/qml/stores/qmldir
+ app/version.h.in
+ assets/1.sql
+ assets/2.sql
+ assets/icon.svg
+ assets/splash.svg
+ clickable.yaml
+ common/CMakeLists.txt
+ common/auxdb/CMakeLists.txt
+ common/auxdb/auxdb.cpp
+ common/auxdb/auxdb.h
+ common/auxdb/avatarmaptable.cpp
+ common/auxdb/avatarmaptable.h
+ config.toml
+ libs/CMakeLists.txt
+ libs/qtdlib/CMakeLists.txt
+ libs/qtdlib/auth/qtdauthcode.cpp
+ libs/qtdlib/auth/qtdauthcode.h
+ libs/qtdlib/auth/qtdauthmanager.cpp
+ libs/qtdlib/auth/qtdauthmanager.h
+ libs/qtdlib/auth/qtdauthparams.cpp
+ libs/qtdlib/auth/qtdauthparams.h
+ libs/qtdlib/auth/qtdauthstate.cpp
+ libs/qtdlib/auth/qtdauthstate.h
+ libs/qtdlib/auth/qtdauthstatefactory.cpp
+ libs/qtdlib/auth/qtdauthstatefactory.h
+ libs/qtdlib/auth/requests/qtdauthcoderesponse.cpp
+ libs/qtdlib/auth/requests/qtdauthcoderesponse.h
+ libs/qtdlib/auth/requests/qtdauthdeleteaccountresponse.cpp
+ libs/qtdlib/auth/requests/qtdauthdeleteaccountresponse.h
+ libs/qtdlib/auth/requests/qtdauthencryptionkeyresponse.cpp
+ libs/qtdlib/auth/requests/qtdauthencryptionkeyresponse.h
+ libs/qtdlib/auth/requests/qtdauthlogoutresponse.cpp
+ libs/qtdlib/auth/requests/qtdauthlogoutresponse.h
+ libs/qtdlib/auth/requests/qtdauthparametersresponse.cpp
+ libs/qtdlib/auth/requests/qtdauthparametersresponse.h
+ libs/qtdlib/auth/requests/qtdauthpasswordresponse.cpp
+ libs/qtdlib/auth/requests/qtdauthpasswordresponse.h
+ libs/qtdlib/auth/requests/qtdauthphonenumberresponse.cpp
+ libs/qtdlib/auth/requests/qtdauthphonenumberresponse.h
+ libs/qtdlib/auth/requests/qtdauthregistrationresponse.cpp
+ libs/qtdlib/auth/requests/qtdauthregistrationresponse.h
+ libs/qtdlib/auth/requests/qtdauthresendcoderequest.cpp
+ libs/qtdlib/auth/requests/qtdauthresendcoderequest.h
+ libs/qtdlib/call/qtdcalldiscardreason.cpp
+ libs/qtdlib/call/qtdcalldiscardreason.h
+ libs/qtdlib/chat/qtdbasicgroupchat.cpp
+ libs/qtdlib/chat/qtdbasicgroupchat.h
+ libs/qtdlib/chat/qtdchat.cpp
+ libs/qtdlib/chat/qtdchat.h
+ libs/qtdlib/chat/qtdchataction.cpp
+ libs/qtdlib/chat/qtdchataction.h
+ libs/qtdlib/chat/qtdchatactionbar.cpp
+ libs/qtdlib/chat/qtdchatactionbar.h
+ libs/qtdlib/chat/qtdchatactionfactory.cpp
+ libs/qtdlib/chat/qtdchatactionfactory.h
+ libs/qtdlib/chat/qtdchatinvitelinkinfo.cpp
+ libs/qtdlib/chat/qtdchatinvitelinkinfo.h
+ libs/qtdlib/chat/qtdchatlist.cpp
+ libs/qtdlib/chat/qtdchatlist.h
+ libs/qtdlib/chat/qtdchatlistmodel.cpp
+ libs/qtdlib/chat/qtdchatlistmodel.h
+ libs/qtdlib/chat/qtdchatlistsortfiltermodel.cpp
+ libs/qtdlib/chat/qtdchatlistsortfiltermodel.h
+ libs/qtdlib/chat/qtdchatmember.cpp
+ libs/qtdlib/chat/qtdchatmember.h
+ libs/qtdlib/chat/qtdchatmemberstatus.cpp
+ libs/qtdlib/chat/qtdchatmemberstatus.h
+ libs/qtdlib/chat/qtdchatposition.cpp
+ libs/qtdlib/chat/qtdchatposition.h
+ libs/qtdlib/chat/qtdchattype.cpp
+ libs/qtdlib/chat/qtdchattype.h
+ libs/qtdlib/chat/qtdchattypefactory.cpp
+ libs/qtdlib/chat/qtdchattypefactory.h
+ libs/qtdlib/chat/qtdsecretchat.cpp
+ libs/qtdlib/chat/qtdsecretchat.h
+ libs/qtdlib/chat/qtdsecretchatstate.cpp
+ libs/qtdlib/chat/qtdsecretchatstate.h
+ libs/qtdlib/chat/qtdsupergroupchat.cpp
+ libs/qtdlib/chat/qtdsupergroupchat.h
+ libs/qtdlib/chat/requests/qtdchatreportreason.cpp
+ libs/qtdlib/chat/requests/qtdchatreportreason.h
+ libs/qtdlib/chat/requests/qtdcheckchatinvitelinkrequest.cpp
+ libs/qtdlib/chat/requests/qtdcheckchatinvitelinkrequest.h
+ libs/qtdlib/chat/requests/qtdclosechatrequest.cpp
+ libs/qtdlib/chat/requests/qtdclosechatrequest.h
+ libs/qtdlib/chat/requests/qtdclosesecretchatrequest.cpp
+ libs/qtdlib/chat/requests/qtdclosesecretchatrequest.h
+ libs/qtdlib/chat/requests/qtdcreatenewsecretchatrequest.cpp
+ libs/qtdlib/chat/requests/qtdcreatenewsecretchatrequest.h
+ libs/qtdlib/chat/requests/qtdcreateprivatechatrequest.cpp
+ libs/qtdlib/chat/requests/qtdcreateprivatechatrequest.h
+ libs/qtdlib/chat/requests/qtddeletechathistoryrequest.cpp
+ libs/qtdlib/chat/requests/qtddeletechathistoryrequest.h
+ libs/qtdlib/chat/requests/qtdforwardmessagesrequest.cpp
+ libs/qtdlib/chat/requests/qtdforwardmessagesrequest.h
+ libs/qtdlib/chat/requests/qtdgetbasicgrouprequest.cpp
+ libs/qtdlib/chat/requests/qtdgetbasicgrouprequest.h
+ libs/qtdlib/chat/requests/qtdgetchatrequest.cpp
+ libs/qtdlib/chat/requests/qtdgetchatrequest.h
+ libs/qtdlib/chat/requests/qtdgetchatsrequest.cpp
+ libs/qtdlib/chat/requests/qtdgetchatsrequest.h
+ libs/qtdlib/chat/requests/qtdgetsecretchatrequest.cpp
+ libs/qtdlib/chat/requests/qtdgetsecretchatrequest.h
+ libs/qtdlib/chat/requests/qtdgetsupergroupfullinforequest.cpp
+ libs/qtdlib/chat/requests/qtdgetsupergroupfullinforequest.h
+ libs/qtdlib/chat/requests/qtdgetsupergrouprequest.cpp
+ libs/qtdlib/chat/requests/qtdgetsupergrouprequest.h
+ libs/qtdlib/chat/requests/qtdjoinchatbyinvitelinkrequest.cpp
+ libs/qtdlib/chat/requests/qtdjoinchatbyinvitelinkrequest.h
+ libs/qtdlib/chat/requests/qtdjoinchatrequest.cpp
+ libs/qtdlib/chat/requests/qtdjoinchatrequest.h
+ libs/qtdlib/chat/requests/qtdleavechatrequest.cpp
+ libs/qtdlib/chat/requests/qtdleavechatrequest.h
+ libs/qtdlib/chat/requests/qtdloadchatsrequest.cpp
+ libs/qtdlib/chat/requests/qtdloadchatsrequest.h
+ libs/qtdlib/chat/requests/qtdopenchatrequest.cpp
+ libs/qtdlib/chat/requests/qtdopenchatrequest.h
+ libs/qtdlib/chat/requests/qtdreportchatrequest.cpp
+ libs/qtdlib/chat/requests/qtdreportchatrequest.h
+ libs/qtdlib/chat/requests/qtdsearchpublicchatrequest.cpp
+ libs/qtdlib/chat/requests/qtdsearchpublicchatrequest.h
+ libs/qtdlib/chat/requests/qtdsendchatactionrequest.cpp
+ libs/qtdlib/chat/requests/qtdsendchatactionrequest.h
+ libs/qtdlib/chat/requests/qtdsetchatdraftrequest.cpp
+ libs/qtdlib/chat/requests/qtdsetchatdraftrequest.h
+ libs/qtdlib/chat/requests/qtdsetchatmessagettlrequest.cpp
+ libs/qtdlib/chat/requests/qtdsetchatmessagettlrequest.h
+ libs/qtdlib/chat/requests/qtdsetchatnotificationsettings.cpp
+ libs/qtdlib/chat/requests/qtdsetchatnotificationsettings.h
+ libs/qtdlib/chat/requests/qtdsetchattitlerequest.cpp
+ libs/qtdlib/chat/requests/qtdsetchattitlerequest.h
+ libs/qtdlib/chat/requests/qtdsetpinnedchatsrequest.cpp
+ libs/qtdlib/chat/requests/qtdsetpinnedchatsrequest.h
+ libs/qtdlib/client/qtdclient.cpp
+ libs/qtdlib/client/qtdclient.h
+ libs/qtdlib/client/qtdhandle.cpp
+ libs/qtdlib/client/qtdhandle.h
+ libs/qtdlib/client/qtdthread.cpp
+ libs/qtdlib/client/qtdthread.h
+ libs/qtdlib/client/requests/qtdcloserequest.cpp
+ libs/qtdlib/client/requests/qtdcloserequest.h
+ libs/qtdlib/common/qabstractint64id.cpp
+ libs/qtdlib/common/qabstractint64id.h
+ libs/qtdlib/common/qabstracttdobject.cpp
+ libs/qtdlib/common/qabstracttdobject.h
+ libs/qtdlib/common/qtdhelpers.cpp
+ libs/qtdlib/common/qtdhelpers.h
+ libs/qtdlib/common/qtdint.cpp
+ libs/qtdlib/common/qtdint.h
+ libs/qtdlib/common/qtdrequest.cpp
+ libs/qtdlib/common/qtdrequest.h
+ libs/qtdlib/common/qtdresponse.cpp
+ libs/qtdlib/common/qtdresponse.h
+ libs/qtdlib/connections/qtdconnectionmanager.cpp
+ libs/qtdlib/connections/qtdconnectionmanager.h
+ libs/qtdlib/connections/qtdconnectionstate.cpp
+ libs/qtdlib/connections/qtdconnectionstate.h
+ libs/qtdlib/connections/qtdconnectionstatefactory.cpp
+ libs/qtdlib/connections/qtdconnectionstatefactory.h
+ libs/qtdlib/files/qtdanimation.cpp
+ libs/qtdlib/files/qtdanimation.h
+ libs/qtdlib/files/qtdaudio.cpp
+ libs/qtdlib/files/qtdaudio.h
+ libs/qtdlib/files/qtddocument.cpp
+ libs/qtdlib/files/qtddocument.h
+ libs/qtdlib/files/qtddownloadfilerequest.cpp
+ libs/qtdlib/files/qtddownloadfilerequest.h
+ libs/qtdlib/files/qtdfile.cpp
+ libs/qtdlib/files/qtdfile.h
+ libs/qtdlib/files/qtdlocalfile.cpp
+ libs/qtdlib/files/qtdlocalfile.h
+ libs/qtdlib/files/qtdminithumbnail.cpp
+ libs/qtdlib/files/qtdminithumbnail.h
+ libs/qtdlib/files/qtdphoto.cpp
+ libs/qtdlib/files/qtdphoto.h
+ libs/qtdlib/files/qtdphotos.cpp
+ libs/qtdlib/files/qtdphotos.h
+ libs/qtdlib/files/qtdphotosize.cpp
+ libs/qtdlib/files/qtdphotosize.h
+ libs/qtdlib/files/qtdremotefile.cpp
+ libs/qtdlib/files/qtdremotefile.h
+ libs/qtdlib/files/qtdsticker.cpp
+ libs/qtdlib/files/qtdsticker.h
+ libs/qtdlib/files/qtdthumbnail.cpp
+ libs/qtdlib/files/qtdthumbnail.h
+ libs/qtdlib/files/qtdthumbnailformat.cpp
+ libs/qtdlib/files/qtdthumbnailformat.h
+ libs/qtdlib/files/qtdvideo.cpp
+ libs/qtdlib/files/qtdvideo.h
+ libs/qtdlib/files/qtdvideonote.cpp
+ libs/qtdlib/files/qtdvideonote.h
+ libs/qtdlib/files/qtdvoicenote.cpp
+ libs/qtdlib/files/qtdvoicenote.h
+ libs/qtdlib/files/sticker/qtdstickerformat.cpp
+ libs/qtdlib/files/sticker/qtdstickerformat.h
+ libs/qtdlib/files/sticker/qtdstickertype.cpp
+ libs/qtdlib/files/sticker/qtdstickertype.h
+ libs/qtdlib/messages/content/qtdformattedtext.cpp
+ libs/qtdlib/messages/content/qtdformattedtext.h
+ libs/qtdlib/messages/content/qtdlocation.cpp
+ libs/qtdlib/messages/content/qtdlocation.h
+ libs/qtdlib/messages/content/qtdmessageanimation.cpp
+ libs/qtdlib/messages/content/qtdmessageanimation.h
+ libs/qtdlib/messages/content/qtdmessageaudio.cpp
+ libs/qtdlib/messages/content/qtdmessageaudio.h
+ libs/qtdlib/messages/content/qtdmessagebasicgroupchatcreate.cpp
+ libs/qtdlib/messages/content/qtdmessagebasicgroupchatcreate.h
+ libs/qtdlib/messages/content/qtdmessagecall.cpp
+ libs/qtdlib/messages/content/qtdmessagecall.h
+ libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp
+ libs/qtdlib/messages/content/qtdmessagechataddmembers.h
+ libs/qtdlib/messages/content/qtdmessagechatchangephoto.cpp
+ libs/qtdlib/messages/content/qtdmessagechatchangephoto.h
+ libs/qtdlib/messages/content/qtdmessagechatchangetitle.cpp
+ libs/qtdlib/messages/content/qtdmessagechatchangetitle.h
+ libs/qtdlib/messages/content/qtdmessagechatdeletemember.cpp
+ libs/qtdlib/messages/content/qtdmessagechatdeletemember.h
+ libs/qtdlib/messages/content/qtdmessagechatdeletephoto.cpp
+ libs/qtdlib/messages/content/qtdmessagechatdeletephoto.h
+ libs/qtdlib/messages/content/qtdmessagechatjoinbylink.cpp
+ libs/qtdlib/messages/content/qtdmessagechatjoinbylink.h
+ libs/qtdlib/messages/content/qtdmessagechatsetmessageautodeletetime.cpp
+ libs/qtdlib/messages/content/qtdmessagechatsetmessageautodeletetime.h
+ libs/qtdlib/messages/content/qtdmessagechatupgradefrom.cpp
+ libs/qtdlib/messages/content/qtdmessagechatupgradefrom.h
+ libs/qtdlib/messages/content/qtdmessagechatupgradeto.cpp
+ libs/qtdlib/messages/content/qtdmessagechatupgradeto.h
+ libs/qtdlib/messages/content/qtdmessagecontact.cpp
+ libs/qtdlib/messages/content/qtdmessagecontact.h
+ libs/qtdlib/messages/content/qtdmessagecontactregistered.cpp
+ libs/qtdlib/messages/content/qtdmessagecontactregistered.h
+ libs/qtdlib/messages/content/qtdmessagecustomserviceaction.cpp
+ libs/qtdlib/messages/content/qtdmessagecustomserviceaction.h
+ libs/qtdlib/messages/content/qtdmessagedate.cpp
+ libs/qtdlib/messages/content/qtdmessagedate.h
+ libs/qtdlib/messages/content/qtdmessagedocument.cpp
+ libs/qtdlib/messages/content/qtdmessagedocument.h
+ libs/qtdlib/messages/content/qtdmessagelocation.cpp
+ libs/qtdlib/messages/content/qtdmessagelocation.h
+ libs/qtdlib/messages/content/qtdmessagephoto.cpp
+ libs/qtdlib/messages/content/qtdmessagephoto.h
+ libs/qtdlib/messages/content/qtdmessagepinmessage.cpp
+ libs/qtdlib/messages/content/qtdmessagepinmessage.h
+ libs/qtdlib/messages/content/qtdmessagepoll.cpp
+ libs/qtdlib/messages/content/qtdmessagepoll.h
+ libs/qtdlib/messages/content/qtdmessagescreenshottaken.cpp
+ libs/qtdlib/messages/content/qtdmessagescreenshottaken.h
+ libs/qtdlib/messages/content/qtdmessagesticker.cpp
+ libs/qtdlib/messages/content/qtdmessagesticker.h
+ libs/qtdlib/messages/content/qtdmessagesupergroupchatcreate.cpp
+ libs/qtdlib/messages/content/qtdmessagesupergroupchatcreate.h
+ libs/qtdlib/messages/content/qtdmessagetext.cpp
+ libs/qtdlib/messages/content/qtdmessagetext.h
+ libs/qtdlib/messages/content/qtdmessageunreadlabel.cpp
+ libs/qtdlib/messages/content/qtdmessageunreadlabel.h
+ libs/qtdlib/messages/content/qtdmessageunsupported.cpp
+ libs/qtdlib/messages/content/qtdmessageunsupported.h
+ libs/qtdlib/messages/content/qtdmessagevideo.cpp
+ libs/qtdlib/messages/content/qtdmessagevideo.h
+ libs/qtdlib/messages/content/qtdmessagevideonote.cpp
+ libs/qtdlib/messages/content/qtdmessagevideonote.h
+ libs/qtdlib/messages/content/qtdmessagevoicenote.cpp
+ libs/qtdlib/messages/content/qtdmessagevoicenote.h
+ libs/qtdlib/messages/content/qtdpoll.cpp
+ libs/qtdlib/messages/content/qtdpoll.h
+ libs/qtdlib/messages/content/qtdpolloption.cpp
+ libs/qtdlib/messages/content/qtdpolloption.h
+ libs/qtdlib/messages/content/qtdpolltype.cpp
+ libs/qtdlib/messages/content/qtdpolltype.h
+ libs/qtdlib/messages/content/qtdtextentity.cpp
+ libs/qtdlib/messages/content/qtdtextentity.h
+ libs/qtdlib/messages/content/qtdtextentitytype.cpp
+ libs/qtdlib/messages/content/qtdtextentitytype.h
+ libs/qtdlib/messages/content/qtdwebpage.cpp
+ libs/qtdlib/messages/content/qtdwebpage.h
+ libs/qtdlib/messages/forwardinfo/qtdmessageforwardinfo.cpp
+ libs/qtdlib/messages/forwardinfo/qtdmessageforwardinfo.h
+ libs/qtdlib/messages/forwardinfo/qtdmessageforwardorigin.cpp
+ libs/qtdlib/messages/forwardinfo/qtdmessageforwardorigin.h
+ libs/qtdlib/messages/forwardinfo/qtdmessageforwardoriginfactory.cpp
+ libs/qtdlib/messages/forwardinfo/qtdmessageforwardoriginfactory.h
+ libs/qtdlib/messages/qtdchatstate.cpp
+ libs/qtdlib/messages/qtdchatstate.h
+ libs/qtdlib/messages/qtddraftmessage.cpp
+ libs/qtdlib/messages/qtddraftmessage.h
+ libs/qtdlib/messages/qtdmessage.cpp
+ libs/qtdlib/messages/qtdmessage.h
+ libs/qtdlib/messages/qtdmessagecontent.cpp
+ libs/qtdlib/messages/qtdmessagecontent.h
+ libs/qtdlib/messages/qtdmessagecontentfactory.cpp
+ libs/qtdlib/messages/qtdmessagecontentfactory.h
+ libs/qtdlib/messages/qtdmessageinteractioninfo.cpp
+ libs/qtdlib/messages/qtdmessageinteractioninfo.h
+ libs/qtdlib/messages/qtdmessagelink.cpp
+ libs/qtdlib/messages/qtdmessagelink.h
+ libs/qtdlib/messages/qtdmessagelistmodel.cpp
+ libs/qtdlib/messages/qtdmessagelistmodel.h
+ libs/qtdlib/messages/qtdmessageschedulingstate.cpp
+ libs/qtdlib/messages/qtdmessageschedulingstate.h
+ libs/qtdlib/messages/qtdmessagesender.cpp
+ libs/qtdlib/messages/qtdmessagesender.h
+ libs/qtdlib/messages/qtdmessagesenderchat.cpp
+ libs/qtdlib/messages/qtdmessagesenderchat.h
+ libs/qtdlib/messages/qtdmessagesenderuser.cpp
+ libs/qtdlib/messages/qtdmessagesenderuser.h
+ libs/qtdlib/messages/qtdmessagesendingstate.cpp
+ libs/qtdlib/messages/qtdmessagesendingstate.h
+ libs/qtdlib/messages/replymarkup/qtdkeyboardbutton.cpp
+ libs/qtdlib/messages/replymarkup/qtdkeyboardbutton.h
+ libs/qtdlib/messages/replymarkup/qtdkeyboardbuttontype.cpp
+ libs/qtdlib/messages/replymarkup/qtdkeyboardbuttontype.h
+ libs/qtdlib/messages/replymarkup/qtdreplymarkup.cpp
+ libs/qtdlib/messages/replymarkup/qtdreplymarkup.h
+ libs/qtdlib/messages/requests/content/imessageattachmentcontent.h
+ libs/qtdlib/messages/requests/content/imessagecaptioncontent.h
+ libs/qtdlib/messages/requests/content/qtdinputmessageaudio.cpp
+ libs/qtdlib/messages/requests/content/qtdinputmessageaudio.h
+ libs/qtdlib/messages/requests/content/qtdinputmessagecontact.cpp
+ libs/qtdlib/messages/requests/content/qtdinputmessagecontact.h
+ libs/qtdlib/messages/requests/content/qtdinputmessagedocument.cpp
+ libs/qtdlib/messages/requests/content/qtdinputmessagedocument.h
+ libs/qtdlib/messages/requests/content/qtdinputmessagelocation.cpp
+ libs/qtdlib/messages/requests/content/qtdinputmessagelocation.h
+ libs/qtdlib/messages/requests/content/qtdinputmessagephoto.cpp
+ libs/qtdlib/messages/requests/content/qtdinputmessagephoto.h
+ libs/qtdlib/messages/requests/content/qtdinputmessagesticker.cpp
+ libs/qtdlib/messages/requests/content/qtdinputmessagesticker.h
+ libs/qtdlib/messages/requests/content/qtdinputmessagetext.cpp
+ libs/qtdlib/messages/requests/content/qtdinputmessagetext.h
+ libs/qtdlib/messages/requests/content/qtdinputmessagevideo.cpp
+ libs/qtdlib/messages/requests/content/qtdinputmessagevideo.h
+ libs/qtdlib/messages/requests/content/qtdinputmessagevoicenote.cpp
+ libs/qtdlib/messages/requests/content/qtdinputmessagevoicenote.h
+ libs/qtdlib/messages/requests/content/qtdinputthumbnail.cpp
+ libs/qtdlib/messages/requests/content/qtdinputthumbnail.h
+ libs/qtdlib/messages/requests/qtddeletemessagesrequest.cpp
+ libs/qtdlib/messages/requests/qtddeletemessagesrequest.h
+ libs/qtdlib/messages/requests/qtdeditmessagecaptionrequest.cpp
+ libs/qtdlib/messages/requests/qtdeditmessagecaptionrequest.h
+ libs/qtdlib/messages/requests/qtdeditmessagetextrequest.cpp
+ libs/qtdlib/messages/requests/qtdeditmessagetextrequest.h
+ libs/qtdlib/messages/requests/qtdgetchathistoryrequest.cpp
+ libs/qtdlib/messages/requests/qtdgetchathistoryrequest.h
+ libs/qtdlib/messages/requests/qtdgetmessagelinkrequest.cpp
+ libs/qtdlib/messages/requests/qtdgetmessagelinkrequest.h
+ libs/qtdlib/messages/requests/qtdgetmessagerequest.cpp
+ libs/qtdlib/messages/requests/qtdgetmessagerequest.h
+ libs/qtdlib/messages/requests/qtdinputmessagecontent.cpp
+ libs/qtdlib/messages/requests/qtdinputmessagecontent.h
+ libs/qtdlib/messages/requests/qtdinputmessagecontentattachmentcaption.cpp
+ libs/qtdlib/messages/requests/qtdinputmessagecontentattachmentcaption.h
+ libs/qtdlib/messages/requests/qtdinputmessagecontentfactory.cpp
+ libs/qtdlib/messages/requests/qtdinputmessagecontentfactory.h
+ libs/qtdlib/messages/requests/qtdmessagesendoptions.cpp
+ libs/qtdlib/messages/requests/qtdmessagesendoptions.h
+ libs/qtdlib/messages/requests/qtdopenmessagecontentrequest.cpp
+ libs/qtdlib/messages/requests/qtdopenmessagecontentrequest.h
+ libs/qtdlib/messages/requests/qtdsendmessagealbumrequest.cpp
+ libs/qtdlib/messages/requests/qtdsendmessagealbumrequest.h
+ libs/qtdlib/messages/requests/qtdsendmessagerequest.cpp
+ libs/qtdlib/messages/requests/qtdsendmessagerequest.h
+ libs/qtdlib/messages/requests/qtdsetpollanswerrequest.cpp
+ libs/qtdlib/messages/requests/qtdsetpollanswerrequest.h
+ libs/qtdlib/messages/requests/qtdviewmessagesrequest.cpp
+ libs/qtdlib/messages/requests/qtdviewmessagesrequest.h
+ libs/qtdlib/models/QmlObjectListModel.h
+ libs/qtdlib/models/QmlVariantListModel.cpp
+ libs/qtdlib/models/QmlVariantListModel.h
+ libs/qtdlib/network/qtdnetworktype.cpp
+ libs/qtdlib/network/qtdnetworktype.h
+ libs/qtdlib/network/requests/qtdsetnetworktype.cpp
+ libs/qtdlib/network/requests/qtdsetnetworktype.h
+ libs/qtdlib/notifications/qtdenablenotifications.cpp
+ libs/qtdlib/notifications/qtdenablenotifications.h
+ libs/qtdlib/notifications/qtdnotificationsettings.cpp
+ libs/qtdlib/notifications/qtdnotificationsettings.h
+ libs/qtdlib/notifications/qtdregisterdevicerequest.cpp
+ libs/qtdlib/notifications/qtdregisterdevicerequest.h
+ libs/qtdlib/quick/contacts.cpp
+ libs/qtdlib/quick/contacts.h
+ libs/qtdlib/quick/plugin.cpp
+ libs/qtdlib/quick/plugin.h
+ libs/qtdlib/quick/users.cpp
+ libs/qtdlib/quick/users.h
+ libs/qtdlib/settings/qtdproxy.cpp
+ libs/qtdlib/settings/qtdproxy.h
+ libs/qtdlib/settings/qtdproxytype.cpp
+ libs/qtdlib/settings/qtdproxytype.h
+ libs/qtdlib/settings/qtdsettings.cpp
+ libs/qtdlib/settings/qtdsettings.h
+ libs/qtdlib/settings/requests/qtdaddproxyrequest.cpp
+ libs/qtdlib/settings/requests/qtdaddproxyrequest.h
+ libs/qtdlib/settings/requests/qtddisableproxyrequest.cpp
+ libs/qtdlib/settings/requests/qtddisableproxyrequest.h
+ libs/qtdlib/settings/requests/qtdeditproxyrequest.cpp
+ libs/qtdlib/settings/requests/qtdeditproxyrequest.h
+ libs/qtdlib/settings/requests/qtdenableproxyrequest.cpp
+ libs/qtdlib/settings/requests/qtdenableproxyrequest.h
+ libs/qtdlib/settings/requests/qtdgetproxiesrequest.cpp
+ libs/qtdlib/settings/requests/qtdgetproxiesrequest.h
+ libs/qtdlib/settings/requests/qtdpingproxyrequest.cpp
+ libs/qtdlib/settings/requests/qtdpingproxyrequest.h
+ libs/qtdlib/settings/requests/qtdremoveproxyrequest.cpp
+ libs/qtdlib/settings/requests/qtdremoveproxyrequest.h
+ libs/qtdlib/stickers/qtdstickerset.cpp
+ libs/qtdlib/stickers/qtdstickerset.h
+ libs/qtdlib/stickers/qtdstickersets.cpp
+ libs/qtdlib/stickers/qtdstickersets.h
+ libs/qtdlib/user/qtdcontact.cpp
+ libs/qtdlib/user/qtdcontact.h
+ libs/qtdlib/user/qtdprofilephoto.cpp
+ libs/qtdlib/user/qtdprofilephoto.h
+ libs/qtdlib/user/qtduser.cpp
+ libs/qtdlib/user/qtduser.h
+ libs/qtdlib/user/qtduserfullinfo.cpp
+ libs/qtdlib/user/qtduserfullinfo.h
+ libs/qtdlib/user/qtdusernames.cpp
+ libs/qtdlib/user/qtdusernames.h
+ libs/qtdlib/user/qtdusers.cpp
+ libs/qtdlib/user/qtdusers.h
+ libs/qtdlib/user/qtduserstatus.cpp
+ libs/qtdlib/user/qtduserstatus.h
+ libs/qtdlib/user/qtduserstatusfactory.cpp
+ libs/qtdlib/user/qtduserstatusfactory.h
+ libs/qtdlib/user/qtdusertype.cpp
+ libs/qtdlib/user/qtdusertype.h
+ libs/qtdlib/user/requests/qtdblockuserrequest.cpp
+ libs/qtdlib/user/requests/qtdblockuserrequest.h
+ libs/qtdlib/user/requests/qtdgetcontactsrequest.cpp
+ libs/qtdlib/user/requests/qtdgetcontactsrequest.h
+ libs/qtdlib/user/requests/qtdgetuserfullinforequest.cpp
+ libs/qtdlib/user/requests/qtdgetuserfullinforequest.h
+ libs/qtdlib/user/requests/qtdgetuserrequest.cpp
+ libs/qtdlib/user/requests/qtdgetuserrequest.h
+ libs/qtdlib/user/requests/qtdimportcontactsrequest.cpp
+ libs/qtdlib/user/requests/qtdimportcontactsrequest.h
+ libs/qtdlib/user/requests/qtdremovecontactsrequest.cpp
+ libs/qtdlib/user/requests/qtdremovecontactsrequest.h
+ libs/qtdlib/user/requests/qtdsearchuserbyphonenumberrequest.cpp
+ libs/qtdlib/user/requests/qtdsearchuserbyphonenumberrequest.h
+ libs/qtdlib/utils/await.h
+ libs/qtdlib/utils/debug.h
+ libs/qtdlib/utils/i18n.h
+ libs/qtdlib/utils/qtdmediatools.cpp
+ libs/qtdlib/utils/qtdmediatools.h
+ libs/qtdlib/utils/qtdtextformatter.cpp
+ libs/qtdlib/utils/qtdtextformatter.h
+ manifest.json.in
+ po/CMakeLists.txt
+ po/teleports.ubports.pot
+ po/*.po
+ push/CMakeLists.txt
+ push/config.h
+ push/i18n.h
+ push/push-apparmor.json
+ push/push-helper.json
+ push/push.cpp
+ push/push.pro
+ push/pushhelper.cpp
+ push/pushhelper.h
+ teleports.apparmor
+ teleports.content-hub
+ teleports.desktop.in*
+ teleports.url-dispatcher
+Copyright: 2018, Dan Chapman
+License: Expat
+Comment:
+ Using copyright holdership and license as found in LICENSE file.
+
+Files: app/qml/components/FastScroll.js
+ app/qml/components/FastScroll.qml
+Copyright: 2011, Nokia Corporation and/or its subsidiary(-ies).
+  2014, Canonical Ltda
+License: BSD-3-clause
+
+Files: app/qml/components/MediaImport.qml
+ app/qml/components/VCardParser.qml
+Copyright: 2012-2014, Canonical, Ltd.
+  2014, Canonical, Ltd.
+License: GPL-3
+
+Files: common/auxdb/postal-client.cpp
+ common/auxdb/postal-client.h
+Copyright: 2014, Canonical Ltd.
+License: LGPL-3
+
+Files: app/ui-tools/offloadingimageprovider.cpp
+ app/ui-tools/offloadingimageprovider.h
+Copyright: 2020, UBports Foundation
+License: LGPL-3
+
+Files: tools/apply-format
+ tools/git-pre-commit-format
+Copyright: 2018, Undo Ltd.
+License: Expat
+Comment:
+ See: https://github.com/barisione/clang-format-hooks/blob/master/COPYING
+
+Files: libs/qtdlib/utils/asyncfuture.h
+Copyright: Ben Lau (https://github.com/benlau)
+License: Apache-2.0
+
+Files: libs/qtdlib/models/QmlObjectListModel.cpp
+Copyright: 2014-2016, Dan Chapman <dpniel@ubuntu.com>
+License: GPL-2
+
+Files: app/qml/components/MediaViewer.qml
+Copyright: 2015, Canonical Ltd.
+License: GPL-3
+
+Files: app/qml/pages/PreviewPage.qml
+Copyright: 2015, Canonical Ltd.
+  2018, UBPorts Foundation
+License: GPL-3
+
+Files: app/qml/components/AutoCloseNotification.qml
+Copyright: 2023, UBPorts Foundation
+License: GPL-3
+
+Files: app/qml/components/AdvancedDateTimePicker.qml
+Copyright: 2022, Maciej Sopyło <me@klh.io>
+License: Expat
+
+Files: debian/*
+Copyright: 2024, Mike Gabriel <mike.gabriel@das-netzwerkteam.de>
+License: GPL-3 or Expat
+
+License: Expat
+ Permission is hereby granted, free of charge, to any person obtaining a
+ copy of this software and associated documentation files (the
+ "Software"), to deal in the Software without restriction, including
+ without limitation the rights to use, copy, modify, merge, publish,
+ distribute, sublicense, and/or sell copies of the Software, and to permit
+ persons to whom the Software is furnished to do so, subject to the
+ following conditions:
+ .
+ The above copyright notice and this permission notice shall be included
+ in all copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
+ NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+ DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+ OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+ USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+License: GPL-3
+ This package is free software; you can redistribute it and/or
+ modify it under the terms of the GNU General Public
+ License as published by the Free Software Foundation; either
+ version 3 of the License.
+ .
+ This package is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+ .
+ You should have received a copy of the GNU General Public License
+ along with this program. If not, see <http://www.gnu.org/licenses/>.
+ .
+ On Debian systems, the complete text of the GNU General
+ Public License can be found in "/usr/share/common-licenses/GPL-3".
+
+License: GPL-2
+ This package is free software; you can redistribute it and/or
+ modify it under the terms of the GNU General Public
+ License as published by the Free Software Foundation; either
+ version 2 of the License.
+ .
+ This package is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+ .
+ You should have received a copy of the GNU General Public License
+ along with this program. If not, see <http://www.gnu.org/licenses/>.
+ .
+ On Debian systems, the complete text of the GNU General
+ Public License can be found in "/usr/share/common-licenses/GPL-2".
+
+License: LGPL-3
+ This package is free software; you can redistribute it and/or
+ modify it under the terms of the GNU Lesser General Public
+ License as published by the Free Software Foundation; either
+ version 3 of the License.
+ .
+ This package is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ Lesser General Public License for more details.
+ .
+ You should have received a copy of the GNU General Public License
+ along with this program. If not, see <http://www.gnu.org/licenses/>.
+ .
+ On Debian systems, the complete text of the GNU Lesser General
+ Public License can be found in "/usr/share/common-licenses/LGPL-3".
+
+License: BSD-3-clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are met:
+ .
+ 1. Redistributions of source code must retain the above copyright notice, this
+    list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation
+    and/or other materials provided with the distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+ WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+ DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+ ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ .
+ The views and conclusions contained in the software and documentation are those
+ of the authors and should not be interpreted as representing official policies,
+ either expressed or implied, of the FreeBSD Project.
+
+License: Apache-2.0
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+ .
+   http://www.apache.org/licenses/LICENSE-2.0
+ .
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+ .
+ On Debian systems, the complete text of the Apache 2.0 License can be
+ found in "/usr/share/common-licenses/Apache-2.0".

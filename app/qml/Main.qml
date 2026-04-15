@@ -26,7 +26,7 @@ UITK.MainView {
     readonly property bool tablet: landscape ? width >= units.gu(90) : height >= units.gu(90)
     theme.name: Telegram.settingsStore.uitkTheme
     anchorToKeyboard: true
-    applicationName: "teleports.ubports"
+    applicationName: root.appName
 
     Item {
         id: rootItem

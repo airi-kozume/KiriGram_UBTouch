@@ -1,0 +1,10 @@
+[Desktop Entry]
+_Name=TELEports
+Exec=@EXEC@
+Icon=@ICON@
+Terminal=false
+Type=Application
+X-Lomiri-Touch=true
+X-Lomiri-SymbolicIcon=@ICON@
+X-Lomiri-Splash-Image=@SPLASH@
+X-Lomiri-Splash-Color=#333333

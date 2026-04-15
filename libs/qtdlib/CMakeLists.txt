@@ -1,8 +1,13 @@
 project(qtdlib C CXX)
 cmake_minimum_required(VERSION 3.10)
 
-set(DEVICE_MODEL "Ubuntu Touch")
-set(SYSTEM_VERSION "unknown")
+if(CLICK_MODE)
+    set(DEVICE_MODEL "Ubuntu Touch")
+    set(SYSTEM_VERSION "unknown")
+else(CLICK_MODE)
+    set(DEVICE_MODEL "TELEports")
+    set(SYSTEM_VERSION ${PROJECT_VERSION})
+endif(CLICK_MODE)
 
 if (DEFINED ENV{SDK_FRAMEWORK})
     string(REGEX MATCH "[0-9]+\\.[0-9]+" SYSTEM_VERSION  $ENV{SDK_FRAMEWORK})
@@ -52,7 +57,7 @@ set(
     # messages/requests/content/qtdinputmessagevideo.cpp
     # messages/requests/content/qtdinputmessagevideoNote.cpp
     # messages/requests/content/qtdinputmessagevoiceNote.cpp
-	# end todo
+    # end todo
     auth/qtdauthcode.cpp
     auth/qtdauthmanager.cpp
     auth/qtdauthparams.cpp
@@ -280,11 +285,14 @@ set(
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 set(CMAKE_AUTOMOC ON)
 
-add_library(${QTDLIB} SHARED ${SRC})
-target_link_libraries(${QTDLIB} Qt5::Core Qt5::Quick Qt5::Widgets Qt5::Qml Qt5::Concurrent Qt5::Positioning Qt5::Multimedia Td::tdjson Td::tdapi auxdb)
+if(CLICK_MODE)
+    add_library(${QTDLIB} SHARED ${SRC})
+else(CLICK_MODE)
+    add_library(${QTDLIB} STATIC ${SRC})
+endif(CLICK_MODE)
+target_link_libraries(${QTDLIB} Qt5::Core Qt5::Quick Qt5::Widgets Qt5::Qml Qt5::Concurrent Qt5::Positioning Qt5::Multimedia Td::tdjson auxdb utils ${THUMBNAILER_LIBRARIES})
 target_include_directories(${QTDLIB} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-include_directories(${THUMBNAILER_INCLUDE_DIRS})
-target_link_libraries(${QTDLIB} ${THUMBNAILER_LIBRARIES})
+target_include_directories(${QTDLIB} PUBLIC ${THUMBNAILER_INCLUDE_DIRS})
 get_filename_component(QTDLIB_DIR ${CMAKE_CURRENT_SOURCE_DIR} DIRECTORY)
 
 target_compile_definitions(${QTDLIB} PRIVATE -DDEVICE_MODEL="${DEVICE_MODEL}")
@@ -294,4 +302,6 @@ if(DEFINED ENV{TDLIB_DEBUG})
     target_compile_definitions(${QTDLIB} PRIVATE TDLIB_DEBUG)
 endif()
 
-install(TARGETS ${QTDLIB} LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
+if(CLICK_MODE)
+    install(TARGETS ${QTDLIB} LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR})
+endif(CLICK_MODE)

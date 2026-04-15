@@ -1,6 +1,3 @@
-find_package(Qt5Sql REQUIRED)
-find_package(Qt5DBus REQUIRED)
-
 set(SOURCES
     auxdb.cpp
     avatarmaptable.cpp

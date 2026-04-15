@@ -15,7 +15,7 @@ Store {
 
     PushClient {
         id: pushClient
-        appId: "teleports.ubports_teleports"
+        appId: root.appName + "_teleports"
         onTokenChanged: console.log("Got push token: ", token)
         onError: {
             if ( error === "bad auth" && !settingsStore.u1DialogShown ) {

@@ -5,6 +5,8 @@
 
 #include "pushhelper.h"
 
+#include "../config.h"
+
 int main(int argc, char *argv[])
 {
     if (argc != 3) {
@@ -14,12 +16,16 @@ int main(int argc, char *argv[])
     QCoreApplication app(argc, argv);
     QStringList args = app.arguments();
 
-    QCoreApplication::setApplicationName(QStringLiteral("teleports.ubports"));
-    QCoreApplication::setOrganizationName(QStringLiteral("teleports.ubports"));
-    QCoreApplication::setOrganizationDomain(QStringLiteral("teleports.ubports"));
+#if TELEPORTS_APP_CLICK_MODE
+    QCoreApplication::setApplicationName(QStringLiteral("push"));
+#else  /* TELEPORTS_APP_CLICK_MODE */
+    QCoreApplication::setApplicationName(QStringLiteral(SETTINGS_APP_NAME));
+#endif /* TELEPORTS_APP_CLICK_MODE */
+    QCoreApplication::setOrganizationName(QStringLiteral(SETTINGS_ORGANIZATION_NAME));
+    QCoreApplication::setOrganizationDomain(QStringLiteral(SETTINGS_ORGANIZATION_DOMAIN));
 
     QLoggingCategory::setFilterRules("auxdb=false");
-    PushHelper pushHelper("teleports.ubports_teleports", // no-i18n
+    PushHelper pushHelper(SETTINGS_APP_NAME + QStringLiteral("_teleports"), // no-i18n
                           QString(args.at(1)), QString(args.at(2)), &app);
 
     QObject::connect(&pushHelper, SIGNAL(done()), &app, SLOT(quit()));
