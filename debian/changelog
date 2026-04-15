@@ -1,0 +1,6 @@
+lomiri-teleports-app (1.20) unstable; urgency=medium
+
+  * Upstream-provided Debian package for TELEports. See upstream
+    ChangeLog for recent changes.
+
+ -- UBports developers <developers@ubports.com>  Mon, 30 Jan 2023 12:19:31 +0100

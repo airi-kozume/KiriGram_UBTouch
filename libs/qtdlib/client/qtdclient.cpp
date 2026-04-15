@@ -15,6 +15,8 @@
 #include "connections/qtdconnectionstatefactory.h"
 #include "../../common/auxdb/auxdb.h"
 #include "../../common/auxdb/avatarmaptable.h"
+#include "../../common/utils/utils.h"
+#include "../../config.h"
 
 QJsonObject execTd(const QJsonObject &json, const bool debug)
 {
@@ -45,8 +47,8 @@ QTdClient::QTdClient(QObject *parent)
     , m_connectionState(Q_NULLPTR)
     , m_tagcounter(0)
     , m_auxdb(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation).append("/auxdb"),
-              QGuiApplication::applicationDirPath().append("/assets"), this)
-    , m_postalClient("teleports.ubports_teleports")
+              utilsFullDataPath().append("/assets"), this)
+    , m_postalClient(SETTINGS_APP_NAME)
     , m_debug(false)
 {
     if (!m_debug) {
