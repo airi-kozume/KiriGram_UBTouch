@@ -78,4 +78,10 @@ UITK.MainView {
         AppActions.auth.shutDown();
       }
     }
+
+    Component.onCompleted: {
+      i18n.domain = "teleports.ubports";
+      i18n.bindtextdomain("teleports.ubports", i18nDirectory)
+    }
+
 }

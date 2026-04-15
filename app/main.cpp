@@ -6,6 +6,7 @@
 #include <QuickFlux>
 #include <quick/plugin.h>
 #include <QtQuickControls2/QQuickStyle>
+#include "config.h"
 #include "messagedelegatemap.h"
 #include "messagecontentdelegatemap.h"
 #include <libintl.h>
@@ -32,7 +33,7 @@ int main(int argc, char *argv[])
     QTdLib::registerQmlTypes();
 
     setlocale(LC_ALL, "");
-    bindtextdomain("teleports.ubports", "/opt/click.ubuntu.com/teleports.ubports/current/share/locale");
+    bindtextdomain("teleports.ubports", I18nDirectory().toStdString().c_str());
     bind_textdomain_codeset("teleports.ubports", "UTF-8");
     textdomain(GETTEXT_DOMAIN.toStdString().c_str());
 
@@ -44,6 +45,7 @@ int main(int argc, char *argv[])
     view->rootContext()->setContextProperty("applicationDirPath", QGuiApplication::applicationDirPath());
     view->rootContext()->setContextProperty(QStringLiteral("delegateMap"), &delegateMap);
     view->rootContext()->setContextProperty(QStringLiteral("contentDelegateMap"), &contentDelegateMap);
+    view->rootContext()->setContextProperty(QStringLiteral("i18nDirectory"), I18nDirectory());
 
     //Inject versioning strings from CI
     QCoreApplication::setApplicationVersion(QStringLiteral(BUILD_VERSION));
