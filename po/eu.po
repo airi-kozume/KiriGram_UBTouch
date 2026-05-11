@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-26 10:36+0000\n"
-"PO-Revision-Date: 2023-01-20 19:54+0000\n"
-"Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
+"PO-Revision-Date: 2026-05-11 15:08+0000\n"
+"Last-Translator: \"Хмеляускас Александр (JasonWalt Bab@)\" "
+"<mardimusa8@gmail.com>\n"
 "Language-Team: Basque <https://hosted.weblate.org/projects/ubports/teleports/"
 "eu/>\n"
 "Language: eu\n"
@@ -17,29 +18,32 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.15.1\n"
+"X-Generator: Weblate 2026.5-dev\n"
 
 #: ../app/qml/actions/BackAction.qml:10 ../app/qml/pages/MessageListPage.qml:81
 msgid "Back"
 msgstr "Atzera"
 
 #: ../app/qml/components/BlockChatDialog.qml:9
+#, fuzzy
 msgid "Handle Chat"
-msgstr ""
+msgstr "Kudeatu berriketaren"
 
 #: ../app/qml/components/BlockChatDialog.qml:27
+#, fuzzy
 msgid "Block chat"
-msgstr ""
+msgstr "Blokeatu berriketa"
 
 #: ../app/qml/components/BlockChatDialog.qml:47
+#, fuzzy
 msgid "Report chat"
-msgstr ""
+msgstr "Berriketaren berri eman"
 
 #: ../app/qml/components/BlockChatDialog.qml:67
 #, fuzzy
 #| msgid "Delete account"
 msgid "Delete chat"
-msgstr "Kontua ezabatu"
+msgstr "Ezabatu berriketa"
 
 #: ../app/qml/components/CountryPicker.qml:21
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:36
@@ -54,13 +58,13 @@ msgstr "Bilatu herrialde izena..."
 #, fuzzy
 #| msgid "Saved Messages"
 msgid "Delete Message"
-msgstr "Gordetako mezuak"
+msgstr "Ezabatu mezua"
 
 #: ../app/qml/components/DeleteDialog.qml:13
 #, fuzzy
 #| msgid "Are you sure you want to clear the history?"
 msgid "Do you really want to delete it?"
-msgstr "Ziur al zaude historia ezabatu nahi duzula?"
+msgstr "Ziur zaude ezabatu nahi duzula?"
 
 #: ../app/qml/components/DeleteDialog.qml:13
 msgid ""
