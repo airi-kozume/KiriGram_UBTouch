@@ -1,14 +1,37 @@
 import argparse
-import sys
 import re
+import sys
 from datetime import datetime
 
-TL_BASIC_TYPES = [ 'double', 'int', 'int32', 'int53', 'int64', 'string', 'Bool', 'bytes' ]
+TL_BASIC_TYPES = {'double', 'int', 'int32', 'int53', 'int64', 'string', 'Bool', 'bytes'}
+TL_BUILTIN_DEFINITION_PREFIXES = ('vector', 'double', 'string', 'int', 'bool', 'bytes')
 LINE_BREAK = '\n'
 
 SIGNAL_DEF = "signals:\n    void dataChanged();" 
 INCLUDE_TDREQ = "#include \"common/qtdrequest.h\""
 INCLUDE_TDCLIENT = "#include \"client/qtdclient.h\""
+
+TL_TO_JSON_UNMARSHAL_TYPE = {
+    'int': 'toInt()',
+    'int32': 'toInt()',
+    'int53': 'toVariant().toLongLong()',  # Since C++ doesn't have int53, we map it to int64.
+    'int64': 'toVariant().toLongLong()',
+    'double': 'toDouble()',
+    'string': 'toString()',
+    'bytes': 'toVariant().toByteArray()',
+    'Bool': 'toBool()'
+}
+
+TL_TO_CPP_TYPE = {
+    'int': 'qint16',
+    'int32': 'qint32',
+    'int53': 'qint64',  # Since C++ doesn't have int53, we map it to int64.
+    'int64': 'qint64',
+    'double': 'double',
+    'string': 'QString',
+    'bytes': 'QByteArray',
+    'Bool': 'bool',
+}
 
 def current_datetime():
     return datetime.now().date()
@@ -35,42 +58,39 @@ def lowfirst(s):
     return s[:1].lower() + s[1:]
 
 def squeeze_empty_lines(s):
-    a = re.sub(r'\n\s*\n', '\n\n', s)
-    return a
+    return re.sub(r'\n\s*\n', '\n\n', s)
 
 def camel_to_underscores(camel_case_str):
-    # Use a regular expression to insert an underscore before each uppercase letter
-    # that follows a lowercase letter or another uppercase letter (excluding the first character)
     return re.sub(r'(?<!^)(?=[A-Z])', '_', camel_case_str)
 
 def camel_to_upper_with_underscores(camel_case_str):
-    # Convert to uppercase
-    result = camel_to_underscores(camel_case_str).upper()
-    return result
+    return camel_to_underscores(camel_case_str).upper()
 
 def camel_to_lower_with_underscores(camel_case_str):
-    # Convert to uppercase
-    result = camel_to_underscores(camel_case_str).lower()
-    return result
+    return camel_to_underscores(camel_case_str).lower()
+
+def should_skip_tl_line(line):
+    return (
+        not line
+        or line.startswith('//')
+        or line.startswith(TL_BUILTIN_DEFINITION_PREFIXES)
+    )
 
 def parse_tl(tl):
     generate_functions = False
     definitions = []
 
-    lines = tl.strip().split('\n')
-    for line in lines:
+    for line in tl.strip().splitlines():
         line = line.strip()
-        if not line:
-            continue
         if line.startswith('---functions---'):
             generate_functions = True
             continue
-        if line.startswith('vector') | line.startswith('double') | line.startswith('string') | line.startswith('int') | line.startswith('bool') | line.startswith('bytes'):
+        if should_skip_tl_line(line):
             continue
-        if not line.startswith('//'):  # Ignore comments
-            definition = parse_definition(line, generate_functions)
-            assert definition != None
-            definitions.append(definition)
+
+        definition = parse_definition(line, generate_functions)
+        assert definition is not None
+        definitions.append(definition)
 
     return definitions
 
@@ -78,19 +98,18 @@ def parse_definition(line, generate_functions):
     match = re.match(r'(\w+)\s*(.*)\s*=\s*(\w+);', line)
     if not match:
         return None
-    name = match.group(1)
-    fields = match.group(2).split()
-    class_name = match.group(3)
+    name, field_definitions, class_name = match.groups()
+    fields = field_definitions.split()
     return {'name': name, 'fields': fields, 'class_name': class_name, 'function': generate_functions}
 
 def generate_field_description(field_definition):
-    name, type_def = field_definition.split(':')
+    name, type_def = field_definition.split(':', 1)
     is_vector = False
     if type_def.startswith('vector'):
         is_vector = True
         match = re.search(r'<(.*?)>', type_def)
-        type_def =  match.group(1)
-    return {'name': name, 'type_def': type_def, 'is_vector': is_vector }
+        type_def = match.group(1)
+    return {'name': name, 'type_def': type_def, 'is_vector': is_vector}
 
 def generate_cpp_field(cpp_type, cpp_field_name, is_basic_type):
     if not is_basic_type:
@@ -322,7 +341,7 @@ def check_for_ancestor(definition):
         return
     if definition['function']:
         return
-    return {'name': definition['class_name'], 'fields': '', 'class_name': definition['class_name'], 'function': False}
+    return {'name': definition['class_name'], 'fields': [], 'class_name': definition['class_name'], 'function': False}
 
 def generate_classname(classname, generate_function):
     if generate_function:
@@ -340,32 +359,13 @@ def generate_ancestor_class_name(tl_class_name, tl_ancestor_name, generate_funct
     return 'QTdObject'
 
 def tl_type_to_unmarshal_type(tl_type):
-    return {
-        'int': 'toInt()',
-        'int32': 'toInt()',
-        'int53': 'toVariant().toLongLong()',  # Since C++ doesn't have int53, we map it to int64
-        'int64': 'toVariant().toLongLong()',
-        'double': 'toDouble()',
-        'string': 'toString()',
-        'bytes': 'toVariant().toByteArray()',
-        'Bool': 'toBool()'
-    }.get(tl_type, 'ERROR-unknown-type')
+    return TL_TO_JSON_UNMARSHAL_TYPE.get(tl_type, 'ERROR-unknown-type')
 
 def tl_type_to_cpp_type(tl_type):
-    is_basic_type = True
-    cpp_type = {
-        'int': 'qint16',
-        'int32': 'qint32',
-        'int53': 'qint64',  # Since C++ doesn't have int53, we map it to int64
-        'int64': 'qint64',
-        'double': 'double',
-        'string': 'QString',
-        'bytes': 'QByteArray',
-        'Bool': 'bool',
-    }.get(tl_type, f'QTd{convert_to_camel_case(tl_type)}')
-    if (cpp_type.startswith('QTd')):
-        is_basic_type = False
-    return cpp_type, is_basic_type
+    cpp_type = TL_TO_CPP_TYPE.get(tl_type)
+    if cpp_type:
+        return cpp_type, True
+    return f'QTd{convert_to_camel_case(tl_type)}', False
 
 def convert_fieldname(name):
     components = name.split('_')
