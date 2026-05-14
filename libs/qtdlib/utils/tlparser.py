@@ -1,10 +1,13 @@
 import argparse
 import re
 import sys
+import textwrap
 from datetime import datetime
 
 TL_BASIC_TYPES = {'double', 'int', 'int32', 'int53', 'int64', 'string', 'Bool', 'bytes'}
 TL_BUILTIN_DEFINITION_PREFIXES = ('vector', 'double', 'string', 'int', 'bool', 'bytes')
+TL_ANNOTATION_PATTERN = re.compile(r'(?<!\S)@([A-Za-z_][A-Za-z0-9_]*)\b')
+DOC_COMMENT_LINE_WIDTH = 85
 LINE_BREAK = '\n'
 
 SIGNAL_DEF = "signals:\n    void dataChanged();" 
@@ -36,9 +39,12 @@ TL_TO_CPP_TYPE = {
 def current_datetime():
     return datetime.now().date()
 
+def current_year():
+    return current_datetime().year
+
 def generate_copyright():
     return f"""/*
- * Copyright (C) 2024 UBPorts Foundation
+ * Copyright (C) 2024-{current_year()} UBPorts Foundation
  *
  * WARNING: This is a generated file. Do not modify directly.
  * Any changes made to this file will be overwritten.
@@ -69,38 +75,114 @@ def camel_to_upper_with_underscores(camel_case_str):
 def camel_to_lower_with_underscores(camel_case_str):
     return camel_to_underscores(camel_case_str).lower()
 
+def sanitize_comment(comment):
+    return comment.replace('*/', '* /')
+
+def format_comment_lines(comment, prefix):
+    if not comment:
+        return ''
+
+    lines = []
+    content_width = max(1, DOC_COMMENT_LINE_WIDTH - len(prefix))
+    for line in comment.splitlines():
+        wrapped_lines = textwrap.wrap(sanitize_comment(line), width=content_width)
+        if not wrapped_lines:
+            lines.append(f'{prefix}\n')
+        else:
+            lines.extend(f'{prefix}{wrapped_line}\n' for wrapped_line in wrapped_lines)
+    return ''.join(lines)
+
+def format_class_description_comment(comment):
+    if not comment:
+        return ''
+    return f'{format_comment_lines(comment, " * ")} *'
+
+def format_member_comment(comment, indent='    '):
+    if not comment:
+        return ''
+    return f'{indent}/**\n{format_comment_lines(comment, f"{indent} * ")}{indent} */\n'
+
 def should_skip_tl_line(line):
     return (
         not line
-        or line.startswith('//')
         or line.startswith(TL_BUILTIN_DEFINITION_PREFIXES)
     )
+
+def merge_annotations(target, annotations):
+    for name, text in annotations.items():
+        if name in target:
+            target[name] = f'{target[name]} {text}'
+        else:
+            target[name] = text
+
+def parse_tl_annotations(line):
+    if not line.startswith('//@'):
+        return {}
+
+    text = line[2:].strip()
+    matches = list(TL_ANNOTATION_PATTERN.finditer(text))
+    annotations = {}
+    for index, match in enumerate(matches):
+        value_start = match.end()
+        value_end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+        annotations[match.group(1)] = text[value_start:value_end].strip()
+    return annotations
+
+def split_definition_comments(annotations):
+    field_comments = {
+        name: text
+        for name, text in annotations.items()
+        if name not in ('class', 'description')
+    }
+    return {
+        'description': annotations.get('description', ''),
+        'fields': field_comments,
+    }
 
 def parse_tl(tl):
     generate_functions = False
     definitions = []
+    pending_annotations = {}
+    class_annotations = {}
 
     for line in tl.strip().splitlines():
         line = line.strip()
         if line.startswith('---functions---'):
             generate_functions = True
+            pending_annotations = {}
+            continue
+        if line.startswith('//'):
+            annotations = parse_tl_annotations(line)
+            if 'class' in annotations:
+                class_name = annotations['class']
+                class_annotations[class_name] = split_definition_comments(annotations)
+            else:
+                merge_annotations(pending_annotations, annotations)
             continue
         if should_skip_tl_line(line):
             continue
 
-        definition = parse_definition(line, generate_functions)
+        definition = parse_definition(line, generate_functions, pending_annotations, class_annotations)
         assert definition is not None
         definitions.append(definition)
+        pending_annotations = {}
 
     return definitions
 
-def parse_definition(line, generate_functions):
+def parse_definition(line, generate_functions, annotations=None, class_annotations=None):
     match = re.match(r'(\w+)\s*(.*)\s*=\s*(\w+);', line)
     if not match:
         return None
     name, field_definitions, class_name = match.groups()
     fields = field_definitions.split()
-    return {'name': name, 'fields': fields, 'class_name': class_name, 'function': generate_functions}
+    return {
+        'name': name,
+        'fields': fields,
+        'class_name': class_name,
+        'function': generate_functions,
+        'comments': split_definition_comments(annotations or {}),
+        'class_comments': (class_annotations or {}).get(class_name, split_definition_comments({})),
+    }
 
 def generate_field_description(field_definition):
     name, type_def = field_definition.split(':', 1)
@@ -155,6 +237,32 @@ def generate_getter_setter_function(class_name_with_prefix, cpp_field_name, cpp_
         result = result + f'\nvoid {class_name_with_prefix}::set{capfirst(cpp_field_name)}({cpp_type} *value) {{\n    if (m_{cpp_field_name}.data() != value) {{\n        m_{cpp_field_name}.reset(value);\n        emit dataChanged();\n    }}\n}}\n'
     return result
 
+def generate_field_code(field, class_name_with_prefix, field_comments, generate_function):
+    field_description = generate_field_description(field)
+    cpp_field_name = convert_fieldname(field_description['name'])
+    inner_cpp_type, is_basic_type = tl_type_to_cpp_type(field_description['type_def'])
+    if field_description['is_vector']:
+        cpp_type = f'QList<{inner_cpp_type}>'
+    else:
+        cpp_type = inner_cpp_type
+
+    field_comment = field_comments.get(field_description['name'], '')
+    property_comment = format_member_comment(field_comment) if not generate_function else ''
+    cpp_field_comment = format_member_comment(field_comment) if generate_function else ''
+
+    return {
+        'cpp_field': f'{cpp_field_comment}{generate_cpp_field(cpp_type, cpp_field_name, is_basic_type)}',
+        'foreign_class_include': f'#include \"{inner_cpp_type.lower()}.h\"' if not is_basic_type else None,
+        'init_param': f'{cpp_type} {cpp_field_name}_',
+        'init_body': f'    m_{cpp_field_name}({cpp_field_name}_)',
+        'cpp_param': f'{cpp_type} {cpp_field_name}',
+        'property_declaration': f'{property_comment}    Q_PROPERTY({cpp_type} {cpp_field_name} READ {cpp_field_name} WRITE set{capfirst(cpp_field_name)} NOTIFY dataChanged)',
+        'getter_setter_function': generate_getter_setter_function(class_name_with_prefix, cpp_field_name, cpp_type, is_basic_type),
+        'getter_setter_header': f'    {cpp_type} {cpp_field_name}() const;\n    void set{capfirst(cpp_field_name)}({cpp_type} value);',
+        'marshal_json_declaration': generate_marshal_json_declaration(cpp_field_name, field_description),
+        'unmarshal_json_declaration': tl_type_to_json_unmarshal_type(cpp_field_name, cpp_type, field_description),
+    }
+
 def generate_code(definitions):
 
     cpp_class_h = ""
@@ -184,28 +292,22 @@ def generate_code(definitions):
         getter_setter_headers = []
         marshal_json_declarations = []
         unmarshal_json_declarations = []
+        definition_comments = definition.get('comments', {})
+        field_comments = definition_comments.get('fields', {})
 
         for field in definition['fields']:
-            field_description = generate_field_description(field)
-            cpp_field_name = convert_fieldname(field_description['name'])
-            inner_cpp_type, is_basic_type = tl_type_to_cpp_type(field_description['type_def'])
-            if field_description['is_vector']:
-                cpp_type = f'QList<{inner_cpp_type}>'
-            else:
-                cpp_type = inner_cpp_type
-            marshal_json_declarations.append(generate_marshal_json_declaration(cpp_field_name, field_description))
-            json_unmarshal_type = tl_type_to_json_unmarshal_type(cpp_field_name, cpp_type, field_description)
-            unmarshal_json_declarations.append(json_unmarshal_type)
-            cpp_field = generate_cpp_field(cpp_type, cpp_field_name, is_basic_type)
-            cpp_fields.append(cpp_field)
-            if not is_basic_type:
-                foreign_class_includes.append(f'#include \"{inner_cpp_type.lower()}.h\"')
-            init_params.append(f'{cpp_type} {cpp_field_name}_')
-            init_body.append(f'    m_{cpp_field_name}({cpp_field_name}_)')
-            cpp_params.append(f'{cpp_type} {cpp_field_name}')
-            property_declarations.append(f'    Q_PROPERTY({cpp_type} {cpp_field_name} READ {cpp_field_name} WRITE set{capfirst(cpp_field_name)} NOTIFY dataChanged)')
-            getter_setter_functions.append(generate_getter_setter_function(class_name_with_prefix, cpp_field_name, cpp_type, is_basic_type))
-            getter_setter_headers.append(f'    {cpp_type} {cpp_field_name}() const;\n    void set{capfirst(cpp_field_name)}({cpp_type} value);')
+            field_code = generate_field_code(field, class_name_with_prefix, field_comments, generate_function)
+            cpp_fields.append(field_code['cpp_field'])
+            if field_code['foreign_class_include']:
+                foreign_class_includes.append(field_code['foreign_class_include'])
+            init_params.append(field_code['init_param'])
+            init_body.append(field_code['init_body'])
+            cpp_params.append(field_code['cpp_param'])
+            property_declarations.append(field_code['property_declaration'])
+            getter_setter_functions.append(field_code['getter_setter_function'])
+            getter_setter_headers.append(field_code['getter_setter_header'])
+            marshal_json_declarations.append(field_code['marshal_json_declaration'])
+            unmarshal_json_declarations.append(field_code['unmarshal_json_declaration'])
         cpp_fields_str = LINE_BREAK.join(cpp_fields)
         init_params_str = ', '.join(init_params)
         init_body_str = ',\n'.join(init_body)
@@ -215,6 +317,7 @@ def generate_code(definitions):
         marshal_json_declarations_str = ',\n'.join(marshal_json_declarations)
         unmarshal_json_declarations_str = LINE_BREAK.join(unmarshal_json_declarations)
         foreign_class_includes_str = LINE_BREAK.join(foreign_class_includes)
+        class_description_str = format_class_description_comment(definition_comments.get('description', ''))
 
         h_initconstructorline = f'explicit {class_name_with_prefix}({init_params_str});'
         cpp_initconstructorline = f'{class_name_with_prefix}::{class_name_with_prefix}({init_params_str}){chr(10)}    : {init_body_str} {{{chr(10)}}}'
@@ -223,7 +326,7 @@ def generate_code(definitions):
 /**
  * @brief The {class_name_with_prefix} class
  *
-"""
+{class_description_str}"""
         if name == definition['class_name']:
             cpp_class_h_inner = cpp_class_h_inner + f"""
  * https://core.telegram.org/tdlib/docs/classtd_1_1td__api_1_1_{camel_to_lower_with_underscores(class_name_with_prefix[3:])}.html
@@ -341,7 +444,14 @@ def check_for_ancestor(definition):
         return
     if definition['function']:
         return
-    return {'name': definition['class_name'], 'fields': [], 'class_name': definition['class_name'], 'function': False}
+    return {
+        'name': definition['class_name'],
+        'fields': [],
+        'class_name': definition['class_name'],
+        'function': False,
+        'comments': definition.get('class_comments', split_definition_comments({})),
+        'class_comments': split_definition_comments({}),
+    }
 
 def generate_classname(classname, generate_function):
     if generate_function:
