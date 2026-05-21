@@ -12,6 +12,7 @@
 #include <quick/plugin.h>
 #include <QtQuickControls2/QQuickStyle>
 #include "config.h"
+#include "signalnotifier.h"
 #include "messagedelegatemap.h"
 #include "messagecontentdelegatemap.h"
 #include <libintl.h>
@@ -33,6 +34,15 @@ int main(int argc, char *argv[])
     QCoreApplication::setOrganizationDomain(QStringLiteral(SETTINGS_ORGANIZATION_DOMAIN));
     QGuiApplication::setApplicationDisplayName(QStringLiteral(SETTINGS_APP_PRETTYNAME));
 
+    if (checkAndRaiseExistingInstance()) {
+#if TELEPORTS_APP_CLICK_MODE
+        qDebug() << "attempted to terminate another instance";
+#else
+        qDebug() << "another instance already running, activating instead";
+        return 0;
+#endif
+    }
+
 #if TELEPORTS_APP_CLICK_MODE
     registerQuickFluxQmlTypes();
 #endif /* TELEPORTS_APP_CLICK_MODE */
@@ -47,6 +57,9 @@ int main(int argc, char *argv[])
     MessageContentDelegateMap contentDelegateMap;
 
     QQuickView *view = new QQuickView();
+
+    new SignalNotifier(view);
+    SignalNotifier::watch();
 
     view->rootContext()->setContextProperty("appName", SETTINGS_APP_NAME);
     view->rootContext()->setContextProperty("applicationDirPath", QGuiApplication::applicationDirPath());
