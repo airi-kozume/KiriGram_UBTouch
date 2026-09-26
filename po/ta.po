@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-26 10:36+0000\n"
-"PO-Revision-Date: 2025-04-27 03:49+0000\n"
-"Last-Translator: தமிழ்நேரம் <anishprabu.t@gmail.com>\n"
+"PO-Revision-Date: 2026-09-30 14:49+0000\n"
+"Last-Translator: Alagirisamy Rengaraj <radhaalagirisamy@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/ubports/teleports/"
 "ta/>\n"
 "Language: ta\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.12-dev\n"
+"X-Generator: Weblate 2026.10.dev0\n"
 
 #: ../app/qml/actions/BackAction.qml:10 ../app/qml/pages/MessageListPage.qml:81
 msgid "Back"
@@ -148,7 +148,7 @@ msgstr "செய்தி விருப்பங்களை அனுப்�
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:29
 msgid "Send push notification"
-msgstr "புச் அறிவிப்பை அனுப்பவும்"
+msgstr "தள்ளு அறிவிப்பை அனுப்பவும்"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:36
 msgid "Schedule message:"
@@ -156,35 +156,35 @@ msgstr "அட்டவணை செய்தி:"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:55
 msgid "Send immediately"
-msgstr "உடனடியாக அனுப்புங்கள்"
+msgstr "உடனடியாக அனுப்பவும்"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:68
 msgid "Wait until specified date and time"
-msgstr "குறிப்பிட்ட தேதி மற்றும் நேரம் வரை காத்திருங்கள்"
+msgstr "குறிப்பிட்ட தேதி மற்றும் நேரம் வரை காத்திருக்கவும்"
 
 #: ../app/qml/components/SendMessageOptionsDialog.qml:82
 msgid "Wait until the receiver goes online"
-msgstr "ரிசீவர் ஆன்லைனில் செல்லும் வரை காத்திருங்கள்"
+msgstr "பெறுபவர் நிகழ்நிலைக்கு வரும்வரை காத்திருக்கவும்"
 
 #: ../app/qml/components/SetTTLDialog.qml:17
 msgid "Self-destruct timer for messages in this chat:"
-msgstr "இந்த அரட்டையில் செய்திகளுக்கான சுய-அழிவு டைமர்:"
+msgstr "இந்த அரட்டையில் செய்திகளுக்கான சுய-அழிவு காலங்காட்டி:"
 
 #: ../app/qml/components/SetTTLDialog.qml:67
 #: ../app/qml/components/SetTTLDialog.qml:71
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:22
 msgid "%1 second"
 msgid_plural "%1 seconds"
-msgstr[0] "%1 நொடி"
+msgstr[0] "%1 வினாடி"
 msgstr[1] "%1 வினாடிகள்"
 
 #: ../app/qml/components/SetTTLDialog.qml:75
 msgid "1 minute"
-msgstr "1 மணித்துளி"
+msgstr "1நிமிடம்"
 
 #: ../app/qml/components/SetTTLDialog.qml:79
 msgid "1 hour"
-msgstr "1 மணி நேரம்"
+msgstr "1 மணி"
 
 #: ../app/qml/components/SetTTLDialog.qml:83
 msgid "1 day"
@@ -204,7 +204,7 @@ msgstr "உறுப்பினர்கள்: %1"
 
 #: ../app/qml/delegates/MessageBasicGroupChatCreate.qml:6
 msgid "Channel called <b>%1</b> created"
-msgstr "சேனல் <b>%1 </b> உருவாக்கப்பட்டது"
+msgstr "தடம்<b>%1 </b> உருவாக்கப்பட்டது"
 
 #: ../app/qml/delegates/MessageBasicGroupChatCreate.qml:7
 msgid "%1 created a group called <b>%2</b>"
@@ -218,7 +218,7 @@ msgstr "நகலெடு"
 #: ../app/qml/pages/ChatInfoPage.qml:34
 #: ../app/qml/pages/ProxyManagementPage.qml:87
 msgid "Edit"
-msgstr "தொகு"
+msgstr "திருத்து"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:67
 msgid "Reply"
@@ -226,7 +226,7 @@ msgstr "பதில்"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:73
 msgid "Sticker Pack info"
-msgstr "ச்டிக்கர் பேக் செய்தி"
+msgstr "சிறிய படத் தொகுப்பு செய்தி"
 
 #: ../app/qml/delegates/MessageBubbleItem.qml:80
 msgid "Copy link"
@@ -235,7 +235,7 @@ msgstr "இணைப்பை நகலெடுக்கவும்"
 #: ../app/qml/delegates/MessageBubbleItem.qml:88
 #: ../app/qml/pages/ChatListPage.qml:506
 msgid "Forward"
-msgstr "முன்னோக்கி"
+msgstr "முன்னனுப்பு"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:8
 msgid "%1 joined the group"
@@ -243,11 +243,11 @@ msgstr "%1 குழுவில் சேர்ந்தது"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:9
 msgid "%1 added %2"
-msgstr "%1 சேர்க்கப்பட்ட %2"
+msgstr "%1 %2ஐ சேர்த்தது"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:10
 msgid "Unknown joined group"
-msgstr "தெரியாதது குழுவில் இணைந்தது"
+msgstr "அறியாதது குழுவில் சேர்ந்தது"
 
 #: ../app/qml/delegates/MessageChatAddMembersItem.qml:32
 msgid "%1 user(s)"
@@ -257,15 +257,15 @@ msgstr[1] "%1 பயனர்கள்"
 
 #: ../app/qml/delegates/MessageChatChangePhoto.qml:32
 msgid "Channel photo has been changed:"
-msgstr "சேனல் புகைப்படம் மாற்றப்பட்டுள்ளது:"
+msgstr "தடம் ஒளிப்படம் மாற்றப்பட்டுள்ளது:"
 
 #: ../app/qml/delegates/MessageChatChangePhoto.qml:33
 msgid "%1 changed the chat photo:"
-msgstr "%1 அரட்டை புகைப்படத்தை மாற்றியது:"
+msgstr "%1 அரட்டை ஒளிப்படத்தை மாற்றியது:"
 
 #: ../app/qml/delegates/MessageChatChangeTitle.qml:6
 msgid "Channel title has been changed to <b>%1</b>"
-msgstr "சேனல் தலைப்பு <b>%1 </b> என மாற்றப்பட்டுள்ளது"
+msgstr "தடம் தலைப்பு <b>%1 </b> என மாற்றப்பட்டுள்ளது"
 
 #: ../app/qml/delegates/MessageChatChangeTitle.qml:7
 msgid "%1 changed the chat title to <b>%2</b>"
@@ -279,15 +279,15 @@ msgstr "%1 குழுவை விட்டு வெளியேறியத�
 #: ../app/qml/delegates/MessageChatDeleteMember.qml:7
 #: ../push/pushhelper.cpp:238
 msgid "%1 removed %2"
-msgstr "%1 அகற்றப்பட்டது %2"
+msgstr "%1 %2 ஐ அகற்றியது"
 
 #: ../app/qml/delegates/MessageChatDeletePhoto.qml:6
 msgid "Channel photo has been removed"
-msgstr "சேனல் புகைப்படம் அகற்றப்பட்டது"
+msgstr "தடம் ஒளிப்படம் அகற்றப்பட்டது"
 
 #: ../app/qml/delegates/MessageChatDeletePhoto.qml:7
 msgid "%1 deleted the chat photo"
-msgstr "%1 அரட்டை புகைப்படத்தை நீக்கியது"
+msgstr "%1 அரட்டை ஒளிப்படத்தை நீக்கியது"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:14
 msgid "%1 day"
@@ -304,17 +304,17 @@ msgstr[1] "%1 மாதங்கள்"
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:20
 msgid "%1 year"
 msgid_plural "%1 years"
-msgstr[0] "%1 வருடம்"
+msgstr[0] "%1ஆண்டு"
 msgstr[1] "%1 ஆண்டுகள்"
 
 #: ../app/qml/delegates/MessageChatSetMessageAutodeleteTime.qml:25
 msgid "Auto-delete timer was set to <b>%1</b>"
-msgstr "ஆட்டோ-டெலேட் நேரங்குறிகருவி <b>%1 </b> ஆக அமைக்கப்பட்டது"
+msgstr "தானே நீக்கும் காலம்காட்டி <b>%1 </b> ஆக அமைக்கப்பட்டது"
 
 #: ../app/qml/delegates/MessageChatUpgradeFrom.qml:4
 #: ../app/qml/delegates/MessageChatUpgradeTo.qml:4
 msgid "Group has been upgraded to Supergroup"
-msgstr "குழு சூப்பர் குழுவாக மேம்படுத்தப்பட்டுள்ளது"
+msgstr "குழு சிறப்புக் குழுவாக மேம்படுத்தப்பட்டுள்ளது"
 
 #: ../app/qml/delegates/MessageContactRegistered.qml:5
 msgid "%1 has joined Telegram!"
@@ -322,12 +322,12 @@ msgstr "%1 டெலிகிராமில் சேர்ந்துள்�
 
 #: ../app/qml/delegates/MessageContentBase.qml:41
 msgid "Forwarded from %1"
-msgstr "%1 இலிருந்து அனுப்பப்பட்டது"
+msgstr "%1 இலிருந்து முன்அனுப்பப்பட்டது"
 
 #. TRANSLATORS: This is the duration of a phone call in hours:minutes:seconds format
 #: ../app/qml/delegates/MessageContentCall.qml:62
 msgid "Duration: %1:%2:%3"
-msgstr "காலம்:%1:%2:%3"
+msgstr "காலம் அளவு:%1:%2:%3"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:51
 msgid "Final result"
@@ -335,7 +335,7 @@ msgstr "இறுதி முடிவு"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:53
 msgid "Anonymous Poll"
-msgstr "அநாமதேய வாக்கெடுப்பு"
+msgstr "அடையாளமற்ற வாக்கெடுப்பு"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:155
 msgid "Reset vote"
@@ -353,7 +353,7 @@ msgstr[1] "%1 வாக்குகள்"
 
 #: ../app/qml/delegates/MessageContentPoll.qml:166
 msgid "No votes yet"
-msgstr "இன்னும் வாக்குகள் இல்லை"
+msgstr "இதுவரை வாக்குகள் இல்லை"
 
 #: ../app/qml/delegates/MessageContentVoiceNote.qml:56
 msgid "Voice note"
@@ -365,12 +365,12 @@ msgstr "சில தேதி காணவில்லை"
 
 #: ../app/qml/delegates/MessageJoinByLink.qml:5
 msgid "%1 joined by invite link"
-msgstr "%1 அழைப்பிதழ் இணைப்புடன் இணைந்தது"
+msgstr "%1 வரவேற்பு தொடுப்பின்வழி இணைந்தது"
 
 #: ../app/qml/delegates/MessagePinMessage.qml:6
 #: ../app/qml/delegates/MessagePinMessage.qml:7 ../push/pushhelper.cpp:301
 msgid "%1 pinned a message"
-msgstr "%1 ஒரு செய்தியை பொருத்தியது"
+msgstr "%1 ஒரு செய்தி நிலைகுத்தப்பட்டது"
 
 #: ../app/qml/delegates/MessageScreenshotTaken.qml:4
 msgid "A screenshot has been taken"
@@ -391,11 +391,11 @@ msgstr "ஆதரிக்கப்படாத செய்தி"
 
 #: ../app/qml/delegates/NotImplementedYet.qml:12
 msgid "Unknown message type, see logfile for details..."
-msgstr "அறியப்படாத செய்தி வகை, விவரங்களுக்கு logfile ஐப் பார்க்கவும் ..."
+msgstr "அறியப்படாத செய்தி வகை, விவரங்களுக்கு பதிவுக்கோப்பை பார்க்கவும் ..."
 
 #: ../app/qml/middleware/ChatMiddleware.qml:107
 msgid "Are you sure you want to clear the history?"
-msgstr "வரலாற்றை அழிக்க விரும்புகிறீர்களா?"
+msgstr "வரலாற்றை அழிக்க உறுதியாக விரும்புகிறீர்களா?"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:108
 #: ../app/qml/pages/ChatListPage.qml:265
@@ -404,11 +404,11 @@ msgstr "வரலாற்றை அழிக்கவும்"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:119
 msgid "Are you sure you want to leave this chat?"
-msgstr "இந்த அரட்டையை விட்டு வெளியேற விரும்புகிறீர்களா?"
+msgstr "இந்த அரட்டையை விட்டு உறுதியாக வெளியேற விரும்புகிறீர்களா?"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:120
 msgid "Leave"
-msgstr "விடுப்பு"
+msgstr "வெளியேறு"
 
 #: ../app/qml/middleware/ChatMiddleware.qml:136
 msgid "Join group"
@@ -420,7 +420,7 @@ msgstr "மூடு"
 
 #: ../app/qml/middleware/SettingsMiddleware.qml:17
 msgid "Are you sure you want to delete this proxy server?"
-msgstr "இந்த பதிலாள் சேவையகத்தை நீக்க விரும்புகிறீர்களா?"
+msgstr "இந்த பதிலி சேவையகத்தை நீக்க உறுதியாக விரும்புகிறீர்களா?"
 
 #: ../app/qml/pages/AboutPage.qml:13 ../app/qml/pages/ChatListPage.qml:182
 msgid "About"
@@ -430,7 +430,7 @@ msgstr "பற்றி"
 #: ../app/qml/pages/AboutPage.qml:65 ../push/pushhelper.cpp:114
 #: teleports.desktop.in.h:1
 msgid "TELEports"
-msgstr "டெலிபோர்ட்ச்"
+msgstr "தொலைத்துறை"
 
 #: ../app/qml/pages/AboutPage.qml:71
 msgid "Version %1"
@@ -466,7 +466,7 @@ msgstr "செய்தி அனுப்பவும்"
 
 #: ../app/qml/pages/ChatInfoPage.qml:60
 msgid "Edit user data and press Save"
-msgstr "பயனர் தரவைத் திருத்தி சேமி என்பதை அழுத்தவும்"
+msgstr "பயனர் தரவைத் திருத்து மற்றும் சேமி யை அழுத்தவும்"
 
 #: ../app/qml/pages/ChatInfoPage.qml:62
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:45
@@ -492,17 +492,17 @@ msgstr "அறிவிப்புகள்"
 #: ../app/qml/pages/ChatInfoPage.qml:157
 msgid "%1 group in common"
 msgid_plural "%1 groups in common"
-msgstr[0] "1 பொதுவான 1 குழு"
-msgstr[1] "1 பொதுவான 1 குழுக்கள்"
+msgstr[0] "%1பொதுவான குழு"
+msgstr[1] "%1பொதுவான குழுக்கள்"
 
 #: ../app/qml/pages/ChatInfoPage.qml:182
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:15
 msgid "Encryption Key"
-msgstr "குறியாக்க விசை"
+msgstr "குறியாக்க சாவி"
 
 #: ../app/qml/pages/ChatInfoPage.qml:200
 msgid "Set self-destruct timer"
-msgstr "சுய-அழிவு டைமரை அமைக்கவும்"
+msgstr "சுய-அழிவு காலம்காட்டி அமைக்கவும்"
 
 #: ../app/qml/pages/ChatInfoPage.qml:218
 msgid "Block user"
@@ -544,27 +544,27 @@ msgstr "தொடர்புகள்"
 
 #: ../app/qml/pages/ChatListPage.qml:152
 msgid "System"
-msgstr "மண்டலம்"
+msgstr "கணினி அமைப்பு"
 
 #: ../app/qml/pages/ChatListPage.qml:161
 msgid "Dark"
-msgstr "இருண்ட"
+msgstr "அடர்"
 
 #: ../app/qml/pages/ChatListPage.qml:170
 msgid "Light"
-msgstr "ஒளி"
+msgstr "வெளிர்"
 
 #: ../app/qml/pages/ChatListPage.qml:207
 msgid "Select destination:"
-msgstr "இலக்கு என்பதைத் தேர்ந்தெடுக்கவும்:"
+msgstr "இலக்கு தேர்ந்தெடு:"
 
 #: ../app/qml/pages/ChatListPage.qml:208
 msgid "or cancel the operation"
-msgstr "அல்லது செயல்பாட்டை ரத்துசெய்"
+msgstr "அல்லது செயல்பாட்டை நீக்கு"
 
 #: ../app/qml/pages/ChatListPage.qml:260
 msgid "Leave chat"
-msgstr "அரட்டையை விட்டு விடுங்கள்"
+msgstr "அரட்டையை விட்டு வெளியேறு"
 
 #: ../app/qml/pages/ChatListPage.qml:276 ../app/qml/pages/UserListPage.qml:131
 msgid "Info"
@@ -572,7 +572,7 @@ msgstr "தகவல்"
 
 #: ../app/qml/pages/ChatListPage.qml:281
 msgid "Un/pin"
-msgstr "ஏ/பைன்"
+msgstr "நிலைஅகற்று/நிலைகுத்து"
 
 #: ../app/qml/pages/ChatListPage.qml:504
 msgid "Do you want to forward the selected messages to %1?"
@@ -585,22 +585,22 @@ msgstr "இறக்குமதி செய்யப்பட்ட உரை�
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:28
 msgid "Connecting"
-msgstr "இணைத்தல்"
+msgstr "இணைக்கிறது"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:26
 msgid "Offline"
-msgstr "இணையமில்லாமல்"
+msgstr "அகல்நிலை"
 
 #: ../app/qml/pages/ConnectivityPage.qml:24
 #: ../app/qml/pages/ConnectivityPage.qml:30
 #: ../libs/qtdlib/user/qtduserstatus.cpp:78
 msgid "Online"
-msgstr "ஆன்லைனில்"
+msgstr "நிகழ்நிலை"
 
 #: ../app/qml/pages/ConnectivityPage.qml:27
 msgid "Connecting To Proxy"
-msgstr "ப்ராக்சியுடன் இணைக்கிறது"
+msgstr "பதிலியுடன் இணைகிறது"
 
 #: ../app/qml/pages/ConnectivityPage.qml:29
 msgid "Updating"
@@ -608,27 +608,27 @@ msgstr "புதுப்பித்தல்"
 
 #: ../app/qml/pages/ConnectivityPage.qml:35
 msgid "Connectivity"
-msgstr "இணைப்பு"
+msgstr "இணைப்புநிலை"
 
 #: ../app/qml/pages/ConnectivityPage.qml:73
 msgid "Telegram connectivity status:"
-msgstr "தந்தி இணைப்பு நிலை:"
+msgstr "டெலிகிராம் இணைப்பு நிலை:"
 
 #: ../app/qml/pages/ConnectivityPage.qml:80
 msgid "Ubuntu Touch connectivity status:"
-msgstr "உபுண்டு டச் இணைப்பு நிலை:"
+msgstr "உபுண்டு தொடுகை இணைப்பு நிலை:"
 
 #: ../app/qml/pages/ConnectivityPage.qml:87
 msgid "Ubuntu Touch bandwith limited"
-msgstr "உபுண்டு டச் அலைவான் லிமிடெட்"
+msgstr "உபுண்டு தொடுகை அலைக்கற்றை அகலம் குறைவானது"
 
 #: ../app/qml/pages/ConnectivityPage.qml:87
 msgid "Ubuntu Touch bandwith not limited"
-msgstr "உபுண்டு டச் அலைவரிசை மட்டுப்படுத்தப்படவில்லை"
+msgstr "உபுண்டு தொடுகை அலைக்கற்றை அகலம் மட்டுப்படுத்தப்படவில்லை"
 
 #: ../app/qml/pages/LogoutPage.qml:14
 msgid "Good bye!"
-msgstr "குட் பை!"
+msgstr "வணக்கம்!"
 
 #: ../app/qml/pages/LogoutPage.qml:27
 msgid "Disconnecting..."
@@ -662,11 +662,11 @@ msgstr[1] ", %1 நிகழ்நிலை"
 
 #: ../app/qml/pages/MessageListPage.qml:260
 msgid "Telegram"
-msgstr "தந்தி"
+msgstr "டெலிகிராம்"
 
 #: ../app/qml/pages/MessageListPage.qml:388
 msgid "Unknown contact"
-msgstr "தெரியாத தொடர்பு"
+msgstr "அறியாத தொடர்பு"
 
 #: ../app/qml/pages/MessageListPage.qml:391
 msgid "You were added to an unknown chat"
@@ -674,7 +674,7 @@ msgstr "நீங்கள் அறியப்படாத அரட்டை�
 
 #: ../app/qml/pages/MessageListPage.qml:393
 msgid "You were added to a location based supergroup"
-msgstr "நீங்கள் இருப்பிட அடிப்படையிலான சூப்பர் குழுவில் சேர்க்கப்பட்டீர்கள்"
+msgstr "நீங்கள் இருப்பிட அடிப்படையிலான சிறப்புக் குழுவில் சேர்க்கப்பட்டீர்கள்"
 
 #: ../app/qml/pages/MessageListPage.qml:404
 #: ../app/qml/pages/MessageListPage.qml:455
@@ -687,23 +687,23 @@ msgstr "பயனரைப் புகாரளி/தடு"
 
 #: ../app/qml/pages/MessageListPage.qml:408
 msgid "Report spam and leave"
-msgstr "ச்பேம் புகாரளித்து விடுங்கள்"
+msgstr "தேவையற்றதை(spam) புகாரளி மற்றும் வெளியேறு"
 
 #: ../app/qml/pages/MessageListPage.qml:410
 msgid "Report and leave"
-msgstr "புகாரளித்துவிட்டு வெளியேறு"
+msgstr "புகாரளி மற்றும் வெளியேறு"
 
 #: ../app/qml/pages/MessageListPage.qml:564
 msgid "You are not allowed to post in this channel"
-msgstr "இந்த சேனலில் இடுகையிட உங்களுக்கு இசைவு இல்லை"
+msgstr "இந்த தடத்தில் இடுகையிட உங்களுக்கு அனுமதி இல்லை"
 
 #: ../app/qml/pages/MessageListPage.qml:567
 msgid "Waiting for other party to accept the secret chat..."
-msgstr "ரகசிய அரட்டையை மற்ற கட்சி ஏற்றுக்கொள்ள காத்திருக்கிறது ..."
+msgstr "கமுக்க அரட்டையை மற்ற கட்சி ஏற்றுக்கொள்ள காத்திருக்கிறது ..."
 
 #: ../app/qml/pages/MessageListPage.qml:569
 msgid "Secret chat has been closed"
-msgstr "ரகசிய அரட்டை மூடப்பட்டுள்ளது"
+msgstr "கமுக்க அரட்டை மூடப்பட்டுள்ளது"
 
 #: ../app/qml/pages/MessageListPage.qml:576
 msgid "You left this group"
@@ -715,7 +715,7 @@ msgstr "உங்களுக்கு தடை விதிக்கப்ப�
 
 #: ../app/qml/pages/MessageListPage.qml:582
 msgid "You are not allowed to post in this group"
-msgstr "இந்த குழுவில் இடுகையிட உங்களுக்கு இசைவு இல்லை"
+msgstr "இந்த குழுவில் இடுகையிட உங்களுக்கு அனுமதி இல்லை"
 
 #: ../app/qml/pages/MessageListPage.qml:586
 msgid "You can't write here. Reason unkown"
@@ -727,15 +727,15 @@ msgstr "தடைநீக்கு"
 
 #: ../app/qml/pages/MessageListPage.qml:620
 msgid "Join"
-msgstr "சேர"
+msgstr "சேர்"
 
 #: ../app/qml/pages/MessageListPage.qml:753
 msgid "Type a message..."
-msgstr "ஒரு செய்தியைத் தட்டச்சு செய்க ..."
+msgstr "ஒரு செய்தியை அச்சுதட்டு ..."
 
 #: ../app/qml/pages/MessageListPage.qml:1003
 msgid "<<< Swipe to cancel"
-msgstr "<<< ரத்து செய்ய ச்வைப் செய்யவும்"
+msgstr "<<<நீக்க தேய்க்கவும்"
 
 #: ../app/qml/pages/MessageListPage.qml:1146
 msgid "Do you want to share your location with %1?"
@@ -747,7 +747,7 @@ msgstr "OS இலிருந்து இருப்பிடத்தைக�
 
 #: ../app/qml/pages/MessageListPage.qml:1254
 msgid "Copied message link to clipboard!"
-msgstr "இடைநிலைப்பலகைக்கு செய்தி இணைப்பை நகலெடுத்தது!"
+msgstr "பிடிபலகைக்கு செய்தி இணைப்பு நகலெடுக்கப்பட்டது!"
 
 #: ../app/qml/pages/PickerPage.qml:16
 msgid "Content Picker"
@@ -760,16 +760,16 @@ msgstr "பங்கு"
 #: ../app/qml/pages/ProxyManagementPage.qml:19
 #: ../app/qml/pages/SettingsPage.qml:101
 msgid "Proxy Management"
-msgstr "பதிலாள் மேலாண்மை"
+msgstr "பதிலி மேலாண்மை"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:38
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Add proxy server"
-msgstr "பதிலாள் சேவையகத்தைச் சேர்க்கவும்"
+msgstr "பதிலி சேவையகத்தைச் சேர்க்கவும்"
 
 #: ../app/qml/pages/ProxyManagementPage.qml:115
 msgid "Port: %1 Type: %2 Ping: %3ms"
-msgstr "போர்ட்: %1 வகை: %2 பிங்: %3 மீ"
+msgstr "துறை: %1 வகை: %2 கிள்ளு: %3 மிவி"
 
 #: ../app/qml/pages/SecretChatKeyHashPage.qml:66
 msgid ""
@@ -781,7 +781,7 @@ msgstr ""
 
 #: ../app/qml/pages/SettingsPage.qml:69 ../app/qml/pages/SettingsPage.qml:183
 msgid "Logout"
-msgstr "வெளியேற்றம்"
+msgstr "வெளியேறு"
 
 #: ../app/qml/pages/SettingsPage.qml:85
 msgid "Delete account"
@@ -793,19 +793,20 @@ msgstr "இணைப்பு நிலை"
 
 #: ../app/qml/pages/SettingsPage.qml:134
 msgid "Toggle message status indicators"
-msgstr "செய்தி நிலை குறிகாட்டிகளை மாற்றவும்"
+msgstr "செய்தி நிலை குறிகாட்டிகளை மாற்று"
 
 #: ../app/qml/pages/SettingsPage.qml:161
 msgid "Navigate through replied messages"
-msgstr "பதிலளித்த செய்திகள் மூலம் செல்லவும்"
+msgstr "பதிலளித்த செய்திகள் மூலம் வழிபயணம் செல்"
 
 #: ../app/qml/pages/SettingsPage.qml:181
 msgid ""
 "Warning: Logging out will delete all local data from this device, including "
 "secret chats. Are you still sure you want to log out?"
 msgstr ""
-"எச்சரிக்கை: உள்நுழைவது இரகசிய அரட்டைகள் உட்பட இந்த சாதனத்திலிருந்து அனைத்து உள்ளக "
-"தரவையும் நீக்கிவிடும். நீங்கள் வெளியேற விரும்புகிறீர்கள் என்பதில் உறுதியாக இருக்கிறீர்களா?"
+"எச்சரிக்கை:வெளியேறுவது இரகசிய அரட்டைகள் உட்பட இந்த சாதனத்திலிருந்து அனைத்து உள்ளக "
+"தரவையும் நீக்கிவிடும். நீங்கள் வெளியேற விரும்புகிறீர்கள் என்பதில் இன்னும் உறுதியாக "
+"இருக்கிறீர்களா?"
 
 #: ../app/qml/pages/SettingsPage.qml:191
 msgid ""
@@ -814,9 +815,9 @@ msgid ""
 "telegram cloud. Are you really really sure you want to delete your telegram "
 "account?"
 msgstr ""
-"எச்சரிக்கை: கணக்கை நீக்குவது டெலிகிராம் கிளவுட்டுக்கு வெளியே நீங்கள் வெளிப்படையாக சேமித்த "
-"தரவுகளைத் தவிர்த்து, நீங்கள் பெற்ற அல்லது டெலிகிராம் பயன்படுத்தி அனுப்பிய எல்லா தரவையும் "
-"நீக்கிவிடும். உங்கள் தந்தி கணக்கை நீக்க விரும்புகிறீர்களா?"
+"எச்சரிக்கை: கணக்கை நீக்குவது டெலிகிராம் மேகத்திற்கு வெளியே நீங்கள் வெளிப்படையாக சேமித்த "
+"தரவுகளைத் தவிர்த்து, நீங்கள் டெலிகிராம் பயன்படுத்தி பெற்ற அல்லது அனுப்பிய எல்லா தரவையும் "
+"நீக்கிவிடும். நீங்கள் உண்மையாக ,உறுதியாக உங்கள் டெலிகிராம் கணக்கை நீக்க விரும்புகிறீர்களா?"
 
 #: ../app/qml/pages/UserListPage.qml:38
 msgid "Add Contact"
@@ -824,15 +825,15 @@ msgstr "தொடர்பைச் சேர்க்கவும்"
 
 #: ../app/qml/pages/UserListPage.qml:43
 msgid "Import Contact"
-msgstr "தொடர்பு இறக்குமதி"
+msgstr "தொடர்பை இறக்கு"
 
 #: ../app/qml/pages/UserListPage.qml:55
 msgid "The contact will be added. First and last name are optional"
-msgstr "தொடர்பு சேர்க்கப்படும். முதல் மற்றும் கடைசி பெயர் விருப்பமானது"
+msgstr "தொடர்பு சேர்க்கப்படும். முதல் மற்றும் கடைசி பெயர் விருப்புரிமை"
 
 #: ../app/qml/pages/UserListPage.qml:57
 msgid "Add"
-msgstr "கூட்டு"
+msgstr "சேர்"
 
 #: ../app/qml/pages/UserListPage.qml:67
 msgid "Phone no"
@@ -840,11 +841,11 @@ msgstr "தொலைபேசி எண்"
 
 #: ../app/qml/pages/UserListPage.qml:136
 msgid "Secret Chat"
-msgstr "ரகசிய அரட்டை"
+msgstr "கமுக்க அரட்டை"
 
 #: ../app/qml/pages/UserListPage.qml:213
 msgid "The contact will be deleted. Are you sure?"
-msgstr "தொடர்பு நீக்கப்படும். நீங்கள் உறுதியாக இருக்கிறீர்களா?"
+msgstr "தொடர்பு நீக்கப்படும். நீங்கள் உறுதியாக உள்ளீர்களா?"
 
 #: ../app/qml/pages/WaitCodePage.qml:20
 msgid "Enter Code"
@@ -860,7 +861,7 @@ msgstr "உங்கள் தொலைபேசியில் உரை செ
 
 #: ../app/qml/pages/WaitCodePage.qml:53
 msgid "Please enter it here:"
-msgstr "தயவுசெய்து இங்கே உள்ளிடவும்:"
+msgstr "தயவுசெய்து அதை இங்கே உள்ளிடவும்:"
 
 #: ../app/qml/pages/WaitCodePage.qml:59
 msgid "Code"
@@ -876,20 +877,19 @@ msgstr ""
 
 #: ../app/qml/pages/WaitCodePage.qml:78
 msgid "Resend code..."
-msgstr "குறியீடு மீண்டும் ..."
+msgstr "குறியீடு மீள்அனுப்பு..."
 
 #: ../app/qml/pages/WaitCodePage.qml:88
 msgid ""
 "Note: If this is your first signup to Telegram you must register your "
 "account via an official mobile App (Android or iOS) first."
 msgstr ""
-"குறிப்பு: இது டெலிகிராமிற்கான உங்கள் முதல் கையொப்பம் என்றால், முதலில் உங்கள் கணக்கை "
-"அதிகாரப்பூர்வ மொபைல் பயன்பாடு (Android அல்லது iOS) வழியாக முதலில் பதிவு செய்ய "
-"வேண்டும்."
+"குறிப்பு: இது டெலிகிராமிற்கான உங்கள் முதல் நுழைவு பதிவு என்றால், முதலில் உங்கள் கணக்கை "
+"அதிகாரப்பூர்வ அலைபேசி(ஆண்ட்ராய்டு அல்லது ஐஓஎசு) வழியாக பதிவு செய்ய வேண்டும்."
 
 #: ../app/qml/pages/WaitPasswordPage.qml:18
 msgid "Enter Password"
-msgstr "கடவுச்சொல்லை உள்ளிடவும்"
+msgstr "கடவுச்சொல் உள்ளிடவும்"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:39
 msgid "Password"
@@ -897,7 +897,7 @@ msgstr "கடவுச்சொல்"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:57
 msgid "Password hint: %1"
-msgstr "கடவுச்சொல் குறிப்பு: %1"
+msgstr "கடவுச்சொல் சிறுகுறிப்பு: %1"
 
 #: ../app/qml/pages/WaitPasswordPage.qml:62
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:98
@@ -920,7 +920,7 @@ msgstr "தயவுசெய்து உங்கள் நாட்டின�
 
 #: ../app/qml/pages/WaitPhoneNumberPage.qml:92
 msgid "Manage Proxy Servers..."
-msgstr "பதிலாள் சேவையகங்களை நிர்வகிக்கவும் ..."
+msgstr "பதிலி சேவையகங்களை நிர்வகிக்கவும் ..."
 
 #: ../app/qml/pages/WaitRegistrationPage.qml:17
 msgid "Enter your Name"
@@ -936,7 +936,7 @@ msgstr "கடைசி பெயர்"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:27
 msgid "Edit proxy server"
-msgstr "பதிலாள் சேவையகத்தைத் திருத்தவும்"
+msgstr "பதிலி சேவையகத்தைத் திருத்தவும்"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:82
 msgid "Server:"
@@ -944,11 +944,11 @@ msgstr "சேவையகம்:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:88
 msgid "Port:"
-msgstr "போர்ட்:"
+msgstr "துறை:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:93
 msgid "Type:"
-msgstr "தட்டச்சு:"
+msgstr "அச்சுதட்டு:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:99
 msgid "Username:"
@@ -961,11 +961,11 @@ msgstr "கடவுச்சொல்:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:111
 msgid "Secret:"
-msgstr "ரகசியம்:"
+msgstr "கமுக்கம்:"
 
 #: ../app/qml/pages/settings/AddOrEditProxyPage.qml:117
 msgid "HTTP only:"
-msgstr "Http மட்டும்:"
+msgstr "மீபநெ(Http )மட்டும்:"
 
 #: ../app/qml/stores/AuthStateStore.qml:53
 msgid ""
@@ -973,8 +973,7 @@ msgid ""
 "your account via an official mobile App (Android or iOS) first and try again."
 msgstr ""
 "ஆதரிக்கப்படாத குறியீடு சரிபார்ப்பு சேவையகத்தால் கோரப்பட்டது. முதலில் உங்கள் கணக்கை "
-"அதிகாரப்பூர்வ மொபைல் பயன்பாடு (Android அல்லது iOS) வழியாக பதிவு செய்து மீண்டும் "
-"முயற்சிக்கவும்."
+"அதிகாரப்பூர்வ அலைபேசி(ஆண்ட்ராய்டு அல்லது ஐஓஎசு) வழியாக பதிவு செய்து மீண்டும் முயற்சிக்கவும்."
 
 #: ../app/qml/stores/AuthStateStore.qml:66
 msgid "Invalid phone number!"
@@ -990,11 +989,11 @@ msgstr "தவறான கடவுச்சொல்!"
 
 #: ../app/qml/stores/AuthStateStore.qml:100
 msgid "Auth code not expected right now"
-msgstr "அங்கீகார குறியீடு இப்போது எதிர்பார்க்கப்படவில்லை"
+msgstr "உறுதிபடுத்தல் குறியீடு இப்போது எதிர்பார்க்கப்படவில்லை"
 
 #: ../app/qml/stores/AuthStateStore.qml:106
 msgid "Oops! Internal error."
-msgstr "அச்சச்சோ! உள் பிழை."
+msgstr "அச்சோ! உள்ளகப் பிழை."
 
 #: ../app/qml/stores/AuthStateStore.qml:132
 msgid "Registration not expected right now"
@@ -1008,7 +1007,7 @@ msgstr "பிழை"
 
 #: ../app/qml/stores/ChatStateStore.qml:44
 msgid "No valid location received after 180 seconds!"
-msgstr "180 வினாடிகளுக்குப் பிறகு செல்லுபடியாகும் இடம் எதுவும் பெறப்படவில்லை!"
+msgstr "180 வினாடிகளுக்குப் பிறகு பொருத்தமான இடம் எதுவும் பெறப்படவில்லை!"
 
 #: ../app/qml/stores/ChatStateStore.qml:50
 msgid "Username <b>@%1</b> not found"
@@ -1016,7 +1015,7 @@ msgstr "பயனர்பெயர் <b>@%1 </b> கிடைக்கவி�
 
 #: ../app/qml/stores/NotificationsStateStore.qml:12
 msgid "Push Registration Failed"
-msgstr "புச் பதிவு தோல்வியடைந்தது"
+msgstr "தள்ளு பதிவு தோல்வியுற்றது"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:23
 msgid "No Ubuntu One"
@@ -1024,7 +1023,7 @@ msgstr "உபுண்டு ஒன்று இல்லை"
 
 #: ../app/qml/stores/NotificationsStateStore.qml:24
 msgid "Please connect to Ubuntu One to receive push notifications."
-msgstr "புச் அறிவிப்புகளைப் பெற உபுண்டு ஒன் உடன் இணைக்கவும்."
+msgstr "தள்ளு அறிவிப்புகளைப் பெற உபுண்டு ஒன்றுடன் இணைக்கவும்."
 
 #: ../libs/qtdlib/chat/qtdchat.cpp:89 ../libs/qtdlib/user/qtduser.cpp:208
 msgid "Deleted User"
@@ -1056,23 +1055,23 @@ msgstr "ஒரு தொடர்பைத் தேர்ந்தெடுப�
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:38
 msgid "is choosing a contact..."
-msgstr "ஒரு தொடர்பைத் தேர்ந்தெடுப்பது ..."
+msgstr "ஒரு தொடர்பைத் தேர்ந்தெடுக்கிறார் ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:39
 msgid "are choosing a contact..."
-msgstr "ஒரு தொடர்பைத் தேர்வுசெய்கிறது ..."
+msgstr "ஒரு தொடர்பைத் தேர்ந்தெடுக்கிறார்கள் ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:46
 msgid "Recording a video..."
-msgstr "வீடியோவைப் பதிவுசெய்கிறது ..."
+msgstr "ஒரு காணொலி பதிவுசெய்யப்படுகிறது ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:47
 msgid "is recording a video..."
-msgstr "ஒரு வீடியோவைப் பதிவுசெய்கிறது ..."
+msgstr "ஒரு காணொலியை பதிவு செய்கிறது ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:48
 msgid "are recording a video..."
-msgstr "ஒரு வீடியோவைப் பதிவுசெய்கிறது ..."
+msgstr "ஒரு காணொலியை பதிவுசெய்கிறார்கள் ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:55
 msgid "Choosing a location..."
@@ -1080,23 +1079,23 @@ msgstr "ஒரு இடத்தைத் தேர்ந்தெடுப்�
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:56
 msgid "is choosing a location..."
-msgstr "ஒரு இடத்தைத் தேர்ந்தெடுப்பது ..."
+msgstr "ஒரு இடத்தைத் தேர்ந்தெடுக்கிறது..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:57
 msgid "are choosing a location..."
-msgstr "ஒரு இடத்தைத் தேர்வுசெய்கிறது ..."
+msgstr "ஒரு இடத்தைத் தேர்வுசெய்கிறார்கள் ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:64
 msgid "Recording a video note..."
-msgstr "வீடியோ குறிப்பைப் பதிவுசெய்கிறது ..."
+msgstr "காணொலி குறிப்பைப் பதிவுசெய்கிறது ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:65
 msgid "is recording a video note..."
-msgstr "வீடியோ குறிப்பைப் பதிவுசெய்கிறது ..."
+msgstr "ஒரு காணொலி குறிப்பைப் பதிவுசெய்கிறார் ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:66
 msgid "are recording a video note..."
-msgstr "வீடியோ குறிப்பைப் பதிவுசெய்கிறது ..."
+msgstr "காணொலிக் குறிப்பைப் பதிவுசெய்கிறார்கள் ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:73
 msgid "Recording a voice note..."
@@ -1104,11 +1103,11 @@ msgstr "குரல் குறிப்பைப் பதிவுசெய�
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:74
 msgid "is recording a voice note..."
-msgstr "குரல் குறிப்பைப் பதிவுசெய்கிறது ..."
+msgstr "ஒரு குரல் குறிப்பைப் பதிவுசெய்கிறார் ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:75
 msgid "are recording a voice note..."
-msgstr "குரல் குறிப்பைப் பதிவுசெய்கிறது ..."
+msgstr "ஒரு குரல் குறிப்பைப் பதிவுசெய்கிறார்கள் ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:82
 msgid "Starting a game..."
@@ -1116,31 +1115,31 @@ msgstr "ஒரு விளையாட்டைத் தொடங்குக�
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:83
 msgid "is starting a game..."
-msgstr "ஒரு விளையாட்டைத் தொடங்குகிறது ..."
+msgstr "ஒரு விளையாட்டைத் தொடங்குகிறார்..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:84
 msgid "are starting a game..."
-msgstr "ஒரு விளையாட்டைத் தொடங்குகிறோம் ..."
+msgstr "ஒரு விளையாட்டைத் தொடங்குகிறார்கள் ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:91
 msgid "Typing..."
-msgstr "தட்டச்சு ..."
+msgstr "அச்சுதட்டுதல் ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:92
 msgid "is typing..."
-msgstr "தட்டச்சு செய்கிறது ..."
+msgstr "அச்சுதட்டுகிறார்..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:93
 msgid "are typing..."
-msgstr "தட்டச்சு செய்க ..."
+msgstr "அச்சுதட்டுகிறார்கள் ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:100
 msgid "Uploading a document..."
-msgstr "ஒரு ஆவணத்தை பதிவேற்றுவது ..."
+msgstr "ஒரு ஆவணம் பதிவேற்றப்படுகிறது ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:101
 msgid "is uploading a document..."
-msgstr "ஒரு ஆவணத்தை பதிவேற்றுகிறது ..."
+msgstr "ஒரு ஆவணம் பதிவேற்றப்படுகிறது ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:102
 msgid "are uploading a document..."
@@ -1148,99 +1147,99 @@ msgstr "ஒரு ஆவணத்தை பதிவேற்றுகிறா�
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:109
 msgid "Uploading a photo..."
-msgstr "புகைப்படத்தைப் பதிவேற்றுவது ..."
+msgstr "ஒரு ஒளிப்படம் பதிவேற்றப்படுகிறது ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:110
 msgid "is uploading a photo..."
-msgstr "ஒரு புகைப்படத்தை பதிவேற்றுகிறது ..."
+msgstr "ஒரு ஒளிப்படம் பதிவேற்றப்படுகிறது ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:111
 msgid "are uploading a photo..."
-msgstr "ஒரு புகைப்படத்தை பதிவேற்றுகிறார்கள் ..."
+msgstr "ஒரு ஒளிப்படத்தை பதிவேற்றுகிறார்கள் ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:118
 msgid "Uploading a video..."
-msgstr "வீடியோவைப் பதிவேற்றுவது ..."
+msgstr "காணொலி பதிவேற்றப்படுகிறது ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:119
 msgid "is uploading a video..."
-msgstr "வீடியோவைப் பதிவேற்றுகிறது ..."
+msgstr "காணொலியை பதிவேற்றுகிறது ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:120
 msgid "are uploading a video..."
-msgstr "வீடியோவைப் பதிவேற்றுகிறார்கள் ..."
+msgstr "ஒரு காணொலியை பதிவேற்றுகிறார்கள் ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:127
 msgid "Uploading a video note..."
-msgstr "வீடியோ குறிப்பைப் பதிவேற்றுவது ..."
+msgstr "ஒரு காணொலிக் குறிப்பு பதிவேற்றப்படுகிறது..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:128
 msgid "is uploading a video note..."
-msgstr "வீடியோ குறிப்பைப் பதிவேற்றுகிறது ..."
+msgstr "ஒரு காணொலிக் குறிப்பைப் பதிவேற்றுகிறது ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:129
 msgid "are uploading a video note..."
-msgstr "வீடியோ குறிப்பைப் பதிவேற்றுகிறார்கள் ..."
+msgstr "ஒரு காணொலிக்குறிப்பைப் பதிவேற்றுகிறார்கள் ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:136
 msgid "Uploading a voice note..."
-msgstr "குரல் குறிப்பைப் பதிவேற்றுவது ..."
+msgstr "ஒரு குரல் குறிப்பு பதிவேற்றப்படுகிறது ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:137
 msgid "is uploading a voice note..."
-msgstr "குரல் குறிப்பைப் பதிவேற்றுகிறது ..."
+msgstr "ஒரு குரல் குறிப்பைப் பதிவேற்றுகிறது ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:138
 msgid "are uploading a voice note..."
-msgstr "குரல் குறிப்பைப் பதிவேற்றுகிறார்கள் ..."
+msgstr "ஒரு குரல் குறிப்பைப் பதிவேற்றுகிறார்கள் ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:145
 msgid "Choosing a sticker..."
-msgstr "ஒரு ச்டிக்கரைத் தேர்ந்தெடுப்பது ..."
+msgstr "ஒரு ஒட்டுபடத்தை தேர்ந்தெடுப்பது ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:146
 msgid "is choosing a sticker..."
-msgstr "ஒரு ச்டிக்கரைத் தேர்ந்தெடுப்பது ..."
+msgstr "ஒரு ஒட்டுபடத்தை தேர்ந்தெடுப்பது ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:147
 msgid "are choosing a sticker..."
-msgstr "ஒரு ச்டிக்கரைத் தேர்வுசெய்கிறது ..."
+msgstr "ஒரு ஒட்டுபடத்தை தேர்வுசெய்கிறார்கள்..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:154
 msgid "Recording audio..."
-msgstr "ஆடியோவைப் பதிவுசெய்கிறது ..."
+msgstr "ஒலியைப் பதிவுசெய்கிறது ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:155
 msgid "is recording audio..."
-msgstr "ஆடியோவைப் பதிவுசெய்கிறது ..."
+msgstr "ஒலியைப் பதிவுசெய்கிறது ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:156
 msgid "are recording audio..."
-msgstr "ஆடியோவைப் பதிவுசெய்கின்றன ..."
+msgstr "ஒலியைப் பதிவுசெய்கின்றனர் ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:163
 msgid "Uploading audio..."
-msgstr "ஆடியோவைப் பதிவேற்றுகிறது ..."
+msgstr "ஒலியைப் பதிவேற்றுகிறது ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:164
 msgid "is uploading audio..."
-msgstr "ஆடியோவைப் பதிவேற்றுகிறது ..."
+msgstr "ஒலியைப் பதிவேற்றுகிறது ..."
 
 #: ../libs/qtdlib/chat/qtdchataction.cpp:165
 msgid "are uploading audio..."
-msgstr "ஆடியோவைப் பதிவேற்றுகின்றன ..."
+msgstr "ஒலியைப் பதிவேற்றுகிறார்கள் ..."
 
 #: ../libs/qtdlib/chat/qtdchatlistmodel.cpp:443
 msgid "Maximum number of pinned chat exceeded"
-msgstr "பின் செய்யப்பட்ட அரட்டையின் அதிகபட்ச எண்ணிக்கை"
+msgstr "பொருத்தப்பட்ட அரட்டையின் அதிகபட்ச எண்ணிக்கை"
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF"
-msgstr "Gif"
+msgstr "வபவ(வரைகலை பரிமாற்ற வடிவம்) (Gif)"
 
 #: ../libs/qtdlib/messages/content/qtdmessageanimation.cpp:27
 msgid "GIF,"
-msgstr "Gif,"
+msgstr "வபவ (Gif),"
 
 #: ../libs/qtdlib/messages/content/qtdmessagebasicgroupchatcreate.cpp:24
 #: ../libs/qtdlib/messages/content/qtdmessagesupergroupchatcreate.cpp:23
@@ -1274,7 +1273,7 @@ msgstr "உள்வரும் அழைப்பு (%1)"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:83
 msgid "Cancelled Call"
-msgstr "ரத்து செய்யப்பட்ட அழைப்பு"
+msgstr "தவிர்க்கப்பட்ட அழைப்பு"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecall.cpp:83
 msgid "Missed Call"
@@ -1286,7 +1285,7 @@ msgstr "அழைப்பு"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
 msgid "added one or more members"
-msgstr "ஒன்று அல்லது அதற்கு மேற்பட்ட உறுப்பினர்களைச் சேர்த்தது"
+msgstr "ஒன்று அல்லது அதிக உறுப்பினர்களைச் சேர்த்தது"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechataddmembers.cpp:34
 msgid "joined the group"
@@ -1294,11 +1293,11 @@ msgstr "குழுவில் சேர்ந்தார்"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatchangephoto.cpp:21
 msgid "changed the chat photo"
-msgstr "அரட்டை புகைப்படத்தை மாற்றியது"
+msgstr "அரட்டை ஒளிப்படம் மாற்றப்பட்டது"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatchangetitle.cpp:19
 msgid "changed the chat title"
-msgstr "அரட்டை தலைப்பை மாற்றியது"
+msgstr "அரட்டை தலைப்பு மாற்றப்பட்டது"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletemember.cpp:32
 msgid "left the group"
@@ -1306,11 +1305,11 @@ msgstr "குழுவை விட்டு வெளியேறினார�
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletemember.cpp:32
 msgid "removed a member"
-msgstr "ஒரு உறுப்பினரை நீக்கியது"
+msgstr "ஒரு உறுப்பினர் நீக்கப்பட்டது"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatdeletephoto.cpp:8
 msgid "deleted the chat photo"
-msgstr "அரட்டை புகைப்படத்தை நீக்கியது"
+msgstr "அரட்டை ஒளிப்படம் நீக்கப்பட்டது"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatjoinbylink.cpp:8
 msgid "joined the group via the public link"
@@ -1318,12 +1317,12 @@ msgstr "பொது இணைப்பு வழியாக குழுவி
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatsetmessageautodeletetime.cpp:67
 msgid "Self-destruct timer was set"
-msgstr "சுய-அழிவு நேரங்குறிகருவி அமைக்கப்பட்டது"
+msgstr "சுய-அழிவு காலம்காட்டி அமைக்கப்பட்டது"
 
 #: ../libs/qtdlib/messages/content/qtdmessagechatupgradefrom.cpp:30
 #: ../libs/qtdlib/messages/content/qtdmessagechatupgradeto.cpp:30
 msgid "upgraded to supergroup"
-msgstr "சூப்பர் குழுவாக மேம்படுத்தப்பட்டது"
+msgstr "சிறப்புக் குழுவாக மேம்படுத்தப்பட்டது"
 
 #: ../libs/qtdlib/messages/content/qtdmessagecontact.cpp:19
 msgid "Contact"
@@ -1344,17 +1343,17 @@ msgstr "நேற்று"
 #. TRANSLATORS: String in date separator label. For messages within a week: full weekday name
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:24
 msgid "dddd"
-msgstr "டி.டி.டி."
+msgstr "கிழமை(dddd) (எ.கா:திங்கள்,செவ்வாய்,புதன்,வியாழன்....)"
 
 #. TRANSLATORS: String in date separator label. For messages of pas years: date number, month name and year
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:27
 msgid "dd MMMM yyyy"
-msgstr "dd mmmm yyyy"
+msgstr "12 செப்டெம்பர் 2026(dd mmmm yyyy)"
 
 #. TRANSLATORS: String in date separator label. For messages older that a week but within the current year: date number and month name
 #: ../libs/qtdlib/messages/content/qtdmessagedate.cpp:30
 msgid "dd MMMM"
-msgstr "டி.டி எம்.எம்.எம்"
+msgstr "15 ஜனவரி(dd MMMM)"
 
 #: ../libs/qtdlib/messages/content/qtdmessagelocation.cpp:20
 msgid "Location"
@@ -1362,31 +1361,31 @@ msgstr "இடம்"
 
 #: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:28
 msgid "Photo"
-msgstr "புகைப்படம்"
+msgstr "ஒளிப்படம்"
 
 #: ../libs/qtdlib/messages/content/qtdmessagephoto.cpp:28
 msgid "Photo,"
-msgstr "புகைப்படம்,"
+msgstr "ஒளிப்படம்,"
 
 #: ../libs/qtdlib/messages/content/qtdmessagepinmessage.cpp:20
 msgid "Pinned Message"
-msgstr "பின் செய்யப்பட்ட செய்தி"
+msgstr "பொருத்தப்பட்ட செய்தி"
 
 #: ../libs/qtdlib/messages/content/qtdmessagesticker.cpp:33
 msgid "Sticker"
-msgstr "ச்டிக்கர்"
+msgstr "ஒட்டுபடம்"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:27
 msgid "Video"
-msgstr "ஒளிதோற்றம்"
+msgstr "காணொலி"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevideo.cpp:27
 msgid "Video,"
-msgstr "வீடியோ,"
+msgstr "காணொலி,"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevideonote.cpp:27
 msgid "Video message"
-msgstr "வீடியோ செய்தி"
+msgstr "காணொலி செய்தி"
 
 #: ../libs/qtdlib/messages/content/qtdmessagevoicenote.cpp:32
 msgid "Voice message"
@@ -1398,11 +1397,11 @@ msgstr "குரல் செய்தி,"
 
 #: ../libs/qtdlib/messages/forwardinfo/qtdmessageforwardinfo.cpp:61
 msgid "Unknown origin"
-msgstr "தெரியாத தோற்றம்"
+msgstr "அறியாத ஆரம்பம்"
 
 #: ../libs/qtdlib/messages/qtdmessagecontentfactory.cpp:134
 msgid "Unimplemented:"
-msgstr "வெற்றிபெறாதது:"
+msgstr "நடைமுறைப்படுத்தாதது:"
 
 #: ../libs/qtdlib/messages/qtdmessagelistmodel.cpp:262
 msgid "Unread Messages"
@@ -1410,63 +1409,63 @@ msgstr "படிக்காத செய்திகள்"
 
 #: ../libs/qtdlib/user/qtduser.cpp:251
 msgid "Bot"
-msgstr "போட்"
+msgstr "தானியங்கி"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:28
 msgid "Last seen one month ago"
-msgstr "கடைசியாக ஒரு மாதத்திற்கு முன்பு பார்த்தேன்"
+msgstr "கடைசியாக ஒரு மாதத்திற்கு முன் பார்த்தது"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:39
 msgid "Last seen one week ago"
-msgstr "கடைசியாக ஒரு வாரத்திற்கு முன்பு பார்த்தேன்"
+msgstr "கடைசியாக ஒரு வாரத்திற்கு முன் பார்த்தது"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:55
 msgid "Last seen "
-msgstr "கடைசியாக பார்த்தேன் "
+msgstr "கடைசியாக பார்த்தது "
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:55
 msgid "dd.MM.yy hh:mm"
-msgstr "dd.mm.yy hh: mm"
+msgstr "12.09.26 11:36(தேதி.மாதம்.ஆண்டு மணி:நிமிடம்(dd.mm.yy hh: mm)"
 
 #: ../libs/qtdlib/user/qtduserstatus.cpp:96
 msgid "Seen recently"
-msgstr "அண்மைக் காலத்தில் பார்த்தேன்"
+msgstr "அண்மையில் பார்த்தேன்"
 
 #: ../push/pushhelper.cpp:124
 msgid "sent you a message"
-msgstr "உங்களுக்கு ஒரு செய்தி அனுப்பியது"
+msgstr "உங்களுக்கு ஒரு செய்தி அனுப்பப்பட்டது"
 
 #: ../push/pushhelper.cpp:128
 msgid "sent you a photo"
-msgstr "உங்களுக்கு ஒரு புகைப்படம் அனுப்பியது"
+msgstr "உங்களுக்கு ஒரு ஒளிப்படம் அனுப்பப்பட்டது"
 
 #: ../push/pushhelper.cpp:132
 msgid "sent you a sticker"
-msgstr "உங்களுக்கு ஒரு ச்டிக்கர் அனுப்பியது"
+msgstr "உங்களுக்கு ஒரு ஒட்டுப்படம் அனுப்பபட்டது"
 
 #: ../push/pushhelper.cpp:136
 msgid "sent you a video"
-msgstr "உங்களுக்கு ஒரு வீடியோ அனுப்பப்பட்டது"
+msgstr "உங்களுக்கு ஒரு காணொலி அனுப்பப்பட்டது"
 
 #: ../push/pushhelper.cpp:140
 msgid "sent you a document"
-msgstr "உங்களுக்கு ஒரு ஆவணத்தை அனுப்பியது"
+msgstr "உங்களுக்கு ஒரு ஆவணம் அனுப்பபட்டது"
 
 #: ../push/pushhelper.cpp:144
 msgid "sent you an audio message"
-msgstr "ஆடியோ செய்தியை உங்களுக்கு அனுப்பியது"
+msgstr "ஒரு குரல் செய்தி உங்களுக்கு அனுப்பப்பட்டது"
 
 #: ../push/pushhelper.cpp:148
 msgid "sent you a voice message"
-msgstr "உங்களுக்கு ஒரு குரல் செய்தி அனுப்பியது"
+msgstr "உங்களுக்கு ஒரு குரல் செய்தி அனுப்பபட்டது"
 
 #: ../push/pushhelper.cpp:152
 msgid "shared a contact with you"
-msgstr "உங்களுடன் ஒரு தொடர்பைப் பகிர்ந்து கொண்டார்"
+msgstr "உங்களுடன் ஒரு தொடர்பைப் பகிர்ந்தார்"
 
 #: ../push/pushhelper.cpp:156
 msgid "sent you a map"
-msgstr "உங்களுக்கு ஒரு வரைபடம் அனுப்பியது"
+msgstr "உங்களுக்கு ஒரு வரைபடம் அனுப்பபட்டது"
 
 #: ../push/pushhelper.cpp:161
 msgid "%1: %2"
@@ -1474,98 +1473,98 @@ msgstr "%1: %2"
 
 #: ../push/pushhelper.cpp:166
 msgid "%1 sent a message to the group"
-msgstr "%1 குழுவிற்கு ஒரு செய்தியை அனுப்பியது"
+msgstr "%1 குழுவிற்கு ஒரு செய்தி அனுப்பபட்டது"
 
 #: ../push/pushhelper.cpp:171
 msgid "%1 sent a photo to the group"
-msgstr "%1 குழுவிற்கு ஒரு புகைப்படத்தை அனுப்பியது"
+msgstr "%1 குழுவிற்கு ஒரு ஒளிப்படம் அனுப்பபட்டது"
 
 #: ../push/pushhelper.cpp:176
 msgid "%1 sent a sticker to the group"
-msgstr "%1 குழுவிற்கு ஒரு ச்டிக்கரை அனுப்பியது"
+msgstr "%1 குழுவிற்கு ஒரு ஒட்டுப்படம்அனுப்பபட்டது"
 
 #: ../push/pushhelper.cpp:181
 msgid "%1 sent a video to the group"
-msgstr "%1 ஒரு வீடியோவை குழுவிற்கு அனுப்பியது"
+msgstr "%1 ஒரு காணொலி குழுவிற்கு அனுப்பபட்டது"
 
 #: ../push/pushhelper.cpp:186
 msgid "%1 sent a document to the group"
-msgstr "%1 ஒரு ஆவணத்தை குழுவிற்கு அனுப்பியது"
+msgstr "%1 ஒரு ஆவணம்குழுவிற்கு அனுப்பபட்டது"
 
 #: ../push/pushhelper.cpp:191
 msgid "%1 sent a voice message to the group"
-msgstr "%1 குழுவிற்கு ஒரு குரல் செய்தியை அனுப்பியது"
+msgstr "%1 குழுவிற்கு ஒரு குரல் செய்தி அனுப்பபட்டது"
 
 #: ../push/pushhelper.cpp:196
 msgid "%1 sent a GIF to the group"
-msgstr "%1 குழுவிற்கு ஒரு GIF ஐ அனுப்பியது"
+msgstr "%1 குழுவிற்கு ஒரு வபவ(GIF) ஐ அனுப்பியது0"
 
 #: ../push/pushhelper.cpp:201
 msgid "%1 sent a contact to the group"
-msgstr "%1 குழுவிற்கு ஒரு தொடர்பை அனுப்பியது"
+msgstr "%1 குழுவிற்கு ஒரு தொடர்பு அனுப்பபட்டது"
 
 #: ../push/pushhelper.cpp:206
 msgid "%1 sent a map to the group"
-msgstr "%1 குழுவிற்கு ஒரு வரைபடத்தை அனுப்பியது"
+msgstr "%1 குழுவிற்கு ஒரு வரைபடம் அனுப்பபட்டது"
 
 #: ../push/pushhelper.cpp:211 ../push/pushhelper.cpp:232
 msgid "%1 invited you to the group"
-msgstr "%1 உங்களை குழுவிற்கு அழைத்தது"
+msgstr "%1 உங்களை குழுவிற்கு வரவேற்றோம்"
 
 #: ../push/pushhelper.cpp:216
 msgid "%1 changed group name"
-msgstr "%1 குழு பெயரை மாற்றியது"
+msgstr "%1 குழுவின் பெயர் மாற்றப்பட்டது"
 
 #: ../push/pushhelper.cpp:221
 msgid "%1 changed group photo"
-msgstr "%1 குழு புகைப்படத்தை மாற்றியது"
+msgstr "%1 குழு ஒளிப்படம் மாற்றப்பட்டது"
 
 #. TRANSLATORS: Notification message saying: person A invited person B (to a group)
 #: ../push/pushhelper.cpp:227
 msgid "%1 invited %2"
-msgstr "%1 அழைக்கப்பட்ட %2"
+msgstr "%1 %2ஐ வரவேற்றார்"
 
 #: ../push/pushhelper.cpp:243
 msgid "%1 removed you from the group"
-msgstr "%1 உங்களை குழுவிலிருந்து நீக்கியது"
+msgstr "%1உங்களை குழுவிலிருந்து நீக்கினார்கள்"
 
 #: ../push/pushhelper.cpp:248
 msgid "%1 has left the group"
-msgstr "%1 குழுவை விட்டு வெளியேறிவிட்டது"
+msgstr "%1 குழுவை விட்டு வெளியேறினார்"
 
 #: ../push/pushhelper.cpp:253
 msgid "%1 has returned to the group"
-msgstr "%1 குழுவிற்கு திரும்பியுள்ளது"
+msgstr "%1 குழுவிற்கு திரும்பினார்"
 
 #. TRANSLATORS: This format string tells location, like: @ McDonals, New York
 #: ../push/pushhelper.cpp:258
 msgid "@ %1"
-msgstr "1 %1"
+msgstr "@ %1(இடம்)"
 
 #. TRANSLATORS: This format string tells who has checked in (in a geographical location).
 #: ../push/pushhelper.cpp:260
 msgid "%1 has checked-in"
-msgstr "%1 சோதனை செய்துள்ளது"
+msgstr "%1 வருகையை பதிவு செய்தார்"
 
 #. TRANSLATORS: This format string tells who has just joined Telegram.
 #: ../push/pushhelper.cpp:266
 msgid "%1 joined Telegram!"
-msgstr "%1 தந்தி சேர்ந்தது!"
+msgstr "%1 டெலிகிராமில் சேர்ந்தார்!"
 
 #: ../push/pushhelper.cpp:271 ../push/pushhelper.cpp:277
 msgid "New login from unrecognized device"
-msgstr "அங்கீகரிக்கப்படாத சாதனத்திலிருந்து புதிய உள்நுழைவு"
+msgstr "அறியப்படாத சாதனத்திலிருந்து புதிய உள்நுழைவு"
 
 #. TRANSLATORS: This format string indicates new login of: (device name) at (location).
 #: ../push/pushhelper.cpp:276
 msgid "%1 @ %2"
-msgstr "%1 @ %2"
+msgstr "%1 @ %2(சாதனத்தின் பெயர்)(இடம்)"
 
 #: ../push/pushhelper.cpp:281
 msgid "updated profile photo"
-msgstr "புதுப்பிக்கப்பட்ட சுயவிவர புகைப்படம்"
+msgstr "புதுப்பிக்கப்பட்ட சுயவிவர ஒளிப்படம்"
 
 #: ../push/pushhelper.cpp:286 ../push/pushhelper.cpp:291
 #: ../push/pushhelper.cpp:296
 msgid "You have a new message"
-msgstr "உங்களிடம் ஒரு புதிய செய்தி உள்ளது"
+msgstr "நீங்கள் ஒரு புதிய செய்தி வைத்துள்ளீர்கள்"
