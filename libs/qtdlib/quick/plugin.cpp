@@ -11,6 +11,7 @@
 #include "call/qtdcalldiscardreason.h"
 #include "chat/qtdchat.h"
 #include "chat/requests/qtdchatreportreason.h"
+#include "chat/requests/qtdsupergroupmembersfilter.h"
 #include "chat/qtdchatlistmodel.h"
 #include "chat/qtdchatlistsortfiltermodel.h"
 #include "connections/qtdconnectionstate.h"
@@ -114,6 +115,8 @@ void QTdLib::registerQmlTypes()
     qmlRegisterUncreatableType<QTdChatPhoto>(uri, 1, 0, "QTdChatPhoto", "c++ class");
     qmlRegisterUncreatableType<QTdChatReportReason>(uri, 1, 0, "QTdChatReportReason", "c++ class");
     qRegisterMetaType<QTdChatReportReason::ChatReportReasonType>("ChatReportReasonType");
+    qmlRegisterUncreatableType<QTdSupergroupMembersFilter>(uri, 1, 0, "QTdSupergroupMembersFilter", "class to filter supergroup members");
+    qRegisterMetaType<QTdSupergroupMembersFilter::SupergroupMembersFilterType>("SupergroupMembersFilterType");
 
     // qtdlib auth
     qmlRegisterUncreatableType<QTdAuthState>(uri, 1, 0, "QTdAuthState", "Base TD auth state class");

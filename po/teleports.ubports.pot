@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: teleports.ubports\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-06-26 10:36+0000\n"
+"POT-Creation-Date: 2026-02-12 15:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -122,7 +122,7 @@ msgstr[1] ""
 #: ../app/qml/components/SendMediaDialog.qml:22
 #: ../app/qml/components/SendMessageOptionsDialog.qml:21
 #: ../app/qml/pages/ChatListPage.qml:529
-#: ../app/qml/pages/MessageListPage.qml:1148
+#: ../app/qml/pages/MessageListPage.qml:1210
 msgid "Send"
 msgstr ""
 
@@ -724,23 +724,23 @@ msgstr ""
 msgid "Join"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:753
+#: ../app/qml/pages/MessageListPage.qml:795
 msgid "Type a message..."
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:1003
+#: ../app/qml/pages/MessageListPage.qml:1065
 msgid "<<< Swipe to cancel"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:1146
+#: ../app/qml/pages/MessageListPage.qml:1208
 msgid "Do you want to share your location with %1?"
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:1159
+#: ../app/qml/pages/MessageListPage.qml:1221
 msgid "Requesting location from OS..."
 msgstr ""
 
-#: ../app/qml/pages/MessageListPage.qml:1254
+#: ../app/qml/pages/MessageListPage.qml:1316
 msgid "Copied message link to clipboard!"
 msgstr ""
 
@@ -1210,7 +1210,7 @@ msgstr ""
 msgid "are uploading audio..."
 msgstr ""
 
-#: ../libs/qtdlib/chat/qtdchatlistmodel.cpp:443
+#: ../libs/qtdlib/chat/qtdchatlistmodel.cpp:444
 msgid "Maximum number of pinned chat exceeded"
 msgstr ""
 

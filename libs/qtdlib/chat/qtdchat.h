@@ -289,7 +289,7 @@ public:
      * Many useful activities depend on the chat being opened or closed
      * (e.g., in supergroups and channels all updates are received only for opened chats).
      */
-    Q_INVOKABLE void openChat();
+    virtual Q_INVOKABLE void openChat();
 
     /**
      * @brief Close chat

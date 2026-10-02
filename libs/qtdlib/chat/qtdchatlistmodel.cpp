@@ -16,6 +16,7 @@
 #include "chat/requests/qtdcheckchatinvitelinkrequest.h"
 #include "chat/requests/qtdjoinchatbyinvitelinkrequest.h"
 #include "chat/requests/qtdsetchatmessagettlrequest.h"
+#include "chat/requests/qtdgetsupergroupmembersrequest.h"
 #include "messages/requests/qtdsendmessagerequest.h"
 #include "messages/requests/qtdopenmessagecontentrequest.h"
 #include "messages/requests/qtdsetpollanswerrequest.h"
@@ -620,4 +621,43 @@ void QTdChatListModel::setPollAnswer(const QString &chatId, const QString &messa
     req->setMessageId(messageId.toLong());
     req->setPollOptions(targetList);
     QTdClient::instance()->send(req.data());
+}
+
+void QTdChatListModel::getSupergroupMembers(const QString &supergroupId, const QTdSupergroupMembersFilter::SupergroupMembersFilterType &filter, const QString &query, const qint32 &offset, const qint32 &limit)
+{
+    QScopedPointer<QTdGetSupergroupMembersRequest> req(new QTdGetSupergroupMembersRequest);
+    req->setSupergroupId(supergroupId);
+
+    QScopedPointer<QTdSupergroupMembersFilter> filterObj;
+    switch (filter) {
+        case QTdSupergroupMembersFilter::SupergroupMembersFilterAdministrators:
+            filterObj.reset(new QTdSupergroupMembersFilterAdministrators());
+            break;
+        case QTdSupergroupMembersFilter::SupergroupMembersFilterBanned:
+            filterObj.reset(new QTdSupergroupMembersFilterBanned());
+            break;
+        case QTdSupergroupMembersFilter::SupergroupMembersFilterBots:
+            filterObj.reset(new QTdSupergroupMembersFilterBots());
+            break;
+        case QTdSupergroupMembersFilter::SupergroupMembersFilterContacts:
+            filterObj.reset(new QTdSupergroupMembersFilterContacts());
+            break;
+        case QTdSupergroupMembersFilter::SupergroupMembersFilterMention:
+            filterObj.reset( new QTdSupergroupMembersFilterMention());
+            break;
+        case QTdSupergroupMembersFilter::SupergroupMembersFilterRecents:
+            filterObj.reset(new QTdSupergroupMembersFilterRecents());
+            break;
+        case QTdSupergroupMembersFilter::SupergroupMembersFilterRestricted:
+            filterObj.reset(new QTdSupergroupMembersFilterRestricted());
+            break;
+        case QTdSupergroupMembersFilter::SupergroupMembersFilterSearch:
+            filterObj.reset(new QTdSupergroupMembersFilterSearch());
+            break;
+    }
+    filterObj->setQuery(query);
+    req->setFilter(filterObj.data());
+    req->setOffset(offset);
+    req->setLimit(limit);
+    req->sendAsync();
 }

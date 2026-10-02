@@ -26,10 +26,13 @@ QTdSuperGroupChat::QTdSuperGroupChat(QObject *parent)
     , m_pinnedMessageId(0)
     , m_upgradeGroupId(0)
     , m_upgradeMaxMsgId(0)
+    , m_members(Q_NULLPTR)
 {
+    m_members = new QQmlObjectListModel<QTdChatMember>(this, "", "userId");
     connect(QTdClient::instance(), &QTdClient::superGroup, this, &QTdSuperGroupChat::updateSuperGroup);
     connect(QTdClient::instance(), &QTdClient::updateSuperGroup, this, &QTdSuperGroupChat::updateSuperGroup);
     connect(QTdClient::instance(), &QTdClient::updateSupergroupFullInfo, this, &QTdSuperGroupChat::updateSuperGroupFullInfo);
+    connect(QTdClient::instance(), &QTdClient::chatMembers, this, &QTdSuperGroupChat::handleChatMembers);
 }
 
 QString QTdSuperGroupChat::qmlSuperGroupId() const
@@ -213,6 +216,21 @@ qint64 QTdSuperGroupChat::upgradedFromMaxMessageId() const
     return m_upgradeMaxMsgId.value();
 }
 
+bool QTdSuperGroupChat::canGetMembers() const
+{
+    return m_canGetMembers;
+}
+
+QObject *QTdSuperGroupChat::qmlMembers() const
+{
+    return m_members;
+}
+
+QQmlObjectListModel<QTdChatMember> *QTdSuperGroupChat::members() const
+{
+    return m_members;
+}
+
 void QTdSuperGroupChat::onChatDeserialized()
 {
     getSuperGroupData();
@@ -298,4 +316,28 @@ void QTdSuperGroupChat::superGroupFullInfo(const QJsonObject &info)
     m_upgradeGroupId = info["upgraded_from_basic_group_id"];
     m_upgradeMaxMsgId = info["upgraded_from_max_message_id"];
     emit superGroupInfoChanged();
+}
+
+void QTdSuperGroupChat::handleChatMembers(const QJsonObject &data)
+{
+    if (m_members->count() > 0) {
+       return;
+    }
+    const QJsonArray members = data["members"].toArray();
+    for (const QJsonValue &memberData : members) {
+        auto *member = new QTdChatMember;
+        member->unmarshalJson(memberData.toObject());
+        m_members->append(member);
+    }
+    emit superGroupMembersChanged();
+}
+
+void QTdSuperGroupChat::openChat()
+{
+	QTdChat::openChat();
+ 	if (m_members) {
+        m_members->clear();
+ 	    emit superGroupInfoChanged();
+        emit superGroupMembersChanged();
+    }
 }

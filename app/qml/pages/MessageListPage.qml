@@ -667,6 +667,55 @@ Page {
         }
     }
 
+    MembersList {
+        id: membersList
+
+        height: members ? Math.min(members.length * units.gu(6), units.gu(30)) : 0
+        width: parent.width
+        anchors {
+            left: parent.left
+            leftMargin: units.gu(1)
+            bottom: input.top
+            bottomMargin: units.gu(1)
+        }
+
+        onMemberSelected: {
+            const cursor = entry.cursorPosition;
+            const indexOfAt = entry.text.lastIndexOf("@", cursor > 0 ? cursor - 1 : 0);
+            if (indexOfAt > -1) {
+                entry.text = entry.text.substring(0, indexOfAt + 1) + username + " " + entry.text.substring(cursor);
+                entry.cursorPosition = indexOfAt + 1 + username.length + 1;
+            } else {
+                entry.text = entry.text.substring(0, entry.text.lastIndexOf("@") + 1) + username + " ";
+                entry.cursorPosition = entry.text.length;
+            }
+        }
+
+        function setMembers(userNameQuery) {
+            let matches = [];
+            for (let i = 0; i < currentChat.members.count; i++) {
+                const member = currentChat.members.get(i).memberId;
+                if (!member.user.isMyself &&
+                    (userNameQuery === "" ||
+                        (member.user.firstName && member.user.firstName.toLowerCase().startsWith(userNameQuery)) ||
+                        (member.user.lastName && member.user.lastName.toLowerCase().startsWith(userNameQuery)) ||
+                        (member.user.username && member.user.username.toLowerCase().startsWith(userNameQuery)))) {
+                    matches.push({
+                        username: member.user.username,
+                        smallPhotoPath: member.user.smallPhotoPath,
+                        initials: member.initials,
+                        displayName: member.displayName,
+                        avatarColor: member.avatarColor
+                    });
+                }
+            }
+            if (matches.length === 0) {
+                return;
+            }
+            membersList.members = matches;
+        }
+    }
+
     Rectangle {
         id: input
         anchors {
@@ -837,6 +886,27 @@ Page {
                     if (!typing_timer.running) {
                         typing_timer.start()
                         AppActions.chat.sendChatAction();
+                    }
+                    if (!currentChat.isGroup) {
+                        return;
+                    }
+                    if (currentChat.isSuperGroup && !currentChat.canGetMembers) {
+                        return;
+                    }
+                    membersList.members = [];
+                    const cursor = entry.cursorPosition;
+                    const indexOfAt = entry.text.lastIndexOf('@', cursor > 0 ? cursor - 1 : 0);
+                    if (indexOfAt > -1) {
+                        const atText = entry.text.substring(indexOfAt + 1, cursor).split(' ');
+                        if (atText.length === 1) {
+                            const members = currentChat.members;
+                            if (currentChat.isSuperGroup && (!members || members.count === 0)) {
+                                AppActions.chat.getSupergroupMembers(currentChat.superGroupId, QTdSupergroupMembersFilter.SupergroupMembersFilterMention, "", 0, 200);
+                                return;
+                            }
+                            const userNameText = atText[0].toLowerCase();
+                            membersList.setMembers(userNameText);
+                        }
                     }
                 }
 
@@ -1271,6 +1341,12 @@ Page {
             currentFoundMessageIndex++;
             searchCounter.updateCounter();
             AppActions.chat.jumpToMessage(currentChat.foundMessages[currentFoundMessageIndex], true);
+        }
+        onSuperGroupMembersChanged: {
+            if (currentChat.members.count === 0) {
+                return;
+            }
+            membersList.setMembers("");
         }
     }
 }

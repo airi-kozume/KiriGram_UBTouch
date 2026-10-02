@@ -9,6 +9,7 @@
 #include "models/QmlObjectListModel.h"
 #include "qtdchat.h"
 #include "chat/qtdchatinvitelinkinfo.h"
+#include "chat/requests/qtdsupergroupmembersfilter.h"
 
 class PinnedChat
 {
@@ -114,6 +115,7 @@ public slots:
     void togglePinChat(const qint64 &chatId, const bool &pinned);
 
     void setPollAnswer(const QString &chatId, const QString &messageId, const QVariantList &optionIds);
+    void getSupergroupMembers(const QString &chatId, const QTdSupergroupMembersFilter::SupergroupMembersFilterType &filter, const QString &query, const qint32 &offset, const qint32 &limit);
     
 signals:
     void modelChanged(QObject *model);
