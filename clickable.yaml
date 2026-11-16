@@ -1,6 +1,6 @@
 clickable_minimum_required: '8.0.0'
 
-framework: ubuntu-sdk-20.04
+framework: ubuntu-touch-24.04-1.x
 
 builder: cmake
 build_args:
@@ -49,6 +49,7 @@ libraries:
 
   tdlib-prepare:
     src_dir: libs/vendor/tdlib
+    restrict_arch: host
 
     builder: cmake
     make_args: prepare_cross_compiling
@@ -71,3 +72,34 @@ libraries:
     - zlib1g-dev
     - libssl-dev
     - gperf
+
+  absl:
+    src_dir: libs/vendor/absl
+    builder: cmake
+
+  libtgvoip:
+    src_dir: libs/vendor/libtgvoip
+    builder: cmake
+
+    dependencies_target:
+    - libasound2-dev
+    - libpulse-dev
+    - libopus-dev
+
+  webrtc:
+    src_dir: libs/vendor/webrtc
+    builder: cmake
+
+    dependencies_host:
+    - gobject-introspection-bin
+
+  tgcalls:
+    src_dir: libs/vendor/tgcalls
+    prebuild:
+    - cp ${ROOT}/libs/vendor/tgcalls-CMakeLists.txt ${SRC_DIR}/CMakeLists.txt
+    - cp ${ROOT}/libs/vendor/tgcalls-src-CMakeLists.txt ${SRC_DIR}/tgcalls/CMakeLists.txt
+    builder: cmake
+
+    # TODO move into custom cmake file
+    build_args:
+    - -DCMAKE_CXX_FLAGS="-I${ABSL_LIB_INSTALL_DIR}/include"
