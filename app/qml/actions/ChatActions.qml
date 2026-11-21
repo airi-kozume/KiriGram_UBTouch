@@ -63,6 +63,7 @@ ActionCreator {
     signal stopVoiceNote()
     signal deleteVoiceNote(string filename)
     signal checkChatInviteLink(var inviteLink)
+    signal getLinkInfo(var linkInfo)
     signal joinChatByInviteLink(var inviteLink)
     signal joinChat()
     signal searchChat(string searchText)

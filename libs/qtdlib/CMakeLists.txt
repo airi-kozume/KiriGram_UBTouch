@@ -100,6 +100,7 @@ set(
     chat/requests/qtdgetbasicgrouprequest.cpp
     chat/requests/qtdgetchatrequest.cpp
     chat/requests/qtdgetchatsrequest.cpp
+    chat/requests/qtdgetmessagelinkinforequest.cpp
     chat/requests/qtdgetsecretchatrequest.cpp
     chat/requests/qtdgetsupergroupfullinforequest.cpp
     chat/requests/qtdgetsupergrouprequest.cpp

@@ -104,6 +104,7 @@ public slots:
                              const qint64 &chatId);
     void joinChat(const qint64 &chatId) const;
     void checkChatInviteLink(const QString &inviteLink);
+    void getMessageLinkInfoRequest(const QString &linkInfo);
     void joinChatByInviteLink(const QString &inviteLink);
     void setChatToOpenOnUpdate(const qint64 &chatId);
     void openMessageContent(const QString chatId, const QString messageId);

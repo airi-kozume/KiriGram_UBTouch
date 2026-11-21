@@ -762,8 +762,19 @@ Store {
         case "bg":
             break
         default:
-            // https://t.me/<username>
+            // https://t.me/<username>[/<message id>]
             tgUri = "tg://resolve?domain=" + command[0]
+            // if message id is passed by link, append it
+            // tg://resolve?domain=NAME?post=POSTID
+            var postNo = command[1]
+            // only process if a second part is passed
+            if (postNo) {
+                // only process if it is an integer number, then this is likely a message id
+                if (typeof(Number(postNo)) == 'number') {
+                    tgUri = tgUri + "&post=" + postNo * 1048576
+                    console.log("test: " + getLinkInfo(command[0])) //needs to get passed the full url
+                }
+            }
             break
         }
         console.log("new uri: "+tgUri)
@@ -797,11 +808,12 @@ Store {
         const args = command.length > 1 ? parseQueryParams(command[1]) : {}
         switch (command[0]) {
         case "resolve":
-            // tg://resolve?domain=<username>
-            const resolveArgs = command[1].split("&")
-            for (let i = 0; i < resolveArgs.length; i++) {
-                const param = resolveArgs[i].split("=")[0]
-                const value = resolveArgs[i].split("=")[1]
+            // tg://resolve?domain=<username>?post=<message id>
+            var args = command[1].split("&")
+            for (var i = 0; i < args.length; i++) {
+                var param = args[i].split("=")[0]
+                var value = args[i].split("=")[1]
+                console.log("Resolved arg: " + param + " = " + value)
                 switch(param) {
                 case "domain":
                     const chatId = chatList.chatIdByUsername(value)
@@ -811,6 +823,10 @@ Store {
                     } else {
                         AppActions.chat.setCurrentChatById(chatId)
                     }
+                    break;
+                case "post":
+                    //jump to corresponding message
+                    AppActions.chat.jumpToMessage(value) //TODO: replace the value with Teleports internal message number.
                     break;
                 default:
                     console.log("Unhandled argument: " + args[i])
