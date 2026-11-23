@@ -33,31 +33,6 @@ set(QTDLIB "QTdlib")
 
 set(
     SRC
-    # todo
-    # messages/content/qtdmessageexpiredphoto.cpp
-    # messages/content/qtdmessageexpiredvideo.cpp
-    # messages/content/qtdmessagegame.cpp
-    # messages/content/qtdmessagegamescore.cpp
-    # messages/content/qtdmessageinvoice.cpp
-    # messages/content/qtdmessagepassportdatareceived.cpp
-    # messages/content/qtdmessagepassportdatasent.cpp
-    # messages/content/qtdmessagepaymentsuccessful.cpp
-    # messages/content/qtdmessagepaymentsuccessfulbot.cpp
-    # messages/content/qtdmessagevenue.cpp
-    # messages/content/qtdmessagewebsiteconnected.cpp
-    # messages/requests/content/qtdinputmessageanimation.cpp
-    # messages/requests/content/qtdinputmessageaudio.cpp
-    # messages/requests/content/qtdinputmessagecontact.cpp
-    # messages/requests/content/qtdinputmessagedocument.cpp
-    # messages/requests/content/qtdinputmessageforwarded.cpp
-    # messages/requests/content/qtdinputmessagegame.cpp
-    # messages/requests/content/qtdinputmessageinvoice.cpp
-    # messages/requests/content/qtdinputmessagesticker.cpp
-    # messages/requests/content/qtdinputmessagevenue.cpp
-    # messages/requests/content/qtdinputmessagevideo.cpp
-    # messages/requests/content/qtdinputmessagevideoNote.cpp
-    # messages/requests/content/qtdinputmessagevoiceNote.cpp
-    # end todo
     auth/qtdauthcode.cpp
     auth/qtdauthmanager.cpp
     auth/qtdauthparams.cpp
