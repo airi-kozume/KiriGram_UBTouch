@@ -6,6 +6,13 @@ ActionCreator {
     signal setTheme(int theme)
     signal toggleIndicators(bool indicators)
     signal setCitationStackEnabled(bool enabled)
+    signal toggleBackInChat(bool backInChat)
+    signal toggleBackInSettings(bool backInSettings)
+    signal toggleBackInMediaPreview(bool backInMediaPreview)
+    signal toggleBackInContactList(bool backInContactList)
+    signal toggleBackInChatInfo(bool backInChatInfo)
+    signal toggleBackInAbout(bool backInAbout)
+    signal setBackSwipeToHideEnabled(bool enabled)
 
     function viewConnectivity(connectionManager) {
         view.pushToStack("qrc:/pages/ConnectivityPage.qml", {
@@ -27,7 +34,7 @@ ActionCreator {
     signal disableProxyServer()
     signal fetchProxyServers()
     signal proxyPingError(int id, string error)
-    
+
     function showProxyManagementPage() {
         view.pushToStack("qrc:/pages/ProxyManagementPage.qml", { })
     }

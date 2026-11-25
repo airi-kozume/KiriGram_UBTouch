@@ -3,6 +3,8 @@ import QtQuick.Controls 2.2
 import Lomiri.Components 1.3 as UITK
 import QtQuick.Controls.Suru 2.2
 import "../actions"
+import "../components"
+import "../stores"
 
 Page {
     id: aboutPage
@@ -26,6 +28,13 @@ Page {
                 }
             }
         ]
+    }
+
+    FlyingBackButton {
+        id: returnButton
+        visible: Telegram.settingsStore.backInAbout
+        hideable: Telegram.settingsStore.backSwipeToHideEnabled
+        onClicked: AppActions.view.popFromStack()
     }
 
     Flickable {

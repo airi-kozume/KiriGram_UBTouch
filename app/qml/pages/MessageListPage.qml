@@ -214,6 +214,7 @@ Page {
         ]
         contents: Item {
             anchors.fill: parent
+            anchors.leftMargin: units.gu(2)
 
             GenericPhoto {
                 id: avatar
@@ -364,6 +365,16 @@ Page {
         iconName: "toolkit_chevron-down_3gu"
         anchors.bottom: infoBox.enabled ? infoBox.top : msgListLayout.bottom
         visibleState: (msgList.visibleArea.yPosition < 1.0 - msgList.visibleArea.heightRatio - 0.01 && !attach_panel_object.visible) || Telegram.chats.citationStack.length > 0
+    }
+
+    FlyingBackButton {
+        id: closeChatButton
+        visible: Telegram.settingsStore.backInChat
+        hideable: Telegram.settingsStore.backSwipeToHideEnabled
+        onClicked: {
+            entry.saveDraft()
+            AppActions.view.popFromStack()
+        }
     }
 
     ColumnLayout {

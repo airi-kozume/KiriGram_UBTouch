@@ -192,12 +192,17 @@ Page {
     }
 
     FlyingButton {
+        id: jumpToTopButton
         onClicked: {
             chatList.currentIndex = 0;
             chatList.positionViewAtBeginning();
         }
         iconName: "toolkit_chevron-up_3gu"
         visibleState: !chatList.atYBeginning
+        anchors.bottom: parent.bottom
+        anchors.right: parent.right
+        anchors.margins: width / 2
+        anchors.rightMargin: -(jumpToTopButton.width * 2)
     }
 
     ColumnLayout {

@@ -22,6 +22,7 @@ import Lomiri.Components 1.3 as UITK
 import Lomiri.Content 1.1
 import "../actions"
 import "../components"
+import "../stores"
 
 
 Page {
@@ -104,6 +105,13 @@ Page {
             anchors.fill: parent
             maxDimension: 2*Math.max(previewPage.width, previewPage.height)
         }
+    }
+
+    FlyingBackButton {
+        id: closeChatButton
+        visible: Telegram.settingsStore.backInMediaPreview
+        hideable: Telegram.settingsStore.backSwipeToHideEnabled
+        onClicked: AppActions.view.popFromStack()
     }
 
     Component.onCompleted: {

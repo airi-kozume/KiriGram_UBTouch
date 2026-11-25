@@ -1,5 +1,5 @@
 import QtQuick 2.9
-import QtQuick.Controls 2.2
+import QtQuick.Controls 2.4
 import Lomiri.Components 1.3 as UITK
 import Lomiri.Components.ListItems 1.3 as UITK_ListItem
 import Lomiri.Components.Popups 1.3 as UITK_Popups
@@ -35,6 +35,13 @@ Page {
                 }
             }
         ]
+    }
+
+    FlyingBackButton {
+        id: returnButton
+        visible: Telegram.settingsStore.backInSettings
+        hideable: Telegram.settingsStore.backSwipeToHideEnabled
+        onClicked: AppActions.view.popFromStack()
     }
 
     Flickable {
@@ -168,6 +175,115 @@ Page {
                             checked: Telegram.settingsStore.citationStackEnabled
                             UITK.SlotsLayout.position: UITK.SlotsLayout.Trailing
                             onCheckedChanged: AppActions.settings.setCitationStackEnabled(checked)
+                        }
+                    }
+                }
+                UITK.ListItem {
+                    width: parent.width
+                    height: backButtonDelegate.height
+                    UITK.SlotsLayout {
+                        id: backButtonDelegate
+
+                        UITK.Icon {
+                            id: backIcon
+                            height: units.gu(3.5)
+                            visible: parent.width > Suru.units.gu(20)
+                            width: height
+                            name: "back"
+                            UITK.SlotsLayout.position: UITK.SlotsLayout.Leading
+                            UITK.SlotsLayout.overrideVerticalPositioning: true
+                            anchors.verticalCenter: checkBoxColumn.verticalCenter
+                        }
+
+                        mainSlot: Column {
+                            id: checkBoxColumn
+
+                            property var leftCheckboxPadding: units.gu(4.5)
+
+                            UITK.Label {
+                                text: i18n.tr('Enable flying back button...')
+                                wrapMode: Text.Wrap
+                                height: units.gu(4)
+                                elide: Text.ElideRight
+                            }
+
+                            ButtonGroup {
+                                id: childGroup
+                                exclusive: false
+                                checkState: parentBox.checkState
+                            }
+
+                            CheckBox {
+                                id: parentBox
+                                tristate: false
+                                text: i18n.tr("Toggle all checkboxes")
+                                UITK.SlotsLayout.position: UITK.SlotsLayout.Trailing
+                                checked: childGroup.checkState //? Qt.Checked : Qt.Unchecked
+                            }
+
+                            CheckBox {
+                                checked: Telegram.settingsStore.backInChat
+                                text: i18n.tr("...in chats")
+                                leftPadding: checkBoxColumn.leftCheckboxPadding
+                                ButtonGroup.group: childGroup
+                                onCheckedChanged: AppActions.settings.toggleBackInChat(checked)
+                            }
+
+                            CheckBox {
+                                checked: Telegram.settingsStore.backInSettings
+                                text: i18n.tr("...in settings page")
+                                leftPadding: checkBoxColumn.leftCheckboxPadding
+                                ButtonGroup.group: childGroup
+                                onCheckedChanged: AppActions.settings.toggleBackInSettings(checked)
+                            }
+
+                            CheckBox {
+                                checked: Telegram.settingsStore.backInMediaPreview
+                                text: i18n.tr("...in media preview")
+                                leftPadding: checkBoxColumn.leftCheckboxPadding
+                                ButtonGroup.group: childGroup
+                                onCheckedChanged: AppActions.settings.toggleBackInMediaPreview(checked)
+                            }
+
+                            CheckBox {
+                                checked: Telegram.settingsStore.backInContactList
+                                text: i18n.tr("...in contact list")
+                                leftPadding: checkBoxColumn.leftCheckboxPadding
+                                ButtonGroup.group: childGroup
+                                onCheckedChanged: AppActions.settings.toggleBackInContactList(checked)
+                            }
+
+                            CheckBox {
+                                checked: Telegram.settingsStore.backInChatInfo
+                                text: i18n.tr("...in chat info page")
+                                leftPadding: checkBoxColumn.leftCheckboxPadding
+                                ButtonGroup.group: childGroup
+                                onCheckedChanged: AppActions.settings.toggleBackInChatInfo(checked)
+                            }
+
+                            CheckBox {
+                                checked: Telegram.settingsStore.backInAbout
+                                text: i18n.tr("...in about page")
+                                leftPadding: checkBoxColumn.leftCheckboxPadding
+                                ButtonGroup.group: childGroup
+                                onCheckedChanged: AppActions.settings.toggleBackInAbout(checked)
+                            }
+
+                            UITK.Switch {
+                                id: useSwipeToHideSwitch
+                                // anchors.verticalCenter: parent.verticalCenter
+                                checked: Telegram.settingsStore.backSwipeToHideEnabled
+                                UITK.SlotsLayout.position: UITK.SlotsLayout.Trailing
+                                onCheckedChanged: AppActions.settings.setBackSwipeToHideEnabled(checked)
+                            }
+
+                            UITK.Label {
+                                text: i18n.tr('Swipe any flying back button in any direction to temporarily hide it.')
+                                width: parent.width
+                                wrapMode: Text.Wrap
+                                height: units.gu(5)
+                                font.italic: true
+                            }
                         }
                     }
                 }
