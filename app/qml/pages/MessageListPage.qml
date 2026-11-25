@@ -76,10 +76,8 @@ Page {
         }
 
         leadingActionBar.actions: [
-            UITK.Action {
-                iconName: "back"
-                text: i18n.tr("Back")
-                shortcut: visible ? "Esc" : undefined
+            BackAction {
+                enableShortcut: searchHeader.visible
                 onTriggered: {
                     searchField.text = "";
                     searchHeader.clearSearchResult("");
