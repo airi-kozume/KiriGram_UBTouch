@@ -70,6 +70,7 @@ class QTdChat : public QAbstractInt64Id
     Q_PROPERTY(QTdChatPosition *position READ position NOTIFY positionChanged)
     Q_PROPERTY(bool hasChatActionBar READ hasChatActionBar NOTIFY chatActionBarChanged)
     Q_PROPERTY(QTdChatActionBar *chatActionBar READ chatActionBar NOTIFY chatActionBarChanged)
+    Q_PROPERTY(bool isArchived READ isArchived NOTIFY positionChanged)
     Q_PROPERTY(bool isPinned READ isPinned NOTIFY isPinnedChanged)
 
     // TODO:
@@ -148,6 +149,7 @@ public:
 
     bool isOpen() const;
 
+    bool isArchived() const { return m_position && qobject_cast<QTdChatListArchive *>(m_position->list()); }
     bool isPinned() const;
 
     bool isBot() const;

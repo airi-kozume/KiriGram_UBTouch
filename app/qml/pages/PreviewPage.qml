@@ -36,6 +36,7 @@ Page {
     property bool isVideo: videoPreviewSource.toString() !== ""
 
     id: previewPage
+    property bool allowExport: false
     header:UITK.PageHeader{
         title: previewPage.title
         subtitle: previewPage.subtitle
@@ -60,10 +61,11 @@ Page {
     }
 
     function saveAndShareVisible() {
-        return isPhoto || isVideo || isAudio;
+        return allowExport && (isPhoto || isVideo || isAudio);
     }
 
     function save() {
+        if (!allowExport) return
         mediaViewer.reset();
 
         if (isPhoto) {

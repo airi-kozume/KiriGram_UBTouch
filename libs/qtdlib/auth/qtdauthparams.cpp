@@ -1,3 +1,9 @@
+#ifdef KOUSAKA_PERSONAL
+#include "local-api.h"
+#else
+#define KOUSAKA_ID 17349
+#define KOUSAKA_HASH "344583e45741c457fe1862106095a5eb"
+#endif
 #include "qtdauthparams.h"
 #include <QCoreApplication>
 #include <QStandardPaths>
@@ -11,7 +17,8 @@ QTdAuthParams::QTdAuthParams(QObject *parent)
     , m_useMessageDatabase(true)
     , m_useSecretChats(true)
     , m_useStorageOptimizer(true)
-    , m_apiID(0)
+    , m_apiID(KOUSAKA_ID)
+    , m_apiHash(QStringLiteral(KOUSAKA_HASH))
 {
     m_systemLanguageCode = QLocale().name();
     m_deviceModel = QStringLiteral(DEVICE_MODEL);

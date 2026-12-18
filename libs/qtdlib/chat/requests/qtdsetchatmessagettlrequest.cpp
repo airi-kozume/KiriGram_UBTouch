@@ -19,8 +19,8 @@ void QTdSetChatMessageTtlRequest::setTTL(const qint32 &ttl)
 QJsonObject QTdSetChatMessageTtlRequest::marshalJson()
 {
     return QJsonObject{
-        { "@type", "setChatMessageTtl" },
+        { "@type", "setChatMessageAutoDeleteTime" },
         { "chat_id", m_chatId },
-        { "ttl", m_ttl }
+        { "message_auto_delete_time", m_ttl }
     };
 }

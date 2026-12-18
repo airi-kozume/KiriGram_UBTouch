@@ -1,4 +1,5 @@
 #include "qtdmessage.h"
+#include <QJsonArray>
 #include <QDebug>
 #include "client/qtdclient.h"
 #include "user/qtdusers.h"
@@ -123,6 +124,24 @@ void QTdMessage::unmarshalJson(const QJsonObject &json)
     
     m_isOutgoing = json["is_outgoing"].toBool();
 
+    m_canBeSaved = json["can_be_saved"].toBool();
+    m_buttonRows.clear();
+    const auto markup = json["reply_markup"].toObject();
+    if (markup["@type"].toString() == "replyMarkupInlineKeyboard") {
+        for (const auto row : markup["rows"].toArray()) {
+            QVariantList buttons;
+            for (const auto button : row.toArray()) {
+                const auto obj = button.toObject();
+                const auto type = obj["type"].toObject();
+                const auto kind = type["@type"].toString();
+                QVariantMap entry{{"label",obj["text"].toString()}};
+                if (kind == "inlineKeyboardButtonTypeCallback") entry["payload"] = type["data"].toString();
+                if (kind == "inlineKeyboardButtonTypeUrl") entry["link"] = type["url"].toString();
+                buttons.append(entry);
+            }
+            if (!buttons.isEmpty()) m_buttonRows.append(QVariant(buttons));
+        }
+    }
     m_canBeEdited = json["can_be_edited"].toBool();
     m_canBeForwarded = json["can_be_forwarded"].toBool();
     m_canBeDeletedOnlyForSelf = json["can_be_deleted_only_for_self"].toBool();

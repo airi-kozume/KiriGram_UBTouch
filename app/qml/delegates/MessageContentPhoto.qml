@@ -163,6 +163,7 @@ MessageContentBase {
                 }
                 messageContentOpening()
                 AppActions.view.pushToStack("qrc:///pages/PreviewPage.qml", {
+                    "allowExport": message.canBeSaved,
                                                 "photoPreviewSource": Qt.resolvedUrl("image://photo/" + largePhoto.local.path),
                                                 "title": message.sender.displayName,
                                                 "subtitle": message.formatDate(message.date)

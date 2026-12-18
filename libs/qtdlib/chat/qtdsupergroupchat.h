@@ -15,6 +15,8 @@ class QTdSuperGroupChat : public QTdChat
     Q_PROPERTY(QDateTime date READ qmlDate NOTIFY superGroupChanged)
     Q_PROPERTY(QTdChatMemberStatus *status READ status NOTIFY superGroupChanged)
     Q_PROPERTY(bool signMessages READ signMessages NOTIFY superGroupChanged)
+    Q_PROPERTY(bool canManageTopics MEMBER m_canManageTopics NOTIFY superGroupChanged)
+    Q_PROPERTY(bool isForum MEMBER m_isForum NOTIFY superGroupChanged)
     Q_PROPERTY(bool isChannel READ isChannel NOTIFY superGroupChanged)
     Q_PROPERTY(bool isVerified READ isVerified NOTIFY superGroupChanged)
     Q_PROPERTY(QString restrictionReason READ restrictionReason NOTIFY superGroupChanged)
@@ -88,6 +90,8 @@ private:
     QScopedPointer<QTdChatMemberStatus> m_status;
     QTdInt32 m_memberCount;
     bool m_signMessages;
+    bool m_canManageTopics = false;
+    bool m_isForum = false;
     bool m_isChannel;
     bool m_isVerified;
     QString m_restrictionReason;

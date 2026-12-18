@@ -34,7 +34,7 @@ QJsonObject execTd(const QJsonObject &json, const bool debug)
 void sendTd(const QJsonObject &json, const bool debug)
 {
     if (debug)
-        qDebug() << "[SEND] :" << json;
+        qDebug() << "[SEND] :" << json["@type"];
     const QByteArray msg = QJsonDocument(json).toJson(QJsonDocument::Compact).append('\0');
     QSharedPointer<Handle> tdlib = QTdHandle::instance();
     td_json_client_send(tdlib->handle(), msg.constData());
@@ -128,7 +128,7 @@ QFuture<QTdResponse> QTdClient::sendAsync(QTdRequest *obj, void (QTdClient::*sig
                     if (result.isError()) {
                         qWarning() << "-------------[ SENDASYNC ERROR ]-----------------------";
                         qWarning() << result.errorString();
-                        qWarning() << data;
+                        qWarning() << data["@type"];
                         qWarning() << "-------------------------------------------------------";
                     }
                     loop.quit();
@@ -173,6 +173,40 @@ void QTdClient::handleRecv(const QJsonObject &data)
 {
     const QString type = data["@type"].toString();
 
+    if (type == "updateUser" || type == "user") {
+        const auto peer = type == "user" ? data : data["user"].toObject();
+        m_scope.user(peer);
+        const auto id = peer["id"].toVariant().toLongLong();
+        if (!m_scope.person(id) && m_allowed.remove(id))
+            m_auxdb.getAvatarMapTable()->allowPush(id, false);
+    }
+    if (type == "updateSupergroup") m_scope.group(data["supergroup"].toObject());
+    if (type == "updateAuthorizationState") {
+        const auto state = data["authorization_state"].toObject()["@type"].toString();
+        if (state == "authorizationStateLoggingOut" || state == "authorizationStateWaitPhoneNumber") {
+            m_scope = ChatScope();
+            m_allowed.clear();
+            m_auxdb.getAvatarMapTable()->clearScope();
+        }
+    }
+    if (type == "chat" || type == "updateNewChat") {
+        const auto chat = type == "chat" ? data : data["chat"].toObject();
+        const auto id = chat["id"].toVariant().toLongLong();
+        const bool ok = m_scope.accepts(chat);
+        m_auxdb.getAvatarMapTable()->allowPush(id, ok);
+        if (!ok) {
+            m_allowed.remove(id);
+            if (data.contains("@extra"))
+                handleRecv({{"@type","error"},{"code",403},{"message","CHAT_UNAVAILABLE"},{"@extra",data["@extra"]}});
+            return;
+        }
+        m_allowed.insert(id);
+    }
+    if (type == "updateNewMessage" && !allowedChat(data["message"].toObject()["chat_id"].toVariant().toLongLong())) return;
+    if (data["@extra"].toString().startsWith("ui:")) {
+        emit featureResponse(data);
+        return;
+    }
     if (m_debug) {
         qDebug() << "-------------[ RCV ]-----------------------";
         qDebug() << "TYPE >> " << type;
@@ -185,6 +219,10 @@ void QTdClient::handleRecv(const QJsonObject &data)
         qWarning() << "-------------------------------------------------";
     }
 
+    if (data["@extra"].toString().startsWith("forum:")) {
+        emit forumResponse(data);
+        return;
+    }
     if (m_events.contains(type)) {
         m_events.value(type)(data);
         return;

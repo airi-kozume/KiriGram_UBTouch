@@ -46,6 +46,7 @@ QJsonObject QTdSendMessageAlbumRequest::marshalJson()
     return QJsonObject {
         { "@type", "sendMessageAlbum" },
         { "chat_id", m_chatId },
+        { "message_thread_id", m_threadId },
         { "reply_to_message_id", m_replyMessageId },
         { "input_message_contents", contents },
         { "options", m_messageSendOptions->marshalJson() }

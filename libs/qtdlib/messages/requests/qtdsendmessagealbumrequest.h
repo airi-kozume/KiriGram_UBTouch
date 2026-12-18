@@ -22,6 +22,7 @@ class QTdSendMessageAlbumRequest : public QTdRequest
 public:
     explicit QTdSendMessageAlbumRequest(QObject *parent = nullptr);
     void setContents(QList<QTdInputMessageContent*> &contents);
+    void setThreadId(qint64 value) { m_threadId = value; }
     void setChatId(const qint64 &id);
     void setReplyToMessageId(const qint64 &id);
     void setDisableNotification(const bool value);
@@ -31,6 +32,7 @@ public:
 
 private:
     Q_DISABLE_COPY(QTdSendMessageAlbumRequest)
+    qint64 m_threadId = 0;
     qint64 m_chatId;
     qint64 m_replyMessageId;
     QList<QTdInputMessageContent*> m_contents;

@@ -1,6 +1,6 @@
 import QtQuick 2.12
 import QtQuick.Layouts 1.3
-import QtQuick.Controls 2.2
+import QtQuick.Controls 2.5
 import QtQuick.Controls.Suru 2.2
 import Lomiri.Components 1.3 as UITK
 import Lomiri.Components.Popups 1.3 as UITK_Popups
@@ -19,7 +19,59 @@ import "pageutils.js" as PageUtils
 Page {
     id: messageListPage
     property QTdChat currentChat: Telegram.chats.currentChat
-    property var draftReplyId: currentChat.draftMessage ? currentChat.draftMessage.replyToMessageId : 0
+    readonly property var forumModel: Telegram.chats.messageListController
+    readonly property bool forumChat: !!(currentChat && currentChat.isSuperGroup && currentChat.isForum)
+    readonly property bool browsingTopics: forumChat && !forumModel.topicName
+    property string pendingMessage: ""
+    property string wantedTopic: ""
+    function routeNotification() {
+        var target = Telegram.chats.notificationTarget
+        if (!forumChat || !target || target.chat !== currentChat.id || !messageListPage.visible) return
+        Telegram.chats.notificationTarget = null
+        if (entry.text.length || d.chatState !== ChatState.Default || importInProgress) return
+        wantedTopic = ""
+        pendingMessage = Telegram.chats.features.requestFeature({"@type":"getMessage",
+            chat_id:Number(target.chat), message_id:Number(target.message)})
+    }
+    function findTopic() {
+        if (!wantedTopic || !browsingTopics || forumModel.fetchingTopics || forumModel.topicError) return
+        for (var i = 0; i < forumModel.topics.length; ++i) {
+            var t = forumModel.topics[i]
+            if (t.thread === wantedTopic || (wantedTopic === "0" && t.general)) {
+                wantedTopic = ""
+                forumModel.selectTopic(i)
+                return
+            }
+        }
+        if (forumModel.moreTopics) forumModel.fetchTopics(true)
+        else wantedTopic = ""
+    }
+    Connections {
+        target: Telegram.chats
+        onNotificationTargetChanged: Qt.callLater(messageListPage.routeNotification)
+    }
+    Connections {
+        target: Telegram.chats.features
+        onFeatureResult: {
+            if (!pendingMessage || tag !== pendingMessage) return
+            pendingMessage = ""
+            if (!forumChat || result["@type"] !== "message" || String(result.chat_id) !== currentChat.id ||
+                entry.text.length || d.chatState !== ChatState.Default || importInProgress) return
+            wantedTopic = String(result.message_thread_id || 0)
+            if (!browsingTopics) forumModel.fetchTopics(false)
+            else findTopic()
+        }
+    }
+    Component.onCompleted: Qt.callLater(routeNotification)
+    onVisibleChanged: if (visible) Qt.callLater(routeNotification)
+    onForumChatChanged: {
+        if (forumChat) Qt.callLater(function() {
+            routeNotification()
+            if (browsingTopics && !forumModel.fetchingTopics && !forumModel.topics.length)
+                forumModel.fetchTopics(false)
+        })
+    }
+    property var draftReplyId: !forumChat && currentChat.draftMessage ? currentChat.draftMessage.replyToMessageId : 0
     property int currentMessageIndex: currentChat.currentMessageIndex
     property var locationWaitDialog: null
     property bool importInProgress: false
@@ -174,7 +226,7 @@ Page {
 
     UITK.PageHeader {
         id: userHeader
-        title: Telegram.chats && currentChat ? currentChat.title : ""
+        title: forumModel.topicName || (currentChat ? currentChat.title : "")
         Suru.highlightType: Suru.PositiveHighlight
         subtitle: {
             if (Telegram.chats && currentChat) {
@@ -195,14 +247,30 @@ Page {
             BackAction {
                 enableShortcut: pageStack.currentItem == messageListPage
                 onTriggered: {
-                    entry.saveDraft()
+                    if (forumChat && !browsingTopics) {
+                        if (entry.text.length || d.chatState !== ChatState.Default || importInProgress) {
+                            AppActions.view.showError(i18n.tr("Topics"), i18n.tr("Finish or clear your message before switching topics."), "")
+                            return
+                        }
+                        forumModel.fetchTopics(false)
+                        return
+                    }
+                    if (!forumChat) entry.saveDraft()
                     AppActions.view.popFromStack()
                 }
             }
         ]
         trailingActionBar.actions: [
             UITK.Action {
+                objectName: "topicsAction"
+                visible: browsingTopics
+                iconName: "reload"
+                text: i18n.tr("Refresh topics")
+                onTriggered: forumModel.fetchTopics(false)
+            },
+            UITK.Action {
                 objectName: "searchAction"
+                visible: !browsingTopics
                 iconName: "search"
                 text: i18n.tr("Search")
                 shortcut: "Ctrl+F"
@@ -497,7 +565,7 @@ Page {
                 delegate: Component {
                     Loader {
                         id: loader
-                        width: parent.width
+                        width: msgList.width
                         height: childrenRect.height
                         Component.onCompleted: setSource(delegateMap.findComponent(modelData.content.type), {
                             message: modelData,
@@ -676,7 +744,7 @@ Page {
         }
         height: entry.height + Suru.units.gu(2)
         color: Suru.backgroundColor
-        visible: currentChat.isWritable && !currentChat.isBlocked
+        visible: currentChat.isWritable && !currentChat.isBlocked && !forumModel.topicClosed
         Rectangle {
             anchors {
                 top: parent.top
@@ -751,7 +819,7 @@ Page {
                 mouseSelectionMode: TextEdit.SelectWords
                 wrapMode: TextEdit.WrapAtWordBoundaryOrAnywhere
                 placeholderText: i18n.tr("Type a message...")
-                text: currentChat.draftMessage.inputMessageText.text
+                text: forumChat ? "" : currentChat.draftMessage.inputMessageText.text
                 Layout.fillHeight: true
                 Layout.fillWidth: true
 
@@ -807,6 +875,7 @@ Page {
                 }
 
                 function saveDraft() {
+                    if (forumChat) return
                     Qt.inputMethod.commit()
                     switch (d.chatState) {
                         case ChatState.Default:
@@ -1271,6 +1340,98 @@ Page {
             currentFoundMessageIndex++;
             searchCounter.updateCounter();
             AppActions.chat.jumpToMessage(currentChat.foundMessages[currentFoundMessageIndex], true);
+        }
+    }
+
+    Rectangle {
+        id: topicPicker
+        anchors.fill: parent
+        z: 100
+        color: Suru.backgroundColor
+        visible: browsingTopics
+        MouseArea { anchors.fill: parent }
+        ColumnLayout {
+            anchors.fill: parent
+            anchors.margins: units.gu(1)
+            RowLayout {
+                Layout.fillWidth: true
+                Label { text: i18n.tr("Topics"); font.bold: true; Layout.fillWidth: true }
+                CheckBox {
+                    text: i18n.tr("Show hidden")
+                    checked: forumModel.showHiddenTopics
+                    enabled: !forumModel.fetchingTopics
+                    onClicked: {
+                        forumModel.showHiddenTopics = checked
+                        forumModel.fetchTopics(false)
+                    }
+                }
+            }
+            Label {
+                visible: text.length > 0
+                text: forumModel.topicError
+                textFormat: Text.PlainText
+                Layout.fillWidth: true
+                wrapMode: Text.Wrap
+            }
+            BusyIndicator {
+                running: forumModel.fetchingTopics
+                visible: running
+                Layout.alignment: Qt.AlignHCenter
+            }
+            Label {
+                text: i18n.tr("No visible topics")
+                visible: !forumModel.fetchingTopics && !forumModel.topicError && !forumModel.topics.length
+            }
+            ListView {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                clip: true
+                model: forumModel.topics
+                delegate: ItemDelegate {
+                    width: ListView.view.width
+                    enabled: !forumModel.fetchingTopics
+                    contentItem: Column {
+                      Label {
+                        width: parent.width
+                        textFormat: Text.PlainText
+                        elide: Text.ElideRight
+                        text: (modelData.pinned ? i18n.tr("Pinned") + " · " : "") + modelData.title
+                              + (modelData.hidden ? " · " + i18n.tr("Hidden") : "") + (modelData.closed ? " · " + i18n.tr("Closed") : "")
+                              + (modelData.unread ? "  (" + modelData.unread + ")" : "")
+                        font.bold: modelData.unread > 0
+                      }
+                      Label {
+                        width: parent.width
+                        textFormat: Text.PlainText
+                        elide: Text.ElideRight
+                        visible: !!text
+                        text: modelData.preview
+                        opacity: 0.75
+                      }
+                    }
+                    onClicked: {
+                        pendingMessage = ""
+                        wantedTopic = ""
+                        forumModel.selectTopic(index)
+
+                    }
+                }
+            }
+            Button {
+                enabled: !forumModel.fetchingTopics
+                visible: forumModel.moreTopics
+                text: i18n.tr("More topics")
+                onClicked: forumModel.fetchTopics(true)
+            }
+        }
+
+    }
+    Connections {
+        target: forumModel
+        onTopicsChanged: {
+            if (wantedTopic) Qt.callLater(messageListPage.findTopic)
+            if (forumModel.topicError && !topicPicker.visible)
+                AppActions.view.showError(i18n.tr("Topics"), forumModel.topicError, "")
         }
     }
 }

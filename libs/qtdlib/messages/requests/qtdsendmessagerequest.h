@@ -21,6 +21,7 @@ class QTdSendMessageRequest : public QTdRequest
 public:
     explicit QTdSendMessageRequest(QObject *parent = nullptr);
     void setContent(QTdInputMessageContent *content);
+    void setThreadId(qint64 value) { m_threadId = value; }
     void setChatId(const qint64 &id);
     void setReplyToMessageId(const qint64 &id);
     void setDisableNotification(const bool value);
@@ -30,6 +31,7 @@ public:
 
 private:
     Q_DISABLE_COPY(QTdSendMessageRequest)
+    qint64 m_threadId = 0;
     qint64 m_chatId;
     qint64 m_replyMessageId;
     QTdInputMessageContent *m_content;

@@ -76,17 +76,16 @@ QJsonObject PushHelper::pushToPostalMessage(const QJsonObject &push)
     }
 
     qint64 chatId = 0;
-    QString tag;
-    if (custom.keys().contains("from_id")) {
-        tag = custom["from_id"].toString();
-        chatId = tag.toLong();
-    } else if (custom.keys().contains("chat_id")) {
-        tag = custom["chat_id"].toString();
-        chatId = tag.toLong() * -1;
-    } else if (custom.keys().contains("channel_id")) {
-        tag = custom["channel_id"].toString();
-        chatId = (tag.toLong() + 1000000000000) * -1;
-    }
+    // A supergroup and a broadcast both carry channel_id. Match the
+    // conversation, never the author, against the app's verified chat IDs.
+    if (custom.contains("channel_id"))
+        chatId = -1000000000000LL - custom["channel_id"].toVariant().toLongLong();
+    else if (custom.contains("chat_id"))
+        chatId = -custom["chat_id"].toVariant().toLongLong();
+    else
+        chatId = custom["from_id"].toVariant().toLongLong();
+    if (key.startsWith("CHANNEL_") || !m_auxdb.getAvatarMapTable() ||
+        !m_auxdb.getAvatarMapTable()->allowsPush(chatId)) return {};
 
     //Display emblem counter correctly for unread messages
     qint32 count = 0;
@@ -310,6 +309,9 @@ QJsonObject PushHelper::pushToPostalMessage(const QJsonObject &push)
     //Prepare action URL to open app
     QJsonArray actions = QJsonArray();
     QString actionUri = QString("teleports://chat/%1").arg(chatId);
+    const auto serverId = custom["msg_id"].toVariant().toLongLong();
+    if (custom.contains("channel_id") && serverId > 0 && serverId <= 2147483647)
+        actionUri += "/" + QString::number(serverId << 20);
     actions.append(actionUri);
 
     //Load the correct avatar

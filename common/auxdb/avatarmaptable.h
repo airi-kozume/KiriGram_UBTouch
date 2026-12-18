@@ -17,6 +17,9 @@ public:
     void setMapEntry(const qint64 id, const QString path);
     void setUnreadMapEntry(const qint64 id, const qint32 unread_count);
     void removeMapEntry(const qint64 id);
+    void allowPush(qint64 id, bool allowed);
+    bool allowsPush(qint64 id) const;
+    void clearScope();
     void resetUnreadMap();
     qint32 getTotalUnread();
 

@@ -97,11 +97,12 @@ MessageContentBase {
                         messageContentOpening();
                         if (documentContent.document.mimeType.includes("image")) {
                             AppActions.view.pushToStack("qrc:///pages/PreviewPage.qml", {
+                    "allowExport": message.canBeSaved,
                                                             "photoPreviewSource": photoFileSource,
                                                         "title": message.sender.displayName,
                                                         "subtitle": message.formatDate(message.date)
                                                         });
-                        } else {
+                        } else if (message.canBeSaved) {
                             AppActions.view.pushToStack("qrc:///pages/PickerPage.qml", {
                                                             "contentUrl": localFileSource,
                                                             "handler": ContentHandler.Destination,

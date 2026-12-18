@@ -18,6 +18,8 @@ Store {
      *
      * If you want a sorted list use SortedChatList below.
      */
+    property var notificationTarget: null
+    property alias features: chatList
     property alias listMode: chatList.listMode
     property alias list: chatList.model
     property alias currentChat: chatList.currentChat
@@ -308,7 +310,7 @@ Store {
           chatList.sendForwardMessage(chatList.forwardingMessages,
                                            message.chat.id,
                                            chatList.forwardedFromChat.id,
-                                           message.text);
+                                           message.text, message.thread);
         }
     }
     Filter {
@@ -688,7 +690,10 @@ Store {
                     if (isNaN(chatId) || chatId === 0) {
                         console.warn("Cannot parse chat id to open!");
                     } else {
-                        console.info("Opening chat: " + chatId);
+                        var target = chatList.model.get(String(chatId))
+                        if (!target) return
+                        notificationTarget = target.isSuperGroup && commands[2] && /^[1-9][0-9]{0,15}$/.test(commands[2])
+                            ? {chat: String(chatId), message: commands[2]} : null
                         if (currentChat && currentChat.isOpen) {
                             if (currentChat.rawId !== chatId) {
                                 AppActions.view.popFromStack()

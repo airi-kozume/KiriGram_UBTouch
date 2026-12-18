@@ -10,49 +10,6 @@
 #include "qtdchat.h"
 #include "chat/qtdchatinvitelinkinfo.h"
 
-class PinnedChat
-{
-private:
-    qint64 m_id;
-    long long m_order;
-
-public:
-    PinnedChat(qint64 id, long long order)
-    {
-        m_id = id;
-        m_order = order;
-    }
-
-    qint64 id() const
-    {
-        return m_id;
-    }
-
-    long long order() const
-    {
-        return m_order;
-    }
-
-    bool operator==(const PinnedChat &other) const
-    {
-        return this->id() == other.id();
-    }
-
-    bool operator<(const PinnedChat &other) const
-    {
-        if (other.order() == this->order()) {
-            return other.id() < this->id();
-        }
-        return other.order() < this->order();
-    }
-
-    operator QString() const {
-        return QString("(id: %1, order: %2)").arg(QString::number(id()), QString::number(order()));
-    }
-};
-
-typedef QList<PinnedChat> PinnedChats;
-
 class QTdChatListModel : public QObject
 {
 
@@ -96,7 +53,7 @@ public slots:
     void sendForwardMessage(const QStringList &forwardMessageIds,
                             const qint64 &recievingChatId,
                             const qint64 &fromChatId,
-                            const QString &message);
+                            const QString &message, const QString &thread);
     void requestPositionInfo();
     void cancelPositionInfo();
     void setChatDraftMessage(const QString &draftText,
@@ -111,11 +68,14 @@ public slots:
     void loadMoreChats(const QString &chatList);
 
     void sendSetTTL(const QString &chatId, const int &ttl);
+    QVariantList privacyPeers() const;
+    QString requestFeature(QVariantMap request);
     void togglePinChat(const qint64 &chatId, const bool &pinned);
 
     void setPollAnswer(const QString &chatId, const QString &messageId, const QVariantList &optionIds);
     
 signals:
+    void featureResult(QString tag, QVariantMap result);
     void modelChanged(QObject *model);
     void contentsChanged();
     void chatCreated(const qint64 &chatId);
@@ -153,10 +113,10 @@ private:
     Q_DISABLE_COPY(QTdChatListModel)
     QPointer<QQmlObjectListModel<QTdChat>> m_model;
     static QPointer<QTdChatListModel> s_chatlistmodel;
-    PinnedChats m_pinnedChats;
     QPointer<QTdChat> m_currentChat;
     qint64 m_chatToOpenOnUpdate;
     ListMode m_listMode;
+    QString m_verifiedInvite;
     QStringList m_forwardingMessages;
     QPointer<QTdChat> m_forwardedFromChat;
     QList<qint64> m_receivedChatIds;

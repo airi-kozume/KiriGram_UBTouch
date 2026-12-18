@@ -26,7 +26,7 @@ UITK.MainView {
     readonly property bool tablet: landscape ? width >= units.gu(90) : height >= units.gu(90)
     theme.name: Telegram.settingsStore.uitkTheme
     anchorToKeyboard: true
-    applicationName: root.appName
+    applicationName: appName
 
     Item {
         id: rootItem
@@ -80,8 +80,8 @@ UITK.MainView {
     }
 
     Component.onCompleted: {
-      i18n.domain = "teleports.ubports";
-      i18n.bindtextdomain("teleports.ubports", i18nDirectory)
+      i18n.domain = appName;
+      i18n.bindtextdomain(appName, i18nDirectory)
     }
 
 }

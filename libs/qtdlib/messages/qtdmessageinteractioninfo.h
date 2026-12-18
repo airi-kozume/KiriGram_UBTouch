@@ -15,10 +15,12 @@ class QTdMessageInteractionInfo : public QTdObject
     Q_OBJECT
     Q_PROPERTY(QString viewCount READ qmlViewCount NOTIFY interactionInfoChanged)
     Q_PROPERTY(QString forwardCount READ qmlForwardCount NOTIFY interactionInfoChanged)
+    Q_PROPERTY(QVariantList reactions READ reactions NOTIFY interactionInfoChanged)
     // TODO: add QTdMessageReplyInfo
 public:
     explicit QTdMessageInteractionInfo(QObject *parent = nullptr);
 
+    QVariantList reactions() const { return m_reactions; }
     qint32 viewCount() const;
     QString qmlViewCount() const;
     qint32 forwardCount() const;
@@ -31,6 +33,7 @@ signals:
 private:
     Q_DISABLE_COPY(QTdMessageInteractionInfo)
 
+    QVariantList m_reactions;
     QTdInt32 m_viewCount;
     QTdInt32 m_forwardCount;
 };

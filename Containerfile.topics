@@ -1,0 +1,2 @@
+FROM docker.io/clickable/amd64-20.04-arm64:latest
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ccache libquazip5-dev:arm64 gperf libssl-dev:arm64 liblomiri-thumbnailer-qt-dev:arm64 && apt-get clean

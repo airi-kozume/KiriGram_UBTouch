@@ -2,6 +2,7 @@
 #define QTDCLIENT_H
 
 #include <functional>
+#include "chatscope.h"
 #include <QObject>
 #include <QPointer>
 #include <QSharedPointer>
@@ -39,6 +40,12 @@ public:
      * @brief Shared static instance in the main thread.
      */
     static QTdClient *instance();
+    bool allowedChat(qint64 id) const { return m_allowed.contains(id); }
+    bool allowedPerson(qint64 id) const { return m_scope.person(id); }
+private:
+    ChatScope m_scope;
+    QSet<qint64> m_allowed;
+public:
 
     /**
      * @brief The current authentication state
@@ -165,6 +172,8 @@ signals:
     void secretChat(QJsonObject chat);
     void superGroup(QJsonObject group);
     void supergroupFullInfo(QJsonObject group);
+    void featureResponse(QJsonObject data);
+    void forumResponse(QJsonObject data);
     void messages(QJsonObject messages);
     void message(QJsonObject message);
     void messageLink(QJsonObject messageLink);

@@ -43,7 +43,7 @@ ActionCreator {
 
     signal deleteMessage(string id, bool forAllUsers)
     signal forwardMessage(string id)
-    signal sendForwardMessage(var chat, string text)
+    signal sendForwardMessage(var chat, string text, string thread)
     signal importFromContentHub(var contentType, var filePaths)
     signal sendImportData(var chat, string text)
     signal cancelForwardMessage()

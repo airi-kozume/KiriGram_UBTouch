@@ -26,6 +26,7 @@ class QTdMessage : public QAbstractInt64Id
     Q_PROPERTY(bool isPinned READ isPinned NOTIFY messageChanged)
     Q_PROPERTY(bool canBeEdited READ canBeEdited NOTIFY messageChanged)
     Q_PROPERTY(bool canBeForwarded READ canBeForwarded NOTIFY messageChanged)
+    Q_PROPERTY(QVariantList buttonRows READ buttonRows NOTIFY messageChanged)
     Q_PROPERTY(bool canBeSaved READ canBeSaved NOTIFY messageChanged)
     Q_PROPERTY(bool canBeDeletedOnlyForSelf READ canBeDeletedOnlyForSelf NOTIFY messageChanged)
     Q_PROPERTY(bool canBeDeletedForAllUsers READ canBeDeletedForAllUsers NOTIFY messageChanged)
@@ -91,6 +92,7 @@ public:
 
     bool canBeForwarded() const;
 
+    QVariantList buttonRows() const { return m_buttonRows; }
     bool canBeSaved() const;
 
     bool canBeDeletedOnlyForSelf() const;
@@ -186,7 +188,8 @@ private:
     bool m_isPinned;
     bool m_canBeEdited;
     bool m_canBeForwarded;
-    bool m_canBeSaved;
+    QVariantList m_buttonRows;
+    bool m_canBeSaved = false;
     bool m_canBeDeletedOnlyForSelf;
     bool m_canBeDeletedForAllUsers;
     bool m_canGetStatistics;

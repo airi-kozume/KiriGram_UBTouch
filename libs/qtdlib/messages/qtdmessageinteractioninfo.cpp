@@ -1,4 +1,5 @@
 #include "qtdmessageinteractioninfo.h"
+#include <QJsonArray>
 
 QTdMessageInteractionInfo::QTdMessageInteractionInfo(QObject *parent)
     : QTdObject(parent)
@@ -33,5 +34,13 @@ void QTdMessageInteractionInfo::unmarshalJson(const QJsonObject &json)
     QTdObject::unmarshalJson(json);
     m_viewCount = json["view_count"].toInt();
     m_forwardCount = json["forward_count"].toInt();
+    m_reactions.clear();
+    for (auto value : json["reactions"].toArray()) {
+        const auto r = value.toObject();
+        const auto emoji = r["type"].toObject()["emoji"].toString();
+        if (!emoji.isEmpty())
+            m_reactions.append(QVariantMap{{"emoji", emoji}, {"count", r["total_count"].toInt()},
+                                           {"chosen", r["is_chosen"].toBool()}});
+    }
     emit interactionInfoChanged();
 }

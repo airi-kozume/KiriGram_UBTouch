@@ -25,6 +25,14 @@ public:
  *
  * https://core.telegram.org/tdlib/docs/classtd_1_1td__api_1_1authorization_state_wait_tdlib_parameters.html
  */
+class QTdEmailState : public QTdAuthState
+{
+public:
+    QTdEmailState(bool code, QObject *parent) : QTdAuthState(parent) {
+        setType(code ? AUTHORIZATION_STATE_WAIT_EMAIL_CODE : AUTHORIZATION_STATE_WAIT_EMAIL_ADDRESS);
+    }
+};
+
 class QTdAuthStateWaitParams : public QTdAuthState
 {
     Q_OBJECT

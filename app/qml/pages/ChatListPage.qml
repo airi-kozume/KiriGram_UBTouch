@@ -239,7 +239,7 @@ Page {
                     onClicked: {
                         if (Telegram.chats.listMode == ChatList.ForwardingMessages) {
                             userSelectedChat = chat;
-                            UITK_Popups.PopupUtils.open(forwardConfirmationDialog);
+                            UITK_Popups.PopupUtils.open(forwardConfirmationDialog, null, {destination: chat});
                         } else if (Telegram.chats.listMode == ChatList.ImportingAttachments) {
                             userSelectedChat = chat;
                             AppActions.chat.sendImportData(userSelectedChat, incomingTextFromContentHub);
@@ -275,6 +275,14 @@ Page {
                                 iconName: "info"
                                 text: i18n.tr("Info")
                                 onTriggered: chat.isPrivate ? AppActions.user.showUserInfo(chat.chatType.user, chat) : AppActions.chat.viewGroupInfo(chat)
+                            },
+                            UITK.Action {
+                                iconName: chat.isArchived ? "undo" : "archive"
+                                text: chat.isArchived ? i18n.tr("Unarchive") : i18n.tr("Archive")
+                                onTriggered: Telegram.chats.features.requestFeature({
+                                    "@type": "addChatToList", chat_id: Number(chat.id),
+                                    chat_list: {"@type": chat.isArchived ? "chatListMain" : "chatListArchive"}
+                                })
                             },
                             UITK.Action {
                                 iconName: chat.isPinned ? "unpinned" : "pinned"
@@ -332,26 +340,6 @@ Page {
                                         id: contact_group_icon
                                         visible: chat.isGroup //if chat is a real chat or a supergroup, but not channel
                                         name: "contact-group"
-                                        color: Suru.foregroundColor
-                                        Suru.textStyle: Suru.TertiaryText
-                                        height: units.gu(2)
-                                        width: height
-                                    }
-
-                                    UITK.Icon {
-                                        id: contact_channel_icon
-                                        visible: chat.isChannel //if chat is channel but not supergroup
-                                        source: "qrc:/qml/icons/broadcast.svg"
-                                        color: Suru.foregroundColor
-                                        Suru.textStyle: Suru.TertiaryText
-                                        height: units.gu(2)
-                                        width: height
-                                    }
-
-                                    UITK.Icon {
-                                        id: contact_bot_icon
-                                        visible: chat.isBot //if chat is peer is a bot
-                                        source: "qrc:/qml/icons/bot.svg"
                                         color: Suru.foregroundColor
                                         Suru.textStyle: Suru.TertiaryText
                                         height: units.gu(2)
@@ -501,12 +489,24 @@ Page {
                         Component {
                             id: forwardConfirmationDialog
                             PopupDialog {
-                                text: i18n.tr("Do you want to forward the selected messages to %1?").arg(userSelectedChat.title)
+                                id: forwardDialog
+                                property var destination
+                                readonly property bool forum: !!destination && destination.isSuperGroup && destination.isForum
+                                text: i18n.tr("Do you want to forward the selected messages to %1?").arg(destination.title)
+                                Component.onCompleted: if (forum) setConfirmButtonEnabled(false)
+                                ForwardTopics {
+                                    id: topicTarget
+                                    width: parent.width
+                                    visible: forwardDialog.forum
+                                    destination: forwardDialog.forum ? forwardDialog.destination : null
+                                    onSelectedChanged: forwardDialog.setConfirmButtonEnabled(!!selected)
+                                }
                                 confirmButtonColor: theme.palette.normal.focus
                                 confirmButtonText: i18n.tr("Forward")
                                 onConfirmed: {
                                     var optionalMessageText = optionalMessage.text.trim();
-                                    AppActions.chat.sendForwardMessage(userSelectedChat, optionalMessageText);
+                                    if (!forum || topicTarget.selected)
+                                        AppActions.chat.sendForwardMessage(destination, optionalMessageText, topicTarget.selected);
                                 }
                                 UITK.TextArea {
                                     height: units.gu(10)

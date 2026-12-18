@@ -15,6 +15,8 @@ QTdAuthState *QTdAuthStateFactory::create(const QJsonObject &data, QObject *pare
         stateObj = new QTdAuthStateWaitRegistration(parent);
     } else if (type == "authorizationStateWaitPhoneNumber") {
         stateObj = new QTdAuthStateWaitPhoneNumber(parent);
+    } else if (type == "authorizationStateWaitEmailAddress" || type == "authorizationStateWaitEmailCode") {
+        stateObj = new QTdEmailState(type == "authorizationStateWaitEmailCode", parent);
     } else if (type == "authorizationStateWaitCode") {
         stateObj = new QTdAuthStateWaitCode(parent);
     } else if (type == "authorizationStateReady") {

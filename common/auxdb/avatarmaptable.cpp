@@ -79,3 +79,30 @@ qint32 AvatarMapTable::getTotalUnread()
     }
     return totalCount;
 }
+
+void AvatarMapTable::allowPush(qint64 id, bool allowed)
+{
+    if (!m_db->getDB() || !id) return;
+    QSqlQuery q(*m_db->getDB());
+    q.prepare(allowed ? "INSERT OR IGNORE INTO push_scope(id) VALUES(?)" : "DELETE FROM push_scope WHERE id=?");
+    q.addBindValue(id);
+    if (!q.exec()) m_db->logSqlError(q);
+    if (!allowed) removeMapEntry(id);
+}
+
+bool AvatarMapTable::allowsPush(qint64 id) const
+{
+    if (!id || !m_db->getDB()) return false;
+    QSqlQuery q(*m_db->getDB());
+    q.prepare("SELECT 1 FROM push_scope WHERE id=?");
+    q.addBindValue(id);
+    return q.exec() && q.next();
+}
+
+void AvatarMapTable::clearScope()
+{
+    if (!m_db->getDB()) return;
+    QSqlQuery q(*m_db->getDB());
+    q.exec("DELETE FROM push_scope");
+    q.exec("DELETE FROM chatlist_map");
+}

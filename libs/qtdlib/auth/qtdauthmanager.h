@@ -20,6 +20,7 @@ public:
         WaitEncryptionKey,
         WaitRegistration,
         WaitPhoneNumber,
+        WaitEmail, WaitEmailCode,
         WaitCode,
         WaitPassword,
         Ready,
@@ -38,6 +39,7 @@ public slots:
     void sendParams();
     void setEncryptionKey(const QString &key);
     void sendPhoneNumber(const QString &number);
+    void submitEmail(QString input);
     void sendCode(const QString &code);
     void resendCode();
     void registerUser(const QString &firstname, const QString &lastname = "");
@@ -52,6 +54,8 @@ signals:
     void waitingForEncryptionKey();
     void waitingForRegistration();
     void waitingForPhoneNumber();
+    void waitingForEmail(bool needsCode);
+    void emailError(QString detail);
     void waitingForCode(QTdAuthCode *type, QTdAuthCode *nextType, qint32 resendTimeout);
     void waitingForPassword(QString passwordHint, bool hasRecoveryEmailAddress, QString recoveryEmailAddressPattern);
     void phoneNumberError(QString message);

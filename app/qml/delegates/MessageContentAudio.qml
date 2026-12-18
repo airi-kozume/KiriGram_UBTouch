@@ -111,6 +111,7 @@ MessageContentBase {
             if(localFile.isDownloadingCompleted){
                 messageContentOpening()
                 AppActions.view.pushToStack("qrc:///pages/PreviewPage.qml", {
+                    "allowExport": message.canBeSaved,
                                                 "fileName": audioContent.audio.fileName,
                                                 "audioPreviewSource": localFileSource,
                                                 "title": message.sender.displayName,

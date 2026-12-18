@@ -12,6 +12,10 @@ import "../stores"
 
 UITK.ListItem {
     id: base
+    function showReactions() {
+        UITK_Popups.PopupUtils.open("qrc:/components/ReactionDialog.qml", base,
+            {chatId: message.chatId, messageId: message.id, info: message.interactionInfo})
+    }
     width: parent.width
     height: contentCol.height + row.anchors.topMargin + row.anchors.bottomMargin
     divider.visible: false
@@ -45,9 +49,15 @@ UITK.ListItem {
     trailingActions: UITK.ListItemActions {
         actions: [
             UITK.Action {
+                iconName: "like"
+                text: i18n.tr("React")
+                visible: message && chat && !chat.isSecret && !message.sendingState
+                onTriggered: base.showReactions()
+            },
+            UITK.Action {
                 iconName: "edit-copy"
                 text: i18n.tr("Copy")
-                visible: message && message.content.type == QTdObject.MESSAGE_TEXT
+                visible: message && message.canBeSaved && message.content.type == QTdObject.MESSAGE_TEXT
                 onTriggered: {
                     var mimeData = UITK.Clipboard.newData();
                     mimeData.text = message.content.text.text;
@@ -185,7 +195,7 @@ UITK.ListItem {
                 property real horizontalMargins: mc.anchors.leftMargin + mc.anchors.rightMargin
 
                 width: Math.min(maximumAvailableContentWidth,
-                                Math.max(mainContent.width,
+                                Math.max(mainContent.width, reactionSummary.implicitWidth, buttonPanel.active ? units.gu(32) : 0,
                                          message_status_comp.implicitWidth,senderLabel.contentWidth+units.gu(1)))
                 height: childrenRect.height
 
@@ -216,6 +226,28 @@ UITK.ListItem {
                     id: mainContent
                     height: children ? childrenRect.height : 0
                     width: childrenRect.width
+                }
+
+                Loader {
+                    id: buttonPanel
+                    width: parent.width
+                    active: !!message && !!chat && chat.isGroup && message.buttonRows.length > 0
+                    sourceComponent: Component {
+                        GroupButtons { sourceMessage: base.message }
+                    }
+                }
+
+                Label {
+                    id: reactionSummary
+                    width: Math.min(implicitWidth, maximumAvailableContentWidth)
+                    visible: text.length > 0
+                    textFormat: Text.PlainText
+                    wrapMode: Text.Wrap
+                    text: message && message.interactionInfo ?
+                        message.interactionInfo.reactions.map(function(r) {
+                            return (r.chosen ? "✓ " : "") + r.emoji + " " + r.count
+                        }).join("   ") : ""
+                    MouseArea { anchors.fill: parent; onClicked: base.showReactions() }
                 }
 
                 Item {

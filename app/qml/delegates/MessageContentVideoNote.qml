@@ -71,6 +71,7 @@ MessageContentBase
             if(videoNoteLocal.isDownloadingCompleted){
                 messageContentOpening()
                 AppActions.view.pushToStack("qrc:///pages/PreviewPage.qml", {
+                    "allowExport": message.canBeSaved,
                                                 "fileName": videoNote.videoNote.fileName,
                                                 "videoPreviewSource": localFileSource,
                                                 "title": message.sender.displayName,

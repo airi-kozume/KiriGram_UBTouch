@@ -98,7 +98,8 @@ Page {
             readonly property QTdUser user: modelData
 
             width: parent.width
-            height: layout.height
+            visible: !!user && !user.isBot
+            height: visible ? layout.height : 0
             color: "transparent"
 
             onClicked: {

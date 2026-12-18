@@ -79,6 +79,7 @@ MessageContentBase {
             if(voiceLocal.isDownloadingCompleted){
                 messageContentOpening()
                 AppActions.view.pushToStack("qrc:///pages/PreviewPage.qml", {
+                    "allowExport": message.canBeSaved,
                                                 "fileName": voiceNote.voiceNote.voice.fileName,
                                                 "audioPreviewSource": localFileSource,
                                                 "title": message.sender.displayName,

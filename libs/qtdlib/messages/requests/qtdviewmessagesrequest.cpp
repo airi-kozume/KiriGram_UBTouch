@@ -25,6 +25,7 @@ QJsonObject QTdViewMessagesRequest::marshalJson()
     return QJsonObject{
         { "@type", "viewMessages" },
         { "chat_id", m_chatId },
+        { "message_thread_id", m_threadId },
         { "message_ids", json_messages },
         { "force_read", false }
     };

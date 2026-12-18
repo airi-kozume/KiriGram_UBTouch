@@ -1,5 +1,11 @@
 <RCC>
     <qresource prefix="/">
+        <file>components/ChatFeatures.js</file>
+        <file>components/AutoDeleteDialog.qml</file>
+        <file>components/ForwardTopics.qml</file>
+        <file>components/GroupButtons.qml</file>
+        <file>components/ReactionDialog.qml</file>
+        <file>pages/AccountControls.qml</file>
         <file>Main.qml</file>
         <file>actions/AppActions.qml</file>
         <file>actions/AuthAction.qml</file>
@@ -117,6 +123,7 @@
         <file>pages/SecretChatKeyHashPage.qml</file>
         <file>pages/SettingsPage.qml</file>
         <file>pages/UserListPage.qml</file>
+        <file>pages/WaitEmailPage.qml</file>
         <file>pages/WaitCodePage.qml</file>
         <file>pages/WaitPasswordPage.qml</file>
         <file>pages/WaitPhoneNumberPage.qml</file>

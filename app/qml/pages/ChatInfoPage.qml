@@ -32,13 +32,13 @@ Page {
         UITK.Action {
             iconName: "edit"
             text: i18n.tr('Edit')
-            visible: !isGroup
+            visible: !isGroup && !!user && !user.isBot
             onTriggered: UITK_Popups.PopupUtils.open(editUserDialog)
         },
         UITK.Action {
             iconName: "message"
             text: i18n.tr('Send message')
-            visible: !isGroup
+            visible: !isGroup && !!user && !user.isBot
             onTriggered: {
                 AppActions.chat.closeCurrentChat()
                 AppActions.chat.createOrOpenPrivateChat(user)
@@ -180,6 +180,19 @@ Page {
                             UITK.SlotsLayout.position: UITK.SlotsLayout.Leading
                         }
                         title.text: i18n.tr("Encryption Key")
+                        UITK.ProgressionSlot {}
+                    }
+                }
+                UITK.ListItem {
+                    width: parent.width
+                    height: autoDeleteLabel.height
+                    visible: !!chat && !chat.isBot && !chat.isSecret && chat.id !== "777000"
+                             && chat.id !== Telegram.users.me.id
+                    onClicked: UITK_Popups.PopupUtils.open("qrc:/components/AutoDeleteDialog.qml",
+                                                           chatInfoPage, {chatId: chat.id})
+                    UITK.ListItemLayout {
+                        id: autoDeleteLabel
+                        title.text: i18n.tr("Auto-delete new messages")
                         UITK.ProgressionSlot {}
                     }
                 }

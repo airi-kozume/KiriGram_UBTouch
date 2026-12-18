@@ -90,7 +90,7 @@ bool QTdChatListSortFilterModel::filterAcceptsRow(int source_row, const QModelIn
     QQmlObjectListModel<QTdChat> *model = static_cast<QQmlObjectListModel<QTdChat> *>(sourceModel());
     QTdChat *chat = model->at(source_row);
 
-    if (!chat || chat->position()->order() == 0) {
+    if (!chat || chat->isChannel() || chat->isBot() || chat->position()->order() == 0) {
         return false;
     }
 

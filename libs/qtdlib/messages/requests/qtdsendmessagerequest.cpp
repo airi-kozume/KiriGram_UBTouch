@@ -42,6 +42,7 @@ QJsonObject QTdSendMessageRequest::marshalJson()
     return QJsonObject{
         { "@type", "sendMessage" },
         { "chat_id", m_chatId },
+        { "message_thread_id", m_threadId },
         { "reply_to_message_id", m_replyMessageId },
         { "input_message_content", m_content->marshalJson() },
         { "options", m_messageSendOptions->marshalJson() }

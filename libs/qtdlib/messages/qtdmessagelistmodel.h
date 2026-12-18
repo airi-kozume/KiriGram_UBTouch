@@ -23,10 +23,34 @@
 class QTdMessageListModel : public QObject
 {
     Q_OBJECT
+    qint64 m_threadId = 0;
+    bool m_general = false;
+    bool m_showHidden = false;
+    bool m_topicClosed = false;
+    qint64 m_anchor = 0;
+    Q_PROPERTY(bool showHiddenTopics MEMBER m_showHidden NOTIFY topicsChanged)
+    Q_PROPERTY(bool topicClosed MEMBER m_topicClosed NOTIFY topicsChanged)
+    Q_PROPERTY(bool fetchingTopics READ fetchingTopics NOTIFY topicsChanged)
+    QString m_topicName, m_topicError, m_listTag, m_historyTag;
+    QVariantList m_topics;
+    QJsonObject m_nextTopics;
+    void forumResponse(const QJsonObject &data);
+    bool belongsToTopic(const QJsonObject &message) const;
+    Q_PROPERTY(QVariantList topics READ topics NOTIFY topicsChanged)
+    Q_PROPERTY(QString topicName READ topicName NOTIFY topicsChanged)
+    Q_PROPERTY(bool moreTopics READ moreTopics NOTIFY topicsChanged)
+    Q_PROPERTY(QString topicError READ topicError NOTIFY topicsChanged)
     Q_PROPERTY(QTdChat *chat READ chat WRITE setChat NOTIFY chatChanged)
     Q_PROPERTY(QObject *model READ qmlModel NOTIFY modelChanged)
 
 public:
+    bool fetchingTopics() const { return !m_listTag.isEmpty(); }
+    QVariantList topics() const { return m_topics; }
+    QString topicName() const { return m_topicName; }
+    bool moreTopics() const { return !m_nextTopics.isEmpty(); }
+    QString topicError() const { return m_topicError; }
+    Q_INVOKABLE void fetchTopics(bool more);
+    Q_INVOKABLE void selectTopic(int index);
     explicit QTdMessageListModel(QObject *parent = nullptr);
 
     QTdChat *chat() const;
@@ -62,6 +86,7 @@ public:
     };
 
 signals:
+    void topicsChanged();
     void chatChanged(QTdChat *chat);
     void modelChanged();
     void importFileFinished(QString fileName);

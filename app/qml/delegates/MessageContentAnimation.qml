@@ -99,6 +99,7 @@ MessageContentBase {
             if(animationLocal.isDownloadingCompleted){
                 messageContentOpening()
                 AppActions.view.pushToStack("qrc:///pages/PreviewPage.qml", {
+                    "allowExport": message.canBeSaved,
                                                 "fileName": animation.animation.fileName,
                                                 "videoPreviewSource": localFileSource,
                                                 "title": message.sender.displayName,

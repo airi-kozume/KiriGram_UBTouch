@@ -87,6 +87,38 @@ Page {
                 }
                 UITK.ListItem {
                     width: parent.width
+                    height: privacyControl.height
+                    onClicked: AppActions.view.pushToStack("qrc:/pages/AccountControls.qml", {devices: false})
+                    UITK.ListItemLayout {
+                        id: privacyControl
+                        UITK.Icon {
+                            height: parent.title.font.pixelSize * 2
+                            visible: parent.width > Suru.units.gu(20)
+                            width: height
+                            name: "lock"
+                            UITK.SlotsLayout.position: UITK.SlotsLayout.Leading
+                        }
+                        title.text: i18n.tr("Privacy")
+                    }
+                }
+                UITK.ListItem {
+                    width: parent.width
+                    height: devicesControl.height
+                    onClicked: AppActions.view.pushToStack("qrc:/pages/AccountControls.qml", {devices: true})
+                    UITK.ListItemLayout {
+                        id: devicesControl
+                        UITK.Icon {
+                            height: parent.title.font.pixelSize * 2
+                            visible: parent.width > Suru.units.gu(20)
+                            width: height
+                            name: "computer"
+                            UITK.SlotsLayout.position: UITK.SlotsLayout.Leading
+                        }
+                        title.text: i18n.tr("Devices")
+                    }
+                }
+                UITK.ListItem {
+                    width: parent.width
                     height: proxyManagement.height
                     onClicked: AppActions.view.pushToStack("qrc:/pages/ProxyManagementPage.qml", { })
                     UITK.ListItemLayout {

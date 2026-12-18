@@ -180,7 +180,7 @@ bool QTdChat::isPinned() const
 bool QTdChat::isBot() const {
     if (isPrivate()) {
         auto userChatType = qobject_cast<QTdChatTypePrivate *>(m_chatType.data());
-        if (userChatType->user()->isBot()) {
+        if (!userChatType->user() || userChatType->user()->isBot()) {
             return true;
         }
     }
@@ -511,6 +511,9 @@ void QTdChat::updateNonFilterChatListPosition(const QJsonObject &new_position)
 {
     auto chatList = new_position["list"].toObject();
     if (!chatList.isEmpty() && chatList["@type"].toString() != "chatListFilter") {
+        // TDLib can remove the old list position after adding the new one.
+        if (!new_position["order"].toVariant().toLongLong() && m_position->list()
+            && m_position->list()->typeString() != chatList["@type"].toString()) return;
         m_position->unmarshalJson(new_position);
         emit positionChanged();
         emit isPinnedChanged();

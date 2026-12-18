@@ -177,6 +177,8 @@ void QTdLib::registerQmlTypes()
     qmlRegisterUncreatableType<QTdNotificationSettings>(uri, 1, 0, "QTdNotificationSettings", "C++ class");
 
     // qtdlib messages
+    qmlRegisterUncreatableType<QTdMessageInteractionInfo>(uri, 1, 0, "QTdMessageInteractionInfo", "C++ class");
+    qmlRegisterUncreatableType<QTdMessageSendingState>(uri, 1, 0, "QTdMessageSendingState", "C++ class");
     qmlRegisterUncreatableType<QTdMessage>(uri, 1, 0, "QTdMessage", "C++ class");
     // message content types
     qmlRegisterUncreatableType<QTdMessageContent>(uri, 1, 0, "QTdMessageContent", "C++ class");

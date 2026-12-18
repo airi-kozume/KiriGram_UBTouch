@@ -57,6 +57,21 @@ QTdMessageContent *QTdMessageContentFactory::create(const QJsonObject &json, QOb
         return new QTdMessageVideoNote(parent);
     } else if (type == "messageVoiceNote") {
         return new QTdMessageVoiceNote(parent);
+    } else if (type == "messageChatJoinByRequest" || type == "messageForumTopicCreated"
+               || type == "messageForumTopicEdited" || type == "messageForumTopicIsClosedToggled"
+               || type == "messageForumTopicIsHiddenToggled") {
+        auto action = new QTdMessageAction(parent);
+        if (type == "messageChatJoinByRequest")
+            action->setTypeText(gettext("joined after approval"));
+        else if (type == "messageForumTopicCreated")
+            action->setTypeText(gettext("created a topic"));
+        else if (type == "messageForumTopicEdited")
+            action->setTypeText(gettext("edited the topic"));
+        else if (type == "messageForumTopicIsClosedToggled")
+            action->setTypeText(json["is_closed"].toBool() ? gettext("closed the topic") : gettext("reopened the topic"));
+        else
+            action->setTypeText(json["is_hidden"].toBool() ? gettext("hid the topic") : gettext("unhid the topic"));
+        return action;
     } else if (type == "messageChatJoinByLink") {
         return new QTdMessageChatJoinByLink(parent);
     } else if (type == "messageBasicGroupChatCreate") {
@@ -129,7 +144,7 @@ QTdMessageContent *QTdMessageContentFactory::create(const QJsonObject &json, QOb
 */
     }
 
-    qWarning() << "Received unknown message type" << type << json;
+    qWarning() << "Received unknown message type" << type;
     QScopedPointer<QTdMessageContent> uknMSg(new QTdMessageContent(parent));
     uknMSg->setTypeText(gettext("Unimplemented:"));
     uknMSg->setInfoText(type);

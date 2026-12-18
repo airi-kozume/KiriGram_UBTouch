@@ -1,5 +1,9 @@
 cmake_minimum_required(VERSION 3.10)
 project(teleports VERSION 1.20 LANGUAGES C CXX)
+option(KOUSAKA_PERSONAL "Use a local Telegram app identity" OFF)
+if(KOUSAKA_PERSONAL)
+    add_definitions(-DKOUSAKA_PERSONAL)
+endif()
 include(FindPkgConfig)
 
 option(CLICK_MODE "Installs to a contained location" ON)
@@ -47,8 +51,8 @@ execute_process(
 set(QT_IMPORTS_DIR "lib/${ARCH_TRIPLET}")
 
 set(PROJECT_NAME "teleports")
-set(APP_PRETTYNAME "TELEports")
-set(FULL_PROJECT_NAME "teleports.ubports")
+set(APP_PRETTYNAME "TELEports Kousaka Test")
+set(FULL_PROJECT_NAME "sis.kousaka.teleports")
 set(ICON_FILE         "icon.svg")
 set(SPLASH_FILE       "splash.svg")
 

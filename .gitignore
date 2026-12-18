@@ -10,3 +10,12 @@ build
 *.mo
 
 CMakeLists.txt.user
+
+/libs/qtdlib/auth/local-api.h
+/clickable-personal.yaml
+
+# Local build products and credentials
+*.click
+/po/*.pot
+.env
+teleports.env

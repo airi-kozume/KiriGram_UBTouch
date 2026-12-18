@@ -24,6 +24,10 @@ QTdAuthManager::QTdAuthManager(QObject *parent)
             this,
             &QTdAuthManager::handleAuthStateChanged);
 
+    connect(QTdClient::instance(), &QTdClient::featureResponse, this, [this](const QJsonObject &r) {
+        if (r["@extra"].toString() == "ui:email" && r["@type"].toString() == "error")
+            emit emailError(r["message"].toString());
+    });
     // Manually run the update now as the client may already be initialized
     // so we want the *current* state to set us up correctly.
     if (QTdClient::instance()->authState()) {
@@ -117,6 +121,20 @@ void QTdAuthManager::deleteAccount(const QString &reason)
     //QTdClient::instance()->send(resp.data());
 }
 
+void QTdAuthManager::submitEmail(QString input)
+{
+    if (input.trimmed().isEmpty()) return;
+    QJsonObject req{{"@extra","ui:email"}};
+    if (m_state == WaitEmail) {
+        req["@type"] = "setAuthenticationEmailAddress";
+        req["email_address"] = input.trimmed();
+    } else if (m_state == WaitEmailCode) {
+        req["@type"] = "checkAuthenticationEmailCode";
+        req["code"] = QJsonObject{{"@type","emailAddressAuthenticationCode"},{"code",input.trimmed()}};
+    } else return;
+    QTdClient::instance()->send(req);
+}
+
 void QTdAuthManager::sendCode(const QString &code)
 {
     if (m_state != WaitCode) {
@@ -206,6 +224,11 @@ void QTdAuthManager::handleAuthStateChanged(QTdAuthState *state)
         emit waitingForPhoneNumber();
         break;
     }
+    case QTdAuthState::Type::AUTHORIZATION_STATE_WAIT_EMAIL_ADDRESS:
+    case QTdAuthState::Type::AUTHORIZATION_STATE_WAIT_EMAIL_CODE:
+        m_state = state->type() == QTdAuthState::AUTHORIZATION_STATE_WAIT_EMAIL_CODE ? WaitEmailCode : WaitEmail;
+        emit waitingForEmail(m_state == WaitEmailCode);
+        break;
     case QTdAuthState::Type::AUTHORIZATION_STATE_WAIT_CODE: {
         auto currentState = (QTdAuthStateWaitCode *)state;
         emit waitingForCode(currentState->info()->type(), currentState->info()->nextType(), currentState->info()->timeout());

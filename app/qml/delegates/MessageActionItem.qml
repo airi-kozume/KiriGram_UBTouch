@@ -18,6 +18,8 @@ Item {
     Label {
         visible: message && message.isCollapsed
         id: label
+        textFormat: Text.PlainText
+        text: content ? ((message && !message.isCollapsed && message.sender ? message.sender.fullName + " " : "") + content.typeText) : ""
         anchors {
             top: parent.top
         }
@@ -46,6 +48,7 @@ Item {
                     top: parent.top
                     topMargin: Suru.units.dp(4)
                 }
+                textFormat: Text.PlainText
                 text: label.text
                 horizontalAlignment: Label.AlignHCenter
                 wrapMode: Label.WordWrap

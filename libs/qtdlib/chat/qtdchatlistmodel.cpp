@@ -1,13 +1,13 @@
 #include "qtdchatlistmodel.h"
 #include <QScopedPointer>
 #include <QList>
+#include <QUuid>
 #include <QVariant>
 #include "client/qtdclient.h"
 #include "chat/requests/qtdloadchatsrequest.h"
 #include "chat/requests/qtdcreatenewsecretchatrequest.h"
 #include "chat/requests/qtdcreateprivatechatrequest.h"
 #include "chat/requests/qtdgetchatrequest.h"
-#include "chat/requests/qtdsetpinnedchatsrequest.h"
 #include "chat/requests/qtdleavechatrequest.h"
 #include "chat/requests/qtdforwardmessagesrequest.h"
 #include "chat/requests/qtdsetchatdraftrequest.h"
@@ -39,6 +39,14 @@ QTdChatListModel::QTdChatListModel(QObject *parent)
     , m_positionWaitTimer(new QTimer(this))
     , m_chatToOpenOnUpdate(0)
 {
+    connect(QTdClient::instance(), &QTdClient::featureResponse, this, [this](QJsonObject data) {
+        auto tag = data.take("@extra").toString();
+        if (data["@type"] == QStringLiteral("error"))
+            emit showNotification(data["message"].toString());
+        if (data["@type"] == QStringLiteral("chat"))
+            data = QJsonObject{{"@type", "chat"}, {"message_auto_delete_time", data.value("message_auto_delete_time")}};
+        emit featureResult(tag, data.toVariantMap());
+    });
     if (s_chatlistmodel.isNull()) {
         s_chatlistmodel = this;
     }
@@ -87,6 +95,7 @@ QTdChat *QTdChatListModel::chatById(const qint64 &chatId) const
 
 void QTdChatListModel::createOrOpenSecretChat(const qint64 &userId)
 {
+    if (!QTdClient::instance()->allowedPerson(userId)) return;
     qint64 chatId = 0;
     foreach (QTdChat *chat, m_model->toList()) {
         if (chat->isSecret()) {
@@ -116,6 +125,7 @@ void QTdChatListModel::createOrOpenSecretChat(const qint64 &userId)
 
 void QTdChatListModel::createOrOpenPrivateChat(const qint64 &userId)
 {
+    if (!QTdClient::instance()->allowedPerson(userId)) return;
     QScopedPointer<QTdCreatePrivateChatRequest> req(new QTdCreatePrivateChatRequest);
     req->setUserId(userId);
     QFuture<QTdResponse> resp = req->sendAsync();
@@ -175,7 +185,7 @@ qint32 QTdChatListModel::forwardingMessagesCount() const
 
 void QTdChatListModel::setCurrentChat(QTdChat *currentChat)
 {
-    if (currentChat == nullptr) {
+    if (!currentChat || !QTdClient::instance()->allowedChat(currentChat->id())) {
         return;
     }
     if (m_currentChat && m_currentChat->isOpen()) {
@@ -277,21 +287,6 @@ void QTdChatListModel::handleUpdateChatPosition(const QJsonObject &data)
     QTdChat *tdchat = chatById(id);
     if (tdchat) {
         tdchat->updateChatPosition(data);
-        // We also need to update the internal pinned chats list now
-        // otherwise any pinned chats will get removed when togglePinChat() is called
-        auto position = data["position"].toObject();
-        if (!position.isEmpty() && position["list"].toObject()["@type"].toString() != "chatListFilter") {
-            long long order = position["order"].toVariant().toLongLong();
-            PinnedChat pinnedChat(id, order);
-            if (position["is_pinned"].toVariant().toBool()) {
-                if (!m_pinnedChats.contains(pinnedChat)) {
-                    m_pinnedChats.append(pinnedChat);
-                    std::sort(m_pinnedChats.begin(), m_pinnedChats.end());
-                }
-            } else {
-                m_pinnedChats.removeAll(pinnedChat);
-            }
-        }
         emit contentsChanged();
     }
 }
@@ -411,8 +406,13 @@ void QTdChatListModel::handleUpdateChatOnlineMemberCount(const QJsonObject &data
 void QTdChatListModel::sendForwardMessage(const QStringList &forwardMessageIds,
                                           const qint64 &recievingChatId,
                                           const qint64 &fromChatId,
-                                          const QString &message)
+                                          const QString &message, const QString &thread)
 {
+    auto target = chatById(recievingChatId);
+    auto client = QTdClient::instance();
+    const qint64 threadId = thread.toLongLong();
+    if (!target || !client->allowedChat(recievingChatId) || !client->allowedChat(fromChatId) ||
+        threadId < 0 || target->property("isForum").toBool() != (threadId > 0)) return;
 
     QString plainText;
     QJsonArray formatEntities = QTdHelpers::formatPlainTextMessage(message, plainText);
@@ -424,41 +424,57 @@ void QTdChatListModel::sendForwardMessage(const QStringList &forwardMessageIds,
     request->setFromChatId(fromChatId);
     QScopedPointer<QTdSendMessageRequest> additionalTextMessagerequest(new QTdSendMessageRequest);
     additionalTextMessagerequest->setChatId(recievingChatId);
+    additionalTextMessagerequest->setThreadId(threadId);
     additionalTextMessagerequest->setContent(messageText);
     QList<qint64> forwardingMessageIntIds;
     foreach (QString msgId, forwardMessageIds) {
         forwardingMessageIntIds.append(msgId.toLongLong());
     }
     request->setMessageIds(forwardingMessageIntIds);
-    QTdClient::instance()->send(request.data());
+    auto forward = request->marshalJson();
+    forward["message_thread_id"] = threadId;
+    requestFeature(forward.toVariantMap());
     if (message != "") {
         QTdClient::instance()->send(additionalTextMessagerequest.data());
     }
 }
 
+QVariantList QTdChatListModel::privacyPeers() const
+{
+    QVariantList peers;
+    const auto self = QTdClient::instance()->getOption("my_id").toLongLong();
+    for (auto chat : m_model->toList()) {
+        if (!chat || chat->id() == self || (!chat->isPrivate() && !chat->isGroup()) ||
+            !QTdClient::instance()->allowedChat(chat->id())) continue;
+        peers.append(QVariantMap{{"name",chat->title()},{"id",QString::number(chat->id())}});
+    }
+    return peers;
+}
+
+QString QTdChatListModel::requestFeature(QVariantMap request)
+{
+    static const QStringList allowed = {
+        "getMessage", "getForumTopics", "forwardMessages", "getCallbackQueryAnswer",
+        "getChat", "setChatMessageAutoDeleteTime", "addChatToList", "toggleChatIsPinned", "getMessageAvailableReactions",
+        "addMessageReaction", "removeMessageReaction", "getActiveSessions",
+        "terminateSession", "terminateAllOtherSessions", "getUserPrivacySettingRules",
+        "setUserPrivacySettingRules"
+    };
+    if (!allowed.contains(request.value("@type").toString())) return {};
+    if (request.contains("chat_id") && !QTdClient::instance()->allowedChat(request["chat_id"].toLongLong())) return {};
+    const QString tag = "ui:" + QUuid::createUuid().toString();
+    request["@extra"] = tag;
+    QTdClient::instance()->send(QJsonObject::fromVariantMap(request));
+    return tag;
+}
+
 void QTdChatListModel::togglePinChat(const qint64 &chatId, const bool &pinned)
 {
-    qlonglong maxPinnableChats = QTdClient::instance()->getOption("pinned_chat_count_max").toLongLong();
-    if (pinned && m_pinnedChats.size() == maxPinnableChats) {
-        emit showNotification(gettext("Maximum number of pinned chat exceeded"));
-        return;
-    }
-    // Copy the internal list as we will wait for the updateChatPosition events
-    // to update m_pinnedChats. This prevents us from prematurely updating and
-    // having to handle errors when updating the pinned chats list.
-    QList<qint64> chats;
-    for (int i = 0; i < m_pinnedChats.size(); ++i) {
-        chats.append(m_pinnedChats.at(i).id());
-    }
-
-    if (pinned && !chats.contains(chatId)) {
-        chats.prepend(chatId);
-    } else if (!pinned && chats.contains(chatId)) {
-        chats.removeAll(chatId);
-    }
-    QScopedPointer<QTdSetPinnedChatsRequest> req(new QTdSetPinnedChatsRequest);
-    req->setPinnedChats(chats);
-    QTdClient::instance()->send(req.data());
+    auto chat = chatById(chatId);
+    if (!chat) return;
+    requestFeature({{"@type", "toggleChatIsPinned"}, {"chat_id", chatId},
+                    {"chat_list", QVariantMap{{"@type", chat->isArchived() ? "chatListArchive" : "chatListMain"}}},
+                    {"is_pinned", pinned}});
 }
 
 void QTdChatListModel::handleForwardingMessagesAction()
@@ -529,6 +545,7 @@ void QTdChatListModel::setChatDraftMessage(const QString &draftText,
 
 void QTdChatListModel::joinChat(const qint64 &chatId) const
 {
+    if (!QTdClient::instance()->allowedChat(chatId)) return;
     QScopedPointer<QTdJoinChatRequest> req(new QTdJoinChatRequest);
     req->setChatId(chatId);
     QFuture<QTdResponse> resp = req->sendAsync();
@@ -565,6 +582,11 @@ void QTdChatListModel::checkChatInviteLink(const QString &inviteLink)
     }
     QPointer<QTdChatInviteLinkInfo> info(new QTdChatInviteLinkInfo);
     QJsonObject json = resp.result().json();
+    if (!ChatScope::groupInvite(json["type"].toObject())) {
+        emit showNotification(gettext("Only group invitations are supported."));
+        return;
+    }
+    m_verifiedInvite = inviteLink;
     info->unmarshalJson(json);
     if (info->chatId() != 0) {
         setCurrentChatById(info->chatId());
@@ -575,7 +597,8 @@ void QTdChatListModel::checkChatInviteLink(const QString &inviteLink)
 
 void QTdChatListModel::joinChatByInviteLink(const QString &inviteLink)
 {
-    qDebug() << inviteLink;
+    if (inviteLink.isEmpty() || inviteLink != m_verifiedInvite) return;
+    m_verifiedInvite.clear();
     QScopedPointer<QTdJoinChatByInviteLinkRequest> req(new QTdJoinChatByInviteLinkRequest);
     req->setInviteLink(inviteLink);
     QFuture<QTdResponse> resp = req->sendAsync();
@@ -604,7 +627,7 @@ void QTdChatListModel::sendSetTTL(const QString &chatId, const int &ttl)
     QScopedPointer<QTdSetChatMessageTtlRequest> req(new QTdSetChatMessageTtlRequest);
     req->setChatId(chatId.toLong());
     req->setTTL(ttl);
-    QTdClient::instance()->send(req.data());
+    requestFeature(req->marshalJson().toVariantMap());
 }
 
 /**

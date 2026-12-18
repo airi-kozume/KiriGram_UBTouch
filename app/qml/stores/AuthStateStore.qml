@@ -13,8 +13,6 @@ Store {
         id: authState
         params: AuthParams {
             id: authParams
-            apiID: 202381
-            apiHash: "02c503ab3bdaf7b912d0640d4c6b1faf"
             useFileDatabase: true
             useChatInfoDatabase: true
             useMessageDatabase: true
@@ -45,6 +43,10 @@ Store {
             AppDispatcher.dispatch("replaceOnStack", {view: "qrc:/pages/WaitPasswordPage.qml", properties: {"hint": passwordHint}})
         }
 
+        onWaitingForEmail: function(needsCode) {
+            AppDispatcher.dispatch("replaceOnStack", {view: "qrc:/pages/WaitEmailPage.qml",
+                properties: {manager: authState, code: needsCode}})
+        }
         onWaitingForCode: function (type, nextType, resendTimeout) {
             if (type instanceof QTdAuthCodeTelegramMessage || type instanceof QTdAuthCodeSms) {
                 var nextType = 

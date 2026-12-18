@@ -1,5 +1,5 @@
 [Desktop Entry]
-_Name=TELEports
+_Name=TELEports Kousaka Test
 Exec=@EXEC@
 Icon=@ICON@
 Terminal=false

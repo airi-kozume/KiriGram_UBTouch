@@ -1,4 +1,6 @@
 #include "qtdmessagelistmodel.h"
+#include <QUuid>
+#include "chat/qtdsupergroupchat.h"
 #include <QDebug>
 #include <QJsonArray>
 #include <QScopedPointer>
@@ -49,6 +51,7 @@ QTdMessageListModel::QTdMessageListModel(QObject *parent)
     , m_isHandleUpdateLastChatMessageConnected(false)
     , m_mediaSizeExtractor(new QTdMediaSizeExtractor(this))
 {
+    connect(QTdClient::instance(), &QTdClient::forumResponse, this, &QTdMessageListModel::forumResponse);
     m_model = new QQmlObjectListModel<QTdMessage>(this, "", "id");
     connect(QTdClient::instance(), &QTdClient::messages, this, &QTdMessageListModel::handleMessages);
     connect(QTdClient::instance(), &QTdClient::updateMessageSendStatus, this, &QTdMessageListModel::handleUpdateMessageSendStatus);
@@ -94,6 +97,7 @@ bool QTdMessageListModel::isUpToDateAndFollowing() const
 
 bool QTdMessageListModel::hasNewer() const
 {
+    if (m_threadId) return false;
     if (m_model->isEmpty())
     {
         return false;
@@ -110,6 +114,7 @@ bool QTdMessageListModel::hasNewer() const
 
 void QTdMessageListModel::setChat(QTdChat *chat)
 {
+    if (chat && !QTdClient::instance()->allowedChat(chat->id())) return;
     if (m_chat == chat && chat && chat->isOpen())
         return;
     if (m_chat)
@@ -117,11 +122,21 @@ void QTdMessageListModel::setChat(QTdChat *chat)
         disconnect(m_chat, &QTdChat::closed, this, &QTdMessageListModel::cleanUp);
     }
 
-    if (!m_model->isEmpty())
-    {
-        cleanUp();
-    }
+    cleanUp();
+    m_messageHandler = nullptr;
 
+    m_threadId = 0;
+    m_general = false;
+    m_showHidden = false;
+    m_topicClosed = false;
+    m_anchor = 0;
+    m_listTag.clear();
+    m_historyTag.clear();
+    m_topicName.clear();
+    m_topicError.clear();
+    m_topics.clear();
+    m_nextTopics = {};
+    emit topicsChanged();
     m_chat = chat;
     emit chatChanged(m_chat);
 
@@ -131,6 +146,11 @@ void QTdMessageListModel::setChat(QTdChat *chat)
 
     connect(m_chat, &QTdChat::closed, this, &QTdMessageListModel::cleanUp);
     m_highlightJumpedMessage = false;
+    if (m_chat->property("isForum").toBool()) {
+        m_chat->openChat();
+        fetchTopics(false);
+        return;
+    }
     if (m_chat->hasUnreadMessages()) {
         m_jumpToMessageId = m_chat->lastReadInboxMessageId();
         m_messageHandler = &jumpToWindowMessageHandler;
@@ -152,7 +172,7 @@ void QTdMessageListModel::loadNewer()
     }
     //This is to avoid loading messages when messages list is at the bottom (latest message shown)
     //and user scrolls down
-    if (isUpToDateAndFollowing()) {
+    if (m_model->isEmpty() || isUpToDateAndFollowing()) {
         return;
     }
     if (m_messageHandler) {
@@ -170,6 +190,7 @@ void QTdMessageListModel::loadOlder()
     if (m_messageHandler) {
         return;
     }
+    if (m_model->isEmpty()) return;
     m_messageHandler = &olderMessagesHandler;
     loadMessages(m_model->last()->id(), MESSAGE_LOAD_WINDOW, 0);
 }
@@ -186,6 +207,7 @@ void QTdMessageListModel::cleanUp()
 
 void QTdMessageListModel::handleMessages(const QJsonObject &json)
 {
+    if (m_threadId || m_topicClosed) return;
     QJsonArray messages = json["messages"].toArray();
     if (messages.count() == 0) {
         if (m_model->count() > 0 && m_model->last()->id() != 0) {
@@ -270,7 +292,7 @@ void QTdMessageListModel::QTdJumpToWindowMessageHandler::handle(QTdMessageListMo
     int jumpToMessageIndex = messageListModel.m_model->indexOf(QString::number(messageListModel.m_jumpToMessageId));
     messageListModel.m_chat->positionMessageListViewAtIndex(jumpToMessageIndex+1);
     messageListModel.setMessagesRead(unreadMessages);
-    if (messageListModel.m_highlightJumpedMessage) {
+    if (jumpToMessageIndex >= 0 && messageListModel.m_highlightJumpedMessage) {
         emit messageListModel.m_model->getByUid(QString::number(messageListModel.m_jumpToMessageId))->highlight();
     }
 }
@@ -340,6 +362,15 @@ void QTdMessageListModel::prependMessage(QTdMessage *message)
 
 void QTdMessageListModel::loadMessages(qint64 fromMsgId, unsigned int amountOlder, unsigned int amountNewer)
 {
+    if (m_threadId) {
+        m_historyTag = "forum:" + QUuid::createUuid().toString();
+        QTdClient::instance()->send(QJsonObject{
+            {"@type", "getMessageThreadHistory"}, {"@extra", m_historyTag},
+            {"chat_id", m_chat->id()}, {"message_id", m_anchor},
+            {"from_message_id", fromMsgId}, {"offset", -int(amountNewer)},
+            {"limit", int(amountOlder + amountNewer + 1)}});
+        return;
+    }
     QScopedPointer<QTdGetChatHistoryRequest> request(new QTdGetChatHistoryRequest);
     request->setChatId(m_chat->id());
     request->setFromMessageId(fromMsgId);
@@ -361,6 +392,7 @@ void QTdMessageListModel::handleUpdateChatLastMessage(const QJsonObject &json)
 
     const QJsonObject messageJson = json["last_message"].toObject();
 
+    if (m_threadId && !belongsToTopic(messageJson)) return;
     const qint64 messageId = messageJson["id"].toVariant().toLongLong();
     auto *message = m_model->getByUid(QString::number(messageId));
     bool newMessage = false;
@@ -448,7 +480,7 @@ void QTdMessageListModel::handleUpdateMessageContent(const QJsonObject &json)
 
 void QTdMessageListModel::sendMessage(const QString &fullmessage, const bool clearDraft, const bool disableNotification, const qint32 sendDate, const QString &replyToMessageId)
 {
-    if (!m_chat) {
+    if (!m_chat || m_topicClosed) {
         return;
     }
     QString plainText;
@@ -461,6 +493,7 @@ void QTdMessageListModel::sendMessage(const QString &fullmessage, const bool cle
         QString message = plainText.mid(currentMessagePos, maxMessageLength);
         QScopedPointer<QTdSendMessageRequest> request(new QTdSendMessageRequest);
         request->setChatId(m_chat->id());
+        request->setThreadId(m_threadId);
         request->setDisableNotification(disableNotification);
         request->setSendDate(sendDate);
         QScopedPointer<QTdInputMessageText> messageText(new QTdInputMessageText);
@@ -498,11 +531,12 @@ void QTdMessageListModel::setAttachmentProperties(IMessageAttachmentContent *con
 
 void QTdMessageListModel::prepareAndSendAttachmentMessage(QTdInputMessageContent *content, const qint64 &replyToMessageId)
 {
-    if (!m_chat) {
+    if (!m_chat || m_topicClosed) {
         return;
     }
     QScopedPointer<QTdSendMessageRequest> request(new QTdSendMessageRequest);
     request->setChatId(m_chat->id());
+    request->setThreadId(m_threadId);
     request->setContent(content);
     request->setReplyToMessageId(replyToMessageId);
     QTdClient::instance()->sendAsync(request.data(), &QTdClient::message);
@@ -510,11 +544,12 @@ void QTdMessageListModel::prepareAndSendAttachmentMessage(QTdInputMessageContent
 
 void QTdMessageListModel::prepareAndSendAttachmentMessageAlbum(QList<QTdInputMessageContent *> &contents, const qint64 &replyToMessageId)
 {
-    if (!m_chat) {
+    if (!m_chat || m_topicClosed) {
         return;
     }
     QScopedPointer<QTdSendMessageAlbumRequest> request(new QTdSendMessageAlbumRequest);
     request->setChatId(m_chat->id());
+    request->setThreadId(m_threadId);
     request->setContents(contents);
     request->setReplyToMessageId(replyToMessageId);
     QTdClient::instance()->sendAsync(request.data(), &QTdClient::message);
@@ -694,9 +729,10 @@ void QTdMessageListModel::setMessagesRead(QList<qint64> &messages)
     // TODO: Determine how to detect which messages are in the visible part of the window
     QScopedPointer<QTdViewMessagesRequest> req(new QTdViewMessagesRequest);
     req->setChatId(m_chat->id());
+    req->setThreadId(m_threadId);
     req->setMessageIds(messages);
     QTdClient::instance()->send(req.data());
-    if (messages.contains(m_chat->lastMessage()->id())) {
+    if (!m_threadId && m_chat->lastMessage() && messages.contains(m_chat->lastMessage()->id())) {
         QTdClient::instance()->clearNotificationFor(m_chat->id());
     }
 }
@@ -892,6 +928,132 @@ void QTdMessageListModel::searchChatMessages(const QString chatId, const QString
     req->setFromMessageId(fromMessageId.toLong());
     req->setLimit(100);
     req->setOffset(0);
-    req->setMessageThreadId(0);
+    req->setMessageThreadId(m_threadId);
     req->sendAsync();
+}
+
+void QTdMessageListModel::fetchTopics(bool more)
+{
+    auto group = qobject_cast<QTdSuperGroupChat *>(m_chat.data());
+    if (!group || !group->property("isForum").toBool() || (more && m_nextTopics.isEmpty()))
+        return;
+    if (!more) {
+        cleanUp();
+        m_messageHandler = nullptr;
+        m_historyTag.clear();
+        m_threadId = 0;
+        m_topicClosed = true;
+        m_topicName.clear();
+        m_topics.clear();
+        m_nextTopics = {};
+    }
+    m_topicError.clear();
+    m_listTag = "forum:" + QUuid::createUuid().toString();
+    auto request = m_nextTopics;
+    request["@type"] = "getForumTopics";
+    request["@extra"] = m_listTag;
+    request["chat_id"] = group->id();
+    request["query"] = "";
+    request["limit"] = 50;
+    QTdClient::instance()->send(request);
+    emit topicsChanged();
+}
+
+void QTdMessageListModel::selectTopic(int index)
+{
+    if (!m_chat || index < 0 || index >= m_topics.size()) return;
+    const auto topic = m_topics.at(index).toMap();
+    const auto id = topic["thread"].toLongLong();
+    if (!id) return;
+    cleanUp();
+    m_threadId = id;
+    m_topicClosed = topic["closed"].toBool() && !topic["outgoing"].toBool() && !m_chat->property("canManageTopics").toBool();
+    m_anchor = topic["anchor"].toLongLong();
+    if (!m_anchor || topic["general"].toBool()) m_anchor = id;
+    m_general = topic["general"].toBool();
+    m_topicName = topic["title"].toString();
+    m_topicError.clear();
+    m_messageHandler = &olderMessagesHandler;
+    emit topicsChanged();
+    loadMessages(0, MESSAGE_LOAD_WINDOW, 0);
+}
+
+bool QTdMessageListModel::belongsToTopic(const QJsonObject &message) const
+{
+    auto id = message["message_thread_id"].toVariant().toLongLong();
+    return id == m_threadId || (m_general && !id)
+        || message["id"].toVariant().toLongLong() == m_threadId;
+}
+
+void QTdMessageListModel::forumResponse(const QJsonObject &data)
+{
+    const auto tag = data["@extra"].toString();
+    if (!m_chat || tag.isEmpty() || (tag != m_listTag && tag != m_historyTag)) return;
+    const bool listing = tag == m_listTag;
+    (listing ? m_listTag : m_historyTag).clear();
+    if (data["@type"].toString() == "error") {
+        if (!listing) {
+            m_messageHandler = nullptr;
+            m_topicClosed = true; // Never compose against an unverified history.
+        }
+        m_topicError = data["message"].toString();
+        emit topicsChanged();
+        return;
+    }
+    if (listing) {
+        for (const auto value : data["topics"].toArray()) {
+            const auto row = value.toObject();
+            const auto info = row["info"].toObject();
+            auto id = info["message_thread_id"].toVariant().toLongLong();
+            if (!id || (!m_showHidden && info["is_hidden"].toBool())) continue;
+            bool duplicate = false;
+            for (const auto &old : qAsConst(m_topics))
+                if (old.toMap()["thread"].toLongLong() == id) duplicate = true;
+            if (duplicate) continue;
+            // This TDLib requires a locally cached message for non-General
+            // history. getForumTopics caches last_message, not always the root.
+            const auto last = row["last_message"].toObject();
+            const auto anchor = last["message_thread_id"].toVariant().toLongLong() == id
+                    ? last["id"].toVariant().toLongLong() : id;
+            m_topics.append(QVariantMap{
+                {"preview", last["content"].toObject()["text"].toObject()["text"].toString().simplified().left(160)},
+                {"anchor", QString::number(anchor)},
+                {"thread", QString::number(id)}, {"title", info["name"].toString()},
+                {"general", info["is_general"].toBool()}, {"closed", info["is_closed"].toBool()},
+                {"pinned", row["is_pinned"].toBool()}, {"hidden", info["is_hidden"].toBool()},
+                {"outgoing", info["is_outgoing"].toBool()},
+                {"unread", row["unread_count"].toInt()}});
+        }
+        QJsonObject next{{"offset_date", data["next_offset_date"]},
+                         {"offset_message_id", data["next_offset_message_id"]},
+                         {"offset_message_thread_id", data["next_offset_message_thread_id"]}};
+        if (!next["offset_message_thread_id"].toDouble() || next == m_nextTopics) next = {};
+        m_nextTopics = next;
+        emit topicsChanged();
+        return;
+    }
+    if (!m_messageHandler || !m_threadId) return;
+    QJsonArray filtered;
+    for (const auto row : data["messages"].toArray()) {
+        auto msg = row.toObject();
+        if (msg["chat_id"].toVariant().toLongLong() == m_chat->id() && belongsToTopic(msg))
+            filtered.append(msg);
+    }
+    const bool first = m_model->isEmpty();
+    if (!filtered.isEmpty()) {
+        m_messageHandler->handle(*this, filtered);
+        if (first && m_messageHandler == &olderMessagesHandler) {
+            QList<qint64> ids;
+            for (const auto row : filtered) ids << row.toObject()["id"].toVariant().toLongLong();
+            setMessagesRead(ids);
+        }
+    }
+    m_messageHandler = nullptr;
+    if (!m_isHandleUpdateLastChatMessageConnected) {
+        connect(QTdClient::instance(), &QTdClient::updateChatLastMessage, this,
+                &QTdMessageListModel::handleUpdateChatLastMessage, Qt::UniqueConnection);
+        m_isHandleUpdateLastChatMessageConnected = true;
+    }
+    emit modelChanged();
+    if (first) m_chat->positionMessageListViewAtIndex(-1);
 }

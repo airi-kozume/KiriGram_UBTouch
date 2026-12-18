@@ -49,6 +49,7 @@ AuxDatabase::AuxDatabase(QString dbDirectory, QString schemaDirectory, QObject *
 
     // Update if needed.
     upgradeSchema(schemaVersion());
+    if (!query.exec("CREATE TABLE IF NOT EXISTS push_scope(id INTEGER PRIMARY KEY)")) logSqlError(query);
 }
 
 /*!

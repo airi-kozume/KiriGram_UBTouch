@@ -258,10 +258,13 @@ void QTdSuperGroupChat::updateSuperGroup(const QJsonObject &json)
     }
 
     const QJsonObject status = json["status"].toObject();
+    m_canManageTopics = status["@type"].toString() == "chatMemberStatusCreator" ||
+        status["rights"].toObject()["can_manage_topics"].toBool();
     m_status.reset(QTdChatMemberStatusFactory::create(status, this));
 
     m_signMessages = json["sign_messages"].toBool();
     m_isChannel = json["is_channel"].toBool();
+    m_isForum = !m_isChannel && json["is_forum"].toBool();
     m_isVerified = json["is_verified"].toBool();
     m_restrictionReason = json["restriction_reason"].toString();
     m_userNames.reset(new QTdUsernames(this));
